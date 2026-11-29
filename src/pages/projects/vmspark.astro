@@ -18,7 +18,6 @@ import CaseResults from '~/components/patterns/case/CaseResults.astro';
 import CaseQuote from '~/components/patterns/case/CaseQuote.astro';
 import CaseLimitations from '~/components/patterns/case/CaseLimitations.astro';
 import CasePersonas from '~/components/patterns/case/CasePersonas.astro';
-import CaseFor from '~/components/patterns/case/CaseFor.astro';
 import CaseJourney from '~/components/patterns/case/CaseJourney.astro';
 import { vmsparkPersonas, vmsparkJourney } from '~/lib/case-research';
 import HeuristicScores from '~/components/patterns/case/HeuristicScores.astro';
@@ -55,19 +54,17 @@ const jumpLinks = [
 ];
 
 // Who the product has to work for. The redesign only counts if a decision
-// holds up for both columns.
+// holds up for both columns. Their needs live on the personas, not here.
 const audiences = [
   {
     icon: 'ph:users-three',
     title: 'Operators at staffing agencies',
     body: 'They use the app all day. Their job is to make sure every hospital job from every feed maps correctly and reaches their applicant tracking system, so recruiters can fill it.',
-    needs: ['Know what needs fixing without hunting', 'See why a job failed, in words', 'Safeguards on actions that touch thousands of jobs', 'A screen they can read for eight hours'],
   },
   {
     icon: 'ph:buildings',
     title: 'VMSpark, the business',
     body: 'VMSpark sells the pipeline, and the admin app is where people judge it. Customers decide whether to trust it there. Their questions go to support from there. Investors see it in demos.',
-    needs: ['Fewer “why didn’t this job sync?” tickets', 'No accidental reprocessing across a whole account', 'A demo that matches the marketing site', 'An interface the team can change without breaking'],
   },
 ];
 
@@ -555,12 +552,10 @@ type ElementExample = { id: string; title: string; why: string; changed: string;
 type ElementGroup = { title: string; intro: string; examples: ElementExample[] };
 
 // Real code from the vm_admin repo, before and after each change.
-// One worked example per group gets its code on the page; the rest are listed
-// by what was wrong, since their code repeats the same before → after pattern.
-// Their code stays in this data so a group's example can be swapped.
-const featuredExamples = new Set(['status', 'dialogs', 'copy']);
-// A listed example keeps its plate only when the picture proves what code can't.
-const listedPlates = new Set(['toasts']);
+// Only one worked example is on the page: the rest repeat the same
+// before → after pattern, and one proves the method to a reader who skims.
+// Their code stays in this data so the featured example can be swapped.
+const featuredExample = 'status';
 
 const elementGroups: ElementGroup[] = [
   {
@@ -917,6 +912,8 @@ end
   },
 ];
 
+const shown = elementGroups.flatMap((g) => g.examples).find((ex) => ex.id === featuredExample)!;
+
 const results = [
   { label: 'For operators like Nadia', items: ['One inbox for everything that needs mapping', 'Failure reasons in words, on the row', 'Every destructive action confirms first', 'Light, dark, and phone layouts'] },
   { label: 'For the team', items: ['One component library and one style guide', 'Checks that fail the build on drift', 'Bootstrap, jQuery, and page-level scripts removed', 'Widgets as HTML elements, 31 controllers down to 8', 'About 13,000 fewer lines of view code'] },
@@ -965,7 +962,7 @@ const edges = [
       </p>
       <p>
         Operators fix those values, and VMSpark sells the pipeline. I checked each decision
-        against the needs of <strong class="text-ink font-semibold">both groups below</strong>.
+        against <strong class="text-ink font-semibold">both groups below</strong>.
         A change that helped one group at the other’s expense wasn’t finished.
       </p>
       <p>
@@ -1033,7 +1030,6 @@ const edges = [
   </CaseSection>
 
   <CaseSection id="decisions" title="A design system built from scratch">
-    <CaseFor project="vmspark" personas={["graham","nadia"]} stage="tour" />
       <CaseProse>
         <p>
           Re-theming Bootstrap would have kept five ways to render a form. I replaced it with a
@@ -1081,7 +1077,6 @@ const edges = [
     </CaseSection>
 
   <CaseSection id="decision-inbox" title="One inbox for work that needs mapping">
-    <CaseFor project="vmspark" personas={["nadia","graham"]} stage="failure" />
     <CaseProse>
       <p>
         The old navigation listed 14 mapping pages with a count on each, and operators opened
@@ -1140,7 +1135,6 @@ const edges = [
   </CaseSection>
 
   <CaseSection id="decision-safety" title="Confirmations that say what will happen">
-    <CaseFor project="vmspark" personas={["nadia","graham"]} stage="risk" />
     <CaseProse>
       <p>
         Deleting a mapping can unmap thousands of listings. Reprocessing an account queues work
@@ -1172,7 +1166,6 @@ const edges = [
   </CaseSection>
 
   <CaseSection id="decision-themes" title="Light, dark, and phone layouts">
-    <CaseFor project="vmspark" personas={["graham","nadia"]} stage="signin" />
     <CaseProse>
       <p>
         Operators keep this app open through a full shift, often beside other dark tools. The
@@ -1223,7 +1216,6 @@ const edges = [
   </CaseSection>
 
   <CaseSection id="decision-elements" title="Widgets that work the same on every page">
-    <CaseFor project="vmspark" personas={["nadia","graham"]} stage="tour" />
     <CaseProse>
       <p>
         The design system gave every component one look, but its behavior was still wired by
@@ -1240,7 +1232,7 @@ const edges = [
         announcements as the existing ones, without anyone remembering to add them.
       </p>
       <p>
-        <a href="#process-widgets" class="hero-link">Engineering</a> walks through each widget with its before
+        <a href="#process-widgets" class="hero-link">Engineering</a> shows one of them with its before
         and after code.
       </p>
     </CaseProse>
@@ -1286,65 +1278,39 @@ const edges = [
         I made the changes one widget at a time. For each one I recorded the code as it stood,
         moved every screen that used it, deleted the old code, added a style guide entry and a
         lint rule, and tested it in a browser. The before and after code below comes from that
-        log. Each group below shows one widget in full, with the Rails helper that renders the
-        after code, and lists the others that changed the same way.
+        log. It shows one widget in full, with the Rails helper that renders the after code.
       </p>
     </CaseProse>
 
     <CaseCards label="Why custom elements" items={elementReasons} />
 
     <Fragment slot="media">
-      {elementGroups.map((group) => {
-        const [shown, ...rest] = [
-          ...group.examples.filter((ex) => featuredExamples.has(ex.id)),
-          ...group.examples.filter((ex) => !featuredExamples.has(ex.id)),
-        ];
-        return (
-          <>
-            <CaseProse continued>
-              <Heading level={3} visual="h2">{group.title}</Heading>
-              <p>{group.intro}</p>
-              <Heading level={4} visual="h3" id={`element-${shown.id}`}>{shown.title}</Heading>
-              <p><strong class="text-ink font-semibold">Why it changed.</strong> <Fragment set:html={shown.why} /></p>
-              <p><strong class="text-ink font-semibold">What changed.</strong> <Fragment set:html={shown.changed} /></p>
-            </CaseProse>
-            <Container width="wide" class="mt-8">
-              <div class="code-grid">
-                <CodeBlock filename={shown.before.file} lang="erb" code={shown.before.code} />
-                <CodeBlock filename={shown.after.file} lang="erb" code={shown.after.code} />
-              </div>
-              {elementHelpers[shown.id]?.map((h) => (
-                <CodeBlock class="code-follow" filename={h.file} lang={h.lang} code={h.code} />
-              ))}
-            </Container>
-            {shown.plate && (
-              <Container width="wide" class="mt-16">
-                <Plate title={shown.plate.title} caption={shown.plate.caption} src={shot(shown.plate.slug)} alt={shown.plate.alt} />
-              </Container>
-            )}
-            {rest.length > 0 && (
-              <CaseProse continued>
-                <Heading level={4} visual="h3">The same change, elsewhere</Heading>
-                {rest.map((ex) => (
-                  <p id={`element-${ex.id}`}><strong class="text-ink font-semibold">{ex.title}.</strong> <Fragment set:html={ex.why} /></p>
-                ))}
-              </CaseProse>
-            )}
-            {rest.filter((ex) => ex.plate && listedPlates.has(ex.id)).map((ex) => (
-              <Container width="wide" class="mt-16">
-                <Plate title={ex.plate!.title} caption={ex.plate!.caption} src={shot(ex.plate!.slug)} alt={ex.plate!.alt} />
-              </Container>
-            ))}
-          </>
-        );
-      })}
+      <CaseProse continued>
+        <Heading level={3} visual="h2" id={`element-${shown.id}`}>{shown.title}</Heading>
+        <p><strong class="text-ink font-semibold">Why it changed.</strong> <Fragment set:html={shown.why} /></p>
+        <p><strong class="text-ink font-semibold">What changed.</strong> <Fragment set:html={shown.changed} /></p>
+      </CaseProse>
+      <Container width="wide" class="mt-8">
+        <div class="code-grid">
+          <CodeBlock filename={shown.before.file} lang="erb" code={shown.before.code} />
+          <CodeBlock filename={shown.after.file} lang="erb" code={shown.after.code} />
+        </div>
+        {elementHelpers[shown.id]?.map((h) => (
+          <CodeBlock class="code-follow" filename={h.file} lang={h.lang} code={h.code} />
+        ))}
+      </Container>
+      {shown.plate && (
+        <Container width="wide" class="mt-16">
+          <Plate title={shown.plate.title} caption={shown.plate.caption} src={shot(shown.plate.slug)} alt={shown.plate.alt} />
+        </Container>
+      )}
 
       <CaseProse continued>
         <Heading level={3} visual="h2">What it added up to</Heading>
         <p>
-          Across 18 changes, including the command palette, the job details drawer, and the
-          panels not shown here, the Stimulus controllers went from 31 to 8, and 13 elements
-          took their place. The JavaScript barely shrank, from 2,475 lines to 2,244, and some
+          The same steps moved alerts and badges, dialogs, both menus, toasts, copy buttons, tabs,
+          filter bars, tables, reordering, bulk selection, show password, and rich text. Across 18
+          changes, the Stimulus controllers went from 31 to 8, and 13 elements took their place. The JavaScript barely shrank, from 2,475 lines to 2,244, and some
           elements grew: tabs and toasts each doubled, because they now handle cases the old
           code missed.
         </p>

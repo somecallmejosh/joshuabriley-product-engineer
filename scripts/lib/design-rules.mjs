@@ -106,6 +106,8 @@ const UTILITY = '(?:text|bg|border(?:-[trblxy])?|from|via|to|fill|stroke|ring(?:
 const DEFAULT_PALETTE = 'white|black|slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|blue|indigo|violet|purple|fuchsia|pink|rose';
 
 const HEX = /(?<![\w&#/.-])#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{4}|[0-9a-fA-F]{3})(?![\w-])/g;
+// Named white/black in a CSS color declaration (`color: white`, `border: 1px solid black`).
+const NAMED = /(?<![\w-])(?:[a-z-]*color|background|border(?:-[a-z]+)?|outline|fill|stroke|box-shadow|text-decoration)\s*:[^;{}"'`]*?(?<![\w-])(white|black)(?![\w-])/g;
 const RGB = /rgba?\(\s*(\d{1,3})\s*[,\s]\s*(\d{1,3})\s*[,\s]\s*(\d{1,3})/g;
 const DEFAULT_CLASS = new RegExp(`(?<![\\w-])${UTILITY}-(?:${DEFAULT_PALETTE})(?:-\\d{2,3})?(?:\\/\\d+)?(?![\\w-])`, 'g');
 // Tailwind arbitrary values (text-[2rem]); arbitrary *variants* (aria-[x]:) end in ':' and are fine.
@@ -168,6 +170,9 @@ export function checkSource(source, file, system) {
     // In-page anchors (href="#bad") aren't colors.
     if (/(?:href|to)=["']$/.test(text.slice(Math.max(0, m.index - 6), m.index))) continue;
     checkColor(normalizeHex(m[0]), m.index, m[0].toLowerCase());
+  }
+  for (const m of text.matchAll(NAMED)) {
+    push('off-palette-color', m.index, m[1], `named color; use ${m[1] === 'white' ? 'var(--paper)' : 'var(--ink)'} or a surface token`);
   }
   for (const m of text.matchAll(RGB)) {
     checkColor(channelsToHex(m[1], m[2], m[3]), m.index, `rgb(${m[1]},${m[2]},${m[3]})`);

@@ -4,9 +4,13 @@
 .style-guide .page-type { max-width: 20ch; }
 .style-guide section[id], .style-guide .sg-doc { scroll-margin-top: 9rem; }
 .style-guide .editorial-section { padding-block: var(--space-block); border-top: 1px solid var(--line); }
-.style-guide .section-type { font-size: clamp(2rem, 3.6vw, 3.1rem); }
+.style-guide .section-type { font-size: var(--type-subsection); }
 .style-guide .section-heading { margin-bottom: 2.5rem; }
 .style-guide .section-heading code, .sg-note code, .sg-behaviors code, .sg-agents code, .sg-empty code { font-family: var(--font-geist-mono), monospace; font-size: .86em; overflow-wrap: anywhere; }
+/* Inline code chip (GitHub-style): tinted pill around every non-block <code>.
+   Block-level labels keep their own display but shrink to fit the text. */
+.style-guide :where(:not(pre) > code) { padding: .2em .4em; border-radius: 4px; background: var(--line); color: var(--ink); overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.sg-fonts code, .sg-ladder > li > code, .sg-catalogue-group code { width: fit-content; max-width: 100%; }
 .sg-opener { padding-bottom: 2.5rem; }
 .sg-opener .page-lede { margin-top: 1.5rem; }
 .sg-opener-agents { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; margin-top: 1.5rem; font-size: .95rem; color: var(--ink-muted); }
@@ -31,9 +35,9 @@
 .sg-surface { padding: 1.5rem; border: 1px solid var(--line-strong); }
 .sg-surface h4 { font-size: 1.2rem; font-weight: 700; letter-spacing: -.025em; }
 .sg-surface p { font-size: .95rem; line-height: 1.6; margin: .75rem 0 1rem; color: var(--ink-muted); }
-.sg-surface.bg-ink { color: white; border-color: var(--ink); }
+.sg-surface.bg-ink { color: var(--dark-fg, var(--paper)); border-color: var(--ink); }
 .sg-surface.bg-ink p { color: #c8cbd0; }
-.sg-surface--denim { background: var(--denim); color: white; border-color: var(--denim); }
+.sg-surface--denim { background: var(--denim); color: var(--dark-fg, var(--paper)); border-color: var(--denim); }
 .sg-surface--denim p { color: #d0dce7; }
 
 /* Type */
@@ -51,8 +55,8 @@
 .sg-ladder > li { min-width: 0; padding: 1.4rem 0; border-top: 1px solid var(--line); }
 .sg-ladder > li > code { display: block; margin-bottom: .6rem; font-family: var(--font-geist-mono), monospace; font-size: .76rem; color: var(--ink-muted); }
 .sg-ladder > li > :not(code) { margin-top: 0; }
-.style-guide .sg-ladder-page { font-size: clamp(2.4rem, 5.5vw, 4.6rem); max-width: 18ch; }
-.style-guide .sg-ladder-section { font-size: clamp(2rem, 4vw, 3.4rem); }
+.style-guide .sg-ladder-page { font-size: var(--type-title); max-width: 18ch; }
+.style-guide .sg-ladder-section { font-size: var(--type-section); }
 
 /* Layout and motion */
 .sg-widths, .sg-spacing, .sg-easings, .sg-durations, .sg-behaviors { padding: 0; margin: 0; list-style: none; }
@@ -91,7 +95,7 @@
 .sg-doc h4 { margin-bottom: .75rem; font-size: .9rem; font-weight: 700; }
 .sg-doc > * + * { margin-top: 1.75rem; }
 .sg-stage { min-width: 0; padding: clamp(1.25rem, 3vw, 2.5rem); background: var(--portfolio-tint); }
-.sg-stage--dark { background: var(--ink); color: white; }
+.sg-stage--dark { background: var(--ink); color: var(--dark-fg, var(--paper)); }
 .sg-stage > :first-child { margin-top: 0; }
 .sg-stage-note { margin-top: 1.25rem; font-size: .85rem; color: var(--ink-muted); }
 .sg-api-frame { --scroll-fade-color: var(--paper); }
@@ -170,7 +174,7 @@
 .sg-agents .code-artifact { margin: 0; }
 
 .style-guide :is(a, button, summary, input, textarea, [tabindex]):focus-visible { outline: 3px solid var(--portfolio-blue); outline-offset: 4px; }
-.style-guide :is(.sg-surface--denim, .bg-ink) :is(a, button):focus-visible { outline-color: white; }
+.style-guide :is(.sg-surface--denim, .bg-ink) :is(a, button):focus-visible { outline-color: var(--dark-fg, var(--paper)); }
 @media (min-width: 640px) { .sg-metrics { grid-template-columns: 1fr 1fr; } .sg-tokens { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 768px) {
   .sg-fonts, .sg-tools, .sg-easings, .sg-behaviors { grid-template-columns: repeat(2, minmax(0, 1fr)); }

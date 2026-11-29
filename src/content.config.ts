@@ -14,7 +14,9 @@ const testimonials = defineCollection({
     image: z.string().optional(),
     /** Use the larger featured recommendation layout. */
     featured: z.boolean().optional(),
-    /** One of the strongest quotes, eligible for the random pick in the About menu. */
+    /** Case study for the project this person worked on with Josh, e.g. "/projects/logatot/". */
+    project: z.string().startsWith('/projects/').optional(),
+    /** One of the strongest quotes, eligible for the random pick on the homepage. */
     menu: z.boolean().optional(),
   }),
 });
@@ -33,7 +35,8 @@ const posts = defineCollection({
     readMinutes: z.number(),
     /** Hide from listings — useful for drafts. */
     draft: z.boolean().default(false),
-
+    /** One case-study section where the post's lesson happened in real work. Leave it off when nothing matches. */
+    realWork: z.object({ href: z.string().startsWith('/projects/'), text: z.string() }).optional(),
   }),
 });
 

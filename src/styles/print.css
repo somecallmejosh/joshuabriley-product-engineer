@@ -80,11 +80,11 @@
   body[data-print-layout='site'] #main hr { display: none !important; }
 
   body[data-print-layout='site'] .hero-in { opacity: 1 !important; }
-  body[data-print-layout='site'] :is(.site-header, .site-footer, .reading-progress, .skip-link,
+  body[data-print-layout='site'] :is(.site-header, .site-footer, .skip-link,
     #inspector-toast, #vs-chip, astro-dev-toolbar, dialog, iframe, .sr-only,
     [data-print-screen],
-    .hero-actions, .evidence-nav, .case-review, .breadcrumbs, .project-actions, .article-rail, .article-share, .article-pager, .tool-share,
-    .related-tools, .project-next, .work-more,
+    .hero-actions, .case-review, .breadcrumbs, .project-actions, .article-rail, .article-share, .article-pager, .tool-share,
+    .related-tools, .project-next,
     .live-embed-cta, .live-embed-tag, .live-embed-corner, .scroll-shot-fade,
     .sg-markup, .sg-motion-sample, .sg-filter, .sg-token-copy, [data-guide-replay], [role='tablist'],
     .dx-controls, .tp-preview-live, .tool-hero-illustration, .article-hero-illustration, .project-hero-illustration,
@@ -140,7 +140,6 @@
     padding: 0 !important; margin-block: 5mm !important; gap: 5mm !important;
   }
   body[data-print-layout='site'] #main .work-entry { break-inside: avoid; }
-  body[data-print-layout='site'] #main .work-facts > div { display: block !important; }
   body[data-print-layout='site'] #main .project-figures dt { font-size: 20pt !important; }
   body[data-print-layout='site'] #main :is(.mt-8, .mt-9, .mt-10, .mt-12, .mt-14, .mt-16) { margin-top: 5mm !important; }
   body[data-print-layout='site'] #main :is(.mb-8, .mb-10, .mb-12, .mb-14, .mb-16) { margin-bottom: 5mm !important; }

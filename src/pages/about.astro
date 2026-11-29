@@ -10,11 +10,11 @@ const principles = [
 ];
 // Each role says where I've done that work; facts come from the résumé and case studies.
 const roles = [
-  { title: 'Front-end developer', illustration: 'front-end-developer' as const, body: 'A front-end developer builds what runs in the browser. That includes the markup, the styles, and the scripts that make an interface respond. That’s been part of every job I’ve had.' },
-  { title: 'UI engineer', illustration: 'ui-engineer' as const, body: 'A UI engineer turns visual design into the components and code of an interface, often as part of a design system. That’s my current job, on a system roughly 3,500 engineers and designers use.' },
-  { title: 'UX engineer', illustration: 'ux-engineer' as const, body: 'A UX engineer turns interaction design into working prototypes and front-end code. At Logatot that was voice input and the flows for fixing what the app misheard.' },
-  { title: 'UI designer', illustration: 'ui-designer' as const, body: 'A UI designer decides an interface’s layout, type, color, and the components it is built from. For VMSpark’s admin app that meant a design system built from scratch.' },
-  { title: 'UX designer', illustration: 'ux-designer' as const, body: 'A UX designer studies how people use a product and shapes its flows, structure, and behavior around their needs. At IVFCRYO interviews with the team led to one shared record for everyone involved in a shipment.' },
+  { title: 'Front-end developer', illustration: 'front-end-developer' as const, body: 'The markup, styles, and scripts that run in the browser have been part of every job I’ve had.', href: '/projects/logatot/#process', link: 'Read the Logatot case study' },
+  { title: 'UI engineer', illustration: 'ui-engineer' as const, body: 'In my current job I build components for a design system that roughly 3,500 engineers and designers use.', href: '/projects/rudiment-ui/#decisions', link: 'Read the Rudiment UI case study' },
+  { title: 'UX engineer', illustration: 'ux-engineer' as const, body: 'At Logatot I prototyped and built voice input and the flows for fixing what the app misheard.', href: '/projects/logatot/#decision-review', link: 'Read the Logatot case study' },
+  { title: 'UI designer', illustration: 'ui-designer' as const, body: 'For VMSpark’s admin app I set the layout, type, and color, and created its design system from scratch.', href: '/projects/vmspark/#decisions', link: 'Read the VMSpark case study' },
+  { title: 'UX designer', illustration: 'ux-designer' as const, body: 'At IVFCRYO, interviews with the team led to one shared record for everyone involved in a shipment.', href: '/projects/ivfcryo/#decision-shared-record', link: 'Read the IVFCRYO case study' },
 ];
 const personal = [
   { title: 'Louisiana roots', body: "I grew up on Cajun food and music. My grandmother’s chicken and sausage gumbo remains the standard." },
@@ -27,9 +27,9 @@ const personal = [
   <section class="page-opener">
     <Container width="wide">
       <h1 class="page-type hero-in hero-in-2">About Joshua Briley</h1>
-      <p class="page-lede hero-in hero-in-3">I’ve spent more than twenty years designing and building interfaces with product teams, from insurance platforms to consumer products. I design the interface and build it in front-end code.</p>
+      <p class="page-lede hero-in hero-in-3">I’m a product design engineer. For more than twenty years I’ve designed interfaces with product teams and built them in front-end code, from insurance platforms to consumer products.</p>
       <p class="quiet-aside hero-in hero-in-3">I live in Connecticut. My roots are in Louisiana.</p>
-      <div class="hero-actions hero-in hero-in-4"><a href="/resume/" class="action-link">View résumé</a><a href="/contact/" class="editorial-link">Get in touch</a></div>
+      <div class="hero-actions hero-in hero-in-4"><a href="/resume/" class="action-link">View résumé</a><a href="/projects/" class="editorial-link">See the case studies</a></div>
     </Container>
   </section>
   {/* The page's shape: paper opener, an ink statement, two paper sections,
@@ -38,24 +38,18 @@ const personal = [
     <Container width="wide">
       <h2 class="section-type">Design and engineering</h2>
       <p class="about-statement-lede">My most useful work has combined design and engineering. I work out what a workflow needs, then test the answer in working software.</p>
-      <div class="about-statement-more">
-        <p>I’ve done that work on insurance portals, recipe sites, and child care software, and most recently on an enterprise design system used by roughly 3,500 engineers and designers.</p>
-        <div>
-          <p>In each job I turned designs into something engineers could build from, gave them reusable components, and stayed on the work when real data didn’t fit the design.</p>
-          <a href="/resume/" class="editorial-link editorial-link--light">Read the full résumé</a>
-        </div>
-      </div>
+      <p class="about-statement-more">In each job I turned designs into something engineers could build from, gave them reusable components, and stayed on the work when real data didn’t fit the design.</p>
     </Container>
   </section>
   <section class="editorial-section">
     <Container width="wide">
-      <h2 class="section-type">Roles in the title</h2>
-      <p class="section-intro">A product design engineer does a little of every role listed here.</p>
+      <h2 class="section-type">What a product design engineer does</h2>
+      <p class="section-intro">A little of each of these roles. Here’s where I’ve done each one.</p>
       <div class="about-roles pin-list" style={`--pin-count: ${roles.length}`}>
         {roles.map((role) => (
           <article class="pin-item">
             <div class="pin-media"><RoleIllustration role={role.illustration} /></div>
-            <div class="pin-copy"><h3>{role.title}</h3><p>{role.body}</p></div>
+            <div class="pin-copy"><h3>{role.title}</h3><p>{role.body}</p>{role.href && <a class="editorial-link about-role-link" href={role.href}>{role.link}</a>}</div>
           </article>
         ))}
       </div>
@@ -80,15 +74,13 @@ const personal = [
 <style>
   /* Ink statement: the first paragraph set large in the display serif. */
   .about-statement { color: var(--paper); }
+  .about-role-link { display: inline-flex; margin-top: .75rem; }
   .about-statement-lede { margin-top: var(--space-item); max-width: 24ch; font-family: var(--font-fraunces), Georgia, serif; font-size: clamp(2rem, 4.4vw, 4rem); line-height: 1.1; letter-spacing: -.025em; text-wrap: balance; }
-  .about-statement-more { display: grid; gap: 1.5rem; margin-top: var(--space-item); }
-  .about-statement-more p { max-width: 46ch; font-size: var(--type-body); line-height: 1.65; color: color-mix(in srgb, var(--paper) 72%, transparent); }
-  .about-statement-more a { margin-top: 1.25rem; }
-  .about-statement :focus-visible { outline-color: var(--paper); }
+  .about-statement-more { margin-top: var(--space-item); max-width: 46ch; font-size: var(--type-body); line-height: 1.65; color: color-mix(in srgb, var(--paper) 72%, transparent); }
 
   /* Roles: large names in two columns, the right column set lower. */
   .about-roles { margin-top: var(--space-block); }
-  .about-roles h3 { font-size: clamp(1.9rem, 3.2vw, 2.9rem); font-weight: 750; letter-spacing: -.045em; line-height: 1.05; }
+  .about-roles h3 { font-size: var(--type-subsection); font-weight: 750; letter-spacing: -.045em; line-height: 1.05; }
   .about-roles p { margin-top: 1rem; max-width: 46ch; font-size: var(--type-small); line-height: 1.65; color: var(--ink-muted); }
 
   /* Denim close. */
@@ -100,6 +92,6 @@ const personal = [
     .about-outside-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (min-width: 1024px) {
-    .about-statement-more { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5rem; margin-left: calc(100% / 3); }
+    .about-statement-more { margin-left: calc(100% / 3); }
   }
 </style>

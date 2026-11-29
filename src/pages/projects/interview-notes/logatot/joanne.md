@@ -1,17 +1,17 @@
 ---
 layout: ~/layouts/InterviewNotes.astro
-title: "Interview Conversation with Deborah"
-description: "Interview with Deborah, a home-based childcare provider, about attendance, meals, reporting, reimbursements, licensing, and funding."
+title: "Interview Conversation with Joanne"
+description: "Interview with Joanne, a home-based childcare provider, about attendance, meals, reporting, reimbursements, licensing, and funding."
 project: Logatot
 projectHref: /projects/logatot/
 ---
-**Interviewer:** Thank you for speaking with me today, Deborah. I am researching the experience of managing a home-based childcare program. I am especially interested in the administrative work that happens behind the scenes, including attendance, meals, reporting, reimbursements, licensing, and funding.
+**Interviewer:** Thank you for speaking with me today, Joanne. I am researching the experience of managing a home-based childcare program. I am especially interested in the administrative work that happens behind the scenes, including attendance, meals, reporting, reimbursements, licensing, and funding.
 
 There are no right or wrong answers. I am interested in what you actually experience, including what works well and what causes problems.
 
 To start, can you tell me a little about your childcare program?
 
-**Deborah:** Sure. I run a licensed childcare program out of my home. I have been doing this for about 14 years. I usually care for six children during the day, although the number changes depending on school schedules and whether I have part-time children.
+**Joanne:** Sure. I run a licensed childcare program out of my home. I have been doing this for about 14 years. I usually care for six children during the day, although the number changes depending on school schedules and whether I have part-time children.
 
 Most of the children are between about 18 months and five years old. I also have two school-age children who come before school, after school, or during school vacations.
 
@@ -19,7 +19,7 @@ I have one assistant who helps me three days a week. The rest of the time, it is
 
 **Interviewer:** What does a typical day look like?
 
-**Deborah:** The first child usually arrives around 6:45 in the morning. By 8:00, most of the children are here.
+**Joanne:** The first child usually arrives around 6:45 in the morning. By 8:00, most of the children are here.
 
 We do breakfast, free play, a morning activity, outside time if the weather is good, lunch, naps, snacks, and then pickups start in the afternoon. The school-age children come back later in the day.
 
@@ -29,7 +29,7 @@ Then, after everyone leaves, I usually have more paperwork to finish.
 
 **Interviewer:** How much of your time is spent on administrative work?
 
-**Deborah:** More than people probably realize.
+**Joanne:** More than people probably realize.
 
 During the day, I might spend a few minutes here and there recording meals, attendance, naps, or messages. But those minutes add up. Then I probably spend another hour or two each week reviewing records, preparing claims, organizing receipts, and checking deadlines.
 
@@ -37,7 +37,7 @@ Some weeks are much worse than others. If a report is due or I have a licensing 
 
 **Interviewer:** Walk me through how you track children arriving and leaving.
 
-**Deborah:** I use an application for attendance, but I also keep a paper backup.
+**Joanne:** I use an application for attendance, but I also keep a paper backup.
 
 Parents are supposed to sign their children in and out. Some of them are good about it, but some forget. Sometimes they are in a hurry. Sometimes I am helping another child, and I do not notice until later.
 
@@ -45,7 +45,7 @@ When that happens, I have to remember the exact time the child arrived or left. 
 
 **Interviewer:** What information do you need to record?
 
-**Deborah:** At a minimum, I need the arrival time and departure time. For younger children, I also track meals, snacks, naps, diaper changes, and sometimes bathroom use.
+**Joanne:** At a minimum, I need the arrival time and departure time. For younger children, I also track meals, snacks, naps, diaper changes, and sometimes bathroom use.
 
 If a child has medication, an injury, a fever, or some kind of behavior issue, that has to be documented too.
 
@@ -53,7 +53,7 @@ Parents want daily updates, but some of the same information is also required fo
 
 **Interviewer:** Do you ever enter the same information more than once?
 
-**Deborah:** All the time.
+**Joanne:** All the time.
 
 I may record attendance in the childcare application, write meal information on a paper worksheet, and then enter that information again for the food program.
 
@@ -63,7 +63,7 @@ It feels like I am entering the same child, the same date, and the same activity
 
 **Interviewer:** Why do you still use paper if you have an application?
 
-**Deborah:** Paper is faster in the moment.
+**Joanne:** Paper is faster in the moment.
 
 If I am feeding six children, I can put a checkmark next to their names much faster than I can unlock my phone, open an app, find the right screen, and enter everything.
 
@@ -73,7 +73,7 @@ I also do not completely trust technology. Apps stop working. Passwords expire. 
 
 **Interviewer:** What happens when you cannot record something immediately?
 
-**Deborah:** I try to write a quick note somewhere. Sometimes that means a sticky note or a mark on the meal sheet.
+**Joanne:** I try to write a quick note somewhere. Sometimes that means a sticky note or a mark on the meal sheet.
 
 The danger is that I tell myself I will remember, and then three other things happen. A child spills something. A parent calls. Someone needs a diaper change. By the time I sit down, I am trying to reconstruct the day.
 
@@ -81,7 +81,7 @@ That is where mistakes happen.
 
 **Interviewer:** Can you give me an example?
 
-**Deborah:** A few months ago, I forgot to record a snack for two children. I served the snack, but I did not mark it down.
+**Joanne:** A few months ago, I forgot to record a snack for two children. I served the snack, but I did not mark it down.
 
 When I prepared my food program claim, it looked like those children had not been served. I could not claim reimbursement for those meals because I did not have the record.
 
@@ -89,7 +89,7 @@ It was not a huge amount of money by itself, but those mistakes add up.
 
 **Interviewer:** How do you communicate daily updates to parents?
 
-**Deborah:** It depends on the family.
+**Joanne:** It depends on the family.
 
 Some parents like messages during the day. Some only want a quick conversation at pickup. I usually send pictures or short updates if something important happens.
 
@@ -99,7 +99,7 @@ The challenge is that pickup time is busy. Several parents may arrive around the
 
 **Interviewer:** Have communication problems ever caused confusion?
 
-**Deborah:** Yes. Schedule changes are probably the biggest problem.
+**Joanne:** Yes. Schedule changes are probably the biggest problem.
 
 A parent might text me that a child will arrive late, but then I forget to update the calendar. Or one parent tells my assistant something, but the message does not get back to me.
 
@@ -109,7 +109,7 @@ It is not usually anyone’s fault. The information is just spread across too ma
 
 **Interviewer:** What attendance records are you required to maintain?
 
-**Deborah:** I have to keep daily attendance records showing when each child arrived and left.
+**Joanne:** I have to keep daily attendance records showing when each child arrived and left.
 
 For children receiving assistance, attendance is especially important because payment may depend on approved schedules, actual attendance, or program rules.
 
@@ -117,7 +117,7 @@ I also need records for licensing, taxes, food reimbursement, and sometimes pare
 
 **Interviewer:** Are the rules different for private-pay families and subsidized families?
 
-**Deborah:** Yes.
+**Joanne:** Yes.
 
 With private-pay families, the payment agreement is mostly between the family and me. They pay based on the contract, even if the child misses a day, unless we have agreed to something different.
 
@@ -127,7 +127,7 @@ If something changes with the family’s eligibility, I may not find out right a
 
 **Interviewer:** Has that ever affected your payment?
 
-**Deborah:** Yes.
+**Joanne:** Yes.
 
 I once had a child continue attending for more than a week after the family’s authorization had changed. The parent did not understand what had happened, and I was not notified immediately.
 
@@ -137,7 +137,7 @@ That puts providers in a terrible position.
 
 **Interviewer:** How predictable are subsidy payments?
 
-**Deborah:** They are predictable when everything goes correctly.
+**Joanne:** They are predictable when everything goes correctly.
 
 The problem is that a small paperwork issue can delay payment. A missing attendance record, a change in eligibility, or a form submitted incorrectly can hold things up.
 
@@ -145,7 +145,7 @@ My expenses do not stop while I wait. I still need food, supplies, utilities, an
 
 **Interviewer:** What reports are you required to complete?
 
-**Deborah:** I have attendance reports, meal claims, income records, licensing documents, training records, enrollment forms, emergency contacts, and health records.
+**Joanne:** I have attendance reports, meal claims, income records, licensing documents, training records, enrollment forms, emergency contacts, and health records.
 
 There are also forms connected to subsidy payments and tax records.
 
@@ -153,7 +153,7 @@ Some reports are monthly. Others are yearly. Some only come up during an inspect
 
 **Interviewer:** Which reports take the most time?
 
-**Deborah:** The food program claim probably takes the most consistent effort because it requires daily tracking.
+**Joanne:** The food program claim probably takes the most consistent effort because it requires daily tracking.
 
 Licensing paperwork can also take a lot of time, especially when several forms are expiring around the same time.
 
@@ -161,7 +161,7 @@ The most stressful work is usually anything connected to money because a mistake
 
 **Interviewer:** Can you walk me through how meal reporting works?
 
-**Deborah:** I participate in the Child and Adult Care Food Program.
+**Joanne:** I participate in the Child and Adult Care Food Program.
 
 I have to document which children were present, what meals and snacks were served, and whether the food met the program requirements.
 
@@ -171,7 +171,7 @@ At the end of the reporting period, I submit a claim based on the records.
 
 **Interviewer:** What makes that process difficult?
 
-**Deborah:** The meal itself is not the difficult part. I already feed the children.
+**Joanne:** The meal itself is not the difficult part. I already feed the children.
 
 The hard part is documenting everything correctly while I am serving food, supervising, cleaning, and helping children.
 
@@ -181,7 +181,7 @@ There are also rules about serving sizes and meal components. Those rules can ch
 
 **Interviewer:** Have you ever had a claim rejected or adjusted?
 
-**Deborah:** Yes. Usually it is because something was incomplete or did not match another record.
+**Joanne:** Yes. Usually it is because something was incomplete or did not match another record.
 
 For example, if attendance shows that a child was absent, but the meal form shows that the child ate lunch, that creates a problem.
 
@@ -189,7 +189,7 @@ Sometimes it is a simple data entry mistake. But it still takes time to investig
 
 **Interviewer:** Is it easy to understand why a claim was changed?
 
-**Deborah:** Not always.
+**Joanne:** Not always.
 
 Sometimes I get a code or a short explanation, and I have to figure out what it means.
 
@@ -197,7 +197,7 @@ I may need to call the sponsor or program representative. They are usually helpf
 
 **Interviewer:** What are the main sources of income for your program?
 
-**Deborah:** Most of it comes from parent tuition and childcare subsidies.
+**Joanne:** Most of it comes from parent tuition and childcare subsidies.
 
 The food program helps cover some of the cost of meals and snacks. I have also applied for grants in the past, especially during the pandemic and for safety improvements.
 
@@ -205,7 +205,7 @@ The grants are helpful, but the application process can be difficult.
 
 **Interviewer:** What makes grant applications difficult?
 
-**Deborah:** Finding the grant is the first problem.
+**Joanne:** Finding the grant is the first problem.
 
 Information is spread across websites, emails, Facebook groups, and provider associations. Sometimes I hear about an opportunity after the deadline has already passed.
 
@@ -215,7 +215,7 @@ I understand that they need accountability, but every program asks for the infor
 
 **Interviewer:** Have you ever decided not to apply for funding because of the paperwork?
 
-**Deborah:** Yes.
+**Joanne:** Yes.
 
 If the grant is only for a few hundred dollars and the application looks like it will take several hours, I may decide it is not worth it.
 
@@ -225,7 +225,7 @@ I am the teacher, the cook, the cleaner, the bookkeeper, and the director.
 
 **Interviewer:** What expenses are hardest to plan for?
 
-**Deborah:** Repairs and major equipment.
+**Joanne:** Repairs and major equipment.
 
 If the refrigerator breaks, I cannot wait several weeks to replace it. If something happens to the heating system or a safety gate, I need to fix it immediately.
 
@@ -235,7 +235,7 @@ Insurance, licensing fees, training, toys, cleaning supplies, and increased util
 
 **Interviewer:** How do you keep track of licensing requirements?
 
-**Deborah:** I use a calendar, a binder, and reminders on my phone.
+**Joanne:** I use a calendar, a binder, and reminders on my phone.
 
 I track CPR certification, first aid, required training, medical forms, emergency contacts, inspections, and enrollment paperwork.
 
@@ -245,7 +245,7 @@ It is easy to miss something unless you check constantly.
 
 **Interviewer:** What happens when a child’s paperwork expires?
 
-**Deborah:** I have to contact the parent and ask for an updated form.
+**Joanne:** I have to contact the parent and ask for an updated form.
 
 Sometimes I ask several times. Parents are busy, and they may not understand that I am required to have the document.
 
@@ -253,7 +253,7 @@ I do not want to punish the child because the parent has not returned a form. At
 
 **Interviewer:** Have you experienced an audit or monitoring visit?
 
-**Deborah:** Yes. I have had licensing inspections and food program monitoring visits.
+**Joanne:** Yes. I have had licensing inspections and food program monitoring visits.
 
 Some are scheduled, and some are unannounced.
 
@@ -261,7 +261,7 @@ The reviewer usually looks at attendance, meal records, enrollment documents, me
 
 **Interviewer:** How do you prepare?
 
-**Deborah:** I try to stay prepared all the time, but realistically, I review everything before a scheduled visit.
+**Joanne:** I try to stay prepared all the time, but realistically, I review everything before a scheduled visit.
 
 I check that forms are current, records match, and everything is organized.
 
@@ -269,7 +269,7 @@ The stressful part is knowing that a small mistake can become a finding, even if
 
 **Interviewer:** Can you describe a time when records were difficult to locate?
 
-**Deborah:** During one review, I was asked for an older enrollment form for a child who was no longer attending.
+**Joanne:** During one review, I was asked for an older enrollment form for a child who was no longer attending.
 
 I knew I had it, but it was in a box with older records. It took me about 20 minutes to find it.
 
@@ -279,7 +279,7 @@ After that, I reorganized everything by year and child.
 
 **Interviewer:** How do audits and reviews make you feel?
 
-**Deborah:** Nervous.
+**Joanne:** Nervous.
 
 I am confident in the care I provide. I know the children are safe, fed, and cared for.
 
@@ -289,7 +289,7 @@ It sometimes feels like the paperwork is treated as more important than the qual
 
 **Interviewer:** What software do you currently use?
 
-**Deborah:** I use a childcare management application for attendance, parent communication, and some billing.
+**Joanne:** I use a childcare management application for attendance, parent communication, and some billing.
 
 I use a separate system for food program reporting. I use spreadsheets for expenses and taxes.
 
@@ -297,7 +297,7 @@ Then I still have paper forms for licensing and parent signatures.
 
 **Interviewer:** What does your childcare application do well?
 
-**Deborah:** Parent communication is probably the best part.
+**Joanne:** Parent communication is probably the best part.
 
 I can send messages, pictures, reminders, and announcements. Parents like having everything in one place.
 
@@ -305,7 +305,7 @@ It is also helpful for sending invoices and tracking payments.
 
 **Interviewer:** What does it do poorly?
 
-**Deborah:** It tries to do too many things, so some parts are complicated.
+**Joanne:** It tries to do too many things, so some parts are complicated.
 
 There are screens I rarely use, and sometimes it takes too many taps to record a simple activity.
 
@@ -313,7 +313,7 @@ It also does not connect to the food program system or the subsidy system. I sti
 
 **Interviewer:** How well does it work on a phone?
 
-**Deborah:** It works, but I would not say it is always easy.
+**Joanne:** It works, but I would not say it is always easy.
 
 Some buttons are small. Some forms are long. If I am holding a baby or standing outside, it is not practical.
 
@@ -321,7 +321,7 @@ The system seems like it was designed for someone sitting at a desk. Home childc
 
 **Interviewer:** Have you ever stopped using a childcare application?
 
-**Deborah:** Yes. I tried another one a few years ago.
+**Joanne:** Yes. I tried another one a few years ago.
 
 It had a lot of features, but it took too long to set up and was confusing for parents. I was spending more time managing the application than it saved me.
 
@@ -329,7 +329,7 @@ After a few months, I cancelled it.
 
 **Interviewer:** What would make a system worth using?
 
-**Deborah:** It has to save time.
+**Joanne:** It has to save time.
 
 It should not ask me to enter information that already exists somewhere else. Attendance, meals, billing, and reporting should work together.
 
@@ -339,7 +339,7 @@ I would want large buttons, quick entries, and the ability to correct mistakes w
 
 **Interviewer:** Would voice entry be useful?
 
-**Deborah:** Possibly, especially during busy times.
+**Joanne:** Possibly, especially during busy times.
 
 It would be helpful to say something like, “Emma ate lunch,” or “Noah went down for a nap at 12:30.”
 
@@ -349,7 +349,7 @@ Privacy would matter too. I would not want the system recording everything happe
 
 **Interviewer:** Which administrative tasks take the most time away from caring for children?
 
-**Deborah:** Repeating information is the biggest waste of time.
+**Joanne:** Repeating information is the biggest waste of time.
 
 Attendance is entered in one place. Meals are entered somewhere else. Billing is another system. Licensing documents are stored somewhere else.
 
@@ -359,7 +359,7 @@ Tracking down missing parent forms also takes a lot of time.
 
 **Interviewer:** When do you usually complete paperwork?
 
-**Deborah:** Early in the morning, during nap time, or after the children leave.
+**Joanne:** Early in the morning, during nap time, or after the children leave.
 
 Nap time is not always reliable because not every child sleeps.
 
@@ -367,7 +367,7 @@ A lot of the work happens at night or on weekends. That is time I would rather s
 
 **Interviewer:** How often do you feel behind?
 
-**Deborah:** Fairly often.
+**Joanne:** Fairly often.
 
 I am usually caught up on the things that affect the children immediately. The paperwork that is due later gets pushed back.
 
@@ -375,7 +375,7 @@ Then suddenly the deadline is close, and I have to rush.
 
 **Interviewer:** What mistakes worry you the most?
 
-**Deborah:** Anything that could affect my license or payment.
+**Joanne:** Anything that could affect my license or payment.
 
 I worry about missing an attendance entry, forgetting an expiration date, or submitting a claim incorrectly.
 
@@ -383,7 +383,7 @@ I also worry about making a mistake that looks dishonest even though it was acci
 
 **Interviewer:** Does the administrative workload affect your willingness to continue providing childcare?
 
-**Deborah:** Sometimes.
+**Joanne:** Sometimes.
 
 I love working with the children. That is not the part that makes me think about stopping.
 
@@ -393,7 +393,7 @@ A lot of experienced providers are leaving. New providers see how much is involv
 
 **Interviewer:** What do people outside home-based childcare often misunderstand?
 
-**Deborah:** They think we are babysitting.
+**Joanne:** They think we are babysitting.
 
 They do not understand that we run a small business while also caring for children.
 
@@ -403,7 +403,7 @@ We do all of that without office staff.
 
 **Interviewer:** Imagine the administrative side of your program worked exactly the way you wanted. What would be different?
 
-**Deborah:** I would record information once.
+**Joanne:** I would record information once.
 
 If a child checked in, the system would know the child was present for breakfast or lunch. I would only need to confirm what was served.
 
@@ -415,13 +415,13 @@ It would also show me what needs attention without making me search through seve
 
 **Interviewer:** What would you want to see at the beginning of the day?
 
-**Deborah:** I would want to see which children are expected, who is absent, whether anyone has a schedule change, and whether there are any missing forms or parent messages.
+**Joanne:** I would want to see which children are expected, who is absent, whether anyone has a schedule change, and whether there are any missing forms or parent messages.
 
 I would also want to see meal plans and allergy reminders.
 
 **Interviewer:** What would you want to see at the end of the day?
 
-**Deborah:** I would want a simple summary.
+**Joanne:** I would want a simple summary.
 
 Who attended, whether all meals and activities were recorded, which parents need updates, and whether anything is incomplete.
 
@@ -429,7 +429,7 @@ I would want to fix missing information before I forget what happened.
 
 **Interviewer:** What would help you feel ready for an audit?
 
-**Deborah:** A system that could show me that my records are complete.
+**Joanne:** A system that could show me that my records are complete.
 
 I would want to choose a date range and generate attendance, meals, enrollment information, and other required documents.
 
@@ -437,7 +437,7 @@ I should not have to search through multiple applications and binders.
 
 **Interviewer:** What would make funding and reimbursement more predictable?
 
-**Deborah:** Clear information about what was submitted, what was approved, and when I will be paid.
+**Joanne:** Clear information about what was submitted, what was approved, and when I will be paid.
 
 If there is a problem, I would want the system to tell me exactly what needs to be corrected.
 
@@ -445,7 +445,7 @@ I would also want alerts when a child’s authorization is about to expire or wh
 
 **Interviewer:** What would make you distrust a childcare management system?
 
-**Deborah:** Incorrect records.
+**Joanne:** Incorrect records.
 
 If it changed attendance, lost information, or submitted something without letting me review it, I would stop using it.
 
@@ -455,7 +455,7 @@ Support matters too. If something affects my payment, I need to be able to reach
 
 **Interviewer:** Of everything we discussed, what is the biggest challenge?
 
-**Deborah:** The biggest challenge is that the systems are disconnected.
+**Joanne:** The biggest challenge is that the systems are disconnected.
 
 Each program wants similar information, but they all want it entered separately.
 
@@ -463,7 +463,7 @@ That creates extra work and more opportunities for mistakes.
 
 **Interviewer:** Which problem creates the greatest financial risk?
 
-**Deborah:** Subsidy and reimbursement errors.
+**Joanne:** Subsidy and reimbursement errors.
 
 If I make a mistake with attendance or a claim, I may not get paid for care I already provided.
 
@@ -471,13 +471,13 @@ A large childcare center may be able to absorb a delay. A home provider may not 
 
 **Interviewer:** Which problem creates the most stress?
 
-**Deborah:** Compliance.
+**Joanne:** Compliance.
 
 There is always a fear that I missed something. Even when I think I am caught up, I wonder whether there is a form, rule, or deadline I forgot about.
 
 **Interviewer:** If you could solve one problem first, what would it be?
 
-**Deborah:** I would create one reliable attendance record that could be used for everything else.
+**Joanne:** I would create one reliable attendance record that could be used for everything else.
 
 Attendance affects parent billing, subsidy payments, meal reimbursement, and licensing.
 
@@ -485,7 +485,7 @@ If that information was accurate and shared correctly, it would solve a lot of o
 
 **Interviewer:** Is there anything important that I did not ask?
 
-**Deborah:** I would add that providers need tools designed for our environment.
+**Joanne:** I would add that providers need tools designed for our environment.
 
 We are not offices. We are homes filled with children.
 
@@ -493,6 +493,6 @@ A tool can have every feature in the world, but if it takes too long to use duri
 
 The technology has to fit the work. The work should not have to change to fit the technology.
 
-**Interviewer:** That is a helpful distinction. Thank you for sharing your experience, Deborah.
+**Interviewer:** That is a helpful distinction. Thank you for sharing your experience, Joanne.
 
-**Deborah:** You are welcome. I am glad people are looking at this because the administrative side of childcare does not get enough attention.
+**Joanne:** You are welcome. I am glad people are looking at this because the administrative side of childcare does not get enough attention.

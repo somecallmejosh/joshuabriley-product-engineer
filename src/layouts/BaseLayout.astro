@@ -211,7 +211,6 @@ const jsonLdGraph = {
     <slot name="head" />
   </head>
   <body class="text-ink font-body antialiased" data-print-layout={bare ? 'document' : 'site'}>
-    <div class="reading-progress" aria-hidden="true"></div>
     <SkipLink />
     {!bare && <Header />}
     {!bare && <div class="print-only print-masthead" aria-hidden="true"><span>Joshua Briley · Product design engineer</span><span>{new URL(SITE_URL).host}</span></div>}

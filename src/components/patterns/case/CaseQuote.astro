@@ -43,6 +43,7 @@ const { quote, name, role, photo, label = 'Testimonial' } = Astro.props;
 </Section>
 <style>
   .case-quote-avatar { --frame-size: 56px; --frame-offset: 6px; }
+  .case-quote-avatar img { filter: grayscale(1); }
   @media (min-width: 768px) {
     .case-quote-avatar { --frame-size: 64px; --frame-offset: 7px; }
   }

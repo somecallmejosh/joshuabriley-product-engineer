@@ -3,12 +3,11 @@ import Container from '~/components/layout/Container.astro';
 import { projectPages, type ProjectKey } from '~/lib/project-pages';
 interface Props { project: ProjectKey; }
 const { next } = projectPages[Astro.props.project];
-const back = { href: '/projects/', label: 'All work' };
 ---
 <section class="project-next">
   <Container width="wide">
     <p class="project-next-label">Next project</p>
     <a class="project-next-link" href={next.href}><span><h2><span class="title-text">{next.name}</span></h2><p>{next.description}</p></span></a>
-    <nav aria-label="Continue exploring" class="project-next-nav"><a href={back.href}>{back.label}</a><a href="/contact/">Get in touch</a><a href="/resume/">View résumé</a></nav>
+    <p class="project-next-nav"><a href="/contact/">Get in touch</a></p>
   </Container>
 </section>

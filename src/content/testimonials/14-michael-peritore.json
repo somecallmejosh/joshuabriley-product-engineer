@@ -1,10 +1,11 @@
 {
   "order": 14,
   "name": "Michael Peritore",
-  "role": "Application Architect / Developer",
-  "company": "Apple",
+  "role": "Head of Engineering",
+  "company": "The Information",
   "quote": "I've had the privilege of working with Josh for over a decade. His blend of speed, technical skill, and willingness to collaborate makes him invaluable.",
   "initials": "MP",
   "menu": true,
+  "project": "/projects/vmspark/",
   "image": "/images/testimonials/michael-peritore.jpeg"
 }

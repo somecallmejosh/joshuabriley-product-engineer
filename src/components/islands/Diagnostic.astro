@@ -331,7 +331,7 @@ const demos = [
     font-size: 0.78rem;
     color: var(--ink-muted);
     cursor: pointer;
-    transition: all 0.18s var(--ease-out);
+    transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out);
   }
   .dx-tab[aria-selected='true'] {
     background: var(--ink);
@@ -544,7 +544,7 @@ const demos = [
     opacity: 0;
     transform: scale(0);
     transition:
-      transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
+      transform 0.38s var(--ease-out),
       opacity 0.24s ease;
   }
   [data-dx-state='issues'] [data-dx-mark] { outline-color: var(--accent); }
@@ -561,32 +561,6 @@ const demos = [
   [data-dx-mark].dx-mark-hot { outline-color: var(--accent); }
   [data-dx-state='issues'] [data-dx-mark].dx-mark-hot::after {
     transform: scale(1.22);
-  }
-
-  /* Diagnostic scan sweep, replayed each time issues are revealed. */
-  .dx-frame::before {
-    content: '';
-    position: absolute;
-    inset: 0 auto 0 -45%;
-    width: 40%;
-    z-index: 4;
-    pointer-events: none;
-    opacity: 0;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgb(var(--accent-rgb) / 0.16),
-      rgb(var(--accent-rgb) / 0.42),
-      rgb(var(--accent-rgb) / 0.16),
-      transparent
-    );
-  }
-  .dx-panel.dx-animate .dx-frame::before { animation: dx-scan 0.95s cubic-bezier(0.4, 0, 0.2, 1); }
-  @keyframes dx-scan {
-    0% { left: -45%; opacity: 0; }
-    14% { opacity: 1; }
-    86% { opacity: 1; }
-    100% { left: 105%; opacity: 0; }
   }
 
   /* The defects (drifted radius, color, spacing, type, contrast) always
@@ -712,7 +686,6 @@ const demos = [
     [data-dx-mark],
     [data-dx-mark]::after,
     .dx-issues li { transition: none; }
-    .dx-panel.dx-animate .dx-frame::before,
     .dx-panel.dx-animate .dx-issues li { animation: none; }
   }
 </style>

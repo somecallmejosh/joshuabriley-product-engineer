@@ -27,7 +27,7 @@ export default {
         // color-mix keeps opacity modifiers (text-paper/80) working.
         // ── New "Editorial Technical" system ──────────────────────────────
         paper: 'color-mix(in srgb, var(--paper) calc(<alpha-value> * 100%), transparent)', // page background — near-white, faint cool cast (terracotta + slate)
-        raised: 'color-mix(in srgb, var(--raised) calc(<alpha-value> * 100%), transparent)', // cards / raised surfaces (pure white, lifts off paper)
+        raised: 'color-mix(in srgb, var(--raised) calc(<alpha-value> * 100%), transparent)', // cards / raised surfaces (near-white, lifts off paper)
         'surface-warm': 'var(--surface-warm)', // warm tint for small inline callouts only (e.g. blog author card), not section washes
         ink: {
           DEFAULT: 'color-mix(in srgb, var(--ink) calc(<alpha-value> * 100%), transparent)', // primary text + dark surfaces (cool near-black)

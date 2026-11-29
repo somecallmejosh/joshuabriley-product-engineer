@@ -2,6 +2,7 @@
 import Breadcrumbs from '~/components/patterns/Breadcrumbs.astro';
 import ProjectLayout from './ProjectLayout.astro';
 import Container from '~/components/layout/Container.astro';
+import Text from '~/components/primitives/Text.astro';
 import Heading from '~/components/primitives/Heading.astro';
 import '~/styles/articles.css';
 
@@ -26,7 +27,8 @@ const { title, description, project, projectHref } = Astro.props.frontmatter;
   <section class="project-opening pb-24">
     <Container width="wide">
       <Breadcrumbs items={[{ href: '/projects/', label: 'Projects' }, { href: projectHref, label: project }]} current={title} />
-      <Heading level={1} visual="display-md" tone="ink" class="mt-8 mb-12 measure">{title.replace(/\.$/, '')}</Heading>
+      <Heading level={1} visual="display-md" tone="ink" class="mt-8 mb-4 measure">{title.replace(/\.$/, '')}</Heading>
+      <Text tone="muted" size="sm" class="mb-12">Participants’ names are changed.</Text>
       <article class="prose-whimsy article-prose interview-notes measure">
         <slot />
       </article>
@@ -37,8 +39,8 @@ const { title, description, project, projectHref } = Astro.props.frontmatter;
 
 <style>
   /* The theme table in the analysis is four short columns. Prose tables stack
-     into rows on phones and hide the header, which would drop the Angie /
-     Deborah / Yari labels, so this one stays a real table at every width. */
+     into rows on phones and hide the header, which would drop the Carla /
+     Joanne / Lena labels, so this one stays a real table at every width. */
   .interview-notes :global(table) { display: table; width: 100%; font-size: var(--type-small); line-height: 1.5; }
   .interview-notes :global(thead) { display: table-header-group; }
   .interview-notes :global(tbody) { display: table-row-group; }

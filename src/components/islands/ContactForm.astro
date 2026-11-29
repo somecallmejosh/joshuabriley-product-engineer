@@ -10,6 +10,7 @@ import SubmitButton from '~/components/form/SubmitButton.astro';
 
 <form
   id="contact-form"
+  aria-label="Contact form"
   novalidate
   class="flex flex-col gap-5"
   data-portal-id="245615253"
@@ -25,26 +26,16 @@ import SubmitButton from '~/components/form/SubmitButton.astro';
     <p class="mt-1 text-ink-muted"><span id="form-alert-error-reason"></span></p>
   </FormAlert>
 
-  <div class="grid sm:grid-cols-2 gap-5">
-    <Field label="First name" name="first-name" required>
-      <Input name="first-name" describedBy="field-first-name-error" autocomplete="given-name" required />
-    </Field>
-    <Field label="Last name" name="last-name" required>
-      <Input name="last-name" describedBy="field-last-name-error" autocomplete="family-name" required />
-    </Field>
-  </div>
+  <Field label="Name" name="name" required>
+    <Input name="name" describedBy="field-name-error" autocomplete="name" required />
+  </Field>
 
-  <div class="grid sm:grid-cols-2 gap-5">
-    <Field label="Email" name="email" required hint="I’ll use it only to reply.">
-      <Input name="email" describedBy="field-email-hint field-email-error" type="email" autocomplete="email" inputmode="email" required />
-    </Field>
-    <Field label="Phone (optional)" name="phone">
-      <Input name="phone" describedBy="field-phone-error" type="tel" autocomplete="tel" inputmode="tel" />
-    </Field>
-  </div>
+  <Field label="Email" name="email" required hint="I’ll use it only to reply.">
+    <Input name="email" describedBy="field-email-hint field-email-error" type="email" autocomplete="email" inputmode="email" required />
+  </Field>
 
-  <Field label="Message" name="message" required hint="Write your own message or start from a topic.">
-    <Textarea name="message" describedBy="field-message-hint field-message-error" rows={5} required />
+  <Field label="Message" name="message" required>
+    <Textarea name="message" describedBy="field-message-error" rows={5} required />
   </Field>
 
   <SubmitButton label="Send message" loadingLabel="Sending…" />

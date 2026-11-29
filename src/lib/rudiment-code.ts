@@ -58,30 +58,6 @@ background-color: var(--rudi-component-checkbox-control-bg);`,
   ] satisfies Snippet[],
 };
 
-/** One control height: a component token every field and medium button reads. */
-export const controlHeight: Snippet[] = [
-  {
-    file: 'tokens/components.json',
-    lang: 'json',
-    code: `"button": {
-  …
-  "height-md": { "$value": "{component.input.height}" },
-  …
-"input": {
-  …
-  "height": { "$value": "2.375rem" },`,
-  },
-  {
-    file: 'src/components/Input/input.css · src/components/Button/button.css',
-    lang: 'css',
-    code: `/* input.css */
-min-block-size: var(--rudi-component-input-height);
-
-/* button.css */
-min-block-size: var(--rudi-component-button-height-md);`,
-  },
-];
-
 /** React Aria supplies the behavior; Rudiment supplies the API and the look. */
 export const behavior: Snippet[] = [
   {
@@ -117,36 +93,6 @@ expect(screen.getByRole('checkbox', { name: 'Eggs' })).toBeChecked()`,
   },
 ];
 
-/** The package stays out of the host app's way. */
-export const packaging: Snippet[] = [
-  {
-    file: 'vite.config.ts',
-    lang: 'ts',
-    code: `rollupOptions: {
-  // Externalize every bare specifier. All runtime imports are declared in
-  // \`dependencies\`, so consumers resolve their own copies — critical for
-  // react-aria-components, whose React context breaks across duplicates.
-  // \`@/\` is our own source alias and must stay bundled.
-  external: (id) =>
-    !id.startsWith('.') && !id.startsWith('@/') && !path.isAbsolute(id),
-  output: {
-    // Single ES output, so one directive at the top marks every export as a
-    // client component for the Next.js App Router.
-    banner: "'use client';",
-  },
-},`,
-  },
-  {
-    file: 'src/styles.css',
-    lang: 'css',
-    code: `/*
- * Deliberately does NOT import Tailwind. Components use plain BEM classes and
- * custom properties only, so pulling in Tailwind would ship a preflight reset
- * that clobbers consumer styles for no benefit. …
- */`,
-  },
-];
-
 /** The API reference agents read is generated from the TypeScript source. */
 export const agentDocs: Snippet[] = [
   {
@@ -174,35 +120,6 @@ checkbox must have a \`value\`.
 …`,
   },
 ];
-
-/** Internal parts stopped leaking into app code (commit a999bc3). */
-export const menu = {
-  before: [
-    {
-      file: 'src/components/Menu/Menu.stories.tsx (before)',
-      lang: 'tsx',
-      code: `import { Separator, SubmenuTrigger, Text } from 'react-aria-components'
-…
-<RudiMenuItem id="rename" textValue="Rename">
-  <RudiIcon icon="lucide:pencil" className="rudi-menu__item-icon" />
-  <Text slot="label">Rename</Text>
-</RudiMenuItem>
-…
-<Separator className="rudi-menu__separator" />`,
-    },
-  ] satisfies Snippet[],
-  after: [
-    {
-      file: 'src/components/Menu/Menu.stories.tsx (after)',
-      lang: 'tsx',
-      code: `import { RudiMenuSeparator } from './MenuSeparator'
-…
-<RudiMenuItem id="rename" icon="lucide:pencil" label="Rename" />
-…
-<RudiMenuSeparator />`,
-    },
-  ] satisfies Snippet[],
-};
 
 /** A bug only a real screen found: text fields in table cells lost their arrow keys (commit 843ef85). */
 export const tableCell: Snippet[] = [

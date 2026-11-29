@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import Container from '~/components/layout/Container.astro';
 import ComponentDoc from '~/components/style-guide/ComponentDoc.astro';
+import Ticks from '~/components/style-guide/Ticks.astro';
 import Logo from '~/components/primitives/Logo.astro';
 import Heading from '~/components/primitives/Heading.astro';
 import Text from '~/components/primitives/Text.astro';
@@ -144,16 +145,16 @@ const markup = {
             {token.tailwind && <div><dt>Tailwind</dt><dd><code>{token.tailwind}</code></dd></div>}
             <div><dt>On paper</dt><dd>{token.ratio}:1, {token.use.toLowerCase()}</dd></div>
           </dl>
-          <p>{token.description}</p>
+          <p><Ticks text={token.description} /></p>
           {token.cssVar && <CopyButton text={`var(${token.cssVar})`} label="Copy variable" class="sg-token-copy" />}
         </li>
       ))}</ul>
       <h3 class="sg-subhead">Dark theme</h3>
-      <p class="sg-note">{darkGroup.$description} Use the theme switch in the header to see this page in dark.</p>
-      <ul class="sg-tokens sg-tokens--compact">{darkTokens.map((token) => <li><div class="sg-swatch" style={`background: ${token.hex}`} aria-hidden="true"></div><h3><code>dark.{token.name}</code></h3><p class="sg-token-value">{token.hex}</p><p>{token.description}</p></li>)}</ul>
+      <p class="sg-note"><Ticks text={darkGroup.$description} /> Use the theme switch in the header to see this page in dark.</p>
+      <ul class="sg-tokens sg-tokens--compact">{darkTokens.map((token) => <li><div class="sg-swatch" style={`background: ${token.hex}`} aria-hidden="true"></div><h3><code>dark.{token.name}</code></h3><p class="sg-token-value">{token.hex}</p><p><Ticks text={token.description} /></p></li>)}</ul>
       <h3 class="sg-subhead">Page-family values</h3>
       <p class="sg-note">Defined in <code>redesign.css</code> for the portfolio pages. These values are not in <code>tokens.json</code>. Use the tokens above in new work.</p>
-      <ul class="sg-tokens sg-tokens--compact">{pageFamily.map((item) => <li><div class="sg-swatch" style={`background: var(${item.cssVar})`} aria-hidden="true"></div><h3><code>{item.cssVar}</code></h3><p class="sg-token-value">{item.hex}</p><p>{item.note}</p></li>)}</ul>
+      <ul class="sg-tokens sg-tokens--compact">{pageFamily.map((item) => <li><div class="sg-swatch" style={`background: var(${item.cssVar})`} aria-hidden="true"></div><h3><code>{item.cssVar}</code></h3><p class="sg-token-value">{item.hex}</p><p><Ticks text={item.note} /></p></li>)}</ul>
       <h3 class="sg-subhead">Surfaces</h3>
       <div class="sg-surface-grid">
         <div class="sg-surface bg-paper"><h4>Paper & ink</h4><p>Primary text stays dark. Descriptions use muted ink. Readable text never uses faint ink.</p><a class="editorial-link" href="/blog/">Browse writing</a></div>
@@ -173,7 +174,7 @@ const markup = {
           {font.key === 'mono' && <p class="sg-font-sample sg-mono">const shared = true;</p>}
           {font.key === 'script' && <div class="sg-font-sample sg-logo"><Logo /></div>}
           <h3>{font.family}</h3>
-          <p>{font.description}</p>
+          <p><Ticks text={font.description} /></p>
           <code>var({font.cssVar})</code>
         </li>
       ))}</ul>
@@ -220,7 +221,7 @@ const markup = {
           <svg viewBox="-4 -4 108 108" class="sg-curve" aria-hidden="true"><path d="M0 100 L100 0" class="sg-curve-guide" /><path d={easing.path} class="sg-curve-line" /></svg>
           <h3><code>var({easing.cssVar})</code></h3>
           <p class="sg-token-value">{easing.value}</p>
-          <p>{easing.description}</p>
+          <p><Ticks text={easing.description} /></p>
         </li>
       ))}</ul>
       <h3 class="sg-subhead">Durations</h3>
@@ -270,7 +271,7 @@ const markup = {
       <ComponentDoc id="field" name="<Field>" path="src/components/form/Field.astro" purpose="Wraps a control with its label, hint, required marker, and error, and wires the ids between them." code={markup.field} filename="Contact field pattern"
         dos={['Put the label above the control. The error appears as a speech bubble right under it, above the hint.', 'Write errors that say how to fix the value without blaming the reader.']}
         donts={['Use a placeholder as the label.']}
-        a11y={['Hint and error are joined to the control with aria-describedby.', 'Invalid fields get aria-invalid. On submit, focus moves to the first one.', 'The bubble pops in and the control shakes once, unless the reader prefers reduced motion.']}>
+        a11y={['Hint and error are joined to the control with aria-describedby.', 'Invalid fields get aria-invalid. On submit, focus moves to the first one.', 'The bubble eases in, unless the reader prefers reduced motion.']}>
         <form id="sg-form" class="sg-demo-form" novalidate>
           <Field label="Email" name="sg-email" required hint="Use an address like you@example.com."><Input name="sg-email" type="email" required autocomplete="email" describedBy="field-sg-email-hint field-sg-email-error" /></Field>
           <Field label="Message" name="sg-message" required hint="Two or three sentences."><Textarea name="sg-message" rows={3} required describedBy="field-sg-message-hint field-sg-message-error" /></Field>
@@ -377,7 +378,7 @@ const markup = {
         <input id="sg-filter-input" type="search" autocomplete="off" placeholder="Name, path, or purpose" aria-describedby="sg-filter-count" data-catalogue-filter />
         <p id="sg-filter-count" class="sg-filter-count" role="status" data-catalogue-count>{componentCatalogue.length} components</p>
       </div>
-      <div class="sg-catalogue">{groups.map((group) => <details class="sg-catalogue-group" data-catalogue-group><summary>{group.label}<span><span data-catalogue-group-count>{componentCatalogue.filter((component) => component.group === group.id).length}</span> <span aria-hidden="true">+</span></span></summary><ul>{componentCatalogue.filter((component) => component.group === group.id).map((component) => <li data-catalogue-item={`${component.name} ${component.path} ${component.note}`.toLowerCase()}><div><h3>{component.name}</h3><p>{component.note}</p><code>{component.path}</code></div>{'href' in component && <a class="editorial-link" href={component.href} aria-label={`See ${component.name} in use`}>See in use</a>}</li>)}</ul></details>)}</div>
+      <div class="sg-catalogue">{groups.map((group) => <details class="sg-catalogue-group" data-catalogue-group><summary>{group.label}<span><span data-catalogue-group-count>{componentCatalogue.filter((component) => component.group === group.id).length}</span> <span aria-hidden="true">+</span></span></summary><ul>{componentCatalogue.filter((component) => component.group === group.id).map((component) => <li data-catalogue-item={`${component.name} ${component.path} ${component.note}`.toLowerCase()}><div><h3>{component.name}</h3><p><Ticks text={component.note} /></p><code>{component.path}</code></div>{'href' in component && <a class="editorial-link" href={component.href} aria-label={`See ${component.name} in use`}>See in use</a>}</li>)}</ul></details>)}</div>
       <p class="sg-empty" data-catalogue-empty hidden>No components match. Try a shorter word or a folder name such as <code>form</code> or <code>patterns</code>.</p>
     </Container>
   </section>

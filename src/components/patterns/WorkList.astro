@@ -26,14 +26,10 @@ const shotSizes = (i: number) => feature && i === 0 ? '(min-width: 64em) 100vw, 
         <p class="work-title">{work.title}</p>
         {/* Compact lists show the headline and result only; the image and name already link through. */}
         {!compact && <p class="work-summary">{work.summary}</p>}
-        {!compact && (
-          <dl class="work-facts">
-            <div><dt>My role</dt><dd>{work.ownership}</dd></div>
-            <div><dt>Topics</dt><dd>{work.evidence}</dd></div>
-          </dl>
-        )}
+        {!compact && <p class="work-role"><span>My role:</span> {work.ownership}</p>}
         <p class="work-result"><strong>{work.result}</strong><span>{work.resultNote}</span></p>
-        {!compact && <a class="editorial-link" href={work.href}>{work.action}</a>}
+        {/* The image and title already link through; only the home feature gets a spelled-out link. */}
+        {feature && <a class="editorial-link" href={work.href}>{work.action}</a>}
       </div>
     </article>
   ))}

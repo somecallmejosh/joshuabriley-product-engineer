@@ -3,7 +3,8 @@ import Section from '~/components/layout/Section.astro';
 import Container from '~/components/layout/Container.astro';
 import Heading from '~/components/primitives/Heading.astro';
 import Text from '~/components/primitives/Text.astro';
-import { galleryFor, galleryHref, galleryCount } from '~/lib/project-galleries';
+import { Image } from 'astro:assets';
+import { galleryFor, galleryHref, galleryCount, galleryThumbs } from '~/lib/project-galleries';
 import type { ProjectKey } from '~/lib/project-pages';
 
 /**
@@ -11,10 +12,14 @@ import type { ProjectKey } from '~/lib/project-pages';
  *
  * Case studies keep only the images that support a point in the text. The
  * rest live on the project's gallery page; this points readers who want
- * everything to it. Renders nothing for a project without a gallery.
+ * everything to it, with a strip of its first few screens (one on phones) so
+ * the heading shows what it promises. The strip repeats the text link, so it's hidden
+ * from assistive tech and the tab order. Renders nothing for a project
+ * without a gallery.
  */
 interface Props { project: ProjectKey; }
 const gallery = galleryFor(Astro.props.project);
+const thumbs = gallery ? galleryThumbs(gallery) : [];
 ---
 {gallery && (
   <Section tone="paper" padding="default" aria-label="Gallery">
@@ -24,6 +29,22 @@ const gallery = galleryFor(Astro.props.project);
       <a href={galleryHref(gallery)} class="editorial-link">
         See all {galleryCount(gallery)} in the gallery
       </a>
+      {thumbs.length > 0 && (
+        <a href={galleryHref(gallery)} class:list={['gallery-strip mt-10 grid gap-4', thumbs.length >= 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2']} aria-hidden="true" tabindex="-1">
+          {thumbs.map((t, i) => (
+            <Image src={t.src} alt="" widths={[400, 800]} sizes="(min-width: 640px) 50vw, 100vw" class:list={['aspect-video w-full rounded-sm border border-line bg-raised object-cover object-top', i > 0 && 'hidden sm:block']} />
+          ))}
+        </a>
+      )}
     </Container>
   </Section>
 )}
+
+<style>
+  .gallery-strip :global(img) {
+    transition: border-color 160ms ease-out;
+  }
+  .gallery-strip:hover :global(img) {
+    border-color: rgb(var(--accent-rgb));
+  }
+</style>

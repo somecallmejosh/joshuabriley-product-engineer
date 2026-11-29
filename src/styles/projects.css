@@ -7,7 +7,7 @@
 .project-identity { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 2rem; margin-top: 2rem; }
 .project-identity p { font-size: 1.25rem; font-weight: 650; letter-spacing: -.025em; }
 .project-identity > span { font-size: var(--type-caption); color: var(--ink-muted); }
-.project-title { font-size: clamp(3rem, 7.1vw, 6.8rem); font-weight: 800; line-height: 1.01; letter-spacing: -.065em; max-width: 24ch; margin-top: 2rem; }
+.project-title { font-size: var(--type-title); font-weight: 800; line-height: 1.01; letter-spacing: -.065em; max-width: 24ch; margin-top: 2rem; }
 .project-introduction { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem 4rem; margin-top: 2.5rem; }
 .project-introduction > p { font-size: var(--type-lede); line-height: 1.6; max-width: 62ch; color: var(--ink-muted); }
 .project-actions { display: flex; flex-wrap: wrap; gap: .5rem 2rem; }
@@ -16,7 +16,7 @@
 .project-hero-illustration { max-width: 40rem; }
 @media (min-width: 1024px) {
   .project-hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 4rem; align-items: end; }
-  .project-hero .project-title { font-size: clamp(3rem, 5.2vw, 5.2rem); }
+  .project-hero .project-title { font-size: var(--type-section); }
   /* The drawing hangs out of the opening into the ink band; the figures stack
      in the left column so they clear it. */
   .project-hero-illustration { translate: 0 calc(var(--space-block) + 6rem); }
@@ -29,12 +29,12 @@
 .project-facts dd { font-size: var(--type-small); font-weight: 600; line-height: 1.4; }
 .project-figures { display: flex; flex-wrap: wrap; gap: 2rem 5rem; }
 .project-figures > div { display: flex; align-items: center; gap: 1.25rem; }
-.project-figures dt { color: var(--accent); font-size: clamp(2.8rem, 5.2vw, 4.8rem); font-weight: 800; line-height: 1; letter-spacing: -.055em; white-space: nowrap; }
+.project-figures dt { color: var(--accent); font-size: var(--type-section); font-weight: 800; line-height: 1; letter-spacing: -.055em; white-space: nowrap; }
 .project-figures dd { max-width: 23ch; font-size: var(--type-small); line-height: 1.4; font-weight: 600; }
 .project-figures dd > span { display: block; margin-top: .35rem; font-size: var(--type-caption); font-weight: 400; color: color-mix(in srgb, var(--paper) 72%, transparent); }
 .project-page > section:not(.project-opening, .project-showcase, .project-summary, .project-next) { padding-block: var(--space-section); }
 .project-page .case-layout { gap: 3rem; }
-.project-page :is(.case-layout__head, .case-wide) > h2, .project-page .case-layout__head h2 { font-size: clamp(2rem, 3.7vw, 3.45rem); font-weight: 800; letter-spacing: -.05em; line-height: 1.06; max-width: 18ch; }
+.project-page :is(.case-layout__head, .case-wide) > h2, .project-page .case-layout__head h2 { font-size: var(--type-subsection); font-weight: 800; letter-spacing: -.05em; line-height: 1.06; max-width: 18ch; }
 .project-page .case-layout__body { color: var(--ink-muted); }
 .project-page .case-layout__body > :first-child { margin-top: 0; }
 .project-page .case-layout__body .measure { max-width: 58ch; }
@@ -63,11 +63,11 @@
 /* Inline code in case-study copy (spec names like $value). Code blocks are excluded. */
 .project-page :where(:not(pre) > code) { font-family: var(--font-geist-mono), monospace; font-size: .86em; padding: .12em .4em; border-radius: 4px; background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink); overflow-wrap: anywhere; }
 .project-page .case-layout__body .font-body.text-lg { line-height: 1.75; }
-.project-page .case-layout__body blockquote { font-size: clamp(1.4rem, 2.25vw, 2rem); line-height: 1.35; font-weight: 600; letter-spacing: -.025em; }
+.project-page .case-layout__body blockquote { font-size: var(--type-heading); line-height: 1.35; font-weight: 600; letter-spacing: -.025em; }
 .project-page .case-layout-cont { max-width: 58ch; }
 /* The repeated section title beside text that resumes after a plate: the h2's
    face, a step smaller and muted, so it reads as a reminder, not a new section. */
-.project-page .case-cont__head { max-width: 18ch; font-size: clamp(1.375rem, 2vw, 1.75rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.1; color: var(--ink-muted); }
+.project-page .case-cont__head { max-width: 18ch; font-size: var(--type-subhead); font-weight: 800; letter-spacing: -.04em; line-height: 1.1; color: var(--ink-muted); }
 .project-page .case-stage .case-cont__head { color: color-mix(in srgb, var(--paper) 72%, transparent); }
 /* A band inside a section, one step off its surface and full bleed, so a part
    (the personas in Research) stands apart while still reading as the same
@@ -137,18 +137,18 @@
 .project-page .code-artifact > div { border-radius: 0; box-shadow: none; }
 .project-summary { padding: var(--space-section) 0; background: var(--paper); }
 .project-summary-grid { display: grid; gap: 2.5rem; }
-.project-summary h2 { font-size: clamp(2.7rem, 4.6vw, 4.4rem); font-weight: 800; line-height: 1.02; letter-spacing: -.06em; }
+.project-summary h2 { font-size: var(--type-section); font-weight: 800; line-height: 1.02; letter-spacing: -.06em; }
 .summary-problem, .summary-situation { max-width: 57ch; font-size: var(--type-body); line-height: 1.7; color: var(--ink-muted); }
 .summary-situation { margin-bottom: 1rem; }
 .summary-decisions { margin-top: 2rem; }
 .summary-decisions > div { padding-block: 1.5rem; }
 .summary-decisions dt { font-size: var(--type-caption); color: var(--ink-muted); margin-bottom: .7rem; }
 .summary-decisions dd { font-size: var(--type-body); line-height: 1.65; max-width: 57ch; }
-.summary-decisions .summary-decision { font-size: clamp(1.3rem, 2.1vw, 1.7rem); font-weight: 600; letter-spacing: -.025em; line-height: 1.4; }
+.summary-decisions .summary-decision { font-size: var(--type-subhead); font-weight: 600; letter-spacing: -.025em; line-height: 1.4; }
 .project-next { padding: var(--space-section) 0 3rem; }
 .project-next-label { font-size: var(--type-caption); color: var(--ink-muted); margin-bottom: .5rem; }
 .project-next-link { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding-bottom: 2rem; color: var(--ink); text-decoration: none; }
-.project-next-link h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 700; line-height: 1.15; letter-spacing: -.03em; }
+.project-next-link h2 { font-size: var(--type-heading); font-weight: 700; line-height: 1.15; letter-spacing: -.03em; }
 .project-next-link p { margin-top: .5rem; font-size: var(--type-small); line-height: 1.6; color: var(--ink-muted); max-width: 51ch; }
 .project-next-nav { display: flex; flex-wrap: wrap; gap: .5rem 2.5rem; padding-top: 1rem; }
 .project-next-nav a { min-height: 44px; display: inline-flex; align-items: center; gap: .6rem; font-size: var(--type-caption); color: var(--ink-muted); }
@@ -165,7 +165,6 @@
 }
 @media (max-width: 767px) {
   .project-identity { margin-top: 1.5rem; }
-  .project-title { font-size: clamp(2.7rem, 10vw, 4.5rem); }
   .project-figures { gap: 1.5rem 2rem; }
   .project-figures > div { gap: 1rem; }
   .project-figures dt { font-size: 3rem; }
@@ -176,7 +175,6 @@
   .project-page figure.plate .plate__name { font-size: var(--type-caption); }
 }
 @media (max-width: 374px) {
-  .project-title { font-size: 2.4rem; }
   .project-figures dt { font-size: 2.6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -184,7 +182,7 @@
 }
 
 /* Give standalone gallery and limitations headings the same chapter hierarchy. */
-.project-page > section > div > h2 { font-size: clamp(2rem, 3.7vw, 3.45rem); font-weight: 800; letter-spacing: -.05em; line-height: 1.08; }
+.project-page > section > div > h2 { font-size: var(--type-subsection); font-weight: 800; letter-spacing: -.05em; line-height: 1.08; }
 .project-page .project-context > div { display: flex; justify-content: end; }
 .project-page .project-context .measure { max-width: 58ch; margin-top: 0; }
 .project-page .project-context { }
@@ -216,8 +214,8 @@
 .project-page .case-stage .metric__label,
 .project-page .case-stage h3,
 .project-page .case-stage .editorial-link { color: var(--paper); }
-.project-page .case-stage .metric__value { color: var(--accent); font-size: clamp(3rem, 5vw, 4.5rem); white-space: nowrap; }
-.project-page .case-stage .case-layout__body .metric__value { font-size: clamp(3rem, 5vw, 4.5rem); }
+.project-page .case-stage .metric__value { color: var(--accent); font-size: var(--type-section); white-space: nowrap; }
+.project-page .case-stage .case-layout__body .metric__value { font-size: var(--type-section); }
 
 /* Full-width Results: heading on top, the wins set as large as the page allows,
    with before and after bars where the figure has both values. */

@@ -1,6 +1,6 @@
 /**
  * Writing topics. The blog index renders one section per topic (anchored by
- * `id`) from each post's frontmatter `category`; the header's Writing menu
+ * `id`) from each post's frontmatter `category`; the footer's Writing index
  * links to the same anchors.
  */
 export const writingTopics = [

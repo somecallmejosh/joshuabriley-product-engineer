@@ -31,8 +31,8 @@ const sectionCrumb = { href: '/projects/', label: 'Projects' };
   <section class="project-opening pb-24">
     <Container width="wide">
       <Breadcrumbs items={[sectionCrumb, { href: caseStudy, label: name }]} current="Gallery" />
-      <Heading level={1} visual="display-md" tone="ink" class="mt-8 mb-4">{name} gallery</Heading>
-      <Text size="lg" tone="muted" class="measure">{gallery.intro}</Text>
+      <h1 class="page-type">{name} gallery</h1>
+      <p class="page-lede">{gallery.intro}</p>
 
       {gallery.groups.map((group) => (
         <div class="mt-20">

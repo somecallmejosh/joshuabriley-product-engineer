@@ -1,9 +1,4 @@
 {
-  "src/components/chrome/Footer.astro": {
-    "hardcoded-token-color rgb(250,251,252)": 1,
-    "off-palette-color #a3c1dd": 1,
-    "off-palette-color #bfc8d1": 1
-  },
   "src/components/chrome/MobileNav.astro": {
     "hardcoded-token-color rgb(26,27,30)": 1
   },
@@ -23,8 +18,7 @@
     "arbitrary-value text-[1.75rem]": 1,
     "arbitrary-value tracking-[-0.018em]": 2,
     "arbitrary-value tracking-[-0.03em]": 1,
-    "arbitrary-value tracking-[-0.04em]": 1,
-    "off-palette-color rgb(246,247,249)": 1
+    "arbitrary-value tracking-[-0.04em]": 1
   },
   "src/components/islands/ViewSource.astro": {
     "off-palette-color rgb(246,247,249)": 4
@@ -32,32 +26,16 @@
   "src/components/patterns/CodeBlock.astro": {
     "arbitrary-value text-[0.62rem]": 1,
     "arbitrary-value tracking-[0.14em]": 1,
-    "default-palette-class border-white/10": 1,
-    "default-palette-class text-white/55": 1,
-    "default-palette-class text-white/85": 1,
-    "hardcoded-token-color rgb(255,255,255)": 1,
     "off-palette-color #a3b2bf": 1,
     "off-palette-color #a3c1dd": 1
   },
-  "src/components/patterns/FidelityBand.astro": {
-    "hardcoded-token-color #ffffff": 1
-  },
   "src/components/patterns/Lightbox.astro": {
-    "hardcoded-token-color #fff": 2,
-    "hardcoded-token-color #ffffff": 1,
-    "hardcoded-token-color rgb(255,255,255)": 8,
     "off-palette-color rgb(18,17,15)": 1
-  },
-  "src/components/patterns/LiveEmbed.astro": {
-    "off-palette-color rgb(27,26,23)": 4
   },
   "src/components/patterns/Metric.astro": {
     "arbitrary-value text-[0.62rem]": 1,
     "arbitrary-value tracking-[-0.03em]": 1,
     "arbitrary-value tracking-[0.1em]": 1
-  },
-  "src/components/patterns/Plate.astro": {
-    "hardcoded-token-color #ffffff": 1
   },
   "src/components/patterns/Recommendation.astro": {
     "off-palette-color #a3c1dd": 1,
@@ -65,10 +43,6 @@
   },
   "src/layouts/BaseLayout.astro": {
     "hardcoded-token-color #1a1b1e": 1
-  },
-  "src/pages/blog/index.astro": {
-    "off-palette-color #c6d8e8": 1,
-    "off-palette-color #e0e8ef": 1
   },
   "src/pages/og-render/[slug].astro": {
     "hardcoded-token-color #1a1b1e": 1,
@@ -95,7 +69,6 @@
     "arbitrary-value tracking-[0.16em]": 3,
     "font-family 'Hanken Grotesk',sans-serif": 1,
     "hardcoded-token-color #2e5c8a": 1,
-    "hardcoded-token-color #ffffff": 1,
     "off-palette-color #1b1a17": 4,
     "off-palette-color rgb(246,247,249)": 11,
     "off-palette-color rgb(27,26,23)": 2
@@ -125,10 +98,8 @@
     "off-palette-color #d0dce7": 1
   },
   "src/styles/tools.css": {
-    "off-palette-color #183a59": 1,
     "off-palette-color #547795": 2,
     "off-palette-color #6c89a3": 1,
-    "off-palette-color #9bb4c9": 1,
     "off-palette-color #a8b9c7": 2,
     "off-palette-color #c6d8e8": 5,
     "off-palette-color #dbe7f0": 5

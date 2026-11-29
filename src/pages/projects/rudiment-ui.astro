@@ -10,7 +10,7 @@ import Container from '~/components/layout/Container.astro';
 import Metric from '~/components/patterns/Metric.astro';
 import Plate from '~/components/patterns/Plate.astro';
 import CodeBlock from '~/components/patterns/CodeBlock.astro';
-import { themes as themeCode, controlHeight, behavior, packaging, agentDocs, menu as menuCode, tableCell, type Snippet } from '~/lib/rudiment-code';
+import { themes as themeCode, behavior, agentDocs, tableCell, type Snippet } from '~/lib/rudiment-code';
 import CaseSection from '~/components/patterns/case/CaseSection.astro';
 import CaseProse from '~/components/patterns/case/CaseProse.astro';
 import CaseCards from '~/components/patterns/case/CaseCards.astro';
@@ -23,6 +23,7 @@ import { rudimentPersonas, rudimentJourney } from '~/lib/case-research';
 import { rudimentSummary as tldr } from '~/lib/project-summaries';
 import type { ImageMetadata } from 'astro';
 import exampleSource from '~/assets/projects/rudiment-ui/example-source.png';
+import markConstruction from '~/assets/projects/rudiment-ui/mark-construction.png';
 
 // Section order and ids follow .claude/skills/portfolio/SKILL.md.
 
@@ -52,23 +53,6 @@ const jumpLinks = [
   { href: '#edges', label: 'Limitations' },
 ];
 
-// A library has two audiences: the team that builds with it, and the people
-// who use what that team builds.
-const audiences = [
-  {
-    icon: 'ph:users-three',
-    title: 'Product teams',
-    body: 'Engineers and designers who need accessible, on-brand screens without staffing a design-system team of their own. More and more of them write the first draft with a coding agent.',
-    needs: ['Build a whole screen from library parts', 'Apply their own brand without forking', 'Keep the rest of their app’s CSS intact', 'An API an agent can look up'],
-  },
-  {
-    icon: 'ph:user',
-    title: 'The people using those apps',
-    body: 'Staff who spend the day in an internal tool, by mouse, keyboard, or screen reader, in a wide window or a narrow one. They never see the library, only whether the screen works.',
-    needs: ['Every control usable by keyboard', 'Errors announced where they happen', 'Fields and borders they can see', 'Screens that hold up in a narrow window'],
-  },
-];
-
 // What Vitrea added to the library. Source: src/docs/Vitrea.mdx and DEPARTURES.md Part 6.
 const added = [
   { icon: 'ph:table', title: 'A data table', body: '<code>RudiTable</code> with sorting, linked rows, and an empty state drawn inside the table, so the column headers stay in place.' },
@@ -94,7 +78,9 @@ const tiers = [
 
 const themes = [
   { slug: 'vitrea-detail-light', title: 'Light', note: 'Vitrea’s own light theme: spruce green, pill buttons, and a display face for titles.', alt: 'The Vitrea shipment page in the Light theme: white cards with soft borders on a pale canvas, a spruce-green chain-of-custody stepper, and a red temperature alert.' },
+  { slug: 'vitrea-detail-dark', title: 'Dark', note: 'The same tokens mapped for dark, with a lighter green so it stays readable.', alt: 'The same shipment page in the Dark theme: near-black canvas, dark cards, a mint-green stepper, and a dark red alert with light text.' },
   { slug: 'vitrea-detail-compact', title: 'Compact', note: 'Compact changes only spacing and radius, so more of the shipment fits on screen.', alt: 'The same shipment page in the Compact theme: tight spacing, square corners, and the stops and full details list visible without scrolling.' },
+  { slug: 'vitrea-detail-soft-dark', title: 'Soft dark', note: 'The library’s Soft theme in Vitrea’s colors, chosen when the system is in dark mode.', alt: 'The same shipment page in the Soft dark theme: rounder, borderless cards on a dark canvas with the same mint-green stepper.' },
 ];
 
 // The MCP server's tools. Source: mcp/README.md and CHANGELOG 0.6.0.
@@ -142,22 +128,6 @@ const edges = [
   },
 ];
 
-// From src/docs/Vitrea.mdx in the rudiment-ui repo, lightly trimmed from Vitrea's source.
-const probeCard = `<RudiStatCard
-  label="Probe temperature"
-  value={formatTemperature(summary.latest)}
-  delta={\`\${summary.excursions} readings above \${formatTemperature(setPoint)}\`}
-  trend={summary.excursions ? 'down' : 'up'}
->
-  <RudiSparkline
-    label={\`Probe temperature trace, alert threshold \${formatTemperature(setPoint)}\`}
-    data={trace}
-    threshold={setPoint}
-    tone={summary.excursions ? 'error' : 'brand'}
-    showEndpoint
-  />
-</RudiStatCard>`;
-
 const mcpSetup = `npm install rudiment-ui
 claude mcp add rudiment-ui -- npx --no rudiment-ui-mcp`;
 ---
@@ -179,12 +149,10 @@ claude mcp add rudiment-ui -- npx --no rudiment-ui-mcp`;
       </p>
       <p>
         A library is judged twice: by the team building with it, and by the people using what
-        that team builds. I checked each decision against <strong class="text-ink font-semibold">both
-        groups below</strong>.
+        that team builds. The <a href="#research" class="hero-link">personas under Research</a>
+        stand in for both groups, and each decision below names the ones it was made for.
       </p>
     </CaseProse>
-
-    <CaseCards items={audiences} />
   </CaseSection>
 
   <CaseSection id="research" title="Research" tone="ink" wide>
@@ -319,7 +287,6 @@ claude mcp add rudiment-ui -- npx --no rudiment-ui-mcp`;
   </CaseSection>
 
   <CaseSection id="decision-brand" title="A brand built from three primitives">
-    <CaseFor project="rudiment-ui" personas={["sofia","kenji"]} stage="evaluate" />
     <CaseProse>
       <p>
         Storybook was the first thing a team would see, and it looked like every other
@@ -339,10 +306,25 @@ claude mcp add rudiment-ui -- npx --no rudiment-ui-mcp`;
         not yet on the public Storybook.
       </p>
     </CaseProse>
+
+    <Fragment slot="media">
+      <Container width="wide" class="mt-16">
+        <ul class="stage-grid grid gap-y-10 md:grid-cols-2">
+          <li>
+            <Plate
+              size="half"
+              title="The mark"
+              caption="A bar, an arc, and a point on a 32-unit grid. The point is the persimmon fill."
+              src={markConstruction}
+              alt="Construction drawing of the Rudiment mark on a dark grid: a white vertical bar and a white quarter arc form a lowercase r, with a persimmon circle at the lower right as the point. Labels read bar, arc, and point, and dashed lines show the circles the arc and point are drawn from."
+            />
+          </li>
+        </ul>
+      </Container>
+    </Fragment>
   </CaseSection>
 
   <CaseSection id="decision-real-app" title="A library tested on a working app">
-    <CaseFor project="rudiment-ui" personas={["ruth","kenji"]} stage="use" />
     <CaseProse>
       <p>
         More demo pages would have shown more components looking right. I built Vitrea instead: a
@@ -420,21 +402,6 @@ claude mcp add rudiment-ui -- npx --no rudiment-ui-mcp`;
       </Container>
 
       <CaseProse continued>
-        <Heading level={4} visual="h3">One height for every control</Heading>
-        <p>
-          Fields were 35px tall while a medium button was 39px, so no theme lined them up, and a field in a grid row grew taller when a neighbor had help text.
-        </p>
-        <p>
-          <strong class="text-ink font-semibold">Why a token.</strong> Fields and medium buttons read one value, so a form row lines up in every theme, and a theme changes it in one place: 44px in Roomy, 32px in Compressed.
-        </p>
-      </CaseProse>
-      <Container width="wide" class="mt-8">
-        <div class="code-stack">
-          {controlHeight.map((s: Snippet, i: number) => <CodeBlock filename={s.file} lang={s.lang} code={s.code} />)}
-        </div>
-      </Container>
-
-      <CaseProse continued>
         <Heading level={3} visual="h2">Behavior from React Aria, API from Rudiment</Heading>
         <p>
           Each component wraps React Aria’s hooks for keyboard, focus, and screen reader behavior, and exposes props of its own.
@@ -446,18 +413,6 @@ claude mcp add rudiment-ui -- npx --no rudiment-ui-mcp`;
       <Container width="wide" class="mt-8">
         <div class="code-stack">
           {behavior.map((s: Snippet, i: number) => <CodeBlock filename={s.file} lang={s.lang} code={s.code} caption={i === behavior.length - 1 ? 'The test came with the fix for a group that never passed its value to its checkboxes, a bug the earlier tests missed.' : undefined} />)}
-        </div>
-      </Container>
-
-      <CaseProse continued>
-        <Heading level={3} visual="h2">A package that stays out of the app’s way</Heading>
-        <p>
-          <strong class="text-ink font-semibold">Why.</strong> React Aria’s context breaks when an app ends up with two copies, so the build leaves every dependency for the app to resolve once. One <code>'use client'</code> line at the top marks every export for the Next.js App Router. And the stylesheet skips Tailwind, whose reset would restyle the host app.
-        </p>
-      </CaseProse>
-      <Container width="wide" class="mt-8">
-        <div class="code-stack">
-          {packaging.map((s: Snippet, i: number) => <CodeBlock filename={s.file} lang={s.lang} code={s.code} />)}
         </div>
       </Container>
 
@@ -481,34 +436,12 @@ claude mcp add rudiment-ui -- npx --no rudiment-ui-mcp`;
       </Container>
 
       <CaseProse continued>
-        <Heading level={3} visual="h2">Internal parts out of the public API</Heading>
-        <p>
-          To style a menu item, the demo pages imported parts from React Aria and passed the menu’s internal class names.
-        </p>
-        <p>
-          <strong class="text-ink font-semibold">Why.</strong> Once app code depends on an internal class name, that name can’t change without breaking apps. A menu item now takes an icon and a label, and the separator is a component of its own.
-        </p>
-      </CaseProse>
-      <Container width="wide" class="mt-8">
-        <div class="code-grid">
-          <div class="code-stack">
-            <p class="mono-label">Before</p>
-            {menuCode.before.map((s: Snippet) => <CodeBlock filename={s.file} lang={s.lang} code={s.code} />)}
-          </div>
-          <div class="code-stack">
-            <p class="mono-label">After</p>
-            {menuCode.after.map((s: Snippet) => <CodeBlock filename={s.file} lang={s.lang} code={s.code} />)}
-          </div>
-        </div>
-      </Container>
-
-      <CaseProse continued>
         <Heading level={3} visual="h2">A bug only a real screen found</Heading>
         <p>
           In a table, a text field lost its arrow keys: the grid took them to move between cells. Now the grid hands the keys to a focused text field, and Tab still leaves.
         </p>
         <p>
-          <strong class="text-ink font-semibold">Why it mattered.</strong> The bug passed every unit, axe, and story test. Only typing into a form inside a table showed it, which is why the library was tested by building an app with it.
+          <strong class="text-ink font-semibold">Why it mattered.</strong> Only typing into a form inside a table showed it, which is why the library was tested by building an app with it.
         </p>
       </CaseProse>
       <Container width="wide" class="mt-8">
@@ -518,21 +451,19 @@ claude mcp add rudiment-ui -- npx --no rudiment-ui-mcp`;
       </Container>
 
       <CaseProse continued>
-        <Heading level={4} visual="h3">A screen built from library components</Heading>
         <p>
-          This card from the demo app is two library components, with no app styles.
+          The control-height token, the package build, and the menu API are in the
+          <a href="https://github.com/Rudiment-UI/rudiment-ui" class="hero-link">repo on GitHub</a>,
+          along with the gap log and changelog.
         </p>
       </CaseProse>
-      <Container width="wide" class="mt-8">
-        <CodeBlock code={probeCard} filename="Shipment summary card" lang="tsx" caption="The probe temperature card is two library components. The threshold draws the dashed alert line, and the tone turns to error once readings cross it." />
-      </Container>
     </Fragment>
   </CaseSection>
 
   <CaseSection id="outcomes" title="Results" tone="ink" wide>
     <CaseResults
       metrics={[
-        { value: '476 → 0', label: 'inline styles needed to build a screen', caption: '26 demo pages before, Vitrea’s 14 screens after', compare: { before: { label: 'Demo pages: 476', value: 1 }, after: { label: 'Vitrea: 0', value: 0 } } },
+        { value: '476 → 0', label: 'inline styles needed to build a screen', caption: '26 demo pages before, Vitrea’s 14 screens after' },
         { value: '905', label: 'library components in Vitrea’s screens', caption: 'of 72 kinds; the only raw markup is the logo' },
       ]}
       groups={results}

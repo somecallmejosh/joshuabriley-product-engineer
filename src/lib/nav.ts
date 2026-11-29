@@ -1,3 +1,4 @@
+import { selectedWork } from './selected-work'
 import { writingTopics } from './writing-topics'
 
 /** Site-wide navigation structure. Single source of truth for header + footer. */
@@ -7,45 +8,37 @@ export interface NavLink {
   label: string
 }
 
-export interface NavMenuLink extends NavLink {
+export interface NavIndexLink extends NavLink {
   description: string
 }
 
-export interface NavMenu {
+export interface NavSection extends NavLink {
   id: string
-  label: string
-  /** Path prefixes that make this menu the current section. */
+  /** Path prefixes that make this section current. */
   match: string[]
-  /** Lead column beside the links: featured case studies, the featured testimonial, or the latest article. */
-  feature?: 'work' | 'testimonial' | 'writing'
-  /** Heading over the links when a feature column sits beside them. */
-  linksLabel?: string
-  links: NavMenuLink[]
-  /** The section's index page, linked after the menu's links in the footer. */
-  /** With a description, the footer lists it like the menu's other links. */
-  overview?: NavLink & { description?: string }
+  /** The footer index: the section's pages, each with a one-line description. */
+  links: NavIndexLink[]
+  /** Linked after the section's links in the footer when it isn't one of them. */
+  overview?: NavLink
 }
 
-/** Desktop header menus, followed by the contact link. */
-export const HEADER_MENUS: NavMenu[] = [
+/** Header links (followed by the contact link) and footer index groups, in order. */
+export const NAV_SECTIONS: NavSection[] = [
   {
     id: 'work',
     label: 'Work',
-    match: ['/projects/', '/tools/', '/play/'],
-    feature: 'work',
-    linksLabel: 'More',
-    links: [
-      { href: '/tools/', label: 'Tools', description: 'Free design system tools, no signup.' },
-      { href: '/play/', label: 'Play', description: 'Short games about accessible interfaces.' },
-    ],
-    overview: { href: '/projects/', label: 'All case studies', description: 'Client work and the Rudiment UI component library.' },
+    href: '/projects/',
+    match: ['/projects/'],
+    links: selectedWork
+      .filter((work) => work.href.startsWith('/projects/'))
+      .map((work) => ({ href: work.href, label: work.name, description: work.title })),
+    overview: { href: '/projects/', label: 'All case studies' },
   },
   {
     id: 'about',
     label: 'About',
+    href: '/about/',
     match: ['/about/', '/resume/', '/testimonials/'],
-    feature: 'testimonial',
-    linksLabel: 'About me',
     links: [
       { href: '/about/', label: 'Biography', description: '20+ years framing, designing, and building products.' },
       { href: '/resume/', label: 'Résumé', description: 'Roles, skills, and a PDF to download.' },
@@ -55,12 +48,9 @@ export const HEADER_MENUS: NavMenu[] = [
   {
     id: 'writing',
     label: 'Writing',
+    href: '/blog/',
     match: ['/blog/'],
-    feature: 'writing',
-    linksLabel: 'Topics',
-    links: [
-      ...writingTopics.map((topic) => ({ href: `/blog/#${topic.id}`, label: topic.category, description: topic.description })),
-    ],
+    links: writingTopics.map((topic) => ({ href: `/blog/#${topic.id}`, label: topic.category, description: topic.description })),
     overview: { href: '/blog/', label: 'All writing' },
   },
 ]

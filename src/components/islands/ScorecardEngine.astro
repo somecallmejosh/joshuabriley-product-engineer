@@ -486,7 +486,7 @@ const labels = [
     border-radius: 50%;
     background: var(--accent);
     transform: scale(0);
-    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: transform 0.3s var(--ease-out);
   }
   .q-row:has(input:checked) .q-num { color: var(--accent); }
   .q-row:has(input:checked) .q-num::after { transform: scale(1); }
@@ -532,7 +532,7 @@ const labels = [
     height: 0.5rem;
     background: color-mix(in srgb, var(--line-strong) 55%, transparent);
     transform-origin: bottom;
-    transition: background-color 0.25s var(--ease-out), transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: background-color 0.25s var(--ease-out), transform 0.3s var(--ease-out);
   }
   .choice[data-v='1'] .choice-bar { height: 1.125rem; }
   .choice[data-v='2'] .choice-bar { height: 1.75rem; }
@@ -547,12 +547,11 @@ const labels = [
     outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
-  /* Springy settle when an answer is chosen. Lands on the is-on resting transform. */
-  .choice.choice-pop .choice-bar { animation: sc-choice-pop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  /* Quick settle when an answer is chosen. Lands on the is-on resting transform. */
+  .choice.choice-pop .choice-bar { animation: sc-choice-pop 180ms var(--ease-out); }
   @keyframes sc-choice-pop {
-    0% { transform: scaleY(0.6); }
-    60% { transform: scaleY(1.12); }
-    100% { transform: scaleY(1); }
+    from { transform: scaleY(0.6); }
+    to { transform: scaleY(1); }
   }
 
   /* Quick brightness lift on the progress meter each time it advances. */
@@ -565,34 +564,22 @@ const labels = [
 
   /* ===== final report reveal choreography ===== */
   .reveal-card { position: relative; }
-  .reveal-card.just-unlocked::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 5;
-    pointer-events: none;
-    background: linear-gradient(
-      115deg,
-      transparent 30%,
-      rgba(246, 247, 249, 0.18) 50%,
-      transparent 70%
-    );
-    transform: translateX(-110%);
-    animation: sc-sheen 1s ease-out;
+  .reveal-card.just-unlocked { animation: sc-reveal 200ms var(--ease-out); }
+  @keyframes sc-reveal {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
   }
-  @keyframes sc-sheen { to { transform: translateX(110%); } }
 
   .sc-final-grade {
     font-size: clamp(4.5rem, 13vw, 7rem);
   }
   [data-final-grade].grade-pop {
     display: inline-block;
-    animation: sc-grade-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: sc-grade-pop 240ms var(--ease-out);
   }
   @keyframes sc-grade-pop {
-    0% { transform: scale(0.4); opacity: 0; }
-    60% { transform: scale(1.14); opacity: 1; }
-    100% { transform: scale(1); opacity: 1; }
+    from { transform: scale(0.92); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
   }
 
   [data-result-actions].actions-in > * {
@@ -614,7 +601,7 @@ const labels = [
     .choice.choice-pop .choice-bar,
     [data-meter].meter-bump,
     .subject-card.subject-complete,
-    .reveal-card.just-unlocked::after,
+    .reveal-card.just-unlocked,
     [data-final-grade].grade-pop,
     [data-result-actions].actions-in > * { animation: none; }
   }

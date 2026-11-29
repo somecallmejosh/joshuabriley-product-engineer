@@ -32,6 +32,12 @@ describe('checkSource', () => {
     expect(rulesIn('.x { color: rgba(27, 26, 23, .5); }', 'src/styles/x.css')).toEqual(['off-palette-color']);
   });
 
+  it('flags named white and black in color declarations, not white-space', () => {
+    expect(rulesIn('.x { color: white; }', 'src/styles/x.css')).toEqual(['off-palette-color']);
+    expect(rulesIn('.x { border: 1px solid black; }', 'src/styles/x.css')).toEqual(['off-palette-color']);
+    expect(rulesIn('.x { white-space: nowrap; color: var(--paper); }', 'src/styles/x.css')).toEqual([]);
+  });
+
   it('treats retired legacy values as off-palette', () => {
     const [v] = checkSource('.x { color: #8A4B2E; }', 'src/styles/x.css', system);
     expect(v.rule).toBe('off-palette-color');

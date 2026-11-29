@@ -1,25 +1,16 @@
 ---
 import Icon from '~/components/primitives/Icon.astro';
-import ArticleIllustration from '~/components/patterns/ArticleIllustration.astro';
-import ProjectIllustration from '~/components/patterns/ProjectIllustration.astro';
-import ProjectScreenshot from '~/components/patterns/ProjectScreenshot.astro';
-import { projectTeasers } from '~/lib/project-teasers';
-import { HEADER_MENUS } from '~/lib/nav';
-import { hasIllustration } from '~/lib/article-illustrations';
-import { currentMatcher, formatNavDate, getNavFeatures } from '~/lib/nav-features';
+import { NAV_SECTIONS } from '~/lib/nav';
+import { currentMatcher, sectionCurrent } from '~/lib/nav-features';
 import { cx } from '~/lib/cx';
 
 /**
- * Mobile navigation: a modal sheet carrying the same three sections as the
- * desktop menus (HEADER_MENUS) and the same feature content, as an accordion.
- * The section holding the current page starts open; opening one closes the others.
+ * Mobile navigation: a modal sheet with the header's three section links, in
+ * large type, and the contact action.
  */
 interface Props { class?: string; }
 const { class: className } = Astro.props;
-const { caseStudies, latest, testimonials, defaultTestimonial, linkExists } = await getNavFeatures();
-const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = currentMatcher(Astro.url.pathname);
-const menuIsCurrent = (menu: (typeof HEADER_MENUS)[number]) => menu.match.some(isCurrent);
 ---
 
 <button
@@ -36,102 +27,18 @@ const menuIsCurrent = (menu: (typeof HEADER_MENUS)[number]) => menu.match.some(i
 <dialog id="mobile-menu" class="mobile-menu" aria-modal="true" aria-labelledby="mobile-menu-title">
   <div class="mobile-menu-panel">
     <div class="mobile-menu-heading">
-      <h2 id="mobile-menu-title">Explore</h2>
+      <h2 id="mobile-menu-title">Menu</h2>
       <button class="mobile-menu-close" type="button" autofocus>Close <Icon name="ph:x" size={22} /></button>
     </div>
-    <div class="mobile-menu-fade scroll-fade" data-scroll-fade>
-      <div class="mobile-menu-content">
-        <nav aria-label="Mobile primary">
-          <ul class="mobile-sections" role="list">
-            {HEADER_MENUS.map((menu, index) => {
-              const open = menuIsCurrent(menu);
-              const links = menu.links.filter((link) => linkExists(link.href));
-              return (
-                <li class="mobile-section" style={`--i: ${index}`}>
-                  <h3>
-                    <button
-                      type="button"
-                      class="mobile-section-trigger"
-                      aria-expanded={open ? 'true' : 'false'}
-                      aria-controls={`mobile-panel-${menu.id}`}
-                      data-current={open ? '' : undefined}
-                    >
-                      <span class="mobile-section-name">{menu.label}</span>
-                      <span class="mobile-section-icon" aria-hidden="true"><Icon name="ph:plus" size={20} /></span>
-                    </button>
-                  </h3>
-                  <div id={`mobile-panel-${menu.id}`} class="mobile-section-panel" data-open={open ? '' : undefined}>
-                    <div class="mobile-section-clip">
-                      <div class="mobile-section-body">
-                        {menu.feature === 'work' && (
-                          <div class="mobile-block" style="--j: 0">
-                            <p class="mobile-label">Case studies</p>
-                            <ul role="list" class="mobile-list">
-                              {caseStudies.map((work) => (
-                                <li>
-                                  <a class="mobile-case" href={work.href} aria-current={isCurrent(work.href) ? 'page' : undefined}>
-                                    <span class="mobile-case-thumb" aria-hidden="true">{projectTeasers[work.href] ? <ProjectScreenshot src={projectTeasers[work.href].src} alt="" sizes="170px" /> : <ProjectIllustration project={work.illustration} />}</span>
-                                    <span class="mobile-link-text">
-                                      <span class="mobile-link-name">{work.name}</span>
-                                      <span class="mobile-link-description">{work.title}</span>
-                                    </span>
-                                  </a>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-                        {menu.feature === 'writing' && latest && (
-                          <div class="mobile-block" style="--j: 0">
-                            <p class="mobile-label">Latest article</p>
-                            <a class="mobile-article" href={`/blog/${latest.id}/`} aria-current={isCurrent(`/blog/${latest.id}/`) ? 'page' : undefined}>
-                              {hasIllustration(latest.id) && <span class="mobile-article-art" aria-hidden="true"><ArticleIllustration post={latest.id} /></span>}
-                              <span class="mobile-article-meta">{latest.data.category} · <time datetime={latest.data.date.toISOString().slice(0, 10)}>{formatNavDate(latest.data.date)}</time></span>
-                              <span class="mobile-link-name mobile-article-title">{latest.data.title}</span>
-                            </a>
-                          </div>
-                        )}
-                        <div class="mobile-block" style="--j: 1">
-                          {menu.linksLabel && <p class="mobile-label">{menu.linksLabel}</p>}
-                          <ul role="list" class="mobile-list mobile-links">
-                            {links.map((link) => (
-                              <li>
-                                <a class="mobile-link" href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
-                                  <span class="mobile-link-name">{link.label}</span>
-                                  <span class="mobile-link-description">{link.description}</span>
-                                </a>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                        {menu.feature === 'testimonial' && testimonials.length > 0 && (
-                          <div class="mobile-block" style="--j: 2">
-                            {testimonials.map(({ id, data: testimonial }) => (
-                              <figure class="mobile-quote" data-mobile-quote hidden={id !== defaultTestimonial.id}>
-                                <blockquote><p>“{testimonial.quote}”</p></blockquote>
-                                <figcaption>
-                                  <span class="offset-frame mobile-quote-avatar">{testimonial.image ? <img src={testimonial.image} alt="" width="40" height="40" loading="lazy" decoding="async" /> : <span class="mobile-quote-initials" aria-hidden="true">{testimonial.initials}</span>}</span>
-                                  <span class="mobile-link-text">
-                                    <span class="mobile-quote-name">{testimonial.name}</span>
-                                    <span class="mobile-link-description">{testimonial.role}, {testimonial.company}</span>
-                                  </span>
-                                </figcaption>
-                              </figure>
-                            ))}
-                          </div>
-                        )}
-                        {menu.feature === 'work' && <a class="mobile-all" style="--j: 2" href="/projects/" aria-current={pathname === '/projects' ? 'page' : undefined}>{menu.overview?.label}</a>}
-                        {menu.feature === 'writing' && <a class="mobile-all" style="--j: 2" href="/blog/" aria-current={pathname === '/blog' ? 'page' : undefined}>All writing</a>}
-                      </div>
-                    </div>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-      </div>
-    </div>
+    <nav class="mobile-menu-content" aria-label="Mobile primary">
+      <ul class="mobile-sections" role="list">
+        {NAV_SECTIONS.map((section, index) => (
+          <li class="mobile-section" style={`--i: ${index}`}>
+            <a class="mobile-section-link" href={section.href} aria-current={sectionCurrent(Astro.url.pathname, section)}>{section.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
     <div class="mobile-menu-footer">
       <a class="action-link mobile-contact" href="/contact/" aria-current={isCurrent('/contact/') ? 'page' : undefined}>Contact me</a>
     </div>
@@ -142,81 +49,31 @@ const menuIsCurrent = (menu: (typeof HEADER_MENUS)[number]) => menu.match.some(i
   .mobile-menu-toggle, .mobile-menu-close { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 44px; padding: .5rem .25rem; color: var(--ink); font-size: .95rem; font-weight: 600; transition: color .2s; }
   .mobile-menu-toggle:hover, .mobile-menu-close:hover { color: var(--accent); }
 
-  /* The sheet floats just inside the viewport and grows with its open section. */
+  /* The sheet floats just inside the viewport. */
   .mobile-menu {
     width: calc(100% - 1rem); max-width: 36rem; max-height: calc(100dvh - 1rem);
     margin: .5rem auto auto; padding: 0;
     border: 1px solid var(--line); background: var(--paper); color: var(--ink);
-    box-shadow: 0 24px 64px rgb(var(--accent-rgb) / .18);
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--dark-bg, var(--ink)) 6%, transparent), 0 12px 32px color-mix(in srgb, var(--dark-bg, var(--ink)) 12%, transparent);
     overflow: hidden;
   }
   .mobile-menu::backdrop { background: rgb(26 27 30 / .42); }
   .mobile-menu-panel { display: flex; flex-direction: column; max-height: calc(100dvh - 1rem - 2px); }
   .mobile-menu-heading { display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; gap: 1rem; padding: .75rem 1.25rem .25rem; }
   .mobile-menu-heading h2 { font-size: .8rem; font-weight: 500; color: var(--ink-muted); }
-  .mobile-menu-fade { display: flex; flex-direction: column; min-height: 0; }
   .mobile-menu-content { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 1.25rem .5rem; }
 
-  .mobile-sections, .mobile-list { margin: 0; padding: 0; list-style: none; }
+  .mobile-sections { margin: 0; padding: 0; list-style: none; }
 
-  /* Section rows: the three desktop menus, as large type. */
-  .mobile-section-trigger {
-    display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 1rem;
-    min-height: 64px; padding: .5rem 0; text-align: left;
+  /* Section links: the header's three links, as large type. */
+  .mobile-section-link {
+    display: flex; align-items: center; min-height: 64px; padding: .5rem 0;
     font-size: clamp(1.9rem, 8.5vw, 2.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -.045em; color: var(--ink);
+    text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 8px;
+    transition: color .25s, text-decoration-color .25s;
   }
-  .mobile-section-name { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 8px; transition: color .25s, text-decoration-color .25s; }
-  .mobile-section-trigger[data-current] .mobile-section-name { text-decoration-color: var(--accent); }
-  .mobile-section-trigger:hover .mobile-section-name, .mobile-section-trigger[aria-expanded='true'] .mobile-section-name { color: var(--accent); }
-  .mobile-section-icon {
-    display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%;
-    background: rgb(var(--accent-rgb) / .06); color: var(--accent);
-    transition: rotate .4s var(--ease-out), background-color .25s;
-  }
-  .mobile-section-trigger[aria-expanded='true'] .mobile-section-icon { rotate: 45deg; background: rgb(var(--accent-rgb) / .12); }
-
-  /* Height animates through the grid row; hidden panels leave the tab order. */
-  .mobile-section-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .45s var(--ease-out), visibility 0s .45s; }
-  .mobile-section-panel[data-open] { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
-  /* The negative inset leaves room for row tints and focus rings inside the clip. */
-  .mobile-section-clip { min-height: 0; overflow: hidden; margin-inline: -1rem; }
-  .mobile-section-body { display: grid; gap: 1.5rem; padding: .25rem 1rem 1.75rem; }
-  .mobile-section-body > * { opacity: 0; translate: 0 10px; transition: opacity .3s var(--ease-out), translate .45s var(--ease-out); }
-  .mobile-section-panel[data-open] .mobile-section-body > * { opacity: 1; translate: 0 0; transition-delay: calc(var(--j, 0) * 60ms + 120ms); }
-
-  .mobile-label { font-size: .8rem; font-weight: 500; color: var(--ink-muted); margin-bottom: .5rem; }
-  .mobile-list { display: grid; gap: .125rem; }
-
-  .mobile-case, .mobile-link, .mobile-article { display: flex; gap: 1rem; min-height: 44px; padding: .625rem .75rem; margin-inline: -.75rem; transition: background-color .2s, scale .2s var(--ease-out); }
-  .mobile-case { align-items: center; }
-  .mobile-link { flex-direction: column; gap: .15rem; }
-  .mobile-article { flex-direction: column; gap: .4rem; }
-  :is(.mobile-case, .mobile-link, .mobile-article):is(:hover, :focus-visible) { background: rgb(var(--accent-rgb) / .06); }
-  :is(.mobile-case, .mobile-link, .mobile-article):active { scale: .985; }
-  .mobile-case-thumb { flex-shrink: 0; width: 88px; }
-  .mobile-case-thumb :global(.illustration) { --mat: .25rem; }
-  .mobile-article-art { display: block; margin-bottom: .35rem; }
-  .mobile-article-art :global(.illustration) { --mat: .75rem; }
-  .mobile-link-text { display: grid; gap: .15rem; min-width: 0; }
-  .mobile-link-name { font-size: 1rem; font-weight: 650; letter-spacing: -.01em; color: var(--ink); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; }
-  .mobile-link-description, .mobile-article-meta { font-size: .8125rem; line-height: 1.4; color: var(--ink-muted); }
-  .mobile-article-title { font-size: 1.0625rem; line-height: 1.3; }
-  :is(.mobile-case, .mobile-link, .mobile-article):is(:hover, :focus-visible, [aria-current='page']) .mobile-link-name { color: var(--accent); text-decoration-color: currentColor; }
-
-  .mobile-quote { margin: 0; padding: 1.25rem; background: rgb(var(--accent-rgb) / .04); }
-  .mobile-quote blockquote p { font-size: 1rem; font-weight: 600; line-height: 1.5; letter-spacing: -.015em; color: var(--ink); text-wrap: pretty; }
-  .mobile-quote figcaption { display: flex; align-items: center; gap: .75rem; margin-top: 1rem; }
-  .mobile-quote-avatar { --frame-size: 40px; --frame-offset: 4px; }
-  .mobile-quote-initials { display: grid; place-items: center; background: rgb(var(--accent-rgb) / .08); color: var(--accent); font-size: .8rem; font-weight: 600; }
-  .mobile-quote-name { font-size: .9375rem; font-weight: 600; color: var(--ink); }
-
-  .mobile-all {
-    justify-self: start; display: inline-flex; align-items: center; gap: 0; min-height: 44px; margin-top: -.75rem;
-    font-size: .9375rem; font-weight: 600; color: var(--ink);
-    text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 6px;
-    transition: color .2s, text-decoration-color .2s;
-  }
-  .mobile-all:is(:hover, :focus-visible, [aria-current='page']) { color: var(--accent); text-decoration-color: currentColor; }
+  .mobile-section-link[aria-current] { text-decoration-color: var(--accent); }
+  .mobile-section-link:hover { color: var(--accent); }
 
   .mobile-menu-footer { flex-shrink: 0; padding: .75rem 1.25rem 1.25rem; }
   .mobile-contact { width: calc(100% - var(--action-offset)); }
@@ -226,7 +83,7 @@ const menuIsCurrent = (menu: (typeof HEADER_MENUS)[number]) => menu.match.some(i
   :global(html.nav-open), :global(html.nav-open body) { overflow: hidden; }
   @media (min-width: 768px) { .mobile-menu-toggle { display: none; } }
 
-  /* Opening: the sheet drops in, then the sections and the contact action follow. */
+  /* Opening: the sheet drops in, then the links and the contact action follow. */
   @media (prefers-reduced-motion: no-preference) {
     .mobile-menu[open] { animation: mobile-sheet-in .42s var(--ease-out); transform-origin: top center; }
     .mobile-menu[open]::backdrop { animation: mobile-backdrop-in .3s var(--ease-out); }
@@ -235,7 +92,7 @@ const menuIsCurrent = (menu: (typeof HEADER_MENUS)[number]) => menu.match.some(i
     .mobile-menu[data-closing]::backdrop { animation: mobile-backdrop-out .2s var(--ease-out) forwards; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .mobile-section-panel, .mobile-section-body > *, .mobile-section-icon, :is(.mobile-case, .mobile-link, .mobile-article) { transition: none; }
+    .mobile-section-link { transition: none; }
   }
   @keyframes mobile-sheet-in { from { opacity: 0; transform: translateY(-14px) scale(.98); } }
   @keyframes mobile-sheet-out { to { opacity: 0; transform: translateY(-8px) scale(.99); } }
@@ -249,8 +106,6 @@ const menuIsCurrent = (menu: (typeof HEADER_MENUS)[number]) => menu.match.some(i
   const menu = document.getElementById('mobile-menu');
   if (toggle instanceof HTMLButtonElement && menu instanceof HTMLDialogElement) {
     const closeButton = menu.querySelector<HTMLButtonElement>('.mobile-menu-close');
-    const scroller = menu.querySelector<HTMLElement>('.mobile-menu-content');
-    const triggers = Array.from(menu.querySelectorAll<HTMLButtonElement>('.mobile-section-trigger'));
     const desktop = window.matchMedia('(min-width: 768px)');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let restoreFocus = true;
@@ -261,40 +116,6 @@ const menuIsCurrent = (menu: (typeof HEADER_MENUS)[number]) => menu.match.some(i
       const rect = menu.getBoundingClientRect();
       return event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
     };
-
-    const quotes = Array.from(menu.querySelectorAll<HTMLElement>('[data-mobile-quote]'));
-    const quote = quotes[Math.floor(Math.random() * quotes.length)];
-    quotes.forEach((figure) => { figure.hidden = figure !== quote; });
-
-    // One section open at a time. Once it has grown, bring it into view if it ran past the sheet.
-    const panelFor = (trigger: HTMLButtonElement) => document.getElementById(trigger.getAttribute('aria-controls')!)!;
-    const reveal = (trigger: HTMLButtonElement) => {
-      if (!scroller) return;
-      const panel = panelFor(trigger).getBoundingClientRect();
-      if (panel.bottom > scroller.getBoundingClientRect().bottom) {
-        trigger.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'instant' : 'smooth' });
-      }
-    };
-    for (const trigger of triggers) {
-      trigger.addEventListener('click', () => {
-        const opening = trigger.getAttribute('aria-expanded') !== 'true';
-        for (const other of triggers) {
-          const open = opening && other === trigger;
-          other.setAttribute('aria-expanded', String(open));
-          panelFor(other).toggleAttribute('data-open', open);
-        }
-        if (!opening) return;
-        const panel = panelFor(trigger);
-        if (reduceMotion.matches) { requestAnimationFrame(() => reveal(trigger)); return; }
-        // Children's fades bubble up too; wait for the panel's own growth.
-        const grown = (event: TransitionEvent) => {
-          if (event.target !== panel || event.propertyName !== 'grid-template-rows') return;
-          panel.removeEventListener('transitionend', grown);
-          reveal(trigger);
-        };
-        panel.addEventListener('transitionend', grown);
-      });
-    }
 
     let closeTimer = 0;
     // Child animations bubble up too; only the sheet's own exit ends the close.
@@ -363,7 +184,7 @@ const menuIsCurrent = (menu: (typeof HEADER_MENUS)[number]) => menu.match.some(i
     desktop.addEventListener('change', () => {
       if (desktop.matches && menu.open) {
         close(false);
-        (document.querySelector<HTMLElement>('.desktop-nav-top:is([aria-current="page"], [data-current])') ?? document.querySelector<HTMLElement>('.desktop-nav-top'))?.focus({ preventScroll: true });
+        (document.querySelector<HTMLElement>('.desktop-nav-top[aria-current]') ?? document.querySelector<HTMLElement>('.desktop-nav-top'))?.focus({ preventScroll: true });
       }
     });
   }

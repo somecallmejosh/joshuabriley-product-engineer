@@ -101,7 +101,7 @@ import Icon from '~/components/primitives/Icon.astro';
     font-size: var(--type-label);
     text-transform: uppercase;
     letter-spacing: 0.16em;
-    color: rgba(255, 255, 255, 0.72);
+    color: color-mix(in srgb, var(--dark-fg, var(--paper)) 72%, transparent);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -118,24 +118,24 @@ import Icon from '~/components/primitives/Icon.astro';
     gap: 0.4rem;
     padding: 0.4rem 0.7rem;
     border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid color-mix(in srgb, var(--dark-fg, var(--paper)) 22%, transparent);
+    background: color-mix(in srgb, var(--dark-fg, var(--paper)) 8%, transparent);
     font-family: var(--font-geist-mono), ui-monospace, monospace;
     font-size: var(--type-label);
     text-transform: uppercase;
     letter-spacing: 0.14em;
-    color: rgba(255, 255, 255, 0.88);
+    color: color-mix(in srgb, var(--dark-fg, var(--paper)) 88%, transparent);
     cursor: pointer;
     transition:
       background-color 0.2s var(--ease-out),
       border-color 0.2s var(--ease-out);
   }
   .lb__tool:hover {
-    background: rgba(255, 255, 255, 0.16);
-    border-color: rgba(255, 255, 255, 0.4);
+    background: color-mix(in srgb, var(--dark-fg, var(--paper)) 16%, transparent);
+    border-color: color-mix(in srgb, var(--dark-fg, var(--paper)) 40%, transparent);
   }
   .lb__tool:focus-visible {
-    outline: 2px solid #fff;
+    outline: 2px solid var(--dark-fg, var(--paper));
     outline-offset: 2px;
   }
   .lb__tool--close { padding: 0.4rem; }
@@ -156,15 +156,15 @@ import Icon from '~/components/primitives/Icon.astro';
     min-height: 0;
     overflow: auto;
     border-radius: 4px;
-    background: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: var(--raised);
+    border: 1px solid color-mix(in srgb, var(--dark-fg, var(--paper)) 14%, transparent);
     /* Fit mode: image is centred and letter-boxed inside the stage. */
     display: grid;
     place-items: center;
     scrollbar-width: thin;
   }
   .lb__stage:focus-visible {
-    outline: 2px solid #fff;
+    outline: 2px solid var(--dark-fg, var(--paper));
     outline-offset: 2px;
   }
 
@@ -200,7 +200,7 @@ import Icon from '~/components/primitives/Icon.astro';
     font-size: var(--type-label);
     text-transform: uppercase;
     letter-spacing: 0.14em;
-    color: rgba(255, 255, 255, 0.55);
+    color: color-mix(in srgb, var(--dark-fg, var(--paper)) 55%, transparent);
   }
 
   @media (prefers-reduced-motion: reduce) {

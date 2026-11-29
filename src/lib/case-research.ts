@@ -38,10 +38,10 @@ export const logatotPersonas: Persona[] = [
     role: 'The solo provider',
     context: 'About 11 years running a licensed home program, with six children and a few hours of help a week.',
     quote: 'We choose the children, and then we pay for that choice with our evenings and our sleep.',
-    quoteBy: 'Angie, home-based provider',
+    quoteBy: 'Carla, home-based provider',
     needs: ['Log a moment without looking away from the children', 'Finish the day’s records before dinner', 'Proof of good faith if a record is questioned'],
     frustrations: ['Records rebuilt from memory at night', 'Fear that an honest error will look like fraud', 'Tools built for centers with desks and office staff'],
-    basis: 'Based on the interview with Angie.',
+    basis: 'Based on the interview with Carla.',
   },
   {
     id: 'tanya',
@@ -49,10 +49,10 @@ export const logatotPersonas: Persona[] = [
     role: 'The provider running a business',
     context: 'About 14 years in home care, with six children and an assistant three days a week.',
     quote: 'The technology has to fit the work. The work should not have to change to fit the technology.',
-    quoteBy: 'Deborah, home-based provider',
+    quoteBy: 'Joanne, home-based provider',
     needs: ['One attendance record for billing, subsidy, meals, and licensing', 'Enter information once', 'A tool that saves more time than it takes'],
     frustrations: ['The same details typed into several systems', 'Reimbursement lost to mismatched records', 'Apps that took more managing than they saved'],
-    basis: 'Based on the interview with Deborah.',
+    basis: 'Based on the interview with Joanne.',
   },
   {
     id: 'marisol',
@@ -60,10 +60,10 @@ export const logatotPersonas: Persona[] = [
     role: 'The Spanish-speaking provider',
     context: 'About eight years in home care, with five or six children and occasional help from family.',
     quote: 'When everything is working, I already know what to do. When there is a problem, the explanation is in English.',
-    quoteBy: 'Yari, home-based provider',
+    quoteBy: 'Lena, home-based provider',
     needs: ['Voice entry in Spanish', 'Errors, warnings, and support in plain Spanish', 'A chance to review what the system heard'],
     frustrations: ['English on the screens that matter most', 'Tools that translate poorly', 'Systems that can’t share basic information'],
-    basis: 'Based on the interview with Yari.',
+    basis: 'Based on the interview with Lena.',
   },
 ];
 
@@ -275,7 +275,7 @@ export const vmsparkJourney: JourneyStage[] = [
     icon: 'ph:scales',
     href: '#decision-safety',
     doing: 'The investor considers what could go wrong in daily use.',
-    problem: '33 of 43 delete buttons ran without a confirmation.',
+    problem: 'Most delete buttons ran without a confirmation.',
     design: 'Confirmations say what will happen before it happens.',
   },
 ];

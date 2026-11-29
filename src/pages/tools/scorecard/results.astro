@@ -112,7 +112,7 @@ const description =
   .verdict-score {
     font-family: var(--font-fraunces), Georgia, serif;
     font-weight: 500;
-    font-size: clamp(2.2rem, 5vw, 3.25rem);
+    font-size: var(--type-subsection);
     letter-spacing: -0.02em;
     line-height: 1;
     color: var(--paper);
@@ -543,7 +543,7 @@ const description =
       svg += `<polygon points="${dataPolygon}" fill="${statusColor}" fill-opacity="0.15" stroke="${statusColor}" stroke-width="2.5" stroke-linejoin="round"/>`;
 
       for (const p of dataPoints) {
-        svg += `<circle cx="${p.x}" cy="${p.y}" r="5" fill="${statusColor}" stroke="#FFFFFF" stroke-width="2"/>`;
+        svg += `<circle cx="${p.x}" cy="${p.y}" r="5" fill="${statusColor}" stroke-width="2" style="stroke: var(--raised)"/>`;
       }
       svg += `</g>`;
 

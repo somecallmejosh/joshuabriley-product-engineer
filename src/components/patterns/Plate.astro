@@ -133,7 +133,7 @@ const zoomImg = zoom ? await getImage({ src, width: 2000, format: 'webp' }) : nu
     /* Fixed light stage: the artwork is dark-on-white and does not invert, so
        the frame stays a lightbox in either theme rather than fighting the
        drawing underneath it. */
-    background: #ffffff;
+    background: var(--raised);
   }
   /* <Image> renders through a child component, so the scope attribute does not
      reach the <img> — this has to be :global. Astro emits width/height on the

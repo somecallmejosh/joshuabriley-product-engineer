@@ -63,7 +63,7 @@ export const projectPages = {
       { label: 'Built with', value: 'Rails 7, Stimulus, HTMX, plain CSS on three-tier tokens, PostgreSQL' },
     ],
     figures: [
-      { value: '3.5 → 7.5', label: 'heuristic score, before and after' },
+      { value: '3.5 → 7.5', label: 'heuristic score, same rubric, re-scored from the code' },
       { value: '178', label: 'color pairings passing WCAG AA, light and dark' },
     ],
     next: { name: 'IVFCRYO', href: '/projects/ivfcryo/', description: 'A shared workflow for patients and staff shipping fertility specimens between clinics.' },

@@ -10,7 +10,7 @@
    ───────────────────────────────────────────────────────────────────────── */
 :root {
   --paper: #fafbfc;
-  --raised: #ffffff;
+  --raised: #fdfdfc;
   /* Warm paper. Reserved for small inline callouts (e.g. the blog post author
      card) — not for full-width section washes, which read as an unbalanced,
      unintentional tint next to the site's paper/ink pairing. */
@@ -97,25 +97,18 @@ html {
    editorial-technical voice rather than fight it. Transform/opacity only; all of
    it bows out under the global prefers-reduced-motion block further down. */
 
-/* The accent period after "Joshua Briley." draws itself in on load, then breathes
-   almost imperceptibly — the wordmark's quiet heartbeat. */
+/* The accent period after "Joshua Briley." draws itself in once on load. */
 .brand-dot {
   display: inline-block;
   transform-origin: center 78%;
-  animation:
-    brand-dot-draw 0.6s var(--ease-out) both,
-    brand-dot-breathe 5s ease-in-out 0.9s infinite;
+  animation: brand-dot-draw 0.6s var(--ease-out) both;
 }
 @keyframes brand-dot-draw {
-  0% {
+  from {
     opacity: 0;
     transform: scale(0);
   }
-  62% {
-    opacity: 1;
-    transform: scale(1.35);
-  }
-  100% {
+  to {
     opacity: 1;
     transform: scale(1);
   }
@@ -211,7 +204,7 @@ html {
      token playground's sample UI) keeps the full light palette in dark mode. */
   :root[data-theme='dark'] :is(.light-stage, .illustration-frame--shot, .tp-preview-frame) {
     --paper: #fafbfc;
-    --raised: #ffffff;
+    --raised: #fdfdfc;
     --ink: #1a1b1e;
     --ink-muted: #565760;
     --ink-faint: #9a9aa1;
@@ -223,6 +216,11 @@ html {
     --portfolio-tint: rgb(46 92 138 / 0.08);
     color: var(--ink);
     background-color: var(--paper);
+  }
+  /* Fixed light mats behind dark-on-white artwork (Plate, FidelityBand, the
+     lightbox stage): the drawing doesn't invert, so its mat stays light. */
+  :root[data-theme='dark'] :is(.plate__frame, .fband__frame, .lb__stage-fade) {
+    --raised: #fdfdfc;
   }
   :root[data-theme='dark'] :is(.bg-paper, .bg-raised, [data-surface='light']) {
     --ink: var(--dark-fg);
@@ -410,7 +408,7 @@ html {
   font-family: var(--font-fraunces), Georgia, serif;
   font-weight: 600;
   letter-spacing: -0.014em;
-  font-size: clamp(1.55rem, 1.25rem + 1.3vw, 1.85rem);
+  font-size: var(--type-heading);
   margin: 0 0 0.7em;
   padding-top: 1.6em;
 }
@@ -547,7 +545,7 @@ html {
   border: 0;
   text-align: center;
   font-family: var(--font-fraunces), Georgia, serif;
-  font-size: clamp(1.5rem, 1.15rem + 1.6vw, 1.95rem);
+  font-size: var(--type-heading);
   line-height: 1.28;
   letter-spacing: -0.012em;
   font-weight: 500;

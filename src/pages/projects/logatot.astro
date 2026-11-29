@@ -12,7 +12,6 @@ import Icon from '~/components/primitives/Icon.astro';
 import Metric from '~/components/patterns/Metric.astro';
 import Plate from '~/components/patterns/Plate.astro';
 import CodeBlock from '~/components/patterns/CodeBlock.astro';
-import { panel, modal, filters, bulk, pills, type Snippet } from '~/lib/logatot-code';
 import CaseSection from '~/components/patterns/case/CaseSection.astro';
 import CaseProse from '~/components/patterns/case/CaseProse.astro';
 import CaseCards from '~/components/patterns/case/CaseCards.astro';
@@ -285,16 +284,16 @@ const results = [
         show me what it heard and let me approve or correct it.&rdquo;
       </blockquote>
       <figcaption class="mono-label mt-5">
-        Yari, on trusting voice entry for official records
+        Lena, on trusting voice entry for official records
       </figcaption>
     </figure>
 
     <CaseProse>
       <p class="text-sm">
-        Interviews:
-        <a href="/projects/interview-notes/logatot/angie/" class="hero-link">Angie</a>,
-        <a href="/projects/interview-notes/logatot/deborah/" class="hero-link">Deborah</a>,
-        <a href="/projects/interview-notes/logatot/yari/" class="hero-link">Yari</a>, and the
+        Interviews, with participants’ names changed:
+        <a href="/projects/interview-notes/logatot/carla/" class="hero-link">Carla</a>,
+        <a href="/projects/interview-notes/logatot/joanne/" class="hero-link">Joanne</a>,
+        <a href="/projects/interview-notes/logatot/lena/" class="hero-link">Lena</a>, and the
         <a href="/projects/interview-notes/logatot/interview-analysis/" class="hero-link">cross-interview theme analysis</a>.
       </p>
     </CaseProse>
@@ -311,7 +310,7 @@ const results = [
         We found the cause by sitting down and watching them use it. Many of the people having
         trouble were <strong class="text-ink font-semibold">Spanish speakers who spoke very little
         English</strong>, the group Marisol represents. The system couldn’t understand their
-        accents. Yari’s interview, quoted above, came after we found this.
+        accents. Lena’s interview, quoted above, came after we found this.
       </p>
       <p>
         What people say in questionnaires and conversations doesn’t always match what they do.
@@ -400,7 +399,6 @@ const results = [
   </CaseSection>
 
   <CaseSection id="decision-review" title="A review step for misheard entries">
-    <CaseFor project="logatot" personas={["renee","marisol"]} stage="evening" />
     <CaseProse>
       <p>
         Providers asked to capture by voice in the moment and review later. When the
@@ -431,7 +429,7 @@ const results = [
       <CaseProse continued>
         <Heading level={3} visual="h2">Spanish</Heading>
         <p>
-          Yari said: <em>&ldquo;A translated button is not enough. We
+          Lena said: <em>&ldquo;A translated button is not enough. We
           need the instructions, warnings, support, and official documents to be
           clear too.&rdquo;</em> All of it ships in English and Spanish.
         </p>
@@ -467,7 +465,6 @@ const results = [
   </CaseSection>
 
   <CaseSection id="decision-confirm" title="Deletes that ask first and forms that submit once">
-    <CaseFor project="logatot" personas={["renee","tanya","marisol"]} stage="evening" />
     <CaseProse>
       <p>
         The front-end audit traced the lowest heuristic scores to one cause. The app loads
@@ -575,7 +572,6 @@ const results = [
   </CaseSection>
 
   <CaseSection id="decision-menus" title="Menus checked against CACFP rules while they’re planned">
-    <CaseFor project="logatot" personas={["renee","tanya"]} stage="claim" />
     <CaseProse>
       <p>
         A lunch missing a vegetable used to be found at month end, when it couldn’t be fixed.
@@ -597,7 +593,6 @@ const results = [
   </CaseSection>
 
   <CaseSection id="decision-system" title="One set of rules for every screen">
-    <CaseFor project="logatot" personas={["renee","tanya","marisol"]} stage="audit" />
     <CaseProse>
       <p>
         To keep the screens consistent, I started with the shared pieces: one 154-icon set, a
@@ -736,149 +731,35 @@ const results = [
           file connected by data attributes.
         </p>
         <p>
-          Two things made them the better fit. With htmx, the server stays the only thing that
-          renders HTML, and a response can name what happened instead of knowing every part of the
-          page it changes. With Alpine, a widget’s state and behavior sit in the markup that draws
-          it, so a Rails developer reads and changes one file.
-        </p>
-        <p>
           77 views use htmx attributes and about 75 hold an Alpine component. The app’s own
-          JavaScript is 16 files and about 1,350 lines. In each pair below, the left side is the
-          shipped code. The right side is illustrative: Logatot never had a Hotwire version, so I
-          wrote it to show what the same feature would take.
+          JavaScript is 16 files and about 1,350 lines. Four features show why the pair fit.
+        </p>
+        <p>
+          <strong class="text-ink font-semibold">A panel that refreshes itself.</strong> The
+          Voiceboard’s shift panel loads when the page opens. When another device logs a shift,
+          Pusher fires an event and the panel asks for itself again, so nothing else in the app
+          has to know it exists.
+        </p>
+        <p>
+          <strong class="text-ink font-semibold">Saving a form in a modal.</strong> Saving a shift
+          answers with the names of three events: close the modal, show a snackbar, and refresh
+          the shift panel. With Turbo Streams, the save would have to load and render the panel
+          itself, so every form that changes the panel would have to know about it.
+        </p>
+        <p>
+          <strong class="text-ink font-semibold">Filters that update as you type.</strong>
+          Expense filters are a real GET form, so the address keeps the filters and the form works
+          without JavaScript. The wait between keystrokes, the target, and the address all sit in
+          the form tag. Turbo has no wait between keystrokes, so it would need a Stimulus
+          controller.
+        </p>
+        <p>
+          <strong class="text-ink font-semibold">Selecting rows to delete.</strong> The selection
+          state, the select-all rule, and the confirm text that counts the selection sit in one
+          partial, and the delete itself is htmx. In Stimulus, the same change would span the
+          partial, a controller file, and target and action names that have to match.
         </p>
       </CaseProse>
-
-      <CaseProse continued>
-        <Heading level={4} visual="h3">A panel that refreshes itself</Heading>
-        <p>
-          The Voiceboard’s shift panel loads when the page opens. When another device logs a
-          shift, Pusher fires an event and the panel asks for itself again. The controller action
-          is a plain query and a partial.
-        </p>
-        <p>
-          <strong class="text-ink font-semibold">Why htmx.</strong> The panel decides when it
-          reloads, so nothing else in the app has to know it exists.
-        </p>
-      </CaseProse>
-      <Container width="wide" class="mt-8">
-        <div class="code-stack">
-          {panel.map((s, i) => (
-            <CodeBlock filename={s.file} lang={s.lang} code={s.code} caption={i === panel.length - 1 ? 'Three pieces: the markup names its URL and its triggers, the action returns a partial, and a Pusher message fires the event.' : undefined} />
-          ))}
-        </div>
-      </Container>
-
-      <CaseProse continued>
-        <Heading level={4} visual="h3">Saving a form in a modal</Heading>
-        <p>
-          Saving a shift closes the modal, shows a snackbar, and refreshes the shift panel. With
-          htmx, the save answers with the names of those events, and the panel above reloads
-          itself. With Turbo Streams, the save has to load the panel’s data and render it, so
-          every form that changes the panel has to know about it.
-        </p>
-        <p>
-          <strong class="text-ink font-semibold">Why htmx.</strong> The save doesn’t need to know
-          what’s on the Voiceboard. A new panel can listen for the same event without anyone
-          changing a form.
-        </p>
-      </CaseProse>
-      <Container width="wide" class="mt-8">
-        <div class="code-grid">
-          <div class="code-stack">
-            <p class="mono-label">htmx, as shipped</p>
-            {modal.real.map((s: Snippet, i: number) => (
-              <CodeBlock filename={s.file} lang={s.lang} code={s.code} caption={i === modal.real.length - 1 ? 'One response header closes the modal, shows the snackbar, and reloads the panel. Existing listeners do the rest.' : undefined} />
-            ))}
-          </div>
-          <div class="code-stack">
-            <p class="mono-label">Hotwire, illustrative</p>
-            {modal.hotwire.map((s: Snippet, i: number) => (
-              <CodeBlock filename={s.file} lang={s.lang} code={s.code} caption={i === modal.hotwire.length - 1 ? 'The save loads and renders the panel itself. Closing the dialog would also need a small Stimulus controller, and the Turbo version the app shipped with (7.3) had no whole-page refresh to fall back on.' : undefined} />
-            ))}
-          </div>
-        </div>
-      </Container>
-
-      <CaseProse continued>
-        <Heading level={4} visual="h3">Filters that update as you type</Heading>
-        <p>
-          Expense filters update the list as you type, and the address keeps the filters, so a
-          filtered list can be shared. The form is a real GET form, so it still works without
-          JavaScript.
-        </p>
-        <p>
-          <strong class="text-ink font-semibold">Why htmx.</strong> Everything the filter does is
-          in one form tag a Rails developer can read. With Turbo, the typing behavior lives in a
-          JavaScript file that has to be found and kept in step with the form.
-        </p>
-      </CaseProse>
-      <Container width="wide" class="mt-8">
-        <div class="code-grid">
-          <div class="code-stack">
-            <p class="mono-label">htmx, as shipped</p>
-            {filters.real.map((s: Snippet, i: number) => (
-              <CodeBlock filename={s.file} lang={s.lang} code={s.code} caption={i === filters.real.length - 1 ? 'The wait between keystrokes, the target, and the address all live in the form tag. The action sends just the results when htmx asks.' : undefined} />
-            ))}
-          </div>
-          <div class="code-stack">
-            <p class="mono-label">Hotwire, illustrative</p>
-            {filters.hotwire.map((s: Snippet, i: number) => (
-              <CodeBlock filename={s.file} lang={s.lang} code={s.code} caption={i === filters.hotwire.length - 1 ? 'Turbo can render the full page and keep only the frame, so the action wouldn’t change. It has no wait between keystrokes, though, so typing needs a Stimulus controller.' : undefined} />
-            ))}
-          </div>
-        </div>
-      </Container>
-
-      <CaseProse continued>
-        <Heading level={4} visual="h3">Selecting rows to delete</Heading>
-        <p>
-          Rows can be selected and deleted together, and the confirm counts the selection.
-        </p>
-        <p>
-          <strong class="text-ink font-semibold">Why Alpine.</strong> The back-end developer edits
-          one partial and sees the whole widget. In Stimulus, the same change spans the partial, a
-          controller file, and target and action names that have to match between them.
-        </p>
-      </CaseProse>
-      <Container width="wide" class="mt-8">
-        <div class="code-grid">
-          <div class="code-stack">
-            <p class="mono-label">Alpine, as shipped</p>
-            {bulk.real.map((s: Snippet, i: number) => (
-              <CodeBlock filename={s.file} lang={s.lang} code={s.code} caption={i === bulk.real.length - 1 ? 'State, the select-all rule, and the confirm text sit in the partial. The delete itself is htmx.' : undefined} />
-            ))}
-          </div>
-          <div class="code-stack">
-            <p class="mono-label">Stimulus, illustrative</p>
-            {bulk.hotwire.map((s: Snippet, i: number) => (
-              <CodeBlock filename={s.file} lang={s.lang} code={s.code} caption={i === bulk.hotwire.length - 1 ? 'The same logic moves to a controller file, and the markup gains a target and an action for every piece.' : undefined} />
-            ))}
-          </div>
-        </div>
-      </Container>
-
-      <CaseProse continued>
-        <Heading level={4} visual="h3">Alpine and htmx together</Heading>
-        <p>
-          On the Voiceboard, Alpine tracks which attendance pill is open, and htmx loads that
-          pill’s list of children when it opens. The list action answers only htmx requests and
-          sends a direct visit back to the Voiceboard.
-        </p>
-        <p>
-          <strong class="text-ink font-semibold">Why both.</strong> Alpine handles what only the
-          browser knows, which pill is open. htmx handles what only the server knows, which
-          children are absent.
-        </p>
-      </CaseProse>
-      <Container width="wide" class="mt-8">
-        <div class="code-stack">
-          {pills.map((s, i) => (
-            <CodeBlock filename={s.file} lang={s.lang} code={s.code} caption={i === pills.length - 1 ? 'Alpine decides what is open; htmx fetches what goes in it.' : undefined} />
-          ))}
-        </div>
-      </Container>
-
 
       <CaseProse continued>
         <Heading level={3} visual="h2">The shared confirm script</Heading>

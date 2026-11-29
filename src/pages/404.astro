@@ -9,7 +9,8 @@ const description =
 
 const detours = [
   { href: '/', label: 'Home' },
-  { href: '/projects/', label: 'Selected work' },
+  { href: '/projects/', label: 'Work' },
+  { href: '/blog/', label: 'Writing' },
   { href: '/contact/', label: 'Contact' },
 ];
 ---
@@ -29,8 +30,7 @@ const detours = [
           <h1 class="hero-type notfound-title">This page took an unplanned detour</h1>
 
           <p class="hero-lede">
-            Maybe it was renamed, maybe it's a typo, or maybe it drifted out of the system and nobody
-            wrote it down. Either way, here are a few good places to land.
+            It may have moved or been mistyped. Try one of these.
           </p>
 
           <ul class="notfound-links">
@@ -93,15 +93,15 @@ const detours = [
 
   .notfound-title {
     max-width: 13ch;
-    font-size: clamp(2.8rem, 2rem + 3.2vw, 4.9rem);
+    font-size: var(--type-title);
     line-height: 1.02;
   }
 
   .notfound-links {
-    display: grid;
-    justify-items: start;
-    gap: 0.5rem;
-    margin-top: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    margin-top: 2rem;
   }
   .notfound-links .editorial-link {
     font-size: var(--type-body);

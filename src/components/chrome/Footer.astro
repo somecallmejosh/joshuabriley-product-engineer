@@ -2,8 +2,8 @@
 import Container from '~/components/layout/Container.astro';
 import Logo from '~/components/primitives/Logo.astro';
 import CopyButton from '~/components/islands/CopyButton.astro';
-import { HEADER_MENUS } from '~/lib/nav';
-import { currentMatcher, getNavFeatures } from '~/lib/nav-features';
+import { NAV_SECTIONS } from '~/lib/nav';
+import { currentMatcher, getLiveLinkFilter } from '~/lib/nav-features';
 import { cx } from '~/lib/cx';
 
 interface Props { class?: string; }
@@ -11,29 +11,30 @@ const { class: className } = Astro.props;
 const year = new Date().getFullYear();
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = currentMatcher(Astro.url.pathname);
-const { linkExists } = await getNavFeatures();
+const linkExists = await getLiveLinkFilter();
 const current = (href: string) => (pathname === (href.replace(/\/$/, '') || '/') ? 'page' : undefined);
 ---
 
 <footer class={cx('site-footer bg-ink', className)}>
   <Container width="wide">
-    {/* The page closes like a letter: an index in the header menus' own words,
+    {/* The page closes like a letter: an index of each header section's pages,
          then the signature and how to reply. */}
     <div class="footer-index">
-      {HEADER_MENUS.map((menu) => (
-        <nav class="footer-group" aria-label={`Footer: ${menu.label}`}>
-          <h2>{menu.label}</h2>
+      {NAV_SECTIONS.map((section) => (
+        <nav class="footer-group" aria-label={`Footer: ${section.label}`}>
+          <h2>{section.label}</h2>
           <ul role="list">
-            {[...(menu.overview?.description ? [menu.overview as { href: string; label: string; description: string }] : []), ...menu.links].filter((link) => linkExists(link.href)).map((link) => (
+            {section.links.filter((link) => linkExists(link.href)).map((link) => (
               <li>
                 <a class="footer-link" href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
                   <span class="footer-link-name">{link.label}</span>
-                  <span class="footer-link-description">{link.description}</span>
+                  {/* Page names explain themselves; only the writing series names need a gloss, and one sentence of it. */}
+                  {section.id === 'writing' && <span class="footer-link-description">{link.description.split(/(?<=\.)\s/)[0]}</span>}
                 </a>
               </li>
             ))}
           </ul>
-          {menu.overview && !menu.overview.description && <a class="footer-all" href={menu.overview.href} aria-current={current(menu.overview.href)}>{menu.overview.label}</a>}
+          {section.overview && <a class="footer-all" href={section.overview.href} aria-current={current(section.overview.href)}>{section.overview.label}</a>}
         </nav>
       ))}
     </div>
@@ -63,12 +64,14 @@ const current = (href: string) => (pathname === (href.replace(/\/$/, '') || '/')
 </footer>
 
 <style>
-  /* Two moments separated by space alone: the index (the header menus' links
-     and descriptions), and the signature with ways to reply and the colophon. */
+  /* Two moments separated by space alone: the index (each section's pages, with
+     a one-line gloss on the writing series), and the signature with ways to reply and the colophon.
+     .bg-ink already sets --accent to the ink-surface blue; muted text and
+     hairlines are paper mixes, as on the other ink bands. */
   .site-footer {
-    --footer-muted: #bfc8d1;
-    --footer-accent: #a3c1dd;
-    --footer-line: rgb(250 251 252 / .2);
+    --footer-muted: color-mix(in srgb, var(--paper) 72%, transparent);
+    --footer-accent: var(--accent);
+    --footer-line: color-mix(in srgb, var(--paper) 18%, transparent);
     color: var(--paper);
     padding-top: var(--space-section);
   }
@@ -107,20 +110,9 @@ const current = (href: string) => (pathname === (href.replace(/\/$/, '') || '/')
   /* With script and motion allowed, the signature writes itself in from the
      left once it scrolls into view, and the dot lands after the last stroke. */
   .footer-signature[data-signing] > :global(a) { clip-path: inset(-25% 100% -25% -5%); transition: clip-path 1.5s cubic-bezier(.65, 0, .35, 1); }
-  /* The open edges leave room for the dot's ping to spread past the wordmark. */
-  .footer-signature[data-signing='done'] > :global(a) { clip-path: inset(-60% -30% -60% -5%); }
+  .footer-signature[data-signing='done'] > :global(a) { clip-path: inset(-25% -10% -25% -5%); }
   .footer-signature[data-signing] :global(.brand-dot) { animation: none; opacity: 0; }
   .footer-signature[data-signing='done'] :global(.brand-dot) { position: relative; animation: brand-dot-draw .6s var(--ease-out) 1.35s both; }
-  /* Once the dot lands, a single ring pings out from it, like sonar. */
-  .footer-signature[data-signing='done'] :global(.brand-dot::after) {
-    content: ''; position: absolute; left: calc(50% + .08em); top: 66%; width: .2em; height: .2em; margin: -.1em 0 0 -.1em;
-    border: 1.5px solid currentColor; border-radius: 50%; opacity: 0; pointer-events: none;
-    animation: footer-sonar .9s cubic-bezier(.2, .6, .35, 1) 1.9s;
-  }
-  @keyframes footer-sonar {
-    0% { opacity: .9; transform: scale(1); }
-    100% { opacity: 0; transform: scale(5); }
-  }
 
   @media (min-width: 640px) {
     .footer-index { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 4rem; }

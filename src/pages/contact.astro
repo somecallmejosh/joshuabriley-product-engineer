@@ -6,13 +6,14 @@ import Portrait from '~/components/patterns/Portrait.astro';
 import Icon from '~/components/primitives/Icon.astro';
 // Each starter writes its opening line into the message box (see the script below).
 const starters = [
+  { icon: 'ph:briefcase-light', text: 'Talk about a project', message: 'I’d like to talk about a project: ' },
   { icon: 'ph:gavel-light', text: 'Appeal a UI Court verdict', message: 'I’d like to appeal the verdict in The People v. ___. My argument: ' },
   { icon: 'ph:binoculars-light', text: 'Report an interface spotted in the wild', message: 'I spotted an interface in the wild that deserves its own Wild Interfaces episode: ' },
   { icon: 'ph:film-slate-light', text: 'Cast the next Fictional UX Engineer', message: 'Your next Fictional UX Engineer should be ___, because ' },
   { icon: 'ph:chats-circle-light', text: 'Compare notes on design systems', message: 'I’d like to compare notes on ' },
 ];
 ---
-<BaseLayout title="Contact | Joshua Briley" description="Write to Joshua Briley to appeal a UI Court verdict, suggest the next Fictional UX Engineer, or compare notes on design systems.">
+<BaseLayout title="Contact | Joshua Briley" description="Write to Joshua Briley about a project, appeal a UI Court verdict, suggest the next Fictional UX Engineer, or compare notes on design systems.">
   <section class="page-opener contact-opener">
     <Container width="wide">
       <div class="contact-layout">
@@ -31,7 +32,6 @@ const starters = [
           <div class="contact-card hero-in hero-in-4">
             <span class="offset-frame contact-avatar-frame"><Portrait class="contact-avatar" /></span>
             <div>
-              <p class="contact-name">Joshua Briley</p>
               <p class="contact-place">Barkhamsted, Connecticut</p>
               <ul class="contact-direct">
                 <li><a class="editorial-link" href="mailto:josh@thebrileys.com">josh@thebrileys.com</a></li>
@@ -41,7 +41,6 @@ const starters = [
           </div>
         </div>
         <div class="contact-stage hero-in hero-in-4">
-          <h2 class="contact-stage-title">Contact form</h2>
           <ContactForm />
         </div>
       </div>
@@ -62,7 +61,10 @@ const starters = [
       const starter = button.dataset.starter ?? '';
       const current = message.value.trim();
       message.value = !current || starterText.has(message.value) ? starter : `${message.value.trimEnd()}\n\n${starter}`;
-      message.focus();
+      // On narrow screens the form sits below the topics; bring it into view first.
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      message.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+      message.focus({ preventScroll: true });
       message.setSelectionRange(message.value.length, message.value.length);
     });
   });
@@ -72,7 +74,7 @@ const starters = [
   .contact-opener { padding-bottom: var(--space-section); }
   .contact-layout { display: grid; gap: var(--space-block); align-items: start; }
   .contact-invite .page-type { max-width: none; }
-  .contact-reasons { display: grid; gap: 1.1rem; margin-top: 1.5rem; }
+  .contact-reasons { display: grid; gap: 0.35rem; margin-top: 1.25rem; }
   .contact-starter {
     display: grid;
     width: 100%;
@@ -80,22 +82,17 @@ const starters = [
     grid-template-columns: 1.75rem 1fr;
     gap: 1rem;
     align-items: start;
+    margin-inline: -0.75rem;
+    padding: 0.6rem 0.75rem;
     font-size: clamp(1.15rem, 1rem + 0.5vw, 1.35rem);
     font-weight: 500;
     letter-spacing: -0.015em;
     line-height: 1.35;
     color: var(--ink);
     cursor: pointer;
-    transition: color 160ms ease;
+    transition: color 160ms ease, background-color 160ms ease;
   }
-  .contact-starter span {
-    text-decoration: underline;
-    text-decoration-color: var(--line-strong);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 6px;
-  }
-  .contact-starter:hover { color: var(--accent); }
-  .contact-starter:hover span { text-decoration-color: currentColor; }
+  .contact-starter:hover { color: var(--accent); background: var(--portfolio-tint); }
   .contact-reasons :global(iconify-icon) { margin-top: -0.1rem; }
   .contact-card {
     display: flex;
@@ -106,11 +103,9 @@ const starters = [
   .contact-avatar-frame { --frame-size: 72px; --frame-offset: 7px; }
   .contact-card :global(.contact-avatar) { overflow: hidden; background: var(--portfolio-tint); }
   .contact-card :global(.contact-avatar img) { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
-  .contact-name { font-weight: 650; letter-spacing: -0.015em; }
-  .contact-place { margin-top: 0.15rem; font-size: var(--type-small); color: var(--ink-muted); }
-  .contact-direct { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 1rem; }
+  .contact-place { font-size: var(--type-small); color: var(--ink-muted); }
+  .contact-direct { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 0.75rem; }
   .contact-stage { padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); background: var(--portfolio-tint); }
-  .contact-stage-title { margin-bottom: 2rem; font-size: 1.5rem; font-weight: 650; letter-spacing: -0.025em; }
   @media (min-width: 1024px) {
     .contact-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 6rem; }
     .contact-stage { margin-top: 0.75rem; }

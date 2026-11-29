@@ -1,0 +1,12 @@
+---
+/**
+ * Renders a docs string from tokens.json, JSDoc, or the catalogue with its
+ * markdown-style `backtick` spans as <code>, so no raw backticks reach the page.
+ * A value that is entirely wrapped in backticks (a template-literal default)
+ * renders as plain text for the caller to wrap.
+ */
+interface Props { text?: string }
+const text = Astro.props.text ?? '';
+const parts = text.split(/`([^`]*)`/);
+---
+{parts.map((part, i) => (i % 2 ? <code>{part}</code> : part.replaceAll('`', '')))}

@@ -116,23 +116,29 @@ const lineup = topics
     .series-lineup a { padding: 1.75rem 2rem 2rem; }
     .series-lineup li:first-child a { padding-left: 0; }
     .writing-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .writing-list > li:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+    .writing-list > li:first-child .post-link { grid-column: 1 / -1; grid-template-columns: subgrid; grid-template-rows: 1fr auto auto 1fr; column-gap: inherit; }
+    .writing-list > li:first-child .post-link :global(.post-illustration) { grid-column: 1 / -2; grid-row: 1 / -1; margin-bottom: 0; }
+    .writing-list > li:first-child .post-link h3 { grid-column: -2 / -1; grid-row: 2; align-self: end; }
+    .writing-list > li:first-child .post-link .post-description { grid-column: -2 / -1; grid-row: 3; }
   }
   @media (prefers-reduced-motion: reduce) {
     .series-name, .post-link h3 { transition: none; }
   }
-  .latest-writing { background: var(--denim); color: white; padding: 4.5rem 0; }
+  .latest-writing { background: var(--denim); color: var(--dark-fg, var(--paper)); padding: 4.5rem 0; }
   .latest-layout { display: grid; gap: 3rem; }
-  .latest-writing a:focus-visible { outline: 3px solid white; outline-offset: 5px; }
-  .latest-context { color: #c6d8e8; font-size: var(--type-caption); margin-bottom: 1.4rem; }
-  .latest-copy h2 { max-width: 17ch; font-size: clamp(2.65rem, 5.3vw, 4.8rem); font-weight: 800; letter-spacing: -.055em; line-height: 1.03; }
+  .latest-writing a:focus-visible { outline: 3px solid var(--dark-fg, var(--paper)); outline-offset: 5px; }
+  .latest-context { color: color-mix(in srgb, var(--dark-fg, var(--paper)) 80%, var(--denim)); font-size: var(--type-caption); margin-bottom: 1.4rem; }
+  .latest-copy h2 { max-width: 17ch; font-size: var(--type-section); font-weight: 800; letter-spacing: -.055em; line-height: 1.03; }
   .latest-copy h2 a:hover, .latest-copy h2 a:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-  .latest-description { margin-top: 1.6rem; max-width: 49ch; font-size: var(--type-body); line-height: 1.65; color: #e0e8ef; }
+  .latest-description { margin-top: 1.6rem; max-width: 49ch; font-size: var(--type-body); line-height: 1.65; color: color-mix(in srgb, var(--dark-fg, var(--paper)) 88%, var(--denim)); }
   .latest-action { margin-top: 1.7rem; }
   .writing-group { display: grid; gap: 2.5rem; }
   .writing-topic { display: grid; gap: 1.25rem; }
-  .writing-topic .section-type { font-size: clamp(2.6rem, 4.3vw, 4rem); }
   .writing-topic > p { max-width: 42ch; color: var(--ink-muted); font-size: var(--type-small); line-height: 1.65; }
-  /* Each series is a grid of cards; the illustration does the selling, so cards carry only title and meta. */
+  /* Each series is a grid of cards; the illustration does the selling, so cards carry only title and meta.
+     The newest post in each series leads across the full row (drawing over two columns, copy in the last)
+     so the three grids don't read as one texture. */
   .writing-list { display: grid; gap: 4rem 3.5rem; margin: 0; padding: 0; list-style: none; }
   .post-link { display: grid; gap: .75rem; align-content: start; }
   .post-link :global(.post-illustration) { --mat: .75rem; min-width: 0; margin-bottom: .5rem; }
@@ -140,6 +146,7 @@ const lineup = topics
   .post-description { max-width: 57ch; font-size: var(--type-small); line-height: 1.65; color: var(--ink-muted); }
   .post-link:is(:hover, :focus-visible) h3 { color: var(--accent); text-decoration-color: currentColor; }
   .post-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; }
+  .writing-list > li:first-child .post-link h3 { font-size: var(--type-heading); line-height: 1.15; letter-spacing: -.03em; }
   .latest-illustration { display: block; min-width: 0; }
   @media (min-width: 1024px) {
     .latest-layout { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 6rem; align-items: center; }

@@ -5,6 +5,9 @@ import { caseResearch, type CaseProject } from '~/lib/case-research';
  * Ties a design decision back to the personas and journey stage it serves,
  * with links to both. Ids that don't exist fail the build.
  *
+ * Use it only when a decision serves one persona. On a page where every
+ * decision serves everyone, the tag repeats itself and says nothing.
+ *
  * It stays light: overlapping persona portraits and two short lines, with the
  * journey map's route node in front of the stage name, so a reader can tell at
  * a glance that it points back to the research rather than being body copy.

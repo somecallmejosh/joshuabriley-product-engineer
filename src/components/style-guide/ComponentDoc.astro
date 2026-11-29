@@ -5,6 +5,7 @@
  * accessibility notes. Everything stacks; nothing sits label-left.
  */
 import CodeBlock from '~/components/patterns/CodeBlock.astro';
+import Ticks from './Ticks.astro';
 import { componentApiWithPolicy } from '~/lib/component-api';
 import { componentCatalogue } from '~/lib/component-catalogue';
 
@@ -43,7 +44,7 @@ const policyNote = (prop: (typeof api)[number]) => {
 <article class="sg-doc" id={id} aria-labelledby={`${id}-name`}>
   <header class="sg-doc-header">
     <h3 id={`${id}-name`}><code>{name}</code></h3>
-    <p>{purpose}</p>
+    <p><Ticks text={purpose} /></p>
     <div class="sg-doc-meta">
       {path && <code class="sg-doc-path">{path}</code>}
       {href && <a class="editorial-link" href={href} aria-label={`See ${name} in use`}>See it in use</a>}
@@ -62,9 +63,9 @@ const policyNote = (prop: (typeof api)[number]) => {
             <tbody>{api.map((prop) => (
               <tr>
                 <th scope="row"><code>{prop.name}</code>{prop.required && <span class="sg-required">Required</span>}</th>
-                <td><code>{prop.type}</code></td>
-                <td>{prop.default ? <code>{prop.default}</code> : <span class="sg-none">None</span>}</td>
-                <td>{[prop.description, policyNote(prop)].filter(Boolean).join(' ') || <span class="sg-none">None</span>}</td>
+                <td><code><Ticks text={prop.type} /></code></td>
+                <td>{prop.default ? <code><Ticks text={prop.default} /></code> : <span class="sg-none">None</span>}</td>
+                <td>{prop.description || policyNote(prop) ? <Ticks text={[prop.description, policyNote(prop)].filter(Boolean).join(' ')} /> : <span class="sg-none">None</span>}</td>
               </tr>
             ))}</tbody>
           </table>
@@ -76,18 +77,18 @@ const policyNote = (prop: (typeof api)[number]) => {
   {classes && (
     <div class="sg-api">
       <h4>Classes</h4>
-      <ul class="sg-classes">{classes.map((item) => <li><code>{item.name}</code><p>{item.description}</p></li>)}</ul>
+      <ul class="sg-classes">{classes.map((item) => <li><code>{item.name}</code><p><Ticks text={item.description} /></p></li>)}</ul>
     </div>
   )}
 
   {(dos.length > 0 || donts.length > 0) && (
     <div class="sg-usage">
-      {dos.length > 0 && <div><h4>Do</h4><ul>{dos.map((item) => <li>{item}</li>)}</ul></div>}
-      {donts.length > 0 && <div><h4>Don’t</h4><ul>{donts.map((item) => <li>{item}</li>)}</ul></div>}
+      {dos.length > 0 && <div><h4>Do</h4><ul>{dos.map((item) => <li><Ticks text={item} /></li>)}</ul></div>}
+      {donts.length > 0 && <div><h4>Don’t</h4><ul>{donts.map((item) => <li><Ticks text={item} /></li>)}</ul></div>}
     </div>
   )}
 
-  {a11y.length > 0 && <div class="sg-a11y"><h4>Accessibility</h4><ul>{a11y.map((item) => <li>{item}</li>)}</ul></div>}
+  {a11y.length > 0 && <div class="sg-a11y"><h4>Accessibility</h4><ul>{a11y.map((item) => <li><Ticks text={item} /></li>)}</ul></div>}
 
   {code && <details class="sg-markup"><summary>View markup <span aria-hidden="true">+</span></summary><div class="project-page"><CodeBlock code={code} filename={filename} lang="astro" /></div></details>}
 </article>

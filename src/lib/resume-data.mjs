@@ -13,11 +13,7 @@ export const CONTACT = {
 export const SUMMARY =
   'Product design engineer with 20+ years of designing and building accessible production interfaces with product, design, and engineering teams. Works across design systems, reusable components, Web Components, and interaction design, in Vue, Stencil, React, Ruby on Rails, TypeScript, HTML, and CSS. Currently builds and maintains Stencil components for a design system used by about 3,500 designers and engineers.'
 
-/**
- * The résumé's through-line. Each EXPERIENCE entry tags the threads it proves
- * (by key), so the same three ideas recur down the page instead of the reader
- * averaging a list of employers into a theme on their own.
- */
+/** The three practices behind the roles, recapped after Experience on /resume/. */
 export const STRENGTHS = [
   {
     key: 'frame',
@@ -41,7 +37,6 @@ export const EXPERIENCE = [
     period: '2025 - Present',
     company: 'Travelers',
     role: 'Software Engineer II, Design System',
-    threads: ['build', 'everyone'],
     bullets: [
       'Build and maintain accessible Stencil Web Components for a design system used by about 3,500 designers and engineers, so teams on different frameworks share one component set instead of rebuilding it.',
       'Document component APIs, accessibility expectations, and cross-framework usage, so consuming teams ship correct patterns without asking.',
@@ -53,7 +48,6 @@ export const EXPERIENCE = [
     period: '2010 - 2025',
     company: 'Independent',
     role: 'Freelance UI Designer/Developer',
-    threads: ['frame', 'build', 'everyone'],
     bullets: [
       "Rebuilt the front end of VMSpark's Rails admin app on a design system made for its operators after a heuristic audit scored it 3.5 out of 10. The production release re-scored 7.5 on the same rubric, and every delete now asks for confirmation.",
       "Gave five parties one shipment record at IVFCRYO after interviews showed the hard part was getting everyone ready before a shipment could start, cutting support calls 75% and shipping errors 55%.",
@@ -64,7 +58,6 @@ export const EXPERIENCE = [
     period: '2023 - 2024',
     company: 'Logatot, Inc.',
     role: 'Senior UX/UI Developer',
-    threads: ['frame', 'build', 'everyone'],
     bullets: [
       'Built the provider and family interfaces in Ruby on Rails with ViewComponent, htmx, and Alpine.js, working with the back-end developers.',
       'Moved documentation from evening paperwork to hands-free voice capture after interviews showed providers were filling in records from memory at night. Providers reported saving more than two hours a day.',
@@ -77,7 +70,6 @@ export const EXPERIENCE = [
     period: '2022 - 2023',
     company: "America's Test Kitchen",
     role: 'Senior Software Engineer (UI)',
-    threads: ['frame', 'build', 'everyone'],
     bullets: [
       'Moved consumer-facing experiences off a legacy Rails platform onto one documented React and Next.js component library that serves multiple editorial brands without separate implementations.',
       'Kept behavior in components and brand differences in tokens, so every brand gets the same keyboard and focus handling.',
@@ -90,7 +82,6 @@ export const EXPERIENCE = [
     period: '2018 - 2022',
     company: 'Berkshire Hathaway Specialty Insurance',
     role: 'Principal Design Engineer',
-    threads: ['frame', 'build'],
     bullets: [
       "Led the move of Berxi, the company's direct-to-consumer insurance platform, off the Mendix no-code platform onto Vue, Nuxt, and TypeScript across four lines of business, owning the front-end architecture, user flows, and design system.",
       'Gave Berxi a design system with two-tier tokens, so marketing could launch campaigns and landing pages without waiting on engineering, and brand updates reached every component automatically.',
@@ -103,7 +94,6 @@ export const EXPERIENCE = [
     period: '2016 - 2018',
     company: "America's Test Kitchen",
     role: 'Lead UI Developer',
-    threads: ['build', 'everyone'],
     bullets: [
       'Sped up development while improving consistency, accessibility, SEO, and performance across digital properties with a scalable UI utility system.',
       "Raised the team's baseline by training engineers on accessible markup, performance, and durable UI practices.",
@@ -112,9 +102,15 @@ export const EXPERIENCE = [
   },
 ]
 
+/**
+ * `group` and `items` print on the PDF; `title`, `description`, and the optional
+ * work link appear only on /resume/.
+ */
 export const SKILLS = [
   {
     group: 'Front end',
+    title: 'Front-end engineering',
+    description: 'Markup, styling, and the component frameworks I have shipped production interfaces in.',
     items: [
       'HTML',
       'CSS',
@@ -137,6 +133,10 @@ export const SKILLS = [
   },
   {
     group: 'Design systems & accessibility',
+    title: 'Design systems & accessibility',
+    description: 'Shared components with documented APIs, design tokens, and the keyboard, focus, and screen reader behavior each component needs.',
+    href: '/projects/rudiment-ui/',
+    link: 'Rudiment UI component library',
     items: [
       'Component libraries',
       'Component APIs',
@@ -150,6 +150,10 @@ export const SKILLS = [
   },
   {
     group: 'Product design',
+    title: 'Product design',
+    description: 'Research, workflow framing, interaction states, and prototypes, worked out with product, design, and engineering.',
+    href: '/projects/ivfcryo/',
+    link: 'IVFCRYO case study',
     items: [
       'User interviews',
       'Workflow design',
@@ -163,14 +167,20 @@ export const SKILLS = [
   },
   {
     group: 'Testing & quality',
+    title: 'Testing & quality',
+    description: 'Component, end-to-end, accessibility, and performance tests that catch problems before release.',
     items: ['Playwright', 'Jest', 'Vitest', 'Cypress', 'RSpec', 'Lighthouse', 'Core Web Vitals', 'Git', 'CI workflows'],
   },
   {
     group: 'Application development',
+    title: 'Application development',
+    description: 'Rails views, ViewComponents, and deploys that support the interfaces I build and the prototypes I test.',
     items: ['Ruby on Rails', 'ViewComponent', 'Node scripts', 'Heroku', 'Netlify'],
   },
   {
     group: 'Analytics & experimentation',
+    title: 'Analytics & experimentation',
+    description: 'Analytics and A/B tests to find friction and check whether a change to an interface helped.',
     items: ['Optimizely', 'Segment', 'Heap', 'Google Analytics', 'Hotjar'],
   },
 ]
@@ -187,10 +197,12 @@ export const EDUCATION = [
 
 export const CONTINUING_ED = [
   {
-    title: 'Senior UX/UI/Product Designer + AI curriculum',
+    title: 'UX Designer + AI Career Program Certificate',
     org: 'Interaction Design Foundation (IxDF)',
-    href: 'https://ixdf.org/members/joshua-briley?r=joshua-briley',
-    note: 'Online courses in user research, interaction design, and product design, including how to design products that use AI.',
+    href: 'https://ixdf.org/members/joshua-briley/certificate/career-program/cpc-170863-2026-4312',
+    note: 'Completed IxDF’s multi-course career program in user research, interaction design, and product design, including how to design products that use AI.',
+    // The PDF lists earned certificates on their own Certifications line.
+    certificate: true,
   },
   {
     title: 'Web Accessibility',

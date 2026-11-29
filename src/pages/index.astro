@@ -5,14 +5,20 @@ import Portrait from '~/components/patterns/Portrait.astro';
 import WorkList from '~/components/patterns/WorkList.astro';
 import Recommendation from '~/components/patterns/Recommendation.astro';
 import ProjectIllustration from '~/components/patterns/ProjectIllustration.astro';
-import { getNavFeatures } from '~/lib/nav-features';
+import { getCollection } from 'astro:content';
 import { selectedWork } from '~/lib/selected-work';
 
-const { testimonials, defaultTestimonial } = await getNavFeatures();
+// The strongest quotes (marked `menu`) are pre-rendered and the script shows one
+// at random. Without script, the featured one shows (or the first).
+const testimonials = (await getCollection('testimonials', ({ data }) => data.menu)).sort((a, b) => a.data.order - b.data.order);
+const defaultTestimonial = testimonials.find((entry) => entry.data.featured) ?? testimonials[0];
+const [featured] = selectedWork;
+// Skills, not project summaries: each card links to where the skill shows,
+// but its copy carries no project facts or metrics.
 const needs = [
-  { title: 'Workflow research and measured outcomes', body: 'I map the workflow before designing screens and measure the result after launch. At IVFCRYO, a shared readiness check cut support calls by 75%. The case study shows the alternatives I weighed and why I chose one.', href: '/projects/ivfcryo/', link: 'Read the IVFCRYO case study', illustration: 'ivfcryo' as const },
-  { title: 'Complete interface states', body: 'I build the interfaces I design. That includes the loading, error, and recovery states that mockups often omit. When Logatot can’t understand what a provider said, it asks the provider to correct it before saving.', href: '/projects/logatot/', link: 'See the voice repair flow', illustration: 'logatot-review' as const },
-  { title: 'Design systems and Web Components', body: 'In my current role I build and maintain accessible Stencil Web Components that teams use across frameworks, and I automate the Storybook and Figma setup around them. That work isn’t public, but Rudiment UI, my open-source component library, uses the same approach, with accessible components, tokens, and documented APIs.', href: '/projects/rudiment-ui/', link: 'Read the component library case study', illustration: 'rudiment-ui' as const },
+  { title: 'Workflow research and measured outcomes', body: 'I map the workflow before designing screens, weigh the alternatives, and measure the result after launch.', href: '/projects/ivfcryo/', link: 'See it in the IVFCRYO case study', illustration: 'ivfcryo' as const },
+  { title: 'Complete interface states', body: 'I build the interfaces I design, including the loading, error, and recovery states that mockups often leave out.', href: '/projects/logatot/', link: 'See it in the Logatot case study', illustration: 'logatot-review' as const },
+  { title: 'Design systems and Web Components', body: 'I build accessible components that teams use across frameworks, with design tokens, documented APIs, and the Storybook and Figma setup around them.', href: '/projects/rudiment-ui/', link: 'See it in the Rudiment UI case study', illustration: 'rudiment-ui' as const },
 ];
 ---
 <BaseLayout title="Joshua Briley | Product Design Engineer" description="Product design engineer with 20+ years of experience. I work with product teams to decide what to build, design the workflow, and ship accessible interfaces. Each case study states what I owned.">
@@ -38,43 +44,27 @@ const needs = [
     <Container width="wide">
       <div class="section-heading">
         <h2 class="section-type">Selected work</h2>
-        <p>One case study, a different one each week. Each one states what I owned and the measured result.</p>
+        <p>What I owned on the project and what changed for the people using it.</p>
       </div>
-      {/* One case study at a time, rotating weekly. Every one is pre-rendered and
-           all but the first start hidden; the script right after them picks the
-           week's entry before first paint. Without script, the first one shows. */}
-      {selectedWork.map((work, i) => (
-        <div data-week-slot hidden={i !== 0}>
-          <WorkList feature items={[work]} />
-        </div>
-      ))}
-      <script is:inline>
-        (() => {
-          const slots = document.querySelectorAll('[data-week-slot]');
-          // Weeks counted from a Monday (the epoch began on a Thursday).
-          const week = Math.floor((Date.now() / 864e5 + 3) / 7);
-          const pick = week % slots.length;
-          slots.forEach((slot, i) => { slot.hidden = i !== pick; });
-        })();
-      </script>
-      <a href="/projects/" class="editorial-link editorial-link--light work-more">View all case studies</a>
+      {/* The first case study in portfolio order; its copy comes from selected-work.ts. */}
+      <WorkList feature items={[featured]} />
     </Container>
   </section>
   <section class="editorial-section approach-section">
     <Container width="wide">
       <h2 class="section-type">Areas of work</h2>
-      {/* One drawing per area, in the same style as the Play and Writing cards. */}
-      <div class="approach-list areas-list pin-list" style="--pin-count: 3">
+      {/* Three short skills in one row on wide screens, stacked below that. The
+           drawing links repeat the text links, so they're hidden from the tab
+           order and screen readers. */}
+      <div class="approach-list areas-list">
         {needs.map((need) => (
-          <article class="pin-item">
-            <a href={need.href} class="pin-media" tabindex="-1" aria-hidden="true">
+          <article>
+            <a href={need.href} class="area-media" tabindex="-1" aria-hidden="true">
               <ProjectIllustration project={need.illustration} />
             </a>
-            <div class="pin-copy">
-              <h3>{need.title}</h3>
-              <p>{need.body}</p>
-              <a href={need.href} class="editorial-link">{need.link}</a>
-            </div>
+            <h3>{need.title}</h3>
+            <p>{need.body}</p>
+            <a href={need.href} class="editorial-link">{need.link}</a>
           </article>
         ))}
       </div>
@@ -97,19 +87,25 @@ const needs = [
 </BaseLayout>
 
 <script>
-  // Same behavior as the header menus: without script, the featured quote shows.
+  // Without script, the featured quote shows.
   const quotes = Array.from(document.querySelectorAll<HTMLElement>('[data-home-quote]'));
   const quote = quotes[Math.floor(Math.random() * quotes.length)];
   quotes.forEach((item) => { item.hidden = item !== quote; });
 </script>
 
 <style>
-  .areas-list { margin-top: var(--space-block); }
-  .home-testimonial-more { margin-top: 2.5rem; }
-  @supports (animation-timeline: view()) {
-    @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-      .areas-list h3 { font-size: clamp(1.75rem, 2.6vw, 2.5rem); line-height: 1.15; }
-      .areas-list p { font-size: var(--type-body); max-width: 46ch; }
-    }
+  .areas-list { display: grid; gap: var(--space-item); margin-top: var(--space-block); }
+  /* The grid gap does the spacing; .approach-list stacks articles with a margin. */
+  .areas-list > article { margin-top: 0; }
+  .area-media { display: block; max-width: 30rem; margin-bottom: 1.5rem; }
+  @media (min-width: 1024px) {
+    /* Subgrid rows line up the titles, text, and links across the three
+       columns. The mats hang 1.25rem, so a 4.5rem gap leaves 2rem between them. */
+    .areas-list { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 4.5rem; }
+    .areas-list > article { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; }
+    .areas-list > article > .editorial-link { justify-self: start; align-self: start; }
+    .area-media { max-width: none; }
+    .area-media :global(.illustration) { --mat: 1.25rem; }
   }
+  .home-testimonial-more { margin-top: 2.5rem; }
 </style>

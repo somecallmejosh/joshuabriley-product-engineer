@@ -10,10 +10,9 @@ interface HubspotContext {
 }
 
 const fieldLabels: Record<string, string> = {
-  firstname: 'first name',
-  lastname: 'last name',
+  firstname: 'name',
+  lastname: 'name',
   email: 'email',
-  phone_number: 'phone number',
   i_am_interested_in: 'service selection',
   description: 'message',
 };
@@ -76,7 +75,6 @@ if (form) {
       case 'INVALID_EMAIL': return 'That email address doesn’t look right.';
       case 'BLOCKED_EMAIL': return 'That email address can’t be accepted.';
       case 'REQUIRED_FIELD': return fieldName ? `Please fill in your ${fieldName}.` : 'A required field is missing.';
-      case 'INVALID_NUMBER': return 'The phone number looks invalid.';
       case 'INPUT_TOO_LARGE': return fieldName ? `Your ${fieldName} is too long.` : 'A field is too long.';
       case 'TOO_MANY_ERRORS': return 'Several fields need attention.';
       default: return raw || null;
@@ -108,8 +106,7 @@ if (form) {
     const v = control.validity;
     if (v.valid && (!control.required || control.value.trim())) return '';
     switch (control.name) {
-      case 'first-name': return 'Enter your first name.';
-      case 'last-name': return 'Enter your last name.';
+      case 'name': return 'Enter your name.';
       case 'email':
         return control.value.trim() ? 'Enter a complete email address, such as you@example.com.' : 'Enter your email address so I can reply.';
       case 'message': return 'Enter a message.';
@@ -161,12 +158,13 @@ if (form) {
     const hutk = getHubspotCookie();
     if (hutk) context.hutk = hutk;
 
+    // One Name field; HubSpot stores first and last separately, so split on the first space.
+    const [firstName, ...rest] = getValue('name').trim().split(/\s+/);
     const payload = {
       fields: [
-        { name: 'firstname', value: getValue('first-name') },
-        { name: 'lastname', value: getValue('last-name') },
+        { name: 'firstname', value: firstName },
+        { name: 'lastname', value: rest.join(' ') },
         { name: 'email', value: getValue('email') },
-        { name: 'phone_number', value: getValue('phone') },
         { name: 'i_am_interested_in', value: getValue('service') },
         { name: 'description', value: getValue('message') },
       ],

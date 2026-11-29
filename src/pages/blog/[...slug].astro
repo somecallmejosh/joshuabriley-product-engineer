@@ -39,6 +39,7 @@ const nextPost = toLink(orderedPosts[currentIndex - 1]);
   headings={headings}
   prevPost={prevPost}
   nextPost={nextPost}
+  realWork={post.data.realWork}
 >
   <Content components={{ table: ArticleTable, CodeBlock }} />
 </BlogPost>

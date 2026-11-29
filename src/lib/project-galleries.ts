@@ -641,13 +641,20 @@ export const projectGalleries: ProjectGallery[] = [
             caption: 'Cards move by drag or by a move menu, and each move is announced once, by the card’s label.',
             alt: 'The Vitrea ops board: Pending, Active, and Complete columns of shipment cards, each with a drag handle, a reference, a route between two clinics, a pickup time, a service badge, and a move button. One active card carries a red Excursion label.',
           },
-        ],
-      },
-      {
-        heading: 'Dark themes',
-        items: [
-          { src: rudimentApp('vitrea-detail-dark'), title: 'Dark', size: 'half', caption: 'The same tokens mapped for dark, with a lighter green so it stays readable.', alt: 'The same shipment page in the Dark theme: near-black canvas, dark cards, a mint-green stepper, and a dark red alert with light text.' },
-          { src: rudimentApp('vitrea-detail-soft-dark'), title: 'Soft dark', size: 'half', caption: 'The library’s Soft theme in Vitrea’s colors, chosen when the system is in dark mode.', alt: 'The same shipment page in the Soft dark theme: rounder, borderless cards on a dark canvas with the same mint-green stepper.' },
+          {
+            src: rudimentApp('vitrea-new-shipment'),
+            title: 'New shipment',
+            size: 'half',
+            caption: 'Booking a shipment: route, package, and service on the left, with a summary and quote that update as you go.',
+            alt: 'The Vitrea new-shipment form: pickup and delivery clinic selects with their addresses, optional instruction fields, and a Package section, beside a Summary card showing the route, a quote that reads Not yet priced, a terms checkbox, and a Book shipment button.',
+          },
+          {
+            src: rudimentApp('vitrea-sign-in'),
+            title: 'Sign in',
+            size: 'half',
+            caption: 'The demo sign-in: pick a seeded account, no password. The data stays in the browser.',
+            alt: 'The Vitrea sign-in page: a dark green panel with the headline Cold chain, accounted for. and the Vitrea mark, beside a two-step Account and Verify stepper, a list of demo accounts for staff and clinics as radio buttons, and a Continue button.',
+          },
         ],
       },
     ],
@@ -657,3 +664,6 @@ export const projectGalleries: ProjectGallery[] = [
 export const galleryFor = (project: ProjectKey) => projectGalleries.find((g) => g.project === project);
 export const galleryHref = (g: ProjectGallery) => `/${g.section}/${g.slug}/gallery/`;
 export const galleryCount = (g: ProjectGallery) => g.groups.reduce((n, grp) => n + grp.items.length, 0);
+/** The first `n` image plates in a gallery, in order, for a preview strip. Captures are skipped. */
+export const galleryThumbs = (g: ProjectGallery, n = 3): GalleryItem[] =>
+  g.groups.flatMap((grp) => grp.items).filter((i): i is GalleryItem => !i.type || i.type === 'plate').slice(0, n);

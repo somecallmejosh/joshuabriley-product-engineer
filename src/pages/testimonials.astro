@@ -7,8 +7,8 @@ import Recommendation from '~/components/patterns/Recommendation.astro';
 const sorted = (await getCollection('testimonials')).sort((a, b) => a.data.order - b.data.order);
 const featured = sorted.find(entry => entry.data.featured) ?? sorted[0];
 const themes = [
-  { id: 'design', title: 'Design & accessibility', orders: [1, 8, 15, 16, 17] },
-  { id: 'delivery', title: 'Ownership & delivery', orders: [2, 3, 4, 5, 7, 9, 13] },
+  { id: 'design', title: 'Design & accessibility', orders: [1, 8, 15, 16, 17, 20, 21] },
+  { id: 'delivery', title: 'Ownership & delivery', orders: [2, 3, 4, 5, 7, 9, 13, 19, 22] },
   { id: 'collaboration', title: 'Collaboration', orders: [] as number[] },
 ];
 // Editorial grouping leaves every recommendation intact and displayed once.
@@ -24,10 +24,6 @@ const description = `Recommendations from ${sorted.length} clients and colleague
     <Container width="wide">
       <h1 class="page-type hero-in hero-in-2">Client & colleague recommendations</h1>
       <p class="page-lede hero-in hero-in-3">These {sorted.length} recommendations cover design quality, reliable delivery, and work across teams.</p>
-      <nav class="evidence-nav hero-in hero-in-4" aria-label="Browse recommendations">
-        {groups.map(group => <a href={`#${group.id}`}>{group.title}</a>)}
-        <a href="https://www.linkedin.com/in/joshuabriley/" target="_blank" rel="noopener noreferrer">LinkedIn profile</a>
-      </nav>
     </Container>
   </section>
 
@@ -45,15 +41,31 @@ const description = `Recommendations from ${sorted.length} clients and colleague
       </div>
     </Container>
   </section>)}
+
+  <section class="editorial-section" aria-labelledby="testimonials-work-title">
+    <Container width="wide">
+      <div class="approach-layout">
+        <h2 id="testimonials-work-title" class="section-type">Case studies</h2>
+        <div>
+          <p class="section-intro">Four projects, each with the problem, the decisions I made, the work I owned, and the outcome.</p>
+          <div class="testimonials-close-action"><a class="action-link" href="/projects/">View the case studies</a></div>
+        </div>
+      </div>
+    </Container>
+  </section>
 </BaseLayout>
 <style>
   .testimonials-feature { background: var(--denim); padding: 5rem 0; }
   .testimonial-section { padding: 5rem 0; scroll-margin-top: 1.5rem; }
+  .testimonials-close-action { margin-top: 2rem; }
   .testimonial-theme { display: grid; gap: 2rem; }
-  .testimonial-theme > h2 { font-size: clamp(2rem, 3.5vw, 3.2rem); font-weight: 800; line-height: 1.05; letter-spacing: -.05em; max-width: 15ch; }
+  .testimonial-theme > h2 { font-size: var(--type-subsection); font-weight: 800; line-height: 1.05; letter-spacing: -.05em; max-width: 15ch; }
   .testimonial-collection { display: grid; gap: 3rem 2.5rem; min-width: 0; }
+  /* Each group opens on one quote across the full row at lede size, so 21 quotes don't read as one even grid. */
+  .testimonial-collection > :global(.recommendation:first-child blockquote p) { max-width: 40ch; font-size: var(--type-lede); line-height: 1.45; letter-spacing: -.015em; }
   @media (min-width: 640px) {
     .testimonial-collection { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .testimonial-collection > :global(.recommendation:first-child) { grid-column: 1 / -1; }
   }
   @media (min-width: 1024px) {
     .testimonial-theme { grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr); gap: 5rem; align-items: start; }

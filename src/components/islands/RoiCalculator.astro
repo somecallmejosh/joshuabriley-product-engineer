@@ -447,7 +447,7 @@ const initial = computeRoi(DEFAULTS);
     appearance: none;
     height: 6px;
     border-radius: 999px;
-    background: linear-gradient(90deg, var(--ink-muted), var(--line));
+    background: var(--line);
     outline: none;
     cursor: pointer;
   }
@@ -498,7 +498,7 @@ const initial = computeRoi(DEFAULTS);
     font-weight: 600;
     color: var(--ink);
     cursor: pointer;
-    transition: all 0.18s var(--ease-out);
+    transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out);
   }
   .rc-chip input { position: absolute; opacity: 0; pointer-events: none; }
   .rc-chip:hover { border-color: var(--line-strong); }
@@ -508,11 +508,10 @@ const initial = computeRoi(DEFAULTS);
     border-color: var(--ink);
     color: var(--paper);
   }
-  .rc-chip.rc-pop { animation: rc-chip-pop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .rc-chip.rc-pop { animation: rc-chip-pop 180ms var(--ease-out); }
   @keyframes rc-chip-pop {
-    0% { transform: scale(1); }
-    45% { transform: scale(1.1); }
-    100% { transform: scale(1); }
+    from { transform: scale(0.96); }
+    to { transform: scale(1); }
   }
   #rc-copy.rc-copied { animation: rc-copied-pulse 0.65s var(--ease-out); }
   @keyframes rc-copied-pulse {
