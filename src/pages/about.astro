@@ -32,13 +32,18 @@ const personal = [
       <div class="hero-actions hero-in hero-in-4"><a href="/resume/" class="action-link">View résumé</a><a href="/projects/" class="editorial-link">See the case studies</a></div>
     </Container>
   </section>
-  {/* The page's shape: paper opener, an ink statement, two paper sections,
+  {/* The page's shape: paper opener, a tinted statement, two paper sections,
       then a denim close. */}
-  <section class="editorial-section about-statement bg-ink" data-surface="dark">
+  <section class="editorial-section about-statement">
     <Container width="wide">
-      <h2 class="section-type">Design and engineering</h2>
-      <p class="about-statement-lede">My most useful work has combined design and engineering. I work out what a workflow needs, then test the answer in working software.</p>
-      <p class="about-statement-more">In each job I turned designs into something engineers could build from, gave them reusable components, and stayed on the work when real data didn’t fit the design.</p>
+      <div class="about-statement-grid">
+        <div class="section-heading">
+          <h2 class="section-type">Design and engineering</h2>
+          <p class="about-statement-lede">My most useful work has combined design and engineering. I work out what a workflow needs, then test the answer in working software.</p>
+          <p>In each job I turned designs into something engineers could build from, gave them reusable components, and stayed on the work when real data didn’t fit the design.</p>
+        </div>
+        <RoleIllustration role="product-design-engineer" class="about-statement-art" />
+      </div>
     </Container>
   </section>
   <section class="editorial-section">
@@ -72,11 +77,15 @@ const personal = [
 </BaseLayout>
 
 <style>
-  /* Ink statement: the first paragraph set large in the display serif. */
-  .about-statement { color: var(--paper); }
+  /* Statement: the standard section heading, its first sentence at lede size. */
+  .about-statement .section-heading { margin-bottom: 0; }
+  .about-statement { background: var(--portfolio-tint); }
+  .about-statement .section-heading > p { color: var(--ink-muted); }
+  .about-statement .section-heading > .about-statement-lede { margin-top: 2.5rem; font-size: var(--type-lede); line-height: 1.6; max-width: 55ch; color: var(--ink); }
+  /* The stack drawing balances the copy on large screens only; below that the
+     section stays one column of text. */
+  .about-statement-grid :global(.about-statement-art) { display: none; }
   .about-role-link { display: inline-flex; margin-top: .75rem; }
-  .about-statement-lede { margin-top: var(--space-item); max-width: 24ch; font-family: var(--font-fraunces), Georgia, serif; font-size: clamp(2rem, 4.4vw, 4rem); line-height: 1.1; letter-spacing: -.025em; text-wrap: balance; }
-  .about-statement-more { margin-top: var(--space-item); max-width: 46ch; font-size: var(--type-body); line-height: 1.65; color: color-mix(in srgb, var(--paper) 72%, transparent); }
 
   /* Roles: large names in two columns, the right column set lower. */
   .about-roles { margin-top: var(--space-block); }
@@ -92,6 +101,7 @@ const personal = [
     .about-outside-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (min-width: 1024px) {
-    .about-statement-more { margin-left: calc(100% / 3); }
+    .about-statement-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 5rem; align-items: center; }
+    .about-statement-grid :global(.about-statement-art) { display: block; margin-inline: 0; }
   }
 </style>
