@@ -27,7 +27,7 @@ describe('checkSource', () => {
 
   it('separates hardcoded token values from off-palette colors', () => {
     expect(rulesIn('<b style="color:#1a1b1e">')).toEqual(['hardcoded-token-color']);
-    expect(rulesIn('<b style="color:#244c71">')).toEqual(['off-palette-color']);
+    expect(rulesIn('<b style="color:#3366cc">')).toEqual(['off-palette-color']);
     expect(rulesIn('.x { box-shadow: 0 0 0 rgba(46, 92, 138, 0.2); }', 'src/styles/x.css')).toEqual(['hardcoded-token-color']);
     expect(rulesIn('.x { color: rgba(27, 26, 23, .5); }', 'src/styles/x.css')).toEqual(['off-palette-color']);
   });

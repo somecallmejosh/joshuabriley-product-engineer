@@ -7,11 +7,11 @@ test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
 });
 
-test('the header is three section links that mark the current section', async ({ page }) => {
+test('the header is Work, About, and Résumé, marking the current section', async ({ page }) => {
   await page.goto('/projects/vmspark/');
   const nav = page.getByRole('navigation', { name: 'Primary' });
   const links = nav.getByRole('link');
-  expect((await links.allTextContents()).map((t) => t.trim())).toEqual(['Work', 'About', 'Writing']);
+  expect((await links.allTextContents()).map((t) => t.trim())).toEqual(['Work', 'About', 'Résumé']);
   await expect(nav.getByRole('button')).toHaveCount(0);
   // Inside a section the link is current but not the page itself.
   await expect(nav.getByRole('link', { name: 'Work' })).toHaveAttribute('aria-current', 'true');
@@ -21,8 +21,13 @@ test('the header is three section links that mark the current section', async ({
   await nav.getByRole('link', { name: 'About' }).click();
   await expect(page).toHaveURL(/\/about\/$/);
   await expect(nav.getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'page');
-  await page.goto('/resume/');
+  await page.goto('/testimonials/');
   await expect(nav.getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'true');
+  await page.goto('/resume/');
+  await expect(nav.getByRole('link', { name: 'Résumé' })).toHaveAttribute('aria-current', 'page');
+  await expect(nav.getByRole('link', { name: 'About' })).not.toHaveAttribute('aria-current');
+  await page.goto('/blog/');
+  await expect(nav.locator('[aria-current]')).toHaveCount(0);
 });
 
 test('the footer index lists the case studies and only blog topic sections that exist', async ({ page }) => {

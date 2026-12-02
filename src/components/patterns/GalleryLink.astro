@@ -42,7 +42,7 @@ const thumbs = gallery ? galleryThumbs(gallery) : [];
 
 <style>
   .gallery-strip :global(img) {
-    transition: border-color 160ms ease-out;
+    transition: border-color var(--dur-ui) var(--ease-out);
   }
   .gallery-strip:hover :global(img) {
     border-color: rgb(var(--accent-rgb));

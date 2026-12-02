@@ -13,13 +13,13 @@
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  font-size: 0.83rem;
+  font-size: var(--type-caption);
   font-weight: 500;
   color: var(--ink-muted);
 }
 .game-prompt {
   margin: 1rem 0 1.25rem;
-  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.25rem);
+  font-size: var(--type-body);
   font-weight: 500;
   line-height: 1.45;
   color: var(--ink);
@@ -29,13 +29,13 @@
   padding: 0.6rem 1.1rem;
   border: 1px solid var(--line-strong);
   background: var(--paper);
-  font-size: 0.95rem;
+  font-size: var(--type-caption);
   font-weight: 600;
   color: var(--ink);
   transition:
-    border-color 200ms var(--ease-out),
-    color 200ms var(--ease-out),
-    transform 120ms var(--ease-out);
+    border-color var(--dur-ui) var(--ease-out),
+    color var(--dur-ui) var(--ease-out),
+    transform var(--dur-ui) var(--ease-out);
 }
 .game-button:not(:disabled):hover {
   border-color: var(--accent);
@@ -66,14 +66,14 @@
 }
 .game-verdict {
   margin-top: 1.25rem;
-  font-size: 1.05rem;
+  font-size: var(--type-small);
   font-weight: 600;
   color: var(--ink);
 }
 .game-explain {
   margin-top: 0.4rem;
   max-width: 60ch;
-  font-size: 0.93rem;
+  font-size: var(--type-caption);
   line-height: 1.6;
   color: var(--ink-muted);
 }

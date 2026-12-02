@@ -1,12 +1,5 @@
-/* Shared portfolio language: bold grotesk, editorial italic, denim and paper. */
-:root {
-  --portfolio-blue: #244c71;
-  /* Denim as a fill (bands, result cards, selected chips). --portfolio-blue is
-     the text colour; they split in dark mode, where text goes sky and fills
-     stay deep denim under white text. */
-  --denim: var(--portfolio-blue);
-  --portfolio-tint: #edf1f4;
-}
+/* Shared portfolio language: bold grotesk, editorial italic, denim and paper.
+   --portfolio-blue, --denim and --portfolio-tint live in site.css :root. */
 /* Vertical rhythm, three tiers, fluid from phone to desktop. Each tier is clearly
    larger than the one below so items group into blocks and blocks into sections.
    Generous on purpose: the site should feel airy, almost to a fault. */
@@ -35,17 +28,11 @@
    one-liners [28]. Phones redefine the large roles below, so components never
    need their own breakpoint for size. */
 :root {
-  --type-display: clamp(3.6rem, 6.4vw, 6rem);
   --type-title: clamp(3rem, 6.8vw, 6.3rem);
   --type-section: clamp(2.6rem, 5vw, 4.5rem);
   --type-subsection: clamp(2rem, 3.6vw, 3.25rem);
   --type-heading: clamp(1.5rem, 2.4vw, 2rem);
   --type-subhead: clamp(1.3rem, 2vw, 1.75rem);
-}
-@media (max-width: 1023px) and (min-width: 640px) {
-  :root {
-    --type-display: clamp(3.2rem, 7.4vw, 5.5rem);
-  }
 }
 /* A page title sharing the row with an illustration (tools, games) steps down
    to the section size, like case-study and illustrated-article titles. */
@@ -56,7 +43,6 @@
 }
 @media (max-width: 639px) {
   :root {
-    --type-display: clamp(2.9rem, 12.4vw, 4.75rem);
     --type-title: clamp(2.6rem, 11vw, 4rem);
   }
 }
@@ -74,7 +60,7 @@ body {
 }
 .site-header {
   border-bottom-color: transparent;
-  transition: border-color 0.2s;
+  transition: border-color var(--dur-ui) var(--ease-out);
 }
 .site-header[data-scrolled] {
   border-bottom-color: var(--line);
@@ -96,8 +82,8 @@ body {
   text-decoration-thickness: 1px;
   text-underline-offset: 6px;
   transition:
-    color 0.2s,
-    text-decoration-color 0.2s;
+    color var(--dur-ui) var(--ease-out),
+    text-decoration-color var(--dur-ui) var(--ease-out);
 }
 .site-header .header-contact:hover {
   color: var(--accent);
@@ -135,7 +121,7 @@ body {
   line-height: 0.99;
 }
 .hero-type {
-  font-size: var(--type-display);
+  font-size: var(--type-title);
 }
 .hero-lede {
   margin-top: 2.5rem;
@@ -184,21 +170,14 @@ body {
   z-index: -1;
   inset: 0;
   background: var(--action-fill);
-  transition: background-color 0.2s;
+  transition: background-color var(--dur-ui) var(--ease-out);
 }
 .action-link::after {
   z-index: -2;
   inset: 0;
   border: 1px solid var(--action-frame);
   transform: translate(var(--action-offset), calc(var(--action-offset) * -1));
-  transition: transform 0.2s var(--ease-out);
-}
-/* On denim, the block turns paper and the frame goes paper with it. */
-.action-link--inverse {
-  --action-fill: var(--paper);
-  --action-fill-hover: var(--portfolio-tint);
-  --action-frame: color-mix(in srgb, var(--paper) 55%, transparent);
-  color: var(--portfolio-blue);
+  transition: transform var(--dur-ui) var(--ease-out);
 }
 .action-link:hover::before,
 .action-link:focus-visible::before {
@@ -236,8 +215,8 @@ body {
   text-underline-offset: 6px;
   text-decoration-thickness: 1px;
   transition:
-    color 0.2s,
-    text-decoration-color 0.2s;
+    color var(--dur-ui) var(--ease-out),
+    text-decoration-color var(--dur-ui) var(--ease-out);
 }
 .editorial-link > span {
   display: inline-block;
@@ -403,7 +382,7 @@ body {
   color: var(--ink-muted);
 }
 .work-section {
-  background: #f0f3f6;
+  background: var(--portfolio-tint);
 }
 .work-entry {
   display: grid;
@@ -551,9 +530,8 @@ body {
   color: var(--ink-muted);
   max-width: 54ch;
 }
-/* Light links only sit on ink or denim, so they take the dark-surface accent:
-   the navy dot would vanish into a denim band. A work entry's own link on the
-   home stage is one of them. */
+/* Light links only sit on ink, so they take the dark-surface accent. A work
+   entry's own link on the home stage is one of them. */
 .editorial-link--light,
 .work-section--stage .work-copy .editorial-link {
   --accent-rgb: 107 166 216;
@@ -561,26 +539,15 @@ body {
   color: var(--paper);
   text-decoration-color: #787f88;
 }
-/* Denim & paper feature band (documented on /style-guide/ under Surfaces):
-   full-width denim with paper text and lighter supporting text. Links stay
-   underlined; hover and focus switch to paper so they don't vanish into the
-   accent, which is the same blue family as the band. */
-.surface-denim {
-  background: var(--denim);
-  color: var(--paper);
+/* Tint feature band (documented on /style-guide/ under Surfaces): the light
+   tint with ink text and muted supporting text. Links and actions use their
+   default light-surface styles. */
+.surface-tint {
+  background: var(--portfolio-tint);
+  color: var(--ink);
 }
-.surface-denim p {
-  color: color-mix(in srgb, var(--paper) 82%, transparent);
-}
-.surface-denim .editorial-link--light {
-  text-decoration-color: color-mix(in srgb, var(--paper) 55%, transparent);
-}
-.surface-denim .editorial-link--light:hover {
-  color: var(--paper);
-  text-decoration-color: currentColor;
-}
-.surface-denim :focus-visible {
-  outline-color: var(--paper);
+.surface-tint p {
+  color: var(--ink-muted);
 }
 .page-opener {
   padding: clamp(2.5rem, 1.6rem + 3.5vw, 5rem) 0 var(--space-block);
@@ -619,7 +586,7 @@ body {
   text-decoration-color: transparent;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.15em;
-  transition: color 200ms var(--ease-out), text-decoration-color 200ms var(--ease-out);
+  transition: color var(--dur-ui) var(--ease-out), text-decoration-color var(--dur-ui) var(--ease-out);
 }
 .resource-list span > span {
   display: block;
@@ -795,7 +762,7 @@ body {
     grid-column: 8 / span 5;
     margin-top: 10rem;
   }
-  /* The route between the projects, matching the résumé's Approach line. */
+  /* The route between the projects. */
   .work-list--feature { position: relative; }
   .work-route { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
   .work-route-line { fill: none; stroke: color-mix(in srgb, var(--accent) 70%, transparent); stroke-width: 1; }
@@ -966,23 +933,14 @@ body {
   18%, 100% { opacity: 1; visibility: visible; translate: 0 0; rotate: 0deg; }
 }
 
-/* Dark theme: denim fills that would sit on the dark page. The primary action
-   keeps the deep denim block (white text 6.7:1, and it still reads against the
-   page); the inverse variant only exists for denim bands, which blend into the
-   page in dark mode, so it becomes the normal action. Denim bands take the page
-   colour (--ink is the page inside a dark surface). */
+/* Dark theme: the primary action keeps a denim block (white text 6.7:1, and it
+   still reads against the page). Tint surfaces need no override: --portfolio-tint turns to a translucent sky. */
 @media screen {
-  :root[data-theme='dark'] :is(.action-link, .action-link--inverse) {
+  :root[data-theme='dark'] .action-link {
     --action-fill: var(--action-dark);
     --action-fill-hover: var(--action-dark-hover);
     --action-frame: rgb(var(--accent-rgb) / 0.45);
     color: var(--dark-fg);
-  }
-  /* Full-width denim bands blend into the page like the ink bands; denim tiles
-     and cards keep the deep denim fill (var(--denim)). */
-  :root[data-theme='dark'] :is(section.surface-denim, .latest-writing, .testimonials-feature, .article-overview, .verdict-section) {
-    background: var(--dark-bg);
-    border-block: 1px solid var(--line);
   }
   :root[data-theme='dark'] .work-section { background: var(--dark-bg); }
 }

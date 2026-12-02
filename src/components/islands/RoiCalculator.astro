@@ -416,7 +416,7 @@ const initial = computeRoi(DEFAULTS);
   }
   .rc-label {
     font-family: var(--font-geist-mono), ui-monospace, monospace;
-    font-size: 0.72rem;
+    font-size: var(--type-label);
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -426,7 +426,7 @@ const initial = computeRoi(DEFAULTS);
   }
   .rc-output {
     font-family: var(--font-geist-mono), ui-monospace, monospace;
-    font-size: 0.78rem;
+    font-size: var(--type-label);
     color: var(--ink);
     background: var(--paper);
     border: 1px solid var(--line);
@@ -435,7 +435,7 @@ const initial = computeRoi(DEFAULTS);
   }
   .rc-hint {
     font-family: var(--font-hanken), system-ui, sans-serif;
-    font-size: 0.72rem;
+    font-size: var(--type-label);
     color: var(--ink-muted);
     margin-top: 0.4rem;
     line-height: 1.4;
@@ -494,7 +494,7 @@ const initial = computeRoi(DEFAULTS);
     background: var(--paper);
     border: 1px solid var(--line);
     font-family: var(--font-hanken), system-ui, sans-serif;
-    font-size: 0.78rem;
+    font-size: var(--type-label);
     font-weight: 600;
     color: var(--ink);
     cursor: pointer;
@@ -529,7 +529,7 @@ const initial = computeRoi(DEFAULTS);
   .rc-result-rule {
     display: flex; align-items: center; justify-content: space-between;
     font-family: var(--font-geist-mono), ui-monospace, monospace;
-    font-size: 0.7rem;
+    font-size: var(--type-label);
     color: var(--ink-muted);
     text-transform: uppercase;
     letter-spacing: 0.12em;
@@ -545,7 +545,7 @@ const initial = computeRoi(DEFAULTS);
 
   .rc-headline-label {
     font-family: var(--font-geist-mono), ui-monospace, monospace;
-    font-size: 0.72rem;
+    font-size: var(--type-label);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -555,7 +555,7 @@ const initial = computeRoi(DEFAULTS);
   .rc-headline {
     font-family: var(--font-fraunces), Georgia, serif;
     font-weight: 600;
-    font-size: clamp(2.9rem, 7.5vw, 4.75rem);
+    font-size: var(--type-section);
     color: var(--accent);
     line-height: 0.92;
     letter-spacing: -0.03em;
@@ -563,7 +563,7 @@ const initial = computeRoi(DEFAULTS);
   }
   .rc-headline-sub {
     font-family: var(--font-hanken), system-ui, sans-serif;
-    font-size: 0.9rem;
+    font-size: var(--type-caption);
     color: var(--ink-muted);
     line-height: 1.5;
     margin-top: 0.6rem;
@@ -580,13 +580,13 @@ const initial = computeRoi(DEFAULTS);
   }
   .rc-bar-label {
     font-family: var(--font-hanken), system-ui, sans-serif;
-    font-size: 0.78rem;
+    font-size: var(--type-label);
     font-weight: 600;
     color: var(--ink-muted);
   }
   .rc-bar-val {
     font-family: var(--font-geist-mono), ui-monospace, monospace;
-    font-size: 0.82rem;
+    font-size: var(--type-caption);
     font-weight: 600;
     color: var(--ink);
   }
@@ -612,8 +612,8 @@ const initial = computeRoi(DEFAULTS);
   }
 
   .rc-assumptions { margin-top: 2rem; padding-top: 1rem; }
-  .rc-assumptions summary { cursor: pointer; font-weight: 600; font-size: .95rem; padding: .5rem 0; }
-  .rc-assumptions > div { max-width: 72ch; padding-top: .75rem; color: var(--ink-muted); font-size: .9rem; line-height: 1.65; }
+  .rc-assumptions summary { cursor: pointer; font-weight: 600; font-size: var(--type-caption); padding: .5rem 0; }
+  .rc-assumptions > div { max-width: 72ch; padding-top: .75rem; color: var(--ink-muted); font-size: var(--type-caption); line-height: 1.65; }
   .rc-assumptions p + p { margin-top: 1rem; }
   .rc-reclaim {
     margin-top: 1.4rem;
@@ -622,7 +622,7 @@ const initial = computeRoi(DEFAULTS);
     background: var(--paper);
     border: 1px solid var(--line);
     font-family: var(--font-hanken), system-ui, sans-serif;
-    font-size: 0.85rem;
+    font-size: var(--type-caption);
     color: var(--ink-muted);
     line-height: 1.5;
   }
@@ -631,7 +631,7 @@ const initial = computeRoi(DEFAULTS);
   .rc-foot-note {
     margin-top: 1rem;
     font-family: var(--font-hanken), system-ui, sans-serif;
-    font-size: 0.9rem;
+    font-size: var(--type-caption);
     color: var(--ink-muted);
     text-align: center;
     min-height: 1.5em;

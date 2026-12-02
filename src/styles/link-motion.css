@@ -4,7 +4,7 @@
   text-decoration-color: transparent;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.15em;
-  transition: color 200ms var(--ease-out), text-decoration-color 200ms var(--ease-out);
+  transition: color var(--dur-ui) var(--ease-out), text-decoration-color var(--dur-ui) var(--ease-out);
 }
 a:is(:hover, :focus-visible) .title-text {
   color: var(--accent);
@@ -17,7 +17,7 @@ a:is(:hover, :focus-visible) .title-text {
   text-decoration-color: transparent;
   text-decoration-thickness: 1px;
   text-underline-offset: .15em;
-  transition: color 200ms var(--ease-out), text-decoration-color 200ms var(--ease-out);
+  transition: color var(--dur-ui) var(--ease-out), text-decoration-color var(--dur-ui) var(--ease-out);
 }
 
 @media (hover: hover) {

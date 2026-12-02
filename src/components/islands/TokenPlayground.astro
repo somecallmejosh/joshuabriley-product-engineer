@@ -343,7 +343,7 @@ const densities = [
   }
   .tp-label {
     font-family: var(--font-geist-mono), ui-monospace, monospace;
-    font-size: 0.72rem;
+    font-size: var(--type-label);
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -353,7 +353,7 @@ const densities = [
   }
   .tp-output {
     font-family: var(--font-geist-mono), ui-monospace, monospace;
-    font-size: 0.78rem;
+    font-size: var(--type-label);
     color: var(--ink);
     background: var(--paper);
     border: 1px solid var(--line);
@@ -418,7 +418,7 @@ const densities = [
     background: var(--paper);
     border: 1px solid var(--line);
     font-family: var(--font-hanken), system-ui, sans-serif;
-    font-size: 0.78rem;
+    font-size: var(--type-label);
     font-weight: 600;
     color: var(--ink);
     cursor: pointer;
@@ -455,7 +455,7 @@ const densities = [
   .tp-preview-rule {
     display: flex; align-items: center; justify-content: space-between;
     font-family: var(--font-geist-mono), ui-monospace, monospace;
-    font-size: 0.7rem;
+    font-size: var(--type-label);
     color: var(--ink-muted);
     text-transform: uppercase;
     letter-spacing: 0.12em;
@@ -504,27 +504,27 @@ const densities = [
     padding: 0.2rem 0.6rem;
     border-radius: calc(var(--tp-radius) * 0.6 + 4px);
     font-family: var(--font-geist-mono), ui-monospace, monospace;
-    font-size: 0.7rem;
+    font-size: var(--type-label);
     font-weight: 700;
     letter-spacing: 0.04em;
   }
   .tp-meta {
     font-family: var(--font-geist-mono), ui-monospace, monospace;
-    font-size: 0.7rem;
+    font-size: var(--type-label);
     color: var(--ink-muted);
   }
   .tp-card-title {
     font-family: var(--font-hanken), system-ui, sans-serif;
     font-weight: 700;
     color: var(--ink);
-    font-size: 1.25rem;
+    font-size: var(--type-subhead);
     line-height: 1.25;
     margin-bottom: calc(var(--tp-gap) * 0.5);
   }
   .tp-card-body {
     font-family: var(--font-hanken), system-ui, sans-serif;
     color: var(--ink-muted);
-    font-size: 0.92rem;
+    font-size: var(--type-caption);
     line-height: 1.55;
     margin-bottom: var(--tp-gap);
   }
@@ -535,7 +535,7 @@ const densities = [
   }
   .tp-tag {
     font-family: var(--font-geist-mono), ui-monospace, monospace;
-    font-size: 0.7rem;
+    font-size: var(--type-label);
     padding: 0.2rem 0.55rem;
     border-radius: calc(var(--tp-radius) * 0.5 + 2px);
     background: var(--paper);
@@ -551,7 +551,7 @@ const densities = [
     display: inline-flex; align-items: center; gap: 0.4rem;
     font-family: var(--font-hanken), system-ui, sans-serif;
     font-weight: 600;
-    font-size: 0.85rem;
+    font-size: var(--type-caption);
     padding: calc(var(--tp-pad) * 0.45) calc(var(--tp-pad) * 0.85);
     border-radius: var(--tp-radius);
     border: 1.5px solid transparent;
@@ -574,7 +574,7 @@ const densities = [
   .tp-foot-note {
     margin-top: 1rem;
     font-family: var(--font-hanken), system-ui, sans-serif;
-    font-size: 0.85rem;
+    font-size: var(--type-caption);
     color: var(--ink-muted);
     text-align: center;
     min-height: 1.5em;

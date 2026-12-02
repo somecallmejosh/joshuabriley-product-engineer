@@ -1,6 +1,6 @@
 ---
 import Icon from '~/components/primitives/Icon.astro';
-import { NAV_SECTIONS } from '~/lib/nav';
+import { HEADER_LINKS } from '~/lib/nav';
 import { currentMatcher, sectionCurrent } from '~/lib/nav-features';
 import { cx } from '~/lib/cx';
 
@@ -32,7 +32,7 @@ const isCurrent = currentMatcher(Astro.url.pathname);
     </div>
     <nav class="mobile-menu-content" aria-label="Mobile primary">
       <ul class="mobile-sections" role="list">
-        {NAV_SECTIONS.map((section, index) => (
+        {HEADER_LINKS.map((section, index) => (
           <li class="mobile-section" style={`--i: ${index}`}>
             <a class="mobile-section-link" href={section.href} aria-current={sectionCurrent(Astro.url.pathname, section)}>{section.label}</a>
           </li>
@@ -46,7 +46,7 @@ const isCurrent = currentMatcher(Astro.url.pathname);
 </dialog>
 
 <style>
-  .mobile-menu-toggle, .mobile-menu-close { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 44px; padding: .5rem .25rem; color: var(--ink); font-size: .95rem; font-weight: 600; transition: color .2s; }
+  .mobile-menu-toggle, .mobile-menu-close { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 44px; padding: .5rem .25rem; color: var(--ink); font-size: var(--type-caption); font-weight: 600; transition: color var(--dur-ui) var(--ease-out); }
   .mobile-menu-toggle:hover, .mobile-menu-close:hover { color: var(--accent); }
 
   /* The sheet floats just inside the viewport. */
@@ -60,7 +60,7 @@ const isCurrent = currentMatcher(Astro.url.pathname);
   .mobile-menu::backdrop { background: rgb(26 27 30 / .42); }
   .mobile-menu-panel { display: flex; flex-direction: column; max-height: calc(100dvh - 1rem - 2px); }
   .mobile-menu-heading { display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; gap: 1rem; padding: .75rem 1.25rem .25rem; }
-  .mobile-menu-heading h2 { font-size: .8rem; font-weight: 500; color: var(--ink-muted); }
+  .mobile-menu-heading h2 { font-size: var(--type-label); font-weight: 500; color: var(--ink-muted); }
   .mobile-menu-content { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 1.25rem .5rem; }
 
   .mobile-sections { margin: 0; padding: 0; list-style: none; }
@@ -68,9 +68,9 @@ const isCurrent = currentMatcher(Astro.url.pathname);
   /* Section links: the header's three links, as large type. */
   .mobile-section-link {
     display: flex; align-items: center; min-height: 64px; padding: .5rem 0;
-    font-size: clamp(1.9rem, 8.5vw, 2.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -.045em; color: var(--ink);
+    font-size: var(--type-subsection); font-weight: 800; line-height: 1.05; letter-spacing: -.045em; color: var(--ink);
     text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 8px;
-    transition: color .25s, text-decoration-color .25s;
+    transition: color var(--dur-ui) var(--ease-out), text-decoration-color var(--dur-ui) var(--ease-out);
   }
   .mobile-section-link[aria-current] { text-decoration-color: var(--accent); }
   .mobile-section-link:hover { color: var(--accent); }
@@ -85,11 +85,11 @@ const isCurrent = currentMatcher(Astro.url.pathname);
 
   /* Opening: the sheet drops in, then the links and the contact action follow. */
   @media (prefers-reduced-motion: no-preference) {
-    .mobile-menu[open] { animation: mobile-sheet-in .42s var(--ease-out); transform-origin: top center; }
-    .mobile-menu[open]::backdrop { animation: mobile-backdrop-in .3s var(--ease-out); }
+    .mobile-menu[open] { animation: mobile-sheet-in var(--dur-enter) var(--ease-out); transform-origin: top center; }
+    .mobile-menu[open]::backdrop { animation: mobile-backdrop-in var(--dur-enter) var(--ease-out); }
     .mobile-menu[open] :is(.mobile-section, .mobile-menu-footer) { animation: mobile-row-in .5s var(--ease-out) both; animation-delay: calc(var(--i, 3) * 55ms + 90ms); }
-    .mobile-menu[data-closing] { animation: mobile-sheet-out .2s var(--ease-out) forwards; }
-    .mobile-menu[data-closing]::backdrop { animation: mobile-backdrop-out .2s var(--ease-out) forwards; }
+    .mobile-menu[data-closing] { animation: mobile-sheet-out var(--dur-ui) ease-in forwards; }
+    .mobile-menu[data-closing]::backdrop { animation: mobile-backdrop-out var(--dur-ui) ease-in forwards; }
   }
   @media (prefers-reduced-motion: reduce) {
     .mobile-section-link { transition: none; }

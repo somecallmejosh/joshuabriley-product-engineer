@@ -68,7 +68,7 @@ const personal = [
       </div>
     </Container>
   </section>
-  <section class="editorial-section surface-denim about-outside" data-surface="dark">
+  <section class="editorial-section surface-tint about-outside">
     <Container width="wide">
       <h2 class="section-type">Outside work</h2>
       <div class="about-outside-grid">{personal.map((item) => <article><h3>{item.title}</h3><p>{item.body}</p></article>)}</div>
@@ -92,9 +92,9 @@ const personal = [
   .about-roles h3 { font-size: var(--type-subsection); font-weight: 750; letter-spacing: -.045em; line-height: 1.05; }
   .about-roles p { margin-top: 1rem; max-width: 46ch; font-size: var(--type-small); line-height: 1.65; color: var(--ink-muted); }
 
-  /* Denim close. */
+  /* Tint close. */
   .about-outside-grid { display: grid; gap: var(--space-item) 5rem; margin-top: var(--space-block); }
-  .about-outside h3 { font-size: 1.4rem; font-weight: 650; letter-spacing: -.025em; line-height: 1.3; color: var(--paper); }
+  .about-outside h3 { font-size: var(--type-subhead); font-weight: 650; letter-spacing: -.025em; line-height: 1.3; color: var(--ink); }
   .about-outside p { margin-top: 1rem; max-width: 46ch; font-size: var(--type-small); line-height: 1.65; }
 
   @media (min-width: 768px) {

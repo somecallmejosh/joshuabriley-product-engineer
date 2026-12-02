@@ -123,10 +123,10 @@
     border-radius: 4px;
     padding: 0.55rem 0.75rem 0.6rem;
     font-family: var(--font-geist-mono), ui-monospace, monospace;
-    font-size: 0.72rem;
+    font-size: var(--type-label);
     line-height: 1.45;
     opacity: 0;
-    transition: opacity 0.15s ease;
+    transition: opacity var(--dur-ui) var(--ease-out);
   }
   .vs-chip.is-on { opacity: 1; }
 
@@ -137,12 +137,12 @@
   .vs-chip-mark {
     color: var(--paper);
     font-weight: 700;
-    font-size: 0.7rem;
+    font-size: var(--type-label);
   }
   .vs-chip-title {
     font-family: var(--font-hanken), system-ui, sans-serif;
     font-weight: 700;
-    font-size: 0.78rem;
+    font-size: var(--type-label);
     letter-spacing: 0.02em;
   }
   .vs-chip-meta {
@@ -153,14 +153,14 @@
     margin-top: 0.4rem;
     padding-top: 0.4rem;
     color: rgba(246, 247, 249, 0.7);
-    font-size: 0.65rem;
+    font-size: var(--type-label);
     display: flex; align-items: center; gap: 0.4rem;
   }
   .vs-chip kbd {
     background: rgba(246, 247, 249, 0.12);
     border: 1px solid rgba(246, 247, 249, 0.24);
     color: var(--paper);
-    font-size: 0.62rem;
+    font-size: var(--type-label);
     padding: 1px 5px;
     border-radius: 3px;
     font-family: inherit;

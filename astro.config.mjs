@@ -58,7 +58,9 @@ export default defineConfig({
         provider: fontProviders.google(),
         name: 'Hanken Grotesk',
         cssVariable: '--font-hanken',
-        weights: [400, 500, 600, 700, 800],
+        // Variable axis, so the in-between weights the CSS uses (650, 750)
+        // render as written instead of snapping to the nearest static file.
+        weights: ['400 800'],
         styles: ['normal'],
         subsets: ['latin'],
         display: 'swap',

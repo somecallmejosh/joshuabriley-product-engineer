@@ -69,7 +69,7 @@ const classes = ['ds', `ds--${component}`, ...drift.map((p) => `ds-drift-${p}`)]
   .ds-copy {
     display: grid;
     gap: 0.25rem;
-    font-size: 0.88rem;
+    font-size: var(--type-caption);
     line-height: 1.45;
     color: var(--ink-muted);
   }
@@ -89,7 +89,7 @@ const classes = ['ds', `ds--${component}`, ...drift.map((p) => `ds-drift-${p}`)]
     padding: 0.75rem 1.25rem;
     border: 1px solid var(--accent);
     background: var(--accent);
-    font-size: 0.95rem;
+    font-size: var(--type-caption);
     font-weight: 600;
     color: var(--paper);
   }
@@ -111,7 +111,7 @@ const classes = ['ds', `ds--${component}`, ...drift.map((p) => `ds-drift-${p}`)]
     gap: 0.125rem;
   }
   .ds-field-label {
-    font-size: 0.88rem;
+    font-size: var(--type-caption);
     font-weight: 600;
     color: var(--ink);
   }
@@ -122,7 +122,7 @@ const classes = ['ds', `ds--${component}`, ...drift.map((p) => `ds-drift-${p}`)]
     padding: 0.625rem;
     border: 1px solid var(--ink-muted);
     background: var(--raised);
-    font-size: 0.93rem;
+    font-size: var(--type-caption);
     color: var(--ink-muted);
   }
   .ds-drift-border .ds-field-input {

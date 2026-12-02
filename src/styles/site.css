@@ -27,12 +27,21 @@
      below). Default = denim navy for light paper (#2E5C8A, AA 6.7:1). */
   --accent-rgb: 46 92 138;
   --accent: rgb(var(--accent-rgb));
+  /* Deep denim: filled actions and selected states (--denim) and editorial
+     text accents (--portfolio-blue). They split in dark mode. */
+  --portfolio-blue: #244c71;
+  --denim: var(--portfolio-blue);
+  /* The one light tint surface: bands, cards, stages and tool workspaces. */
+  --portfolio-tint: #f0f3f6;
   /* Text selection — surface-aware (see overrides in the surface block). Default
      is a subtle navy tint with ink text on light paper (high contrast). */
   --selection-bg: rgba(46, 92, 138, 0.16);
   --selection-fg: var(--ink);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  /* Motion scale: UI state changes, then entrances. Nothing runs longer. */
+  --dur-ui: 180ms;
+  --dur-enter: 320ms;
 }
 
 html {
@@ -101,7 +110,7 @@ html {
 .brand-dot {
   display: inline-block;
   transform-origin: center 78%;
-  animation: brand-dot-draw 0.6s var(--ease-out) both;
+  animation: brand-dot-draw var(--dur-enter) var(--ease-out) both;
 }
 @keyframes brand-dot-draw {
   from {
@@ -131,7 +140,6 @@ html {
    the background utilities themselves carry the override, every text-accent /
    bg-accent / border-accent / var(--accent) on that surface updates at once. */
 .bg-ink,
-.reveal-card,
 .ix-toast,
 [data-surface='dark'] {
   --accent-rgb: 107 166 216; /* #6BA6D8 — AA on ink (6.6:1) */
@@ -160,7 +168,7 @@ html {
    else the OS setting). Values are mirrored in design-system/tokens.json under
    $extensions.site.dark.
 
-   The ink bands (Selected work, footer, résumé Approach, the denim sections)
+   The ink bands (Selected work, the footer)
    don't become light slabs. They blend into the page: inside a dark surface
    --ink and --paper swap, so `background: var(--ink)` is the page colour and
    `color: var(--paper)` is light text, and hairlines mark where a band starts
@@ -188,13 +196,13 @@ html {
     --portfolio-tint: rgb(107 166 216 / 0.1);
     color-scheme: dark;
   }
-  :root[data-theme='dark'] :is(.bg-ink, .reveal-card, .ix-toast, [data-surface='dark']) {
+  :root[data-theme='dark'] :is(.bg-ink, .ix-toast, [data-surface='dark']) {
     --ink: var(--dark-bg);
     --paper: var(--dark-fg);
     --selection-fg: var(--dark-fg);
   }
-  /* Denim fills that aren't marked as a dark surface still carry light text. */
-  :root[data-theme='dark'] :is(.surface-denim, .tile--featured, .learn, .rc-result-frame, [data-scorecard-totals], .sg-surface--denim, .dx-tab[aria-selected='true'], .dx-issues-num, .dx-issues-count span, .rc-chip.is-on, .tp-chip.is-on) {
+  /* Denim state fills (selected tabs, chips, badges) still carry light text. */
+  :root[data-theme='dark'] :is(.dx-tab[aria-selected='true'], .dx-issues-num, .dx-issues-count span, .rc-chip.is-on, .tp-chip.is-on, .round-button[aria-pressed='true'], .prompt-options input:checked + span) {
     --ink: var(--dark-bg);
     --paper: var(--dark-fg);
     /* Paper chips on denim (checked answers, pressed toggles) keep denim text. */
@@ -213,7 +221,7 @@ html {
     --accent-rgb: 46 92 138;
     --accent: rgb(var(--accent-rgb));
     --portfolio-blue: #2e5c8a;
-    --portfolio-tint: rgb(46 92 138 / 0.08);
+    --portfolio-tint: #f0f3f6;
     color: var(--ink);
     background-color: var(--paper);
   }
@@ -230,10 +238,10 @@ html {
     --selection-bg: rgb(107 166 216 / 0.32);
     --selection-fg: var(--dark-fg);
   }
-  :root[data-theme='dark'] :is(section.bg-ink, section.surface-denim, section[data-surface='dark'], .site-footer) {
+  :root[data-theme='dark'] :is(section.bg-ink, section[data-surface='dark'], .site-footer) {
     border-block: 1px solid var(--line);
   }
-  :root[data-theme='dark'] :is(section.bg-ink, section.surface-denim, section[data-surface='dark']) + :is(section.bg-ink, section.surface-denim, section[data-surface='dark'], .site-footer) {
+  :root[data-theme='dark'] :is(section.bg-ink, section[data-surface='dark']) + :is(section.bg-ink, section[data-surface='dark'], .site-footer) {
     border-top: 0;
   }
 }
@@ -279,14 +287,14 @@ html {
   padding: 1.75rem 1.75rem 2rem;
   border: 1px solid var(--line);
 }
-/* The one dark anchor surface in the tool — kept ink, on the site's 4px
+/* The tool's result card: the light tint surface, on the site's 4px
    radius scale. */
 .reveal-card {
   position: relative;
   border-radius: 4px;
   padding: 2.5rem 2rem;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--portfolio-tint);
+  color: var(--ink);
   overflow: hidden;
 }
 .reveal-card::before {
@@ -311,7 +319,7 @@ html {
   border: 1px solid var(--ink);
 }
 .grade-stamp[data-grade] {
-  animation: stamp-in 0.45s var(--ease-out);
+  animation: stamp-in var(--dur-enter) var(--ease-out);
 }
 /* No grade yet — empty hairline ring so the header row stays balanced. */
 .grade-stamp:not([data-grade]):not([data-state='progress']) {
@@ -451,8 +459,8 @@ html {
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   transition:
-    color 0.2s ease,
-    text-decoration-color 0.2s ease;
+    color var(--dur-ui) var(--ease-out),
+    text-decoration-color var(--dur-ui) var(--ease-out);
 }
 .prose-whimsy :where(a):not(:where(.not-prose, .not-prose *)):hover {
   color: var(--accent);
@@ -738,8 +746,8 @@ html {
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   transition:
-    color 0.2s ease,
-    text-decoration-color 0.2s ease;
+    color var(--dur-ui) var(--ease-out),
+    text-decoration-color var(--dur-ui) var(--ease-out);
 }
 .hero-link:hover {
   color: var(--accent);
@@ -836,7 +844,7 @@ html {
 .hero-in {
   opacity: 0;
   transform: translateY(12px);
-  animation: hero-in 0.7s var(--ease-out) forwards;
+  animation: hero-in var(--dur-enter) var(--ease-out) forwards;
 }
 .hero-in-1 {
   animation-delay: 0.04s;
@@ -886,7 +894,7 @@ html {
   animation: page-out 0.16s ease-in both;
 }
 ::view-transition-new(root) {
-  animation: page-in 0.32s var(--ease-out) both;
+  animation: page-in var(--dur-enter) var(--ease-out) both;
 }
 @keyframes page-out {
   to {
@@ -944,10 +952,10 @@ h6 {
   pointer-events: none;
   border-radius: var(--scroll-fade-radius, 0);
   transition:
-    --scroll-fade-top 200ms var(--ease-out),
-    --scroll-fade-right 200ms var(--ease-out),
-    --scroll-fade-bottom 200ms var(--ease-out),
-    --scroll-fade-left 200ms var(--ease-out);
+    --scroll-fade-top var(--dur-ui) var(--ease-out),
+    --scroll-fade-right var(--dur-ui) var(--ease-out),
+    --scroll-fade-bottom var(--dur-ui) var(--ease-out),
+    --scroll-fade-left var(--dur-ui) var(--ease-out);
 }
 .scroll-fade::before {
   background:

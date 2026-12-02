@@ -13,25 +13,6 @@ export const CONTACT = {
 export const SUMMARY =
   'Product design engineer with 20+ years of designing and building accessible production interfaces with product, design, and engineering teams. Works across design systems, reusable components, Web Components, and interaction design, in Vue, Stencil, React, Ruby on Rails, TypeScript, HTML, and CSS. Currently builds and maintains Stencil components for a design system used by about 3,500 designers and engineers.'
 
-/** The three practices behind the roles, recapped after Experience on /resume/. */
-export const STRENGTHS = [
-  {
-    key: 'frame',
-    title: 'Problem research',
-    body: 'Use interviews, audits, analytics, and experiments to decide what to build. Then cut scope to what users need.',
-  },
-  {
-    key: 'build',
-    title: 'Team prototyping',
-    body: "Prototype and validate with product, design, and engineering in the team's codebase. Decisions get tested in working software.",
-  },
-  {
-    key: 'everyone',
-    title: 'Accessibility and performance',
-    body: 'Build accessibility, performance, translated content, and recoverable errors into the product from the first release.',
-  },
-]
-
 export const EXPERIENCE = [
   {
     period: '2025 - Present',
@@ -205,6 +186,13 @@ export const CONTINUING_ED = [
     certificate: true,
   },
   {
+    title: 'Product Designer + AI Career Program Certificate',
+    org: 'Interaction Design Foundation (IxDF)',
+    href: 'https://ixdf.org/members/joshua-briley/certificate/career-program/cpc-170863-2026-3875',
+    note: 'Completed IxDF’s multi-course career program for product designers, including how to design products that use AI.',
+    certificate: true,
+  },
+  {
     title: 'Web Accessibility',
     org: 'Deque University',
     href: 'https://dequeuniversity.com/',
@@ -214,4 +202,4 @@ export const CONTINUING_ED = [
 
 export const CERT_FOCUS = 'IAAP CPACC and WAS accessibility exams'
 
-export const UPDATED = 'November 2026'
+export const UPDATED = 'December 2026'

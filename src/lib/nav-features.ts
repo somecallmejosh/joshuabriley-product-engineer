@@ -1,6 +1,6 @@
 import { getCollection } from 'astro:content';
 import { writingTopics } from './writing-topics';
-import type { NavSection } from './nav';
+import type { HeaderLink } from './nav';
 
 /**
  * The footer index links to blog topic sections, but the blog index leads with
@@ -30,7 +30,7 @@ export function currentMatcher(pathname: string) {
  * aria-current for a header section link: "page" on the section's own page,
  * "true" anywhere else inside it (a case study, the résumé, a post).
  */
-export function sectionCurrent(pathname: string, section: NavSection) {
+export function sectionCurrent(pathname: string, section: Pick<HeaderLink, 'href' | 'match'>) {
   const isCurrent = currentMatcher(pathname);
   if ((pathname.replace(/\/$/, '') || '/') === section.href.replace(/\/$/, '')) return 'page';
   return section.match.some(isCurrent) ? 'true' : undefined;

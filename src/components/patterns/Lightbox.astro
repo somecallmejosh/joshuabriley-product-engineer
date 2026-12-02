@@ -64,7 +64,7 @@ import Icon from '~/components/primitives/Icon.astro';
     inset: 0;
     background: rgba(18, 17, 15, 0.82);
     opacity: 0;
-    transition: opacity 0.22s var(--ease-out);
+    transition: opacity var(--dur-ui) var(--ease-out);
   }
   .lb[data-open] .lb__scrim { opacity: 1; }
 
@@ -80,8 +80,8 @@ import Icon from '~/components/primitives/Icon.astro';
     opacity: 0;
     transform: translateY(8px) scale(0.99);
     transition:
-      opacity 0.24s var(--ease-out),
-      transform 0.24s var(--ease-out);
+      opacity var(--dur-ui) var(--ease-out),
+      transform var(--dur-ui) var(--ease-out);
   }
   .lb[data-open] .lb__frame {
     opacity: 1;
@@ -127,8 +127,8 @@ import Icon from '~/components/primitives/Icon.astro';
     color: color-mix(in srgb, var(--dark-fg, var(--paper)) 88%, transparent);
     cursor: pointer;
     transition:
-      background-color 0.2s var(--ease-out),
-      border-color 0.2s var(--ease-out);
+      background-color var(--dur-ui) var(--ease-out),
+      border-color var(--dur-ui) var(--ease-out);
   }
   .lb__tool:hover {
     background: color-mix(in srgb, var(--dark-fg, var(--paper)) 16%, transparent);

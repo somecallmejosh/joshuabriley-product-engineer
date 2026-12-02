@@ -81,15 +81,12 @@ const darkTokens = Object.entries(darkGroup)
 
 /* ── Type and motion, also from tokens.json ── */
 const fonts = Object.entries(tokens.font).map(([key, token]) => ({ key, family: token.$value[0], stack: token.$value.join(', '), description: token.$description, cssVar: token.$extensions.site.cssVar }));
-const easings = Object.entries(tokens.motion).map(([key, token]) => {
-  const [x1, y1, x2, y2] = token.$value;
-  return { key, value: `cubic-bezier(${token.$value.join(', ')})`, description: token.$description, cssVar: token.$extensions.site.cssVar, path: `M0 100 C${x1 * 100} ${100 - y1 * 100} ${x2 * 100} ${100 - y2 * 100} 100 0` };
+const motion = Object.entries(tokens.motion) as [string, { $type: string; $value: number[] | string; $description: string; $extensions: { site: { cssVar: string } } }][];
+const easings = motion.filter(([, token]) => token.$type === 'cubicBezier').map(([key, token]) => {
+  const [x1, y1, x2, y2] = token.$value as number[];
+  return { key, value: `cubic-bezier(${(token.$value as number[]).join(', ')})`, description: token.$description, cssVar: token.$extensions.site.cssVar, path: `M0 100 C${x1 * 100} ${100 - y1 * 100} ${x2 * 100} ${100 - y2 * 100} 100 0` };
 });
-const durations = [
-  ['200ms', 'Link arrows nudge 3px toward where they point, on hover and keyboard focus.'],
-  ['320ms', 'Page content fades in on navigation.'],
-  ['700ms', 'Hero content rises 12px with a small stagger between lines.'],
-];
+const durations = motion.filter(([, token]) => token.$type === 'duration').map(([, token]) => [`${token.$value} · var(${token.$extensions.site.cssVar})`, token.$description]);
 const widths = [
   ['narrow', 48, 'Supporting copy and narrow page content'], ['content', 64, 'Case-study reading layouts'],
   ['default', 72, 'General page content'], ['wide', 80, 'Main page grids and full design sheets'],
@@ -105,7 +102,7 @@ const groups = [
 
 const markup = {
   action: `<a class="action-link" href="/projects/">\n  Explore my work\n</a>`,
-  editorial: `<a class="editorial-link" href="/resume/">\n  View résumé\n</a>\n\n<!-- On ink or denim -->\n<a class="editorial-link editorial-link--light" href="/contact/">…</a>`,
+  editorial: `<a class="editorial-link" href="/resume/">\n  View résumé\n</a>\n\n<!-- On ink -->\n<a class="editorial-link editorial-link--light" href="/contact/">…</a>`,
   heading: `<Heading level={2} visual="h2">Subsection heading</Heading>\n<Text size="lg" tone="muted">Explain the situation and the reason.</Text>`,
   field: `<Field label="Email" name="email" required hint="Only used to reply.">\n  <Input name="email" type="email" required\n    describedBy="field-email-hint" />\n</Field>\n<SubmitButton label="Send message" loadingLabel="Sending…" />`,
   breadcrumbs: `<Breadcrumbs
@@ -158,7 +155,7 @@ const markup = {
       <h3 class="sg-subhead">Surfaces</h3>
       <div class="sg-surface-grid">
         <div class="sg-surface bg-paper"><h4>Paper & ink</h4><p>Primary text stays dark. Descriptions use muted ink. Readable text never uses faint ink.</p><a class="editorial-link" href="/blog/">Browse writing</a></div>
-        <div class="sg-surface sg-surface--denim"><h4>Denim & paper</h4><p>Feature bands use white text and lighter blue supporting text. Keep links underlined.</p><a class="editorial-link editorial-link--light" href="/testimonials/">Read recommendations</a></div>
+        <div class="sg-surface sg-surface--tint"><h4>Tint & ink</h4><p>Feature bands, cards, and tool stages use the light tint with ink text and muted supporting text. Links and actions keep their paper-surface styles.</p><a class="editorial-link" href="/testimonials/">Read recommendations</a></div>
         <div class="sg-surface bg-ink"><h4>Ink & paper</h4><p>The footer, project navigation, and code use light text on ink. The accent brightens automatically on this surface.</p><a class="editorial-link editorial-link--light" href="/contact/">Get in touch</a></div>
       </div>
     </Container>
@@ -246,7 +243,7 @@ const markup = {
         <a class="action-link" href="/projects/">Explore my work</a>
       </ComponentDoc>
       <ComponentDoc id="editorial-link" name=".editorial-link" purpose="The supporting link. It is underlined at rest and ends in an accent dot, like the period after the logo. Hover turns it accent and swells the dot." href="/resume/" code={markup.editorial} filename="Editorial link"
-        classes={[{ name: 'editorial-link', description: 'Default, for paper surfaces.' }, { name: 'editorial-link--light', description: 'For ink and denim surfaces.' }]}
+        classes={[{ name: 'editorial-link', description: 'Default, for paper surfaces.' }, { name: 'editorial-link--light', description: 'For ink surfaces.' }]}
         dos={['Keep the underline visible before hover.']}
         donts={['Add a one-off border or box to make a link stand out. Change its placement or wording instead.']}
         a11y={['Provides a 44px minimum target.', 'Keyboard focus adds a visible outline.']}>
@@ -313,7 +310,7 @@ const markup = {
         a11y={['The viewer closes on Escape and returns focus to the trigger.']}>
         <Plate src={shipmentSheet} title="Shipment detail" alt="IVFCRYO shipment detail design sheet, showing readiness, shipment status, and tracking" caption="The shipment detail screen from the IVFCRYO case study." size="half" />
       </ComponentDoc>
-      <ComponentDoc id="recommendation" name="<Recommendation>" path="src/components/patterns/Recommendation.astro" purpose="A named, attributed quote. The testimonials page also uses a larger featured layout on denim."
+      <ComponentDoc id="recommendation" name="<Recommendation>" path="src/components/patterns/Recommendation.astro" purpose="A named, attributed quote. The testimonials page also uses a larger featured layout on the tint."
         donts={['Edit or invent quotes. Quotes come from the person quoted.']}>
         {recommendation && <Recommendation testimonial={recommendation} />}
       </ComponentDoc>

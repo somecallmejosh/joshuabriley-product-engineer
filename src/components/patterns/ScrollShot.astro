@@ -136,7 +136,7 @@ const uid = `shot-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
   .scroll-shot-toggle {
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.2s var(--ease-out);
+    transition: opacity var(--dur-ui) var(--ease-out);
   }
   .scroll-shot[data-overflow] .scroll-shot-fade { opacity: 1; }
   .scroll-shot[data-overflow] .scroll-shot-toggle {
@@ -176,9 +176,9 @@ const uid = `shot-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
     color: var(--ink-muted);
     cursor: pointer;
     transition:
-      opacity 0.2s var(--ease-out),
-      color 0.2s var(--ease-out),
-      border-color 0.2s var(--ease-out);
+      opacity var(--dur-ui) var(--ease-out),
+      color var(--dur-ui) var(--ease-out),
+      border-color var(--dur-ui) var(--ease-out);
   }
   .scroll-shot-toggle:hover { color: var(--ink); border-color: var(--ink-faint); }
   .scroll-shot-toggle:focus-visible {
@@ -225,7 +225,7 @@ const uid = `shot-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  a.scroll-shot-url--link { transition: color 0.25s var(--ease-out); }
+  a.scroll-shot-url--link { transition: color var(--dur-ui) var(--ease-out); }
   a.scroll-shot-url--link:hover { color: var(--accent); }
 
   .scroll-shot-note {

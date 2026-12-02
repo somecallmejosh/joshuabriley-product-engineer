@@ -38,7 +38,7 @@ const next = GAMES[(GAMES.indexOf(game) + 1) % GAMES.length];
         </div>
 
         <aside class="game-aside">
-          <section class="learn surface-denim" aria-labelledby="game-learn-title">
+          <section class="learn surface-tint" aria-labelledby="game-learn-title">
             <h2 id="game-learn-title" class="aside-label">Lesson</h2>
             <p class="learn-text">{game.teaches}</p>
           </section>
@@ -98,17 +98,17 @@ const next = GAMES[(GAMES.indexOf(game) + 1) % GAMES.length];
 
   /* Both cards hang their padding outside the column, so their text lines up
      with the Up next label and the All games link. */
-  .learn { --card-pad: 1.25rem; margin-inline: calc(-1 * var(--card-pad)); padding: 2rem var(--card-pad); background: var(--denim); }
-  .learn .aside-label { color: color-mix(in srgb, var(--paper) 82%, transparent); }
-  .learn-text { margin-top: .75rem; font-size: clamp(1.2rem, 1.05rem + .5vw, 1.45rem); font-weight: 600; line-height: 1.4; letter-spacing: -.02em; color: var(--paper); text-wrap: pretty; }
+  .learn { --card-pad: 1.25rem; margin-inline: calc(-1 * var(--card-pad)); padding: 2rem var(--card-pad); background: var(--portfolio-tint); }
+  .learn .aside-label { color: var(--ink-muted); }
+  .learn-text { margin-top: .75rem; font-size: var(--type-lede); font-weight: 600; line-height: 1.4; letter-spacing: -.02em; color: var(--ink); text-wrap: pretty; }
 
   .up-next { display: grid; justify-items: start; gap: .75rem; padding-top: 1rem; }
   .next-tile { --card-pad: 1.25rem; display: block; justify-self: stretch; margin-inline: calc(-1 * var(--card-pad)); padding: 1.5rem var(--card-pad); background: var(--portfolio-tint); color: var(--ink); }
   @media (min-width: 768px) { .learn { --card-pad: 2rem; } .next-tile { --card-pad: 1.5rem; } }
   .next-art { display: block; margin-bottom: 1.25rem; }
   .next-art :global(.illustration) { --mat: 0rem; background: none; }
-  .next-title { display: block; font-size: 1.4rem; font-weight: 800; line-height: 1.2; letter-spacing: -.04em; }
-  .next-title > span:first-child { text-decoration: underline; text-decoration-color: var(--line-strong); text-decoration-thickness: 1px; text-underline-offset: 5px; transition: color .2s, text-decoration-color .2s; }
+  .next-title { display: block; font-size: var(--type-subhead); font-weight: 800; line-height: 1.2; letter-spacing: -.04em; }
+  .next-title > span:first-child { text-decoration: underline; text-decoration-color: var(--line-strong); text-decoration-thickness: 1px; text-underline-offset: 5px; transition: color var(--dur-ui) var(--ease-out), text-decoration-color var(--dur-ui) var(--ease-out); }
   .next-summary { display: block; margin-top: .5rem; font-size: var(--type-small); line-height: 1.55; color: var(--ink-muted); }
   /* Color and transform only, so nothing shifts on hover. */
   .next-tile:is(:hover, :focus-visible) .next-title > span:first-child { color: var(--accent); text-decoration-color: currentColor; }

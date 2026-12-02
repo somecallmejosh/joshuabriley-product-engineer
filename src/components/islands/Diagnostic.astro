@@ -328,10 +328,10 @@ const demos = [
     border-radius: 999px;
     font-family: var(--font-hanken), system-ui, sans-serif;
     font-weight: 600;
-    font-size: 0.78rem;
+    font-size: var(--type-label);
     color: var(--ink-muted);
     cursor: pointer;
-    transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    transition: background-color var(--dur-ui) var(--ease-out), border-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out);
   }
   .dx-tab[aria-selected='true'] {
     background: var(--ink);
@@ -344,7 +344,7 @@ const demos = [
     cursor: pointer;
     font-family: var(--font-hanken), system-ui, sans-serif;
     font-weight: 600;
-    font-size: 0.8rem;
+    font-size: var(--type-label);
     color: var(--ink);
   }
   .dx-toggle input { position: absolute; opacity: 0; pointer-events: none; }
@@ -353,7 +353,7 @@ const demos = [
     background: var(--line);
     border-radius: 999px;
     position: relative;
-    transition: background 0.2s var(--ease-out);
+    transition: background var(--dur-ui) var(--ease-out);
   }
   .dx-toggle-thumb {
     position: absolute;
@@ -362,7 +362,7 @@ const demos = [
     background: var(--raised);
     border-radius: 50%;
     box-shadow: 0 0 0 1px var(--line);
-    transition: transform 0.2s var(--ease-out);
+    transition: transform var(--dur-ui) var(--ease-out);
   }
   .dx-toggle input:checked + .dx-toggle-track { background: var(--accent); }
   .dx-toggle input:checked + .dx-toggle-track .dx-toggle-thumb { transform: translateX(16px); }
@@ -525,7 +525,7 @@ const demos = [
   [data-dx-mark] {
     outline: 2px solid transparent;
     outline-offset: 3px;
-    transition: outline-color 0.3s var(--ease-out);
+    transition: outline-color var(--dur-ui) var(--ease-out);
   }
   [data-dx-mark]::after {
     content: attr(data-dx-mark);
@@ -535,7 +535,7 @@ const demos = [
     background: var(--accent);
     color: var(--paper);
     font-family: var(--font-hanken), system-ui, sans-serif;
-    font-size: 0.68rem;
+    font-size: var(--type-label);
     font-weight: 700;
     line-height: 1;
     border-radius: 50%;
@@ -545,7 +545,7 @@ const demos = [
     transform: scale(0);
     transition:
       transform 0.38s var(--ease-out),
-      opacity 0.24s ease;
+      opacity var(--dur-ui) var(--ease-out);
   }
   [data-dx-state='issues'] [data-dx-mark] { outline-color: var(--accent); }
   [data-dx-state='issues'] [data-dx-mark]::after {
@@ -577,7 +577,7 @@ const demos = [
     display: inline-flex; align-items: center; gap: 0.4rem;
     font-family: var(--font-hanken), system-ui, sans-serif;
     font-weight: 700;
-    font-size: 1.1rem;
+    font-size: var(--type-body);
     color: var(--accent);
     margin: 0 0 0.6rem;
   }
@@ -585,7 +585,7 @@ const demos = [
     background: var(--accent);
     color: var(--paper);
     font-family: var(--font-geist-mono), ui-monospace, monospace;
-    font-size: 0.75rem;
+    font-size: var(--type-label);
     padding: 2px 8px;
     border-radius: 999px;
     margin-right: 0.2rem;
@@ -603,9 +603,9 @@ const demos = [
     border-radius: 10px;
     cursor: default;
     transition:
-      background 0.2s var(--ease-out),
-      box-shadow 0.2s var(--ease-out),
-      transform 0.2s var(--ease-out);
+      background var(--dur-ui) var(--ease-out),
+      box-shadow var(--dur-ui) var(--ease-out),
+      transform var(--dur-ui) var(--ease-out);
   }
   /* Severity ramp: critical (accent) -> minor (muted -> faint line). */
   .dx-issues li:nth-child(1) { border-left-color: var(--accent); }
@@ -619,7 +619,7 @@ const demos = [
 
   /* Staggered findings reveal, replayed by .dx-animate on the panel. */
   .dx-panel.dx-animate .dx-issues li {
-    animation: dx-item-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation: dx-item-in var(--dur-enter) var(--ease-out) backwards;
   }
   .dx-panel.dx-animate .dx-issues li:nth-child(1) { animation-delay: 0.14s; }
   .dx-panel.dx-animate .dx-issues li:nth-child(2) { animation-delay: 0.24s; }
@@ -633,7 +633,7 @@ const demos = [
     background: var(--accent);
     color: var(--paper);
     font-family: var(--font-geist-mono), ui-monospace, monospace;
-    font-size: 0.68rem;
+    font-size: var(--type-label);
     font-weight: 700;
     border-radius: 50%;
     display: inline-flex; align-items: center; justify-content: center;
@@ -642,20 +642,20 @@ const demos = [
   .dx-issues-title {
     font-family: var(--font-hanken), system-ui, sans-serif;
     font-weight: 700;
-    font-size: 0.85rem;
+    font-size: var(--type-caption);
     color: var(--ink);
     margin: 0 0 0.15rem;
   }
   .dx-issues-body {
     font-family: var(--font-hanken), system-ui, sans-serif;
-    font-size: 0.78rem;
+    font-size: var(--type-label);
     color: var(--ink-muted);
     margin: 0;
     line-height: 1.4;
   }
   .dx-issues code {
     font-family: var(--font-geist-mono), ui-monospace, monospace;
-    font-size: 0.72rem;
+    font-size: var(--type-label);
     background: var(--paper);
     border: 1px solid var(--line);
     color: var(--accent);
@@ -667,14 +667,14 @@ const demos = [
     margin-top: 1.25rem;
     text-align: center;
     font-family: var(--font-hanken), system-ui, sans-serif;
-    font-size: 0.9rem;
+    font-size: var(--type-caption);
     color: var(--ink-muted);
   }
   .dx-foot-link {
     color: var(--accent);
     font-family: var(--font-hanken), system-ui, sans-serif;
     font-weight: 600;
-    font-size: 0.85rem;
+    font-size: var(--type-caption);
     margin-left: 0.4rem;
   }
   .dx-foot-link:hover { color: var(--ink); }

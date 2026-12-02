@@ -5,7 +5,7 @@
 /* Same top padding as .page-opener, so the breadcrumb sits at one height site-wide. */
 .project-opening { position: relative; z-index: 1; padding: clamp(2.5rem, 1.6rem + 3.5vw, 5rem) 0 var(--space-block); }
 .project-identity { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 2rem; margin-top: 2rem; }
-.project-identity p { font-size: 1.25rem; font-weight: 650; letter-spacing: -.025em; }
+.project-identity p { font-size: var(--type-lede); font-weight: 650; letter-spacing: -.025em; }
 .project-identity > span { font-size: var(--type-caption); color: var(--ink-muted); }
 .project-title { font-size: var(--type-title); font-weight: 800; line-height: 1.01; letter-spacing: -.065em; max-width: 24ch; margin-top: 2rem; }
 .project-introduction { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem 4rem; margin-top: 2.5rem; }
@@ -131,7 +131,7 @@
 .project-page figure.site-shot .site-shot-stage { border-radius: 0; }
 .project-page figure.site-shot .site-shot-index { display: none; }
 .project-page figure.site-shot .site-shot-mount:hover { transform: none; }
-.project-page .metric__value { font-size: clamp(2.6rem, 4vw, 4rem); font-weight: 800; letter-spacing: -.055em; color: var(--portfolio-blue); }
+.project-page .metric__value { font-size: var(--type-section); font-weight: 800; letter-spacing: -.055em; color: var(--portfolio-blue); }
 .project-page .metric__label { font-size: var(--type-small); }
 .project-page .metric__caption { font-family: var(--font-hanken), system-ui, sans-serif; font-size: var(--type-caption); text-transform: none; letter-spacing: 0; }
 .project-page .code-artifact > div { border-radius: 0; box-shadow: none; }
@@ -167,15 +167,11 @@
   .project-identity { margin-top: 1.5rem; }
   .project-figures { gap: 1.5rem 2rem; }
   .project-figures > div { gap: 1rem; }
-  .project-figures dt { font-size: 3rem; }
   .project-figures dd { font-size: var(--type-caption); }
   .project-next { padding-bottom: 2rem; }
   .project-next-link { gap: 1rem; }
   .project-page figure.plate .plate__spec { align-items: start; gap: .5rem; }
   .project-page figure.plate .plate__name { font-size: var(--type-caption); }
-}
-@media (max-width: 374px) {
-  .project-figures dt { font-size: 2.6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .project-next-link h2 { transition: none; }
@@ -223,7 +219,7 @@
 .results-figures { display: grid; gap: var(--space-block) 5rem; }
 .project-page .case-stage .results-figure .metric__value { font-size: clamp(3.75rem, 8vw, 7.5rem); line-height: .9; }
 .project-page .case-stage .results-figures--single .metric__value { font-size: clamp(4.5rem, 12vw, 11rem); }
-.project-page .case-stage .results-figure .metric__label { margin-top: 1.25rem; font-size: 1.3rem; font-weight: 600; letter-spacing: -.02em; }
+.project-page .case-stage .results-figure .metric__label { margin-top: 1.25rem; font-size: var(--type-lede); font-weight: 600; letter-spacing: -.02em; }
 .project-page .case-stage .results-figure .metric__caption { font-size: var(--type-caption); }
 .results-compare { display: grid; gap: 1rem; max-width: 34rem; margin-top: 2.25rem; view-timeline-name: --compare; }
 .results-bar { display: grid; gap: .45rem; }

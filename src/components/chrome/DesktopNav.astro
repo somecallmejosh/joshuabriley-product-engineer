@@ -1,9 +1,9 @@
 ---
-import { NAV_SECTIONS } from '~/lib/nav';
+import { HEADER_LINKS } from '~/lib/nav';
 import { sectionCurrent } from '~/lib/nav-features';
 
 /**
- * Desktop primary navigation: one link per section. The section holding the
+ * Desktop primary navigation: Work, About, Résumé. The link holding the
  * current page carries the accent underline (aria-current "page" on its own
  * page, "true" on the pages inside it).
  */
@@ -11,7 +11,7 @@ import { sectionCurrent } from '~/lib/nav-features';
 
 <nav class="desktop-nav" aria-label="Primary">
   <ul class="desktop-nav-list" role="list">
-    {NAV_SECTIONS.map((section) => (
+    {HEADER_LINKS.map((section) => (
       <li>
         <a class="desktop-nav-top" href={section.href} aria-current={sectionCurrent(Astro.url.pathname, section)}>{section.label}</a>
       </li>
@@ -23,9 +23,9 @@ import { sectionCurrent } from '~/lib/nav-features';
   .desktop-nav-list { display: flex; align-items: center; gap: 1.75rem; margin: 0; padding: 0; list-style: none; }
   .desktop-nav-top {
     display: inline-flex; align-items: center; min-height: 44px;
-    font-size: .9rem; font-weight: 500; color: var(--ink-muted);
+    font-size: var(--type-caption); font-weight: 500; color: var(--ink-muted);
     text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 6px;
-    transition: color .2s, text-decoration-color .2s;
+    transition: color var(--dur-ui) var(--ease-out), text-decoration-color var(--dur-ui) var(--ease-out);
   }
   .desktop-nav-top:hover { color: var(--ink); text-decoration-color: var(--line-strong); }
   .desktop-nav-top[aria-current] { color: var(--ink); text-decoration-color: var(--accent); }

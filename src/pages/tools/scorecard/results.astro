@@ -44,7 +44,7 @@ const description =
     </Container>
   </section>
 
-  <Section tone="ink" padding="default" class="verdict-section">
+  <Section tone="paper" padding="default" class="verdict-section">
     <Container width="wide">
       <div id="verdictBand"></div>
     </Container>
@@ -94,7 +94,7 @@ const description =
     line-height: 0.74;
     letter-spacing: -0.045em;
     font-size: clamp(7rem, 27vw, 15.5rem);
-    color: var(--paper);
+    color: var(--ink);
   }
   .verdict-grade[data-status='investment'] { color: var(--accent); }
   .verdict-grade .g {
@@ -115,14 +115,14 @@ const description =
     font-size: var(--type-subsection);
     letter-spacing: -0.02em;
     line-height: 1;
-    color: var(--paper);
+    color: var(--ink);
   }
-  .verdict-score .slash { color: rgba(246, 247, 249, 0.45); }
+  .verdict-score .slash { color: var(--ink-muted); }
 
   .verdict-meter {
     height: 6px;
     border-radius: 999px;
-    background: rgba(246, 247, 249, 0.14);
+    background: var(--line-strong);
     overflow: hidden;
   }
   .verdict-meter i {
@@ -130,16 +130,10 @@ const description =
     height: 100%;
     width: 0;
     border-radius: 999px;
-    background: var(--paper);
+    background: var(--accent);
     transition: width 1s var(--ease-out) 0.25s;
   }
   .verdict-grid.is-in .verdict-meter i { width: var(--w, 0%); }
-
-  /* status pill — ink-surface variant (paper text) */
-  .verdict-details .status-pill { color: rgba(246, 247, 249, 0.7); }
-  .verdict-details .status-pill::before { background: rgba(246, 247, 249, 0.5); }
-  .verdict-details .status-pill.critical { color: var(--accent); }
-  .verdict-details .status-pill.critical::before { background: var(--accent); }
 
   /* ═══ BREAKDOWN — staggered dimension rows + bars ══════════════════════ */
   #breakdownPanel .bd-row {
@@ -219,7 +213,7 @@ const description =
     color: var(--accent);
   }
 
-  /* ── Recommendation section list (inside ink reveal-card) ── */
+  /* ── Recommendation section list (inside the tinted reveal-card) ── */
   .rec-section-list {
     display: flex;
     flex-direction: column;
@@ -233,16 +227,16 @@ const description =
     font-size: var(--type-small);
   }
 
-  /* ── "What to review" heading inside the ink card ── */
+  /* ── "What to review" heading inside the tinted card ── */
   .focus-heading {
     display: block;
     margin-bottom: 1rem;
     font-family: var(--font-geist-mono), ui-monospace, monospace;
-    font-size: 0.6875rem;
+    font-size: var(--type-label);
     letter-spacing: 0.16em;
     text-transform: uppercase;
     font-weight: 500;
-    color: rgba(246, 247, 249, 0.65);
+    color: var(--ink-muted);
   }
 
   /* ── Focus list — clean hairline cards with mono index numerals ── */
@@ -261,7 +255,7 @@ const description =
     font-family: var(--font-geist-mono), ui-monospace, monospace;
     font-size: var(--type-caption);
     font-weight: 500;
-    color: rgba(246, 247, 249, 0.6);
+    color: var(--ink-muted);
     letter-spacing: 0.04em;
   }
   .focus-item-head {
@@ -269,9 +263,9 @@ const description =
     align-items: baseline;
     gap: 0.6rem;
     font-family: var(--font-hanken), system-ui, sans-serif;
-    font-size: 1rem;
+    font-size: var(--type-small);
     font-weight: 600;
-    color: var(--paper);
+    color: var(--ink);
     letter-spacing: -0.005em;
   }
   .focus-item-score {
@@ -279,11 +273,11 @@ const description =
     font-family: var(--font-geist-mono), ui-monospace, monospace;
     font-size: var(--type-caption);
     font-weight: 500;
-    color: rgba(246, 247, 249, 0.55);
+    color: var(--ink-muted);
     white-space: nowrap;
   }
   .focus-item-score strong {
-    color: var(--paper);
+    color: var(--ink);
     font-weight: 600;
   }
   .focus-item-benefit {
@@ -292,7 +286,7 @@ const description =
     font-family: var(--font-hanken), system-ui, sans-serif;
     font-size: var(--type-small);
     line-height: 1.6;
-    color: rgba(246, 247, 249, 0.75);
+    color: var(--ink-muted);
   }
   .focus-item-consequence {
     position: relative;
@@ -304,7 +298,7 @@ const description =
     font-family: var(--font-hanken), system-ui, sans-serif;
     font-size: var(--type-caption);
     line-height: 1.55;
-    color: rgba(246, 247, 249, 0.82);
+    color: var(--ink);
   }
   .focus-item-consequence-label {
     font-family: var(--font-geist-mono), ui-monospace, monospace;
@@ -312,7 +306,7 @@ const description =
     letter-spacing: 0.1em;
     text-transform: uppercase;
     font-weight: 500;
-    color: var(--paper);
+    color: var(--ink);
     margin-right: 0.35rem;
   }
   @media (max-width: 640px) {
@@ -326,13 +320,13 @@ const description =
     }
   }
 
-  /* ── Secondary recommendation block (inside ink card) ── */
+  /* ── Secondary recommendation block (inside the tinted card) ── */
   .secondary-rec {
     margin-top: 1.5rem;
     padding: 1.25rem;
     border-radius: 4px;
-    background: rgba(246, 247, 249, 0.06);
-    border: 1px solid rgba(246, 247, 249, 0.15);
+    background: var(--paper);
+    border: 1px solid var(--line);
   }
 </style>
 
@@ -492,11 +486,10 @@ const description =
     // Action styles for the dynamically rendered report.
     const BTN_BASE =
       'report-action inline-flex items-center justify-center gap-3 font-sans font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
-    const BTN_LG = 'px-6 py-3 text-[0.95rem]';
-    // Light surfaces (score panel):
-    // Ink surfaces (recommendation reveal-card):
-    const BTN_NAVY = 'bg-paper text-ink hover:bg-raised';
-    const BTN_SECONDARY = 'bg-transparent text-paper border border-paper/25 hover:bg-paper/10';
+    // Both the verdict band and the recommendation card are tint surfaces:
+    // the primary is the site's navy action, the secondary a hairline button.
+    const BTN_PRIMARY = 'action-link';
+    const BTN_SECONDARY = 'tool-control-button';
 
     // ─── Radar chart ─────────────────────────────────────────────────────────
     function renderRadarChart(
@@ -561,37 +554,37 @@ const description =
       container.innerHTML = svg;
     }
 
-    // ─── Verdict band (ink) — the billboard grade reveal ──────────────────────
+    // ─── Verdict band (tint) — the billboard grade reveal ──────────────────────
     function renderVerdict(container: HTMLElement) {
       const statusClass = ({ healthy: 'strong', functional: 'attention', investment: 'critical' } as const)[status];
 
       const startHere = status !== 'healthy'
-        ? `<strong class="text-paper font-semibold">Start here.</strong> Your lowest-scoring subject is <strong class="text-accent font-semibold">${weakest.title}</strong>. Review an example in your system to understand the gap and its impact.`
-        : `<strong class="text-paper font-semibold">Excellent work.</strong> Your answers indicate strengths across the five subjects. Verify those strengths in working interfaces and continue reviewing changes.`;
+        ? `<strong class="text-ink font-semibold">Start here.</strong> Your lowest-scoring subject is <strong class="text-accent font-semibold">${weakest.title}</strong>. Review an example in your system to understand the gap and its impact.`
+        : `<strong class="text-ink font-semibold">Excellent work.</strong> Your answers indicate strengths across the five subjects. Verify those strengths in working interfaces and continue reviewing changes.`;
 
       container.innerHTML = `
         <div class="verdict-grid">
           <div class="verdict-glyph">
-            <p class="mono-label text-paper/80">Final grade</p>
+            <p class="mono-label text-ink-muted">Final grade</p>
             <div class="verdict-grade mt-3" data-status="${status}" aria-hidden="true"><span class="g">${grade}</span></div>
             <span class="sr-only">Grade ${grade}. Total score ${score} out of ${TOTAL_MAX}.</span>
           </div>
 
           <div class="verdict-details">
-            <p class="mono-label text-paper/80">Total score</p>
+            <p class="mono-label text-ink-muted">Total score</p>
             <p class="verdict-score mt-2"><span data-countup>${score}</span><span class="slash">/${TOTAL_MAX}</span></p>
             <div class="mt-4"><span class="status-pill ${statusClass}">${TOTAL_STATUS_LABEL[status]}</span></div>
 
             <div class="verdict-meter mt-7 max-w-md" style="--w:${pct}%" aria-hidden="true"><i></i></div>
 
-            <p class="mt-7 max-w-md text-[0.95rem] leading-relaxed text-paper/75">${startHere}</p>
+            <p class="mt-7 max-w-md text-sm leading-relaxed text-ink-muted">${startHere}</p>
 
             <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-              <button type="button" id="shareBtn" class="${BTN_BASE} ${BTN_LG} ${BTN_NAVY} cursor-pointer">
+              <button type="button" id="shareBtn" class="${BTN_BASE} ${BTN_PRIMARY} cursor-pointer">
                 <iconify-icon icon="ph:link-duotone" width="18"></iconify-icon>
                 <span id="shareBtnText">Share these results</span>
               </button>
-              <a href="/tools/scorecard/?r=${raw}" class="${BTN_BASE} ${BTN_LG} ${BTN_SECONDARY}">
+              <a href="/tools/scorecard/?r=${raw}" class="${BTN_BASE} ${BTN_SECONDARY}">
                 <iconify-icon icon="ph:arrow-counter-clockwise-duotone" width="18"></iconify-icon>
                 Retake scorecard
               </a>
@@ -666,15 +659,15 @@ const description =
 
       if (recommendation.type === 'healthy') {
         html += `
-          <p class="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-paper/80 mb-3">The verdict</p>
+          <p class="font-mono text-xs uppercase tracking-[0.16em] text-ink-muted mb-3">The verdict</p>
           <h3 class="font-serif text-3xl md:text-4xl font-semibold tracking-[-0.018em] mb-4 leading-tight">
             Keep checking what works.
           </h3>
-          <p class="text-paper/75 leading-relaxed max-w-2xl mb-8">
+          <p class="text-ink-muted leading-relaxed max-w-2xl mb-8">
             Your answers suggest a strong foundation. Check those answers against real workflows, documentation, and recent releases. Keep reviewing the system as teams and products change.
           </p>
           <div class="flex flex-col sm:flex-row gap-3">
-            <a href="/contact/" class="${BTN_BASE} ${BTN_LG} ${BTN_NAVY}">
+            <a href="/contact/" class="${BTN_BASE} ${BTN_PRIMARY}">
               <iconify-icon icon="ph:envelope-duotone" width="18"></iconify-icon>
               Talk through your results
             </a>
@@ -684,29 +677,29 @@ const description =
         const rec = recommendation;
         html += `
           <div class="mb-4">
-            <p class="mono-label text-paper/80 mb-3">Where I'd focus first</p>
+            <p class="mono-label text-ink-muted mb-3">Where I'd focus first</p>
             <h3 class="font-serif text-2xl md:text-3xl font-semibold tracking-[-0.018em] leading-tight">
               ${rec.label}
             </h3>
           </div>
-          <p class="text-paper text-lg leading-snug mb-3">${rec.tagline}</p>
-          <p class="text-paper/75 leading-relaxed mb-7">${rec.why}</p>
+          <p class="text-ink text-lg leading-snug mb-3">${rec.tagline}</p>
+          <p class="text-ink-muted leading-relaxed mb-7">${rec.why}</p>
         `;
 
         if (rec.strongSections && rec.strongSections.length > 0) {
           html += `
             <div class="mb-6">
-              <p class="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-paper/80 font-medium mb-3">
+              <p class="font-mono text-xs uppercase tracking-[0.16em] text-ink-muted font-medium mb-3">
                 What&rsquo;s working
               </p>
               <div class="rec-section-list">
           `;
           for (const s of rec.strongSections) {
             html += `
-              <div class="rec-section-item text-paper/90">
-                <iconify-icon icon="ph:check-duotone" width="18" class="text-paper" style="flex-shrink:0"></iconify-icon>
+              <div class="rec-section-item text-ink">
+                <iconify-icon icon="ph:check-duotone" width="18" class="text-accent" style="flex-shrink:0"></iconify-icon>
                 <span>${s.title}</span>
-                <span class="ml-auto text-paper/80 font-mono text-xs tabular-nums">${s.score}/${s.max}</span>
+                <span class="ml-auto text-ink-muted font-mono text-xs tabular-nums">${s.score}/${s.max}</span>
               </div>
             `;
           }
@@ -743,7 +736,7 @@ const description =
 
         html += `
           <div class="flex flex-col sm:flex-row gap-3 mb-2">
-            <a href="/contact/" class="${BTN_BASE} ${BTN_LG} ${BTN_NAVY}">
+            <a href="/contact/" class="${BTN_BASE} ${BTN_PRIMARY}">
               <iconify-icon icon="ph:envelope-duotone" width="18"></iconify-icon>
               Talk through your results
             </a>
@@ -754,9 +747,9 @@ const description =
           const sec = rec.secondaryRecommendation;
           html += `
             <div class="secondary-rec">
-              <p class="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-paper/80 font-medium mb-2">You may also benefit from</p>
+              <p class="font-mono text-xs uppercase tracking-[0.16em] text-ink-muted font-medium mb-2">You may also benefit from</p>
               <p class="font-display text-lg font-semibold tracking-tight mb-1">${sec.label}</p>
-              <p class="text-paper/70 text-sm">
+              <p class="text-ink-muted text-sm">
                 Your ${sec.sectionNames.map((n) => n.toLowerCase()).join(', ')} ${sec.sectionNames.length === 1 ? 'could' : 'could all'} use attention beyond the handoff fixes.
               </p>
             </div>

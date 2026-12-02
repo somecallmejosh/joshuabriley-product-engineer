@@ -95,7 +95,7 @@ const rounds = outlineRounds;
     border: 1px solid var(--line);
     background: var(--paper);
     overflow-wrap: normal;
-    transition: padding-left 200ms var(--ease-out);
+    transition: padding-left var(--dur-ui) var(--ease-out);
   }
   @media (min-width: 640px) {
     .ol-row {
@@ -111,7 +111,7 @@ const rounds = outlineRounds;
     padding: 0.15rem 0.35rem;
     border: 1px solid var(--line-strong);
     font-family: var(--font-geist-mono), ui-monospace, monospace;
-    font-size: 0.75rem;
+    font-size: var(--type-label);
     text-align: center;
     color: var(--ink-muted);
   }
@@ -121,27 +121,27 @@ const rounds = outlineRounds;
     line-height: 1.25;
   }
   .ol-row[data-level='1'] .ol-text {
-    font-size: 1.3rem;
+    font-size: var(--type-lede);
     font-weight: 800;
     letter-spacing: -0.03em;
   }
   .ol-row[data-level='2'] .ol-text {
-    font-size: 1.12rem;
+    font-size: var(--type-body);
     font-weight: 700;
   }
   .ol-row[data-level='3'] .ol-text {
-    font-size: 1rem;
+    font-size: var(--type-small);
     font-weight: 600;
   }
   .ol-row[data-level='4'] .ol-text,
   .ol-row[data-level='5'] .ol-text,
   .ol-row[data-level='6'] .ol-text {
-    font-size: 0.93rem;
+    font-size: var(--type-caption);
     font-weight: 500;
   }
   .ol-note {
     grid-area: note;
-    font-size: 0.8rem;
+    font-size: var(--type-label);
     font-weight: 600;
     color: var(--accent);
   }
@@ -156,7 +156,7 @@ const rounds = outlineRounds;
   .ol-step {
     min-height: 36px;
     padding: 0.3rem 0.65rem;
-    font-size: 0.83rem;
+    font-size: var(--type-caption);
   }
   .ol-issues {
     margin-top: 1rem;
@@ -168,7 +168,7 @@ const rounds = outlineRounds;
     border-left-color: var(--accent);
   }
   .ol-issues-title {
-    font-size: 0.83rem;
+    font-size: var(--type-caption);
     font-weight: 600;
     color: var(--ink);
   }
@@ -176,7 +176,7 @@ const rounds = outlineRounds;
     display: grid;
     gap: 0.2rem;
     margin-top: 0.35rem;
-    font-size: 0.9rem;
+    font-size: var(--type-caption);
     line-height: 1.5;
     color: var(--ink-muted);
   }

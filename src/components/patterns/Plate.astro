@@ -185,8 +185,8 @@ const zoomImg = zoom ? await getImage({ src, width: 2000, format: 'webp' }) : nu
     color: var(--ink-muted);
     cursor: pointer;
     transition:
-      color 0.2s var(--ease-out),
-      border-color 0.2s var(--ease-out);
+      color var(--dur-ui) var(--ease-out),
+      border-color var(--dur-ui) var(--ease-out);
   }
   .plate__zoom:hover {
     color: var(--ink);

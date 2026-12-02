@@ -139,7 +139,7 @@ const { visual } = Astro.props;
     color: var(--ink);
   }
   .qv-bio span {
-    font-size: 0.9rem;
+    font-size: var(--type-caption);
     color: var(--ink-muted);
   }
 
@@ -167,7 +167,7 @@ const { visual } = Astro.props;
     border: 1px solid var(--line);
   }
   .qv-figure p {
-    font-size: 0.9rem;
+    font-size: var(--type-caption);
     line-height: 1.5;
     color: var(--ink-muted);
   }
@@ -227,7 +227,7 @@ const { visual } = Astro.props;
     padding: 0.75rem 0.9rem;
     border: 1px solid var(--line);
     background: var(--raised);
-    font-size: 0.95rem;
+    font-size: var(--type-caption);
     color: var(--ink);
   }
   .qv-scene--dialog {
@@ -270,7 +270,7 @@ const { visual } = Astro.props;
     max-width: 22rem;
   }
   .qv-token p {
-    font-size: 0.95rem;
+    font-size: var(--type-caption);
     color: var(--ink);
   }
   .qv-token--muted-text p {
@@ -278,7 +278,7 @@ const { visual } = Astro.props;
     gap: 0.25rem;
   }
   .qv-token--muted-text .qv-target {
-    font-size: 0.85rem;
+    font-size: var(--type-caption);
     color: var(--ink-muted);
     outline: 2px dashed var(--accent);
     outline-offset: 3px;
@@ -297,7 +297,7 @@ const { visual } = Astro.props;
   .qv-rules {
     display: grid;
     gap: 0.75rem;
-    font-size: 0.9rem;
+    font-size: var(--type-caption);
     color: var(--ink);
   }
   .qv-target-rule {
@@ -337,14 +337,14 @@ const { visual } = Astro.props;
     position: absolute;
     top: 0.5rem;
     left: 0.75rem;
-    font-size: 0.78rem;
+    font-size: var(--type-label);
     color: var(--ink-muted);
   }
   .qv-raised {
     padding: 0.85rem 1.25rem;
     border: 1px solid var(--line);
     background: var(--raised);
-    font-size: 0.85rem;
+    font-size: var(--type-caption);
     color: var(--ink);
   }
   .qv-token .qv-serif {
@@ -368,7 +368,7 @@ const { visual } = Astro.props;
   .qv-paused {
     display: none;
     margin-top: 0.75rem;
-    font-size: 0.78rem;
+    font-size: var(--type-label);
     color: var(--ink-muted);
   }
   .qv-par {
@@ -392,7 +392,7 @@ const { visual } = Astro.props;
     padding: 0.5rem 0.75rem;
     border: 1px solid var(--line);
     background: var(--raised);
-    font-size: 0.85rem;
+    font-size: var(--type-caption);
     color: var(--ink);
   }
   .qv-spin {
@@ -411,7 +411,7 @@ const { visual } = Astro.props;
     inset: 0;
     display: grid;
     place-items: center;
-    font-size: 0.9rem;
+    font-size: var(--type-caption);
     color: var(--ink);
   }
   .qv-slide-new {
@@ -422,7 +422,7 @@ const { visual } = Astro.props;
     display: grid;
     gap: 0.5rem;
     width: 100%;
-    font-size: 0.85rem;
+    font-size: var(--type-caption);
     color: var(--ink);
   }
   .qv-prog-track {
@@ -451,7 +451,7 @@ const { visual } = Astro.props;
     place-items: center;
     height: 5rem;
     background: var(--raised);
-    font-size: 0.9rem;
+    font-size: var(--type-caption);
     color: var(--ink);
   }
   .qv-car-track span:nth-child(2) {

@@ -71,7 +71,7 @@ const needs = [
     </Container>
   </section>
   {testimonials.length > 0 && (
-    <section class="editorial-section surface-denim home-testimonial" data-surface="dark" aria-label="Testimonials">
+    <section class="editorial-section surface-tint home-testimonial" aria-label="Testimonials">
       <Container width="wide">
         {testimonials.map((entry) => (
           <div data-home-quote hidden={entry.id !== defaultTestimonial.id}>
@@ -79,7 +79,7 @@ const needs = [
           </div>
         ))}
         <p class="home-testimonial-more">
-          <a href="/testimonials/" class="editorial-link editorial-link--light">Read all testimonials</a>
+          <a href="/testimonials/" class="editorial-link">Read all testimonials</a>
         </p>
       </Container>
     </section>

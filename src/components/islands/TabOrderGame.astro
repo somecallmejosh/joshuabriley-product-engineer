@@ -107,11 +107,11 @@ const rounds = tabOrderRounds;
     padding: 0.45rem 0.6rem;
     border: 1px solid var(--line-strong);
     background: var(--raised);
-    font-size: 0.8rem;
+    font-size: var(--type-label);
     color: var(--ink-muted);
     transition:
-      outline-color 150ms var(--ease-out),
-      background-color 150ms var(--ease-out);
+      outline-color var(--dur-ui) var(--ease-out),
+      background-color var(--dur-ui) var(--ease-out);
     outline: 3px solid transparent;
     outline-offset: 2px;
   }
@@ -148,7 +148,7 @@ const rounds = tabOrderRounds;
     padding: 0 0.25rem;
     border-radius: 999px;
     background: var(--ink);
-    font-size: 0.7rem;
+    font-size: var(--type-label);
     font-weight: 700;
     color: var(--paper);
     text-decoration: none;
@@ -172,7 +172,7 @@ const rounds = tabOrderRounds;
     counter-increment: to;
   }
   .to-item-label {
-    font-size: 0.93rem;
+    font-size: var(--type-caption);
     font-weight: 500;
     color: var(--ink);
   }
@@ -188,7 +188,7 @@ const rounds = tabOrderRounds;
   .to-move {
     min-height: 36px;
     padding: 0.3rem 0.65rem;
-    font-size: 0.83rem;
+    font-size: var(--type-caption);
   }
   @media (prefers-reduced-motion: reduce) {
     .to-box {

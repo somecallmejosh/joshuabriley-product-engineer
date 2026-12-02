@@ -115,7 +115,7 @@ import { GRID, gridPieces } from '~/lib/games/snap-grid';
   .sg-piece--label {
     height: 32px;
     padding: 0 0.6rem;
-    font-size: 1.1rem;
+    font-size: var(--type-body);
     font-weight: 800;
     letter-spacing: -0.03em;
   }
@@ -127,7 +127,7 @@ import { GRID, gridPieces } from '~/lib/games/snap-grid';
     height: 80px;
     padding: 0 0.85rem;
     gap: 0.15rem;
-    font-size: 0.85rem;
+    font-size: var(--type-caption);
   }
   .sg-piece--card span:not(.sg-check) {
     color: var(--ink-muted);
@@ -139,7 +139,7 @@ import { GRID, gridPieces } from '~/lib/games/snap-grid';
     border-color: var(--accent);
     background: var(--accent);
     color: var(--paper);
-    font-size: 0.9rem;
+    font-size: var(--type-caption);
     font-weight: 600;
   }
   .sg-piece[data-snapped] {
@@ -192,7 +192,7 @@ import { GRID, gridPieces } from '~/lib/games/snap-grid';
   }
   .sg-pick legend {
     margin-bottom: 0.35rem;
-    font-size: 0.83rem;
+    font-size: var(--type-caption);
     font-weight: 600;
     color: var(--ink);
   }
@@ -201,7 +201,7 @@ import { GRID, gridPieces } from '~/lib/games/snap-grid';
     align-items: center;
     gap: 0.55rem;
     min-height: 32px;
-    font-size: 0.9rem;
+    font-size: var(--type-caption);
     color: var(--ink);
   }
   .sg-option input {
@@ -232,11 +232,11 @@ import { GRID, gridPieces } from '~/lib/games/snap-grid';
   }
   .sg-dir {
     padding: 0.4rem 0;
-    font-size: 0.83rem;
+    font-size: var(--type-caption);
   }
   .sg-hint {
     margin-top: 0.85rem;
-    font-size: 0.83rem;
+    font-size: var(--type-caption);
     line-height: 1.5;
     color: var(--ink-muted);
   }

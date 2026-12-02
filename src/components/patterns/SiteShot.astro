@@ -80,7 +80,7 @@ const { src, alt, href, label, index, kind = 'Live site', class: className } = A
     border-radius: 4px;
     background: var(--raised);
     border: 1px solid var(--line);
-    transition: border-color 120ms var(--ease-out);
+    transition: border-color var(--dur-ui) var(--ease-out);
   }
   .site-shot-mount:hover {
     border-color: var(--line-strong);
@@ -146,7 +146,7 @@ const { src, alt, href, label, index, kind = 'Live site', class: className } = A
     align-items: center;
     gap: 0.3rem;
     color: var(--ink-muted);
-    transition: color 0.25s var(--ease-out);
+    transition: color var(--dur-ui) var(--ease-out);
   }
   .site-shot:hover .site-shot-url { color: var(--accent); }
 

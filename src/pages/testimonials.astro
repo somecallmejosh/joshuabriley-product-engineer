@@ -27,7 +27,7 @@ const description = `Recommendations from ${sorted.length} clients and colleague
     </Container>
   </section>
 
-  {featured && <section class="testimonials-feature" data-surface="dark" aria-label="Featured recommendation">
+  {featured && <section class="testimonials-feature" aria-label="Featured recommendation">
     <Container width="wide"><Recommendation testimonial={featured} featured /></Container>
   </section>}
 
@@ -55,7 +55,7 @@ const description = `Recommendations from ${sorted.length} clients and colleague
   </section>
 </BaseLayout>
 <style>
-  .testimonials-feature { background: var(--denim); padding: 5rem 0; }
+  .testimonials-feature { background: var(--portfolio-tint); padding: 5rem 0; }
   .testimonial-section { padding: 5rem 0; scroll-margin-top: 1.5rem; }
   .testimonials-close-action { margin-top: 2rem; }
   .testimonial-theme { display: grid; gap: 2rem; }

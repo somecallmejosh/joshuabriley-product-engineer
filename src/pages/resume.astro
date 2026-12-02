@@ -9,7 +9,6 @@ import Container from '~/components/layout/Container.astro';
 import {
   CONTACT,
   SUMMARY as summary,
-  STRENGTHS as threads,
   EXPERIENCE as experience,
   SKILLS as skills,
   EDUCATION as education,
@@ -98,22 +97,6 @@ const skillGroups = skills.map((skill) => ({
     </Container>
   </Section>
 
-  <section id="approach" class="editorial-section resume-approach bg-ink" data-surface="dark" aria-labelledby="approach-title">
-    <Container width="wide">
-      <div class="section-heading">
-        <h2 id="approach-title" class="section-type">Approach</h2>
-      </div>
-      <ol class="approach-list" role="list">
-        {threads.map((thread) => (
-          <li class="approach-entry">
-            <h3>{thread.title}</h3>
-            <p>{thread.body}</p>
-          </li>
-        ))}
-      </ol>
-    </Container>
-  </section>
-
   <section id="skills" class="editorial-section resume-skills" aria-labelledby="skills-title">
     <Container width="wide">
       <div class="section-heading">
@@ -136,7 +119,7 @@ const skillGroups = skills.map((skill) => ({
     </Container>
   </section>
 
-  <section id="education" class="editorial-section resume-education surface-denim" data-surface="dark" aria-labelledby="education-title">
+  <section id="education" class="editorial-section resume-education" aria-labelledby="education-title">
     <Container width="wide">
       <div class="section-heading">
         <h2 id="education-title" class="section-type">Education</h2>
@@ -158,7 +141,7 @@ const skillGroups = skills.map((skill) => ({
               <li>
                 <h4>{course.title}</h4>
                 {course.note && <p class="education-course-note">{course.note}</p>}
-                <p class="education-course-link"><a class="editorial-link editorial-link--light" href={course.href} target="_blank" rel="noopener noreferrer">{course.org}<span class="sr-only"> (opens in a new tab)</span></a></p>
+                <p class="education-course-link"><a class="editorial-link" href={course.href} target="_blank" rel="noopener noreferrer">{course.org}<span class="sr-only"> (opens in a new tab)</span></a></p>
               </li>
             ))}
           </ul>
@@ -189,7 +172,7 @@ const skillGroups = skills.map((skill) => ({
   .experience-period {
     font-family: var(--font-fraunces), Georgia, serif;
     font-style: italic;
-    font-size: 1.25rem;
+    font-size: var(--type-lede);
     line-height: 1.3;
     letter-spacing: -.01em;
     color: var(--accent);
@@ -240,20 +223,9 @@ const skillGroups = skills.map((skill) => ({
     background: var(--accent);
   }
   .experience-links { display: flex; flex-wrap: wrap; gap: .25rem 2rem; margin-top: 1.5rem; }
-  .approach-list { display: grid; gap: 0; list-style: none; padding: 0; margin: 0; }
-  .approach-entry { padding: 2rem 0; min-width: 0; }
-  .approach-entry h3 { margin-top: .75rem; font-size: var(--type-heading); font-weight: 800; line-height: 1.1; letter-spacing: -.04em; }
-  .approach-entry p:last-child { margin-top: .85rem; max-width: 38ch; color: var(--ink-muted); font-size: var(--type-small); line-height: 1.65; }
   .resume-skills { background: var(--portfolio-tint); }
-  /* Approach on ink recaps the three practices behind the roles. */
-  .resume-approach { background: var(--ink); color: var(--paper); }
-  .resume-approach .approach-entry p:last-child { color: color-mix(in srgb, var(--paper) 72%, transparent); }
-  .resume-approach .approach-entry h3 { font-size: var(--type-subsection); color: var(--paper); }
-  .resume-approach :focus-visible, .resume-education :focus-visible { outline-color: var(--paper); }
-  /* Education closes the page on denim. */
-  .resume-education h3, .resume-education h4 { color: var(--paper); }
-  .resume-education .education-institution { color: var(--paper); }
-  .resume-education .education-note, .resume-education .education-courses .education-course-note { color: color-mix(in srgb, var(--paper) 82%, transparent); }
+  /* Education closes the page on paper, after the tinted Skills section. */
+  .resume-education .education-note, .resume-education .education-courses .education-course-note { color: var(--ink-muted); }
   .skill-entry { display: grid; gap: 1.75rem; padding: 2.5rem 0; }
   .skill-entry > *, .education-layout > * { min-width: 0; }
   .skill-context h3 { max-width: 19ch; font-size: var(--type-subsection); font-weight: 800; line-height: 1.08; letter-spacing: -.045em; }
@@ -264,20 +236,19 @@ const skillGroups = skills.map((skill) => ({
   .education-layout { display: grid; gap: 4.5rem; }
   .education-degree h3, .education-learning > h3 { font-size: var(--type-subsection); font-weight: 800; line-height: 1.08; letter-spacing: -.045em; }
   .education-degree-details { margin-top: 1rem; }
-  .education-institution { font-size: 1.25rem; font-weight: 600; color: var(--portfolio-blue); letter-spacing: -.02em; }
+  .education-institution { font-size: var(--type-subhead); font-weight: 600; color: var(--portfolio-blue); letter-spacing: -.02em; }
   .education-note { max-width: 52ch; margin-top: .75rem; color: var(--ink-muted); font-size: var(--type-small); line-height: 1.7; }
   .education-courses { display: grid; gap: 3rem; list-style: none; padding: 0; margin: 2rem 0 0; }
   .education-courses li { display: flex; flex-direction: column; }
-  .education-courses h4 { max-width: 32ch; font-size: 1.2rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.35; }
+  .education-courses h4 { max-width: 32ch; font-size: var(--type-body); font-weight: 600; letter-spacing: -.02em; line-height: 1.35; }
   .education-courses .education-course-note { max-width: 44ch; margin-top: .85rem; font-size: var(--type-small); line-height: 1.65; color: var(--ink-muted); }
   .education-courses .education-course-link { margin-top: auto; padding-top: 1.25rem; font-size: var(--type-small); }
-  #experience, #approach, #skills, #education { scroll-margin-top: 6rem; }
+  #experience, #skills, #education { scroll-margin-top: 6rem; }
   @media (min-width: 640px) { .skill-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (min-width: 1024px) {
-    .approach-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; }
     .skill-entry { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 6rem; padding: 3rem 0; }
     .skill-tools { padding-top: .4rem; }
-    .education-courses { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6rem; }
+    .education-courses { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; }
     .experience-entry {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
       gap: 6rem;
