@@ -133,6 +133,7 @@ const cases = [
   { context: 'dark: white on primary action',            fg: '#ffffff',       bg: D.action },
   { context: 'dark: white on denim fill',                fg: '#ffffff',       bg: D.denim },
   { context: 'dark: ink at 75% on denim fill',           fg: D.ink, alpha: 0.75, bg: D.denim },
+  { context: 'dark: selection (ink on sky/32 over paper)', fg: D.ink,         bg: compositeOver(T['accent-dark'], 0.32, D.paper) },
   { context: 'dark: focus ring (accent) on paper',       fg: T['accent-dark'], bg: D.paper, role: 'nonText' },
   { context: 'dark: primary action vs paper',            fg: D.action,        bg: D.paper,   role: 'nonText' },
   { context: 'dark: ink-faint decoration on paper',      fg: D['ink-faint'],  bg: D.paper,   role: 'decorative' },

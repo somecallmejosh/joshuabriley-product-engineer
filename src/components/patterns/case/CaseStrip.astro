@@ -1,0 +1,32 @@
+---
+import type { ImageMetadata } from 'astro';
+import Container from '~/components/layout/Container.astro';
+import DeviceFrame from '~/components/patterns/case/DeviceFrame.astro';
+
+/**
+ * Screens in browser frames (three a row; a fourth and fifth centre below), each with a one-line caption and optional
+ * links. An optional intro (trusted HTML, for inline links) sits above them.
+ */
+interface Link { href: string; label: string; }
+interface Item { src: ImageMetadata; alt: string; title: string; caption: string; links?: Link[]; }
+interface Props { items: Item[]; label?: string; intro?: string; }
+const { items, label = 'Screens from the product', intro } = Astro.props;
+---
+<section class="case-strip" aria-label={label}>
+  <Container width="wide">
+    {intro && <p class="case-strip-intro" set:html={intro} />}
+    <div class="case-strip-grid" data-count={items.length}>
+      {items.map((item) => (
+        <figure>
+          <DeviceFrame src={item.src} alt={item.alt} sizes="(min-width: 64em) 24rem, 100vw" />
+          <figcaption>
+            <strong>{item.title}.</strong> {item.caption}
+            {item.links && item.links.length > 0 && (
+              <span class="case-strip-links">{item.links.map((link) => <a href={link.href}>{link.label}</a>)}</span>
+            )}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </Container>
+</section>

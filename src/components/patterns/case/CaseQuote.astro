@@ -5,8 +5,13 @@ import Heading from '~/components/primitives/Heading.astro';
 import Icon from '~/components/primitives/Icon.astro';
 
 /**
- * A client or user testimonial, placed right after Results. Quotes must come
- * from the person, word for word; never draft one.
+ * A client or user testimonial. Quotes must come from the person, word for
+ * word; never draft one.
+ *
+ * - `split` (default): label and person on the left, quote on the right,
+ *   placed right after Results.
+ * - `centered`: photo, quote and name in one centred column, used near the
+ *   top of a case study (after the stats band).
  */
 interface Props {
   quote: string;
@@ -14,37 +19,55 @@ interface Props {
   role: string;
   photo?: string;
   label?: string;
+  variant?: 'split' | 'centered';
 }
-const { quote, name, role, photo, label = 'Testimonial' } = Astro.props;
+const { quote, name, role, photo, label = 'Testimonial', variant = 'split' } = Astro.props;
 ---
-<Section tone="paper" padding="default">
-  <Container width="content">
-    <figure class="grid gap-x-10 gap-y-10 md:grid-cols-12 md:items-start lg:gap-x-16">
-      <figcaption class="md:col-span-4">
-        {label && <Heading level={2} visual="h3" class="mb-6">{label}</Heading>}
-        <div class="flex items-center gap-4 md:flex-col md:items-start md:gap-5">
-          {photo && (
-            <span class="offset-frame case-quote-avatar">
-              <img src={photo} alt={name} loading="lazy" decoding="async" />
-            </span>
-          )}
-          <div>
-            <p class="font-display font-semibold text-ink">{name}</p>
-            <p class="mt-1 text-sm text-ink-muted leading-snug">{role}</p>
+{variant === 'centered' ? (
+  <section class="case-quote-centered" aria-label={label}>
+    <Container width="content">
+      <figure>
+        {photo && (
+          <span class="offset-frame case-quote-avatar case-quote-avatar--lg">
+            <img src={photo} alt={name} loading="lazy" decoding="async" />
+          </span>
+        )}
+        <blockquote><p class="font-serif">“{quote}”</p></blockquote>
+        <figcaption><strong>{name}</strong>, {role}</figcaption>
+      </figure>
+    </Container>
+  </section>
+) : (
+  <Section tone="paper" padding="default">
+    <Container width="content">
+      <figure class="grid gap-x-10 gap-y-10 md:grid-cols-12 md:items-start lg:gap-x-16">
+        <figcaption class="md:col-span-4">
+          {label && <Heading level={2} visual="h3" class="mb-6">{label}</Heading>}
+          <div class="flex items-center gap-4 md:flex-col md:items-start md:gap-5">
+            {photo && (
+              <span class="offset-frame case-quote-avatar">
+                <img src={photo} alt={name} loading="lazy" decoding="async" />
+              </span>
+            )}
+            <div>
+              <p class="font-display font-semibold text-ink">{name}</p>
+              <p class="mt-1 text-sm text-ink-muted leading-snug">{role}</p>
+            </div>
           </div>
-        </div>
-      </figcaption>
-      <blockquote class="md:col-span-8">
-        <Icon name="ph:quotes-fill" size={48} class="mb-5 text-accent opacity-30" />
-        <p class="max-w-2xl font-display text-2xl md:text-3xl tracking-tight leading-snug text-ink">{quote}</p>
-      </blockquote>
-    </figure>
-  </Container>
-</Section>
+        </figcaption>
+        <blockquote class="md:col-span-8">
+          <Icon name="ph:quotes-fill" size={48} class="mb-5 text-accent opacity-30" />
+          <p class="max-w-2xl font-display text-2xl md:text-3xl tracking-tight leading-snug text-ink">{quote}</p>
+        </blockquote>
+      </figure>
+    </Container>
+  </Section>
+)}
 <style>
   .case-quote-avatar { --frame-size: 56px; --frame-offset: 6px; }
   .case-quote-avatar img { filter: grayscale(1); }
   @media (min-width: 768px) {
     .case-quote-avatar { --frame-size: 64px; --frame-offset: 7px; }
   }
+  .case-quote-avatar.case-quote-avatar--lg { --frame-size: 88px; --frame-offset: 8px; }
 </style>

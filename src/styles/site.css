@@ -23,6 +23,10 @@
   --ink-faint: #9a9aa1;
   --line: #e5e7eb;
   --line-strong: #d4d7dd;
+  /* Severity marks (alert levels): borders and glyphs beside a written level, never text. */
+  --status-ok: #3c7a4e;
+  --status-warn: #c7811e;
+  --status-crit: #c13a22;
   /* Accent as RGB channels so it can follow the surface (see surface rules
      below). Default = denim navy for light paper (#2E5C8A, AA 6.7:1). */
   --accent-rgb: 46 92 138;
@@ -33,10 +37,18 @@
   --denim: var(--portfolio-blue);
   /* The one light tint surface: bands, cards, stages and tool workspaces. */
   --portfolio-tint: #f0f3f6;
-  /* Text selection — surface-aware (see overrides in the surface block). Default
-     is a subtle navy tint with ink text on light paper (high contrast). */
-  --selection-bg: rgba(46, 92, 138, 0.16);
-  --selection-fg: var(--ink);
+  /* Device frames around case-study screens (DeviceFrame). Fixed in both
+     themes: the frames depict hardware and a light browser, not the page. */
+  --device-body: #1a1b1e;
+  --device-bar: #f0f3f6;
+  --device-dot: #d4d7dd;
+  /* Text selection. Every pair is OPAQUE with a FIXED text colour, so selected
+     text stays legible whatever sits behind it (project bands, accent fills,
+     light stages, dark surfaces). Never use a translucent tint or var(--ink)
+     here: both change with the surface and can vanish into it. Default = the
+     navy/16 tint flattened over paper, with ink text (14:1). */
+  --selection-bg: color-mix(in srgb, #2e5c8a 16%, #fafbfc);
+  --selection-fg: #1a1b1e;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
   /* Motion scale: UI state changes, then entrances. Nothing runs longer. */
@@ -146,11 +158,10 @@ html {
   /* Re-derive here: a custom property computed on :root inherits as a value, so
      --accent would otherwise keep the root's navy on every surface. */
   --accent: rgb(var(--accent-rgb));
-  /* On dark surfaces the subtle navy tint goes muddy and the ink text vanishes
-     into the background. Use a solid sky-denim highlight with ink text:
-     #1a1b1e on #6BA6D8 is 6.6:1 → clears WCAG AA for body text. */
+  /* Solid sky-denim highlight with near-black text (#1a1b1e on #6BA6D8 is
+     6.6:1) so a selection stands out on dark surfaces. */
   --selection-bg: #6ba6d8;
-  --selection-fg: var(--ink);
+  --selection-fg: #1a1b1e;
 }
 .bg-paper,
 .bg-raised,
@@ -158,8 +169,8 @@ html {
 [data-surface='light'] {
   --accent-rgb: 46 92 138; /* #2E5C8A — deep denim navy for light paper */
   --accent: rgb(var(--accent-rgb));
-  --selection-bg: rgba(46, 92, 138, 0.16);
-  --selection-fg: var(--ink);
+  --selection-bg: color-mix(in srgb, #2e5c8a 16%, #fafbfc);
+  --selection-fg: #1a1b1e;
 }
 
 /* ── Dark theme ──────────────────────────────────────────────────────────────
@@ -187,8 +198,9 @@ html {
     --line-strong: #34373c;
     --accent-rgb: 107 166 216;
     --accent: rgb(var(--accent-rgb));
-    --selection-bg: rgb(107 166 216 / 0.32);
-    --selection-fg: var(--ink);
+    /* sky-denim/32 flattened over the dark page, light text (9:1+). */
+    --selection-bg: color-mix(in srgb, #6ba6d8 32%, #0f1012);
+    --selection-fg: #eceef1;
     --action-dark: #386c9f;
     --action-dark-hover: #2e5c8a;
     --portfolio-blue: rgb(107 166 216);
@@ -199,7 +211,6 @@ html {
   :root[data-theme='dark'] :is(.bg-ink, .ix-toast, [data-surface='dark']) {
     --ink: var(--dark-bg);
     --paper: var(--dark-fg);
-    --selection-fg: var(--dark-fg);
   }
   /* Denim state fills (selected tabs, chips, badges) still carry light text. */
   :root[data-theme='dark'] :is(.dx-tab[aria-selected='true'], .dx-issues-num, .dx-issues-count span, .rc-chip.is-on, .tp-chip.is-on, .round-button[aria-pressed='true'], .prompt-options input:checked + span) {
@@ -235,14 +246,69 @@ html {
     --paper: var(--dark-bg);
     --accent-rgb: 107 166 216;
     --accent: rgb(var(--accent-rgb));
-    --selection-bg: rgb(107 166 216 / 0.32);
-    --selection-fg: var(--dark-fg);
+    --selection-bg: color-mix(in srgb, #6ba6d8 32%, #0f1012);
+    --selection-fg: #eceef1;
   }
   :root[data-theme='dark'] :is(section.bg-ink, section[data-surface='dark'], .site-footer) {
     border-block: 1px solid var(--line);
   }
   :root[data-theme='dark'] :is(section.bg-ink, section[data-surface='dark']) + :is(section.bg-ink, section[data-surface='dark'], .site-footer) {
     border-top: 0;
+  }
+}
+
+/* ── Case-study palettes ─────────────────────────────────────────────────────
+   tokens.json color.project. Each case study sets data-project on its page;
+   only the hero and approach bands, stat figures and next-project card read
+   these. --project-band-accent is the accent that reads on the band. The band
+   keeps its colour in both themes (dark bands) or swaps to its dark set (the
+   light IVFCRYO and Logatot bands). --project-accent is for paper and tint;
+   on a dark band or in the dark theme it becomes the on-dark value. */
+[data-project='vmspark'] {
+  --project-band-accent: var(--project-accent-on-dark);
+  --project-band: #0b1834;
+  --project-band-ink: #fafbfc;
+  --project-band-muted: #b9c6de;
+  --project-accent: #1f5fb4;
+  --project-accent-on-dark: #7aaeea;
+}
+[data-project='ivfcryo'] {
+  --project-band-accent: var(--project-accent);
+  --project-band: #e4f0f5;
+  --project-band-ink: #0e3d6b;
+  --project-band-muted: #3f6787;
+  --project-accent: #0e5a8a;
+  --project-accent-on-dark: #7cc3da;
+}
+[data-project='logatot'] {
+  --project-band-accent: var(--project-accent);
+  --project-band: #fbe8da;
+  --project-band-ink: #3b2418;
+  --project-band-muted: #7a5543;
+  --project-accent: #a5521a;
+  --project-accent-on-dark: #f09048;
+}
+[data-project='rudiment-ui'] {
+  --project-band-accent: var(--project-accent-on-dark);
+  --project-band: #1b1313;
+  --project-band-ink: #fafbfc;
+  --project-band-muted: #c9b8b5;
+  --project-accent: #b52713;
+  --project-accent-on-dark: #f26a52;
+}
+@media screen {
+  :root[data-theme='dark'] [data-project] {
+    --project-accent: var(--project-accent-on-dark);
+  }
+  :root[data-theme='dark'] [data-project='ivfcryo'] {
+    --project-band: #0e2433;
+    --project-band-ink: #e4f0f5;
+    --project-band-muted: #9dbfd3;
+  }
+  :root[data-theme='dark'] [data-project='logatot'] {
+    --project-band: #2a1a12;
+    --project-band-ink: #fbe8da;
+    --project-band-muted: #c9a48f;
   }
 }
 

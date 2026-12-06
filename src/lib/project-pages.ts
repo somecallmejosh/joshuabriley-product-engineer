@@ -72,23 +72,22 @@ export const projectPages = {
     illustration: 'rudiment-ui',
     name: 'Rudiment UI', kind: 'Open-source project · Design systems',
     headline: 'An accessible component library', emphasis: 'that any team can brand.',
-    intro: 'Rudiment UI is an accessible React component library built on React Aria and design tokens. I designed its components, tokens, and brand, and wrote its docs and tests. To check it on a real screen, I built a demo app from library components only, and each place the app had to work around the library became a fix in the library.',
+    intro: 'Rudiment UI is an accessible React component library built on React Aria and design tokens. I designed its components, tokens, and brand, and wrote its docs and tests. To test it on designs I didn’t make, a coding agent builds Frontend Mentor challenges with it from the library’s docs and each challenge’s Figma file, and writes down each place a build has to work around the library.',
     facts: [
       { label: 'My role', value: 'Design and front-end engineering' },
-      { label: 'Owned', value: 'Component APIs, tokens and themes, brand, docs, tests, the Vitrea demo' },
+      { label: 'Owned', value: 'Component APIs, tokens and themes, brand, docs, tests, the demo apps' },
       { label: 'Team', value: 'Solo project' },
       { label: 'Built with', value: 'React 19, TypeScript, React Aria, Style Dictionary, Storybook, Vitest' },
     ],
     figures: [
-      { value: '476 → 0', label: 'inline styles needed to build a screen', note: 'Demo pages before, Vitrea after' },
+      { value: '24', label: 'kinds of Rudiment component in the kanban app', note: 'Built by a coding agent from the docs' },
       { value: '741', label: 'unit tests, including axe accessibility checks', note: 'Across 63 test files' },
     ],
     actions: [
       { href: 'https://rudiment-ui.netlify.app/', label: 'Explore Storybook' },
       { href: 'https://github.com/Rudiment-UI/rudiment-ui', label: 'View on GitHub' },
-      { href: 'https://vitrea-rudiment.netlify.app/', label: 'Try the Vitrea demo' },
     ],
-    next: { name: 'VMSpark', href: '/projects/vmspark/', description: 'A new interface for a reliable data pipeline.' },
+    next: { name: 'VMSpark', href: '/projects/vmspark/', description: 'An admin app rebuilt on a design system for the people who use it all day.' },
   },
 } satisfies Record<string, ProjectPage>;
 export type ProjectKey = keyof typeof projectPages;

@@ -1,0 +1,29 @@
+---
+import Container from '~/components/layout/Container.astro';
+import type { ProjectKey } from '~/lib/project-pages';
+
+/**
+ * The headline numbers on the tint band, figures in the project's accent.
+ * Two to four items; each needs a source the page itself explains.
+ */
+interface Stat { value: string; label: string; note?: string; }
+interface Props {
+  project: ProjectKey;
+  items: Stat[];
+  label?: string;
+}
+const { project, items, label = 'Results' } = Astro.props;
+---
+<section class="case-stats" data-project={project} aria-labelledby="case-stats-title">
+  <Container width="wide">
+    <h2 id="case-stats-title" class="case-eyebrow">{label}</h2>
+    <dl class="case-stats-grid" style={`--case-stats: ${items.length}`}>
+      {items.map((item) => (
+        <div class="case-stat">
+          <dt>{item.value}</dt>
+          <dd>{item.label}{item.note && <span>{item.note}</span>}</dd>
+        </div>
+      ))}
+    </dl>
+  </Container>
+</section>

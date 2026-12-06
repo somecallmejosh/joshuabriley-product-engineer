@@ -1,0 +1,37 @@
+---
+import Container from '~/components/layout/Container.astro';
+
+/**
+ * The decision record (problem, decision, result) beside a short list of
+ * what it gave the people who use the product. Carries #tldr, the jump
+ * links' "Summary" target. Copy comes from project-summaries.ts.
+ */
+interface Props {
+  title: string;
+  problem: string;
+  decision: string;
+  evidence: string;
+  asideLabel: string;
+  aside: string[];
+}
+const { title, problem, decision, evidence, asideLabel, aside } = Astro.props;
+---
+<section id="tldr" class="case-summary" aria-labelledby="case-summary-title">
+  <Container width="wide">
+    <div class="case-summary-grid">
+      <div>
+        <p class="case-eyebrow">The decision</p>
+        <h2 id="case-summary-title">{title}</h2>
+        <div class="case-summary-story">
+          <p set:html={problem} />
+          <p set:html={decision} />
+          <p set:html={evidence} />
+        </div>
+      </div>
+      <aside class="case-summary-aside" aria-label={asideLabel}>
+        <p class="case-eyebrow">{asideLabel}</p>
+        <ul>{aside.map((item) => <li>{item}</li>)}</ul>
+      </aside>
+    </div>
+  </Container>
+</section>

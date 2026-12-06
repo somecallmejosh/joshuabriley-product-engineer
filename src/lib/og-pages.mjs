@@ -15,6 +15,8 @@
  *              (a fan of project close-ups). Project pages pick up their
  *              teaser close-up and posts their drawing automatically, so they
  *              need no `art`. No art at all → a text-only card.
+ *   artFrom  - optional path whose teaser close-up this card borrows (a
+ *              companion page such as a case study's deep dive).
  *
  * Adding a page: add an entry here, then `node scripts/generate-og.mjs`.
  * A route with no entry falls back to the site default (social/og-image-2026.png), so
@@ -35,9 +37,13 @@ export const OG_PAGES = [
 
   // Case studies
   { slug: 'project-ivfcryo', path: '/projects/ivfcryo/', eyebrow: 'Case Study · Design & Front-End', headline: 'IVFCRYO' },
+  { slug: 'project-ivfcryo-deep-dive', path: '/projects/ivfcryo/deep-dive/', eyebrow: 'Case Study · Deep dive', headline: 'IVFCRYO in detail', artFrom: '/projects/ivfcryo/' },
   { slug: 'project-logatot', path: '/projects/logatot/', eyebrow: 'Case Study · Design & Front-End', headline: 'Logatot' },
+  { slug: 'project-logatot-deep-dive', path: '/projects/logatot/deep-dive/', eyebrow: 'Case Study · Deep dive', headline: 'Logatot in detail', artFrom: '/projects/logatot/' },
   { slug: 'project-vmspark', path: '/projects/vmspark/', eyebrow: 'Case Study · Design & Front-End', headline: 'VMSpark' },
+  { slug: 'project-vmspark-deep-dive', path: '/projects/vmspark/deep-dive/', eyebrow: 'Case Study · Deep dive', headline: 'VMSpark in detail', artFrom: '/projects/vmspark/' },
   { slug: 'project-rudiment-ui', path: '/projects/rudiment-ui/', eyebrow: 'Case Study · Design Systems', headline: 'Rudiment UI' },
+  { slug: 'project-rudiment-ui-deep-dive', path: '/projects/rudiment-ui/deep-dive/', eyebrow: 'Case Study · Deep dive', headline: 'Rudiment UI in detail', artFrom: '/projects/rudiment-ui/' },
 
   // Blog posts are NOT listed here. They are derived from the posts collection
   // via postToOgEntry() below, so a new post gets a card automatically (just

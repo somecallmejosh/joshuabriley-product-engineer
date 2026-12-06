@@ -1,13 +1,35 @@
 ---
 import Container from '~/components/layout/Container.astro';
 import { projectPages, type ProjectKey } from '~/lib/project-pages';
-interface Props { project: ProjectKey; }
-const { next } = projectPages[Astro.props.project];
+
+/**
+ * The link to the next case study.
+ * - `line` (default): a ruled row on paper.
+ * - `band`: a card in the next project's own band colour (tokens.json color.project).
+ */
+interface Props { project: ProjectKey; variant?: 'line' | 'band'; }
+const { project, variant = 'line' } = Astro.props;
+const { next } = projectPages[project];
+const nextKey = next.href.split('/').filter(Boolean).pop() as ProjectKey;
+const nextData = projectPages[nextKey];
 ---
-<section class="project-next">
-  <Container width="wide">
-    <p class="project-next-label">Next project</p>
-    <a class="project-next-link" href={next.href}><span><h2><span class="title-text">{next.name}</span></h2><p>{next.description}</p></span></a>
-    <p class="project-next-nav"><a href="/contact/">Get in touch</a></p>
-  </Container>
-</section>
+{variant === 'band' ? (
+  <section class="project-next project-next--band">
+    <Container width="wide">
+      <a class="project-next-card" href={next.href} data-project={nextKey}>
+        <span class="case-eyebrow">Next case study · {next.name}</span>
+        <h2>{nextData ? `${nextData.headline} ${nextData.emphasis.replace(/\.$/, '')}` : next.name}</h2>
+        <p>{next.description}</p>
+      </a>
+      <p class="project-next-nav"><a href="/contact/">Get in touch</a></p>
+    </Container>
+  </section>
+) : (
+  <section class="project-next">
+    <Container width="wide">
+      <p class="project-next-label">Next project</p>
+      <a class="project-next-link" href={next.href}><span><h2><span class="title-text">{next.name}</span></h2><p>{next.description}</p></span></a>
+      <p class="project-next-nav"><a href="/contact/">Get in touch</a></p>
+    </Container>
+  </section>
+)}

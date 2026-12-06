@@ -44,7 +44,7 @@ const WORK_FAN = ['/projects/logatot/', '/projects/vmspark/', '/projects/ivfcryo
 
 const postId = entry.slug.startsWith('blog-') ? entry.slug.slice('blog-'.length) : '';
 const drawing = hasIllustration(postId) ? postId : null;
-const shot = projectTeasers[entry.path] ?? null;
+const shot = projectTeasers['artFrom' in entry && typeof entry.artFrom === 'string' ? entry.artFrom : entry.path] ?? null;
 const pageArt: string | null = 'art' in entry && typeof entry.art === 'string' ? entry.art : null;
 const art: string | null = drawing ? 'drawing' : shot ? 'shot' : pageArt;
 

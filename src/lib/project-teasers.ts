@@ -25,6 +25,6 @@ export const projectTeasers: Record<string, { src: ImageMetadata; alt: string }>
   },
   '/projects/rudiment-ui/': {
     src: rudiment,
-    alt: 'A Rudiment UI bar chart in the Vitrea demo: shipments this month by service, with Premium Air highest at 6 and Economy Air at 5, then Premium Ground, Will Call, Economy International, and Premium International.',
+    alt: 'The Rudi Kanban board, built with Rudiment UI: the Doing column, with task cards such as “Add account management endpoints, 2 of 3 subtasks,” between the Todo and Done columns.',
   },
 };

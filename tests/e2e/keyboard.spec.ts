@@ -11,11 +11,15 @@ const PAGES = [
   '/about/',
   '/projects/',
   '/projects/ivfcryo/',
+  '/projects/ivfcryo/deep-dive/',
   '/projects/logatot/',
+  '/projects/logatot/deep-dive/',
   '/projects/vmspark/',
+  '/projects/vmspark/deep-dive/',
   '/projects/logatot/gallery/',
   '/projects/logatot/feedback/',
   '/projects/rudiment-ui/',
+  '/projects/rudiment-ui/deep-dive/',
   '/blog/',
   // One post per writing series (UI Court, Wild Interfaces, Fictional UX Engineers).
   '/blog/the-people-v-orange-and-yellow/',
@@ -86,7 +90,7 @@ test('mobile menu opens and restores focus after Escape', async ({ page }) => {
 test('IVFCRYO readiness checks fit a narrow phone viewport', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/projects/ivfcryo/#decisions');
+  await page.goto('/projects/ivfcryo/deep-dive/#decisions');
   await expect(page.locator('#decisions')).toBeVisible();
   const width = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
@@ -97,7 +101,7 @@ test('IVFCRYO readiness checks fit a narrow phone viewport', async ({ page }) =>
 
 test('project artifact viewer returns focus after keyboard dismissal', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/projects/ivfcryo/', { waitUntil: 'networkidle' });
+  await page.goto('/projects/ivfcryo/deep-dive/', { waitUntil: 'networkidle' });
   const trigger = page.locator('.plate__zoom').first();
   await trigger.focus();
   await page.keyboard.press('Enter');

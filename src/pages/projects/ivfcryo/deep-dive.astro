@@ -1,0 +1,856 @@
+---
+import ProjectLayout from '~/layouts/ProjectLayout.astro';
+import Heading from '~/components/primitives/Heading.astro';
+import Breadcrumbs from '~/components/patterns/Breadcrumbs.astro';
+import ProjectNext from '~/components/patterns/ProjectNext.astro';
+import GalleryLink from '~/components/patterns/GalleryLink.astro';
+import CaseReview from '~/components/patterns/CaseReview.astro';
+import Container from '~/components/layout/Container.astro';
+import Icon from '~/components/primitives/Icon.astro';
+import Metric from '~/components/patterns/Metric.astro';
+import Plate from '~/components/patterns/Plate.astro';
+import ScrollShot from '~/components/patterns/ScrollShot.astro';
+import CaseSection from '~/components/patterns/case/CaseSection.astro';
+import CaseProse from '~/components/patterns/case/CaseProse.astro';
+import CodeBlock from '~/components/patterns/CodeBlock.astro';
+import { custody as custodyCode, menu as menuCode, summary as summaryCode, type Snippet } from '~/lib/ivfcryo-code';
+import CaseCards from '~/components/patterns/case/CaseCards.astro';
+import CaseFindings from '~/components/patterns/case/CaseFindings.astro';
+import CaseResults from '~/components/patterns/case/CaseResults.astro';
+import CaseLimitations from '~/components/patterns/case/CaseLimitations.astro';
+import CasePersonas from '~/components/patterns/case/CasePersonas.astro';
+import CaseFor from '~/components/patterns/case/CaseFor.astro';
+import CaseJourney from '~/components/patterns/case/CaseJourney.astro';
+import { ivfcryoPersonas, ivfcryoJourney } from '~/lib/case-research';
+import HeuristicScores from '~/components/patterns/case/HeuristicScores.astro';
+import type { ImageMetadata } from 'astro';
+
+// The full write-up behind /projects/ivfcryo/, for readers who want the detail.
+// Section order and ids follow .claude/skills/portfolio/SKILL.md.
+
+const title = 'IVFCRYO deep dive | Joshua Briley';
+const description =
+  'The IVFCRYO project in detail: the five shipment parties, the research, each design decision, the engineering and integrations, results, and limitations.';
+
+const jumpLinks = [
+  { href: '#context', label: 'Shipment parties' },
+  { href: '#research', label: 'Research' },
+  { href: '#decisions', label: 'Design decisions' },
+  { href: '#process', label: 'Engineering and integrations' },
+  { href: '#outcomes', label: 'Results' },
+  { href: '#edges', label: 'Limitations' },
+];
+
+// What changed, grouped by who it changed for. Every line restates something
+// the page already says (readiness check, flows, forms, alerts, custody).
+// Timed with customers on the one-click prototype. Josh's own measurements;
+// keep these apart from the post-launch support and shipping-error results.
+const oneClickTimings = [
+  { task: 'Setting up all the defaults', time: 'About 10 minutes' },
+  { task: 'A shipment with no defaults set', time: 'About 30 seconds' },
+  { task: 'A shipment where the defaults matched', time: 'About 10 seconds' },
+  { task: 'A shipment where a default had to change', time: 'Over 2 minutes' },
+];
+
+const results = [
+  {
+    label: 'For patients like Priya and clinics like Lauren’s',
+    items: [
+      'See when both clinics have signed off',
+      'A readiness view of what each party still owes',
+      'Tracking by email or text, with no account',
+      'Forms that let them fix mistakes without calling support',
+    ],
+  },
+  {
+    label: 'For IVFCRYO staff like Tessa',
+    items: [
+      'Email, fax, and phone notes gathered into one case',
+      'Every client’s shipments, by readiness state',
+      'Alert levels, each with an assigned responder',
+      'A named contact acknowledges every handoff',
+    ],
+  },
+  {
+    label: 'For the business',
+    items: [
+      'No courier scheduled until every party confirms readiness',
+      'Orders capture declared value for CRYO Shield claims',
+      'Custody closes when staff accept the specimens',
+      'Patients and staff always see the same status',
+    ],
+  },
+];
+
+
+// The five independent organizations a single shipment has to line up. The
+// interviews were unanimous: this — not the drive — is the hard part.
+const parties = [
+  { icon: 'ph:user', title: 'Patient', body: 'Authorizes the transfer and completes forms, records, and payment.' },
+  { icon: 'ph:buildings', title: 'Sending clinic', body: 'Prepares and releases the specimens through a named lab contact.' },
+  { icon: 'ph:buildings', title: 'Receiving clinic', body: 'Confirms intake requirements, then inspects and accepts the specimens.' },
+  { icon: 'ph:airplane-tilt', title: 'Dedicated courier', body: 'Hand-carries the sealed unit directly between facilities.' },
+  { icon: 'ph:package', title: 'IVFCRYO', body: 'Provides the monitored shipping unit and coordinates the case.' },
+];
+
+// The physical chain of custody, with a named-contact acknowledgment at every
+// handoff — "chain of custody does not end with a delivery scan at the front desk."
+const custody = [
+  { icon: 'ph:package', title: 'Prepare & release', body: 'The sending lab loads the tracked unit, and a named contact releases it.' },
+  { icon: 'ph:airplane-tilt', title: 'Courier pickup', body: 'The courier takes custody, and both sides confirm the handoff.' },
+  { icon: 'ph:thermometer', title: 'Delivery & inspection', body: 'The receiving lab records a calibrated temperature before taking custody.' },
+  { icon: 'ph:seal-check', title: 'Accept & close', body: 'The record closes when staff accept the specimens.' },
+];
+
+// The readiness gate: each responsible party clears a checkpoint before a courier
+// can be scheduled. All three interviewees named this as the #1 change to make.
+const readinessGate = [
+  { party: 'Patient', check: 'Authorizations, identity, and payment complete' },
+  { party: 'Sending clinic', check: 'Release approved, specimens prepared, contact named' },
+  { party: 'Receiving clinic', check: 'Acceptance approved, intake requirements confirmed, staff scheduled' },
+  { party: 'Courier', check: 'Route and timing confirmed as feasible' },
+  { party: 'Equipment', check: 'Shipping unit available and suitable for the duration' },
+];
+
+// The information architecture, forked by role off one shared home.
+const customerFlow = [
+  { label: 'Shipping list', note: 'Active and past shipments, with readiness and overdue alerts.' },
+  { label: 'New shipment', note: 'Route, specimen, live pricing, and CRYO Shield shipping guarantee tier.' },
+  { label: 'Readiness view', note: 'What each party still owes before it can be scheduled.' },
+  { label: 'Active shipment', note: 'Read-only tracking and sensor telemetry.' },
+  { label: 'Receiving customers', note: 'Saved delivery contacts.' },
+  { label: 'Profile', note: 'Billing, address, cancel account.' },
+];
+
+const adminFlow = [
+  { label: 'Shipping list', note: 'Every client’s shipments, by readiness state.' },
+  { label: 'Active shipment', note: 'Edit, cancel, change status, notify, or open an incident.' },
+  { label: 'Customer list', note: 'Filter, sort, open a client.' },
+  { label: 'Customer detail', note: 'All orders for one client.' },
+  { label: 'Equipment inventory', note: 'Units, monitoring, maintenance and replacement flags.' },
+  { label: 'Add customer', note: 'Creates the account, emails credentials.' },
+];
+
+// Front-end design decisions that made the correct path easier than the wrong one.
+const recovery = [
+  { icon: 'ph:list-checks', label: 'Structured specimen records' },
+  { icon: 'ph:map-pin', label: 'Geocoded address validation' },
+  { icon: 'ph:warning-circle', label: 'Inline validation, recoverable errors' },
+  { icon: 'ph:eye', label: 'Status shown by text, icon, and shape' },
+  { icon: 'ph:target', label: 'Focus managed on visibility change' },
+  { icon: 'ph:megaphone', label: 'Live-region status announcements' },
+  { icon: 'ph:handshake', label: 'Explicit acknowledgment at every handoff' },
+  { icon: 'ph:camera', label: 'Immediate, structured incident capture' },
+];
+
+// The tiered alert model — a design requirement I handed engineering, and the fix
+// for the alert fatigue Daryl and Sasha both named.
+const alertTiers = [
+  { level: 'Normal', tone: 'ok', body: 'The reading is within the expected range. It is logged and shown quietly, and no one is paged.' },
+  { level: 'Early warning', tone: 'warn', body: 'A reading is trending toward a threshold. Staff monitor it more closely and call the courier.' },
+  { level: 'Required action', tone: 'warn', body: 'A reading crosses a defined threshold. The owner is notified and must respond.' },
+  { level: 'Emergency', tone: 'crit', body: 'A reading shows a critical excursion. The pre-assigned escalation path starts.' },
+];
+
+// The integration boundaries we drew together, each isolated behind its own
+// service object so vendor quirks never leaked into the interface I owned.
+const integrations = [
+  { icon: 'ph:thermometer-cold', name: 'IVFCRYO-Sense', role: 'GPS, internal and ambient temperature, humidity, and pressure' },
+  { icon: 'ph:barcode', name: 'ShipEngine', role: 'Multi-carrier rates and labels' },
+  { icon: 'ph:airplane-tilt', name: 'Dedicated courier', role: 'Direct medical hand-carry, no sorting hubs' },
+  { icon: 'ph:envelope-simple', name: 'SendGrid', role: 'Tiered email notifications' },
+  { icon: 'ph:device-mobile', name: 'Twilio', role: 'SMS alerts' },
+  { icon: 'ph:lock-key', name: 'Devise + 2FA', role: 'Sign-in with two-factor authentication' },
+];
+
+// The four-lens measurement frame Don and Daryl both described — the design's
+// definition of success, not just a headline number.
+const metricLenses = [
+  { lens: 'Safety', items: ['Temperature excursions', 'Monitoring gaps', 'Chain-of-custody exceptions', 'Incomplete receiving records'] },
+  { lens: 'Reliability', items: ['On-time pickups and deliveries', 'Rescheduled shipments', 'Shipments started without full readiness'] },
+  { lens: 'Efficiency', items: ['Order-to-readiness time', 'Manual follow-ups per case', 'Exception resolution time'] },
+  { lens: 'Experience', items: ['Status inquiries', 'Complaints', 'Stage-appropriate updates delivered'] },
+];
+
+// The edges — honest, not exhaustive. Both trace back to the same root cause:
+// live telemetry from more than one source, polled continuously, with no
+// shared cadence or labeling rule set early enough to prevent it.
+const edges = [
+  {
+    icon: 'ph:speaker-high',
+    title: 'Screen reader updates are too frequent',
+    body: 'The tracker updates every 60 seconds, so a screen reader starts each update before the last one finishes. A setting slows it down, but I’d change the default instead.',
+  },
+  {
+    icon: 'ph:tag',
+    title: 'Carriers announced with the same label',
+    body: 'With two carriers, both were announced the same way, so a screen reader user couldn’t tell which had the shipment. I’d name each carrier explicitly.',
+  },
+];
+
+// Screenshots of the app, captured from the seeded demo accounts
+// (admin and clinic). Desktop at 1440×900 @2x, phone at 390×844
+// @2x. Long pages are cropped from the top; captions say only what is on screen.
+const appShots = import.meta.glob<{ default: ImageMetadata }>(
+  '../../../assets/projects/ivfcryo/app/*.png',
+  { eager: true },
+);
+const shot = (slug: string) => appShots[`../../../assets/projects/ivfcryo/app/${slug}.png`].default;
+
+// What the design-system audit found before any screen was touched.
+const systemAudit = [
+  { value: '30', label: 'button class combinations', note: 'Including white on orange at 2.6:1, which fails WCAG AA.' },
+  { value: '4', label: 'ways to style an input', note: 'Plus 14 one-off input class strings.' },
+  { value: '115', label: 'inline style attributes', note: 'Plus 7 style blocks in views and 19 hand-drawn SVG icons.' },
+  { value: 'Red', label: 'meant “pending”', note: 'A normal state looked like an error.' },
+];
+
+// The decisions that shaped the new look. Each one traces back to the
+// original research or to the accessibility work with a screen reader user.
+const redesignDecisions = [
+  { icon: 'ph:cursor-click', title: 'Navy means you can click it', body: 'Navy is only for actions, links, and the current nav item, at 11:1 contrast. Orange no longer appears as button text.' },
+  { icon: 'ph:hash', title: 'Numbers line up', body: 'Readouts use Geist Mono with tabular figures, so temperatures, times, and prices compare at a glance.' },
+  { icon: 'ph:shapes', title: 'Every status has a shape', body: 'Each status chip has a glyph as well as a color. Pending moved from red to amber.' },
+  { icon: 'ph:signpost', title: 'One primary action per page', body: 'One navy button per page. Breadcrumbs on 27 nested pages replaced scattered “Back” buttons.' },
+  { icon: 'ph:calendar-dots', title: 'Planned times are labeled', body: 'The custody timeline labels planned times “Scheduled” or “Requested” so they aren’t read as actual times.' },
+  { icon: 'ph:thermometer-hot', title: 'Keep the warmest reading', body: 'The temperature chart keeps the warmest reading in each interval, so a short spike can’t be averaged away.' },
+];
+
+// Nielsen heuristics, scored 0–10 on every flow before and after the fixes.
+// "Lowest" is the worst score that heuristic got on any of the eight flows.
+// Source: tasks/heuristics-audit.md + tasks/heuristics-audit-app.md.
+const heuristics = [
+  { n: 1, name: 'Visibility of system status', before: 4, after: 9, fix: 'Overdue pickups are flagged, and labels and quotes show working, done, or failed.' },
+  { n: 2, name: 'Match with the real world', before: 5, after: 9, fix: 'One set of stage names everywhere, replacing raw values like “Pending” and “Delete”.' },
+  { n: 3, name: 'User control and freedom', before: 3, after: 9, fix: 'Archived contacts can be restored, unsaved edits are guarded, and filters clear in one click.' },
+  { n: 4, name: 'Consistency and standards', before: 4, after: 9, fix: 'Filters are a real form, so Enter works. Every page uses the same confirm dialog and flash message.' },
+  { n: 5, name: 'Error prevention', before: 2, after: 9, fix: '“Delete” needs confirmation, package types in use can’t be deleted, and forms block double-submits.' },
+  { n: 6, name: 'Recognition over recall', before: 6, after: 8, fix: 'Hidden filters show a count. Contacts added in a dialog can be picked right away.' },
+  { n: 7, name: 'Flexibility and efficiency', before: 4, after: 8, fix: 'Press / to search any list. The in-transit list makes one query instead of one per row.' },
+  { n: 8, name: 'Aesthetic and minimalist', before: 3, after: 8, fix: 'Public tracking shows no names, addresses, or printable labels.' },
+  { n: 9, name: 'Recovering from errors', before: 2, after: 9, fix: 'Failed bookings keep what was typed, errors appear inline, and bad tracking links get a recovery page.' },
+  { n: 10, name: 'Help and documentation', before: 5, after: 8, fix: 'Empty states explain how shipments reach each stage, with hints under fields that need them.' },
+];
+
+// Average across the ten heuristics, per flow. Shipments list "before" is from
+// the single-screen audit; every "after" is from the re-score.
+const flowScores = [
+  { flow: 'Auth, shell, error pages', before: 5.4, after: 8.8 },
+  { flow: 'Home, detail, public pages', before: 4.8, after: 8.9 },
+  { flow: 'New shipment', before: 4.9, after: 8.9 },
+  { flow: 'Admin shipment edit', before: 4.4, after: 8.7 },
+  { flow: 'Address book, users, templates', before: 4.8, after: 8.9 },
+  { flow: 'Inventory', before: 6.2, after: 8.8 },
+  { flow: 'Settings, feedback', before: 6.2, after: 8.8 },
+  { flow: 'Shipments list', before: 6.0, after: 8.8 },
+];
+
+// What the re-score left below 9, and what hasn't been checked yet. Straight
+// from the "why the 8s aren't 9s" and "not assessed" notes in the audit.
+const redesignEdges = [
+  {
+    icon: 'ph:lightning',
+    title: 'No bulk actions or saved views',
+    body: 'Staff still handle shipments one at a time. Bulk actions need a product decision about which admin queues get them.',
+  },
+  {
+    icon: 'ph:keyboard',
+    title: 'Device IDs are still typed in',
+    body: 'Staff enter trackers and dry shippers by ID. A picker built on availability data would be faster and harder to get wrong.',
+  },
+  {
+    icon: 'ph:eye-slash',
+    title: 'No real-device accessibility pass',
+    body: 'Phone layouts were checked only in automated captures. The public site still needs a keyboard and screen reader pass on real devices.',
+  },
+];
+
+// The phone set. Captions describe what is on screen and why it is laid out that way.
+const phones = [
+  { slug: 'phone-public-tracking', title: 'Public tracking', note: 'A vertical timeline, then the two clinics.', alt: 'The public tracking page on a phone: shipment title, an In transit chip and reference number, then a vertical custody timeline from Created to Delivered, followed by From and To clinic names and cities.' },
+  { slug: 'phone-list-active', title: 'Shipments', note: 'Stage tiles two by two, filters full width.', alt: 'The shipments list on a phone: Export and New Shipment buttons, four stage tiles in a two-by-two grid with In transit selected, and stacked search and company filters.' },
+];
+
+---
+
+<ProjectLayout title={title} description={description}>
+
+  <section class="project-opening">
+    <Container width="wide">
+      <Breadcrumbs class="hero-in hero-in-1" items={[{ href: '/projects/', label: 'Projects' }, { href: '/projects/ivfcryo/', label: 'IVFCRYO' }]} current="Deep dive" />
+      <div class="project-identity hero-in hero-in-1"><p>IVFCRYO</p><span>Deep dive · Research, decisions, and engineering</span></div>
+      <h1 class="project-title hero-in hero-in-2">The IVFCRYO project in detail</h1>
+      <div class="project-introduction hero-in hero-in-3">
+        <p>
+          Who a shipment depends on, what the research found, each design decision with its
+          screens, how the app was built and integrated, and what still falls short.
+        </p>
+        <div class="project-actions"><a href="/projects/ivfcryo/" class="editorial-link">Back to the case study</a></div>
+      </div>
+    </Container>
+  </section>
+
+  <CaseReview links={jumpLinks} />
+
+  <CaseSection id="context" title="Shipment parties">
+    <CaseProse>
+      <p>
+        IVFCRYO ships frozen embryos between clinics, and a missed temperature drop can cost someone their only remaining embryo. As Don, the
+        owner, put it, a shipment “looks like one transaction to the patient, but it is actually
+        a chain of separate responsibilities,” so I mapped each party and handoff first. <a href="#persona-priya" class="hero-link">Priya, Lauren, Tessa, and Martin</a> are the people on either side of those handoffs.
+      </p>
+    </CaseProse>
+
+    <CaseCards label="The five parties" items={parties} />
+
+    <CaseCards label="Chain of custody" items={custody} />
+
+    <Fragment slot="media">
+      <Container width="wide" class="mt-16">
+        <Plate
+          title="Shipment detail"
+          caption="Custody status comes first, followed by key facts, the temperature trace, and the map."
+          src={shot('app-detail')}
+          alt="The shipment detail page: the title Hudson Valley Reproductive to IVFCRYO Lab, a four-step custody timeline with In transit current, a key-facts strip for pickup, delivery, service, and quoted price, then sensor data with a large −192.9 °C probe readout, a temperature chart below a dashed set-point line marked “All 12 below set-point”, ambient readings, and a live map. A side panel lists shipment details and staff comments."
+        />
+      </Container>
+    </Fragment>
+  </CaseSection>
+
+  <CaseSection id="research" title="Research" tone="ink" wide>
+    <CaseProse>
+      <Heading level={3} visual="h2">Requirements gathering</Heading>
+      <p>
+        IVFCRYO’s requirements reached me as photographs: printed Word pages listing everything
+        they had to collect for a single shipment, and sample labels from their two couriers.
+        They talked me through the process, then had me interview an existing customer so I could
+        learn it from the customer’s side.
+      </p>
+      <p>
+        I also sat down with the owner, COO, and office manager, and all three named the same
+        first fix: a readiness check both clinics confirm before a courier is scheduled.
+      </p>
+    </CaseProse>
+
+    <figure class="my-12 border-l-2 border-accent pl-6">
+      <blockquote class="font-display tracking-tight text-ink leading-snug">
+        “One of the worst operational patterns is scheduling first and hoping the remaining
+        requirements are completed before pickup.”
+      </blockquote>
+      <figcaption class="mono-label mt-3">Daryl, COO, on scheduling</figcaption>
+    </figure>
+
+    <CaseProse>
+      <p>
+        From there I moved from notebook sketches to Figma designs and reviewed them with
+        customers. Once we agreed on how it should work, we built high-clarity mocks in code.
+        Tasks lived in GitHub Projects, where IVFCRYO could check
+        status between our scheduled touchpoints.
+      </p>
+      <p>
+        The app had grown to 226 views with no shared rules for buttons, inputs, or status, so I
+        ran a front-end audit. I kept the brand, every route, and every form field name.
+      </p>
+    </CaseProse>
+
+    <CaseFindings title="Audit findings" items={systemAudit} />
+
+    <CaseProse class="mt-12">
+      <p>
+        The audit also found security holes: 14 leftover pages let any signed-in clinic edit
+        every company and user, shipments opened by guessing an ID, and the list filter built
+        queries from raw URL text. I fixed those first, with request specs to keep them closed.
+      </p>
+    </CaseProse>
+
+    <CaseProse class="mt-12">
+      <Heading level={3} visual="h2">Heuristic audit</Heading>
+      <p>
+        I scored every flow 0–10 against Nielsen’s ten usability heuristics, citing a file and
+        line for each finding. The bar was <strong class="text-ink font-semibold">8 or above
+        everywhere</strong>, and fixes went into shared components first.
+      </p>
+    </CaseProse>
+
+    <div>
+
+          <div class="mt-12 grid gap-x-8 gap-y-8 py-8 sm:grid-cols-2 md:gap-x-24">
+            <Metric value="2 → 9" label="lowest error-recovery score" caption="the weakest heuristic on three flows" />
+          </div>
+
+          <HeuristicScores level={4} items={heuristics} caption="Lowest score on any flow, before → after, and the change that moved it most." />
+
+          <div class="mt-12">
+            <Heading level={4} visual="h3" class="mb-6">Average score by flow</Heading>
+            <ul class="space-y-3">
+              {flowScores.map((f) => (
+                <li class="flex flex-col gap-y-1.5 sm:flex-row sm:items-center sm:gap-x-4">
+                  <span class="text-sm text-ink sm:w-56 sm:shrink-0">{f.flow}</span>
+                  <span class="flex min-w-0 flex-1 items-center gap-3">
+                    {/* Same square bar as Score by heuristic: the starting score, then the gain. */}
+                    <span class="flow-bar" style={`--b: ${f.before}; --a: ${f.after}`} aria-hidden="true">
+                      <span class="flow-bar__before"></span>
+                      <span class="flow-bar__gain"></span>
+                    </span>
+                    <span class="w-24 shrink-0 text-right font-mono text-xs text-ink-muted">
+                      {f.before.toFixed(1)} → <span class="text-ink">{f.after.toFixed(1)}</span>
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+    </div>
+
+    <CaseProse class="mt-12">
+      <p>
+        Every interview identified the same main problem: <strong class="text-ink font-semibold">getting
+        all five parties ready before pickup</strong>.
+      </p>
+    </CaseProse>
+
+    <Fragment slot="media">
+      <div class="case-band mt-16">
+        <Container width="wide">
+          <CasePersonas items={ivfcryoPersonas} />
+        </Container>
+      </div>
+
+      <Container width="wide" class="mt-16">
+        <CaseJourney title="Journey map: one shipment" stages={ivfcryoJourney} />
+      </Container>
+    </Fragment>
+  </CaseSection>
+
+  <CaseSection id="decisions" title="A readiness check before a courier is scheduled">
+    <CaseProse>
+      <p>
+        I made readiness
+        <strong class="text-ink font-semibold">a status the system checks</strong>, with
+        requested, provisional, and confirmed kept as separate states. Each responsible party
+        clears a checkpoint before a courier can be scheduled.
+      </p>
+    </CaseProse>
+
+    <div class="mt-10">
+      <Heading level={3} visual="h3" class="mb-6">Readiness checks before scheduling</Heading>
+      <ul>
+        {readinessGate.map((row) => (
+          <li class="readiness-row grid items-start gap-x-4 gap-y-1 border-b border-line py-3.5 last:border-b-0">
+            <Icon name="ph:seal-check" size={18} class="shrink-0 text-accent" />
+            <span class="font-medium text-ink">{row.party}</span>
+            <span class="col-start-2 text-sm text-ink-muted leading-snug">{row.check}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-5 text-sm text-ink-muted leading-relaxed">
+        A shipment moves from <span class="font-mono text-xs text-ink">awaiting_readiness</span>
+        to <span class="font-mono text-xs text-ink">ready</span> only after every check is
+        confirmed. Only a ready shipment can be scheduled.
+      </p>
+    </div>
+  </CaseSection>
+
+  <CaseSection id="decision-shared-record" title="One shipment record for customers and staff">
+    <CaseProse>
+      <p>
+        Each side gets its own path through the shared record, and customers also get a
+        readiness view.
+      </p>
+    </CaseProse>
+
+    <div class="mt-12">
+      <Heading level={3} visual="h2" class="mb-6">Customer and staff screens</Heading>
+      <div class="grid gap-x-10 gap-y-10 md:grid-cols-2">
+        <div>
+          <div class="mb-5 flex items-center gap-3 pb-3">
+            <Icon name="ph:user" size={18} class="text-accent" />
+            <p class="font-display font-semibold text-ink">Customer</p>
+          </div>
+          <ul>
+            {customerFlow.map((p) => (
+              <li class="py-3.5">
+                <p class="font-medium text-ink leading-snug">{p.label}</p>
+                <p class="mt-0.5 text-sm text-ink-muted leading-snug">{p.note}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <div class="mb-5 flex items-center gap-3 pb-3">
+            <Icon name="ph:users-three" size={18} class="text-accent" />
+            <p class="font-display font-semibold text-ink">Admin &middot; IVFCRYO staff</p>
+          </div>
+          <ul>
+            {adminFlow.map((p) => (
+              <li class="py-3.5">
+                <p class="font-medium text-ink leading-snug">{p.label}</p>
+                <p class="mt-0.5 text-sm text-ink-muted leading-snug">{p.note}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <Fragment slot="media">
+      <CaseProse continued>
+        <p>
+          Recipients never sign in. They get a link by email or text and only need to know the
+          shipment is on its way. The public tracking page had been showing names, addresses, and
+          shipping labels to anyone with the link. With the owner’s approval, it now shows no
+          personal details. The temperature chart opens with a plain summary such as “All 12
+          below set-point”.
+        </p>
+      </CaseProse>
+
+      <Container width="wide" class="mt-16">
+        <Plate
+          title="Public tracking"
+          caption="Shows status, latest readings, and a staffed phone number. It requires no account and shows no personal details."
+          src={shot('app-public-tracking')}
+          alt="The public tracking page: Hudson Valley Reproductive to IVFCRYO Lab with an In transit chip, a four-step custody timeline, From and To cities with the requested delivery time, latest sensor readings for probe and ambient temperature, humidity, and pressure, a probe temperature chart marked “All 12 below set-point”, and a line with the support email and phone number."
+        />
+      </Container>
+    </Fragment>
+  </CaseSection>
+
+  <CaseSection id="decision-shipment-choices" title="Choices on each shipment instead of one-click defaults">
+    <CaseFor project="ivfcryo" personas={["lauren"]} stage="request" />
+    <CaseProse>
+      <p>
+        There was a strong push for one-click shipping. Customers would set defaults for
+        container size, departure and receiving facilities, and courier instructions, and
+        each shipment after that would take one click. That required foresight and setup time
+        customers didn’t have. A default that didn’t fit would also have to be undone.
+      </p>
+      <p>
+        I prototyped the workflow with several customers and timed it. Customers supported the
+        idea at first. When they used the prototype, one-click shipping took more effort than
+        it saved.
+      </p>
+    </CaseProse>
+
+    <div class="mt-10">
+      <Heading level={3} visual="h3" class="mb-6">Prototype timings</Heading>
+      <ul>
+        {oneClickTimings.map((row) => (
+          <li class="flex items-baseline justify-between gap-6 border-b border-line py-3.5 last:border-b-0">
+            <span class="text-sm text-ink-muted leading-snug">{row.task}</span>
+            <span class="shrink-0 text-sm font-medium text-ink">{row.time}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <CaseProse class="mt-10">
+      <p>
+        A matching shipment saved about 20 seconds. Customers needed
+        <strong class="text-ink font-semibold">about 30 matching shipments to recover the
+        setup time</strong>, and most shipped far fewer in a year. Each changed default
+        added more time.
+      </p>
+      <p>
+        After a lot of persuading, stakeholders agreed to drop the upfront defaults.
+        Customers chose the departure and receiving facilities, container type, and personnel
+        for each shipment, and reused instructions saved for each facility. Each shipment took
+        four or five clicks. Because customers made each choice themselves, shipments were
+        less prone to error.
+      </p>
+      <p>
+        After launch, we reviewed the workflow in Hotjar every week and talked through any
+        sticking points. There was a push to get every shipment done in 30 seconds. People often
+        start a shipment, get pulled away, and finish it later, so we decided further speed
+        work wasn’t worth the cost.
+      </p>
+    </CaseProse>
+  </CaseSection>
+
+  <CaseSection id="decision-forms" title="Forms that prevent mistakes and let people fix them">
+    <CaseProse>
+      <p>
+        CRYO Shield, IVFCRYO’s shipping guarantee, pays only on fully documented claims, so
+        orders capture declared value and receiving captures a temperature reading and photos.
+      </p>
+      <p>
+        A legally blind customer, the basis for Martin’s persona, had trouble with the older
+        shipping form on IVFCRYO’s website. They tested the new forms with a screen reader
+        before and after launch. Those sessions turned up
+        form errors that weren’t tied to their fields, keyboard problems, and missed
+        <span class="font-mono text-sm text-ink">aria-live</span> announcements, as well as the
+        labeling issue in <a href="#edges" class="hero-link">Limitations</a>.
+      </p>
+    </CaseProse>
+
+    <div class="mt-10">
+      <Heading level={3} visual="h3" class="mb-5">Built into every form</Heading>
+      <ul class="grid gap-x-8 gap-y-3 sm:grid-cols-2">
+        {recovery.map((item) => (
+          <li class="flex items-center gap-3 text-sm text-ink">
+            <Icon name={item.icon} size={20} class="shrink-0 text-ink-muted" />
+            {item.label}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+  </CaseSection>
+
+  <CaseSection id="decision-interface" title="Shared components for 226 views">
+    <CaseProse>
+      <p>
+        The visual direction, called <strong class="text-ink font-semibold">clinical
+        instrument</strong>, displays data in the style of lab-device readouts.
+      </p>
+    </CaseProse>
+
+    <CaseCards label="Design decisions" items={redesignDecisions} />
+
+    <Fragment slot="media">
+      <Container width="wide" class="mt-16">
+        <ScrollShot
+          src="/images/projects/ivfcryo/styleguide.webp"
+          alt="The app’s development-only style guide: color tokens with their roles, the type scale, a page header with breadcrumbs, buttons in four variants and four sizes, form fields including an inline error, status badges, alerts for info, success, warning, and error, an empty state, and a data table."
+          label="/styleguide"
+          kind="Style guide"
+          caption="Shows every shared component in every state. When a token changes, this page shows every component it affects."
+        />
+      </Container>
+
+      <CaseProse continued>
+        <p>
+          As someone books a shipment, the sidebar shows a live summary of the route, package,
+          service, and quote. One sentence says what’s still missing.
+        </p>
+      </CaseProse>
+
+      <Container width="wide" class="mt-16">
+        <Plate
+          title="New shipment"
+          caption="Company pickers side by side, package cards with drawings, and the live summary."
+          src={shot('app-new-shipment')}
+          alt="The new-shipment page: Ships from and Ships to company pickers with search, the selected companies marked with an orange bar, prefilled pickup and delivery instructions, three package cards with line drawings and dimensions, and a sticky Summary panel showing the route, pickup date, unselected package and service, an empty quote, a terms checkbox, and a disabled Book shipment button with the hint “To submit, choose a package and a service, then agree to the terms.”"
+        />
+      </Container>
+
+      <CaseProse continued>
+        <p>
+          Once a shipment is delivered it locks, and the page says why.
+        </p>
+      </CaseProse>
+
+      <Container width="content" class="mt-16">
+        <div class="case-layout-cont case-prose measure space-y-5">
+          <Heading level={3} visual="h2">Mobile</Heading>
+          <p>
+            Patients, embryologists, and couriers check shipments away from a desk, so every main
+            screen was checked at 390 pixels wide with no sideways scrolling. Grids reflow into
+            fewer columns on narrow screens.
+          </p>
+        </div>
+      </Container>
+
+      <Container width="wide" class="mt-16">
+        <ul class="stage-grid stage-grid--phones grid grid-cols-2 gap-y-10">
+          {phones.map((p) => (
+            <li>
+              <Plate size="half" title={p.title} caption={p.note} src={shot(p.slug)} alt={p.alt} />
+            </li>
+          ))}
+        </ul>
+      </Container>
+
+      <Container width="content" class="mt-16">
+        <div class="case-layout-cont case-prose measure space-y-5">
+          <Heading level={3} visual="h2">Public site</Heading>
+          <p>
+            The public site now shares the app’s domain, and its product previews are the app’s
+            own components rendering a labeled sample shipment. Changes to the app appear on the
+            site automatically.
+          </p>
+          <p>
+            Press mentions link to their sources. Reviews are ones IVFCRYO had already published,
+            and the legal pages moved over word for word.
+          </p>
+        </div>
+      </Container>
+    </Fragment>
+  </CaseSection>
+
+  <CaseSection id="process" title="Engineering and integrations">
+    <CaseProse>
+      <p>
+        I turned the interview findings into the shipment stages and readiness check the
+        backend enforces, mapped where each outside service plugs in, and set the alert
+        requirements. Engineering built the backend to that spec, and I built the front end.
+      </p>
+    </CaseProse>
+
+    <div class="mt-10">
+      <Heading level={3} visual="h3" class="mb-6">Integrations</Heading>
+      <ul class="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+        {integrations.map((svc) => (
+          <li class="flex gap-3.5">
+            <Icon name={svc.icon} size={22} class="mt-0.5 shrink-0 text-ink-muted" />
+            <div>
+              <p class="font-medium text-ink leading-snug">{svc.name}</p>
+              <p class="mt-0.5 text-sm text-ink-muted leading-snug">{svc.role}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="mt-10">
+      <Heading level={3} visual="h2" class="mb-6">Alert levels</Heading>
+      <ul class="space-y-6">
+        {alertTiers.map((t) => (
+          <li class="alert-tier border-l-2 py-1 pl-5" data-tone={t.tone}>
+            <p class="font-display font-semibold text-ink">{t.level}</p>
+            <p class="mt-1 measure text-sm text-ink-muted leading-relaxed">{t.body}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-5 measure text-sm text-ink-muted leading-relaxed">
+        Daryl warned that staff stop trusting a device that sends “false or unhelpful
+        notifications,” so each level has an assigned responder.
+      </p>
+    </div>
+
+    <Fragment slot="media">
+      <CaseProse continued>
+        <Heading level={3} visual="h2" id="process-front-end" class="scroll-mt-32">How the front end is built</Heading>
+        <p>
+          Pages are rendered by Rails and styled with Tailwind. Alpine adds the interactive parts
+          inside the markup that renders them, and Turbolinks keeps page changes quick. The app’s
+          own JavaScript is 9 files and about 1,400 lines, and most of it is the booking form.
+        </p>
+        <p>
+          I chose Alpine so the front end would stay in the files the whole team already
+          edits. Four other developers worked on the app, mostly on the data model and the
+          integrations. An Alpine widget is a few attributes in the ERB view that draws it, so
+          they could read and change one without learning a separate JavaScript layer. It
+          loads from one script tag with no build step, and it kept working through the
+          upgrade to Rails 7.2.
+        </p>
+        <p>
+          Shared pieces are ERB partials and helpers: 10 partials used across 65 views, and
+          helpers such as <code>status_badge</code>, <code>ui_button</code>, and
+          <code>custody_stages</code>. In each pair below, the left side is the shipped code. The
+          right side is illustrative: IVFCRYO never used Stimulus, so I wrote it to show what the
+          same widget would take.
+        </p>
+      </CaseProse>
+
+      <CaseProse continued>
+        <Heading level={4} visual="h3">Rules that live in one tested helper</Heading>
+        <p>
+          The chain-of-custody timeline appears on seven pages. One helper decides which stage is
+          done, current, or upcoming, and the timeline partial only draws what it returns. The
+          rule that a planned time is never shown as an actual one is a line of that helper and
+          an assertion in its spec.
+        </p>
+        <p>
+          <strong class="text-ink font-semibold">Why a helper.</strong> Seven pages can’t disagree
+          about where a shipment is, and the rule that matters most is checked on every test run.
+        </p>
+      </CaseProse>
+      <Container width="wide" class="mt-8">
+        <div class="code-stack">
+          {custodyCode.map((s, i) => (
+            <CodeBlock filename={s.file} lang={s.lang} code={s.code} caption={i === custodyCode.length - 1 ? 'The pages pass the shipment in and render what comes back.' : undefined} />
+          ))}
+        </div>
+      </Container>
+
+      <CaseProse continued>
+        <Heading level={4} visual="h3">The account menu</Heading>
+        <p>
+          The menu opens and closes, closes on Escape or a click outside, keeps
+          <code>aria-expanded</code> in step, and returns focus to its button.
+        </p>
+        <p>
+          <strong class="text-ink font-semibold">Why Alpine.</strong> All of that is one line of
+          attributes on the element it belongs to, so anyone editing the menu sees how it
+          behaves. In Stimulus, the same behavior is a controller file, and the markup has to
+          name its targets and actions to match it.
+        </p>
+      </CaseProse>
+      <Container width="wide" class="mt-8">
+        <div class="code-grid">
+          <div class="code-stack">
+            <p class="mono-label">Alpine, as shipped</p>
+            {menuCode.real.map((s: Snippet) => <CodeBlock filename={s.file} lang={s.lang} code={s.code} />)}
+          </div>
+          <div class="code-stack">
+            <p class="mono-label">Stimulus, illustrative</p>
+            {menuCode.stimulus.map((s: Snippet) => <CodeBlock filename={s.file} lang={s.lang} code={s.code} />)}
+          </div>
+        </div>
+      </Container>
+
+      <CaseProse continued>
+        <Heading level={4} visual="h3">A booking summary that follows the form</Heading>
+        <p>
+          Beside the booking form, six summary rows fill in as the customer chooses, and a line
+          says what’s still missing before the booking can be submitted.
+        </p>
+        <p>
+          <strong class="text-ink font-semibold">Why Alpine.</strong> The rows describe what they
+          show, and Alpine keeps them current when the form changes. In Stimulus, the controller
+          has to find each row and set its classes and text by hand, so the markup and the script
+          describe the same rows twice and can drift apart.
+        </p>
+      </CaseProse>
+      <Container width="wide" class="mt-8">
+        <div class="code-grid">
+          <div class="code-stack">
+            <p class="mono-label">Alpine, as shipped</p>
+            {summaryCode.real.map((s: Snippet) => <CodeBlock filename={s.file} lang={s.lang} code={s.code} />)}
+          </div>
+          <div class="code-stack">
+            <p class="mono-label">Stimulus, illustrative</p>
+            {summaryCode.stimulus.map((s: Snippet) => <CodeBlock filename={s.file} lang={s.lang} code={s.code} />)}
+          </div>
+        </div>
+      </Container>
+    </Fragment>
+  </CaseSection>
+
+  <CaseSection id="outcomes" title="Results" tone="ink" wide>
+    <CaseResults
+      groups={results}
+    />
+
+    <div class="mt-12">
+      <Heading level={3} visual="h2" class="mb-6">Success measures</Heading>
+      <div class="grid gap-x-8 gap-y-8 sm:grid-cols-2">
+        {metricLenses.map((m) => (
+          <div class="pt-4">
+            <Heading level={4} visual="h4" class="mb-3">{m.lens}</Heading>
+            <ul class="space-y-1.5">
+              {m.items.map((item) => (
+                <li class="flex items-start gap-2 text-sm text-ink-muted leading-relaxed">
+                  <Icon name="ph:dot-outline" size={16} class="mt-0.5 shrink-0 text-accent" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </CaseSection>
+
+  <CaseLimitations
+    items={edges}
+    lead="Both come from live data arriving from several sources, with no early rule for timing or wording."
+    later={{ label: 'Still open', items: redesignEdges }}
+  />
+
+  <GalleryLink project="ivfcryo" />
+
+  <ProjectNext project="ivfcryo" />
+
+</ProjectLayout>

@@ -24,7 +24,7 @@ test('print headings and prose share one centered 70ch body measure', async ({ p
   const examples = [
     ['/', '.hero-lede'],
     ['/about/', '.page-lede'],
-    ['/projects/ivfcryo/', '.project-introduction > p'],
+    ['/projects/ivfcryo/deep-dive/', '.project-introduction > p'],
     [POST, '.article-prose .lede'],
     ['/resume/', '.experience-lead'],
     ['/tools/roi-calculator/', '.tool-instructions'],

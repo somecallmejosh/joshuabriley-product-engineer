@@ -1,823 +1,105 @@
 ---
 import ProjectLayout from '~/layouts/ProjectLayout.astro';
-import ProjectHero from '~/components/patterns/ProjectHero.astro';
 import ProjectNext from '~/components/patterns/ProjectNext.astro';
-import GalleryLink from '~/components/patterns/GalleryLink.astro';
-import CaseReview from '~/components/patterns/CaseReview.astro';
-import Tldr from '~/components/patterns/Tldr.astro';
-import Container from '~/components/layout/Container.astro';
-import Heading from '~/components/primitives/Heading.astro';
-import Text from '~/components/primitives/Text.astro';
-import Icon from '~/components/primitives/Icon.astro';
-import Metric from '~/components/patterns/Metric.astro';
-import Plate from '~/components/patterns/Plate.astro';
-import CodeBlock from '~/components/patterns/CodeBlock.astro';
-import CaseSection from '~/components/patterns/case/CaseSection.astro';
-import CaseProse from '~/components/patterns/case/CaseProse.astro';
-import CaseCards from '~/components/patterns/case/CaseCards.astro';
-import CaseFindings from '~/components/patterns/case/CaseFindings.astro';
-import CaseResults from '~/components/patterns/case/CaseResults.astro';
+import CaseHero from '~/components/patterns/case/CaseHero.astro';
+import CaseOverview from '~/components/patterns/case/CaseOverview.astro';
+import CaseStats from '~/components/patterns/case/CaseStats.astro';
 import CaseQuote from '~/components/patterns/case/CaseQuote.astro';
-import CaseLimitations from '~/components/patterns/case/CaseLimitations.astro';
-import CasePersonas from '~/components/patterns/case/CasePersonas.astro';
-import CaseFor from '~/components/patterns/case/CaseFor.astro';
-import CaseJourney from '~/components/patterns/case/CaseJourney.astro';
-import { logatotPersonas, logatotJourney } from '~/lib/case-research';
-import HeuristicScores from '~/components/patterns/case/HeuristicScores.astro';
+import CaseSummary from '~/components/patterns/case/CaseSummary.astro';
+import CaseStrip from '~/components/patterns/case/CaseStrip.astro';
+import CaseApproach from '~/components/patterns/case/CaseApproach.astro';
 import { logatotSummary as tldr } from '~/lib/project-summaries';
 import type { ImageMetadata } from 'astro';
 
-// Section order and ids follow .claude/skills/portfolio/SKILL.md.
+// The case study at a glance. The full write-up (the providers, research,
+// every decision, engineering, results, limitations) is
+// /projects/logatot/deep-dive/.
 
 const title = 'Logatot | Joshua Briley';
 const description =
   "Case study: a voice-controlled app that lets home child care providers log the day hands-free and generates their paperwork from it.";
 
-const jumpLinks = [
-  { href: '#tldr', label: 'Summary' },
-  { href: '#context', label: 'Audience' },
-  { href: '#research', label: 'Research' },
-  { href: '#decisions', label: 'Design decisions' },
-  { href: '#process', label: 'Engineering' },
-  { href: '#outcomes', label: 'Results' },
-  { href: '#edges', label: 'Limitations' },
-];
-
-// Three separate regulatory regimes, all of which are visible in the data model.
-const regimes = [
-  { icon: 'ph:fork-knife', title: 'CACFP', body: 'Reimburses a meal only if it met the age group’s food requirements, with proof.' },
-  { icon: 'ph:certificate', title: 'State licensing', body: 'Signed attendance, fire drill and shelter-in-place logs, and allergy and medication rosters.' },
-  { icon: 'ph:calculator', title: 'Tax', body: 'The IRS time-space percentage, which needs business hours and square footage.' },
-];
-
-// Why 8pm-from-memory is a product problem and not a habit problem.
-const problems = [
-  { icon: 'ph:brain', title: 'Memory isn’t reliable', body: 'A nap logged at 8pm is a guess, and those are the records that matter most legally.' },
-  { icon: 'ph:door-open', title: 'Providers leave the work', body: 'Many providers leave the work because of the paperwork.' },
-  { icon: 'ph:clock-countdown', title: 'Errors are found too late', body: 'A lunch missing a vegetable is found at month end, when it can’t be fixed.' },
-];
-
-// The two findings from the provider/CACFP/influencer video calls that changed
-// what shipped. Not every idea from these calls shipped; some were logged
-// for later.
-const research = [
-  { icon: 'ph:waveform', title: 'Accents were getting misheard', body: 'Transcription got names wrong before the app could parse them. Each child now has a list of likely mishearings.' },
-  { icon: 'ph:receipt', title: 'Providers needed better proof for claims', body: 'Reimbursement processors found gaps in the claim evidence. The reports were reworked to close them.' },
-];
-
-// The design decisions that only hold because they were built once, in the system.
-const structural = [
-  { icon: 'ph:function', label: 'Attendance calculated from check-in history' },
-  { icon: 'ph:calendar-check', label: 'Enrolment status derived from dates' },
-  { icon: 'ph:trash-simple', label: 'Deleted records are hidden and kept' },
-];
-
-// The real service boundaries behind the voice product.
-const integrations = [
-  { icon: 'ph:waveform', name: 'Picovoice Porcupine', role: 'Custom wake word, WebAssembly, on-device' },
-  { icon: 'ph:microphone', name: 'Web Speech API', role: 'Transcription, silence-timer endpointing' },
-  { icon: 'ph:sparkle', name: 'OpenAI', role: 'Phonetic name variants, at child creation' },
-  { icon: 'ph:broadcast', name: 'Pusher', role: 'Per-account channels for live board updates' },
-  { icon: 'ph:queue', name: 'Sidekiq', role: '29 jobs, 4 scheduled reminder workers' },
-  { icon: 'ph:credit-card', name: 'Stripe + union API', role: 'Direct billing and association membership' },
-];
-
-const quotes = [
-  {
-    body: 'It is truly remarkable to be completing a physical task and talking to the voice assistant to record it simultaneously! Now I do not have to do my data entry outside of business hours. Each day I am saving over 2 hours on data entry!!!',
-    name: 'President',
-    role: 'CSEA/VOICE Local 100A',
-  },
-  {
-    body: 'I never realized how much time I had to spend filling in paperwork until I didn’t have to. Logatot has given me my evenings back.',
-    name: 'Margaret Balko',
-    role: 'Home-based provider',
-  },
-];
-
-// The edges, stated plainly. A case study that only lists wins is a brochure.
-const edges = [
-  { icon: 'ph:users-three', title: 'We assumed everyone spoke English', body: 'We knew some providers were bilingual, but we had no idea that some homes didn’t speak English at all. We missed Marisol in our initial research and persona development. Conversations with agencies like CACFP focused on what providers had to do and too little on the people doing it. I’d focus more on the users themselves and start with internationalization, which is significantly easier than adding it later.' },
-  { icon: 'ph:list-magnifying-glass', title: 'Screen-reader support on the busiest screen', body: 'The Voiceboard’s expand and collapse controls don’t announce their state. It’s the first thing I’d fix.' },
-  { icon: 'ph:device-tablet', title: 'No tablet layout', body: 'The layout has one breakpoint, so tablets, including the kiosk, get a poor fit.' },
-  { icon: 'ph:cloud-slash', title: 'No offline mode', body: 'The pieces exist but were never finished. For homes with unreliable WiFi, it’s the most valuable missing feature.' },
-];
-
-// Captured from the seeded demo account with headless Chrome:
-// desktop 1440×900 @2x, phone 390×844 @2x, kiosk 1180×820 @2x. Provider =
-// provider@example.com, family = a seeded parent signed in by email link.
-// Day views are set to the last full day in the seed data. Spanish
-// captures switch the user's language setting, which is how the app chooses.
-const redesignShots = import.meta.glob<{ default: ImageMetadata }>(
-  '../../assets/projects/logatot/redesign/*.png',
-  { eager: true },
-);
-const rd = (slug: string) => redesignShots[`../../assets/projects/logatot/redesign/${slug}.png`].default;
-
-// What the front-end audit found before any screen was touched.
-// Source: log_a_tot tasks/heuristics-audit.md.
-const systemAudit = [
-  { value: '0', label: 'forms guarded against double submits', note: 'Out of about fifty.' },
-  { value: '0', label: 'confirm prompts that worked', note: '“Cancel my account” deleted the account on the first click.' },
-  { value: '4', label: 'different ways to delete', note: 'htmx, Rails buttons, Alpine fetch calls, and inline handlers.' },
-  { value: '14', label: 'index pages with hand-built headers', note: 'Titles, actions, and spacing differed from page to page.' },
-];
-
-// The shared confirm dialog and submit guard (app/javascript/ux/confirm.js and
-// busy.js in the app). Behavior below was checked in the running app with the
-// keyboard: focus starts on Cancel, Escape closes, focus returns to the trigger.
-const confirmApi = [
-  { icon: 'ph:code', title: 'hx-confirm', body: 'Any htmx request that asks a question gets the dialog, so all 24 htmx deletes switched over at once.' },
-  { icon: 'ph:code', title: 'data-confirm', body: 'Plain forms, links, and buttons, including Rails <code>button_to</code>, use the same dialog.' },
-  { icon: 'ph:text-aa', title: 'data-confirm-button', body: 'Names the action on the button, such as “Delete expense,” instead of a generic OK.' },
-  { icon: 'ph:brackets-curly', title: 'appConfirm(message, options)', body: 'Scripts call it directly and get a promise that resolves to yes or no.' },
-];
-const confirmBehavior = [
-  { icon: 'ph:warning', title: 'Deletes are marked as dangerous', body: 'The dialog reads the request method and button text, then shows a warning icon and a red action button.' },
-  { icon: 'ph:keyboard', title: 'Focus starts on Cancel', body: 'For a delete, the safe choice is the default. Escape or a click outside cancels, and Tab stays inside the dialog.' },
-  { icon: 'ph:arrow-u-up-left', title: 'Focus goes back where it was', body: 'Closing the dialog returns focus to the button that opened it.' },
-  { icon: 'ph:speaker-high', title: 'Screen readers hear the question', body: 'It’s an <code>alertdialog</code> labeled by its title and described by the message, with every string from the app’s English and Spanish translations.' },
-];
-
-const confirmBefore = `<%= button_to "Cancel my account",
-      registration_path(resource_name),
-      data: { confirm: "Are you sure?",
-              turbo_confirm: "Are you sure?" },
-      method: :delete %>`;
-const confirmAfter = `<%= button_to "Cancel my account",
-      registration_path(resource_name),
-      method: :delete,
-      form: { data: {
-        confirm: t('ux_system.account.cancel_confirm'),
-        confirm_button: "Delete my account"
-      } },
-      class: button_danger_small %>`;
-
-// The decisions that shaped the new look. Each is a rule the whole app follows,
-// written down in the project's lessons file so later screens keep to it.
-const redesignDecisions = [
-  { icon: 'ph:palette', title: 'Pastels that pass contrast', body: 'Each module has a soft hue, generated and checked for WCAG AA in light and dark mode.' },
-  { icon: 'ph:cursor-click', title: 'Buttons, tabs, and filters look different', body: 'Actions are filled pills, navigation is a segmented control, and filters are checkbox chips.' },
-  { icon: 'ph:stack', title: 'One raised surface per page', body: 'The page’s main content sits on a white card. Everything else sits in recessed panels.' },
-  { icon: 'ph:shapes', title: 'Never color alone', body: 'Every color-coded category also has an icon or a label.' },
-  { icon: 'ph:cube', title: 'Logo blocks show loading, empty, and error states', body: 'The toy blocks stack while loading, lose the top block when empty, and teeter on error pages.' },
-  { icon: 'ph:rows', title: 'A Voiceboard that fits on one screen', body: 'A compact view took a full day from 3,849 to 1,318 pixels tall.' },
-];
-
-// Who sees what. Derived from the app's role checks (User#host?,
-// #admin_menu_access?, #caregiver?) and confirmed by signing in as each.
-const roles = [
-  { icon: 'ph:lifebuoy', name: 'Logatot staff', access: 'Everything a provider sees, plus every account for support, and the blog.', signIn: 'Password' },
-  { icon: 'ph:user-focus', name: 'Provider and employees', access: 'The full app.', signIn: 'Password' },
-  { icon: 'ph:users', name: 'Families', access: 'Their own children only, in a family channel. Staff pages redirect back to it.', signIn: 'Email link' },
-  { icon: 'ph:identification-badge', name: 'Authorized pickups', access: 'No account. A PIN shows only the children they may check in or out.', signIn: 'Kiosk PIN' },
-];
-
-// Nielsen heuristics, scored 0–10 before the fixes. Source: tasks/heuristics-audit.md
-// The "fix" column lists the changes made;
-// a re-score has not been done yet, so no "after" number is claimed here.
-const heuristics = [
-  { n: 1, name: 'Visibility of system status', before: 5, fix: 'Busy states on every form, and failed background saves show a message.' },
-  { n: 2, name: 'Match with the real world', before: 6, fix: '“Logged Events” became the Activity log, opening on Needs review instead of “Failed.”' },
-  { n: 3, name: 'User control and freedom', before: 5, fix: 'Sign-in lands on the Voiceboard, and deleted events can be restored.' },
-  { n: 4, name: 'Consistency and standards', before: 6, fix: 'One confirm dialog and one page header everywhere.' },
-  { n: 5, name: 'Error prevention', before: 3, fix: '“Cancel my account” asks first, and every form blocks double submits.' },
-  { n: 6, name: 'Recognition over recall', before: 6, fix: 'Reports open with every active child selected, and the calendar’s warning icon has a legend.' },
-  { n: 7, name: 'Flexibility and efficiency', before: 4, fix: 'Press / to search from any page, CSV export on reports, and bulk actions on documents.' },
-  { n: 8, name: 'Aesthetic and minimalist', before: 7, fix: 'One raised surface per page, the compact Voiceboard, and recessed filters.' },
-  { n: 9, name: 'Recovering from errors', before: 3, fix: 'Inline errors announced to screen readers, and a crashing sidebar page fixed.' },
-  { n: 10, name: 'Help and documentation', before: 4, fix: 'An empty Voiceboard teaches the voice commands. Help moved into the sidebar.' },
-];
-
-// The phone set. Captions describe what is on screen.
-const phones = [
-  { slug: 'phone-provider-nav', title: 'Provider menu', note: 'Twelve destinations in three groups.', alt: 'The provider’s navigation drawer on a phone: Voiceboard highlighted, Children, Activity log, Meals, a Modules group with Calendar, Chat, Documents, and Expenses, and a Resources group with Photo gallery, Reports, Video learning library, and Help.' },
-  { slug: 'phone-provider-menu-calendar', title: 'Menu calendar', note: 'The month grid becomes a list by day and meal.', alt: 'The menu calendar on a phone: Month and Week controls, a legend item for a missing required food component, then Sunday the 1st and Monday the 2nd as lists of breakfast, morning snack, lunch, and dinner, with a warning icon on two breakfasts.' },
-];
-
-// What the redesign left open. Each was seen in the captures for this page
-// or is recorded in the project's task notes.
-const redesignEdges = [
-  { icon: 'ph:globe-hemisphere-west', title: 'Recurring time zone bugs', body: 'Most recent updates were time zone fixes, and the underlying cause remains.' },
-  { icon: 'ph:house-line', title: 'The family channel is behind', body: 'It still uses the old layout, and its welcome note is nearly unreadable in dark mode. It’s the next screen to rebuild.' },
-  { icon: 'ph:arrows-clockwise', title: 'Family menu links loop back', body: 'My children, Chat, and Reports are staff-only, so each redirects a parent to the family channel.' },
-  { icon: 'ph:translate', title: 'Spanish isn’t complete', body: 'Spanish is missing 67 of 2,313 entries, and the home page demo cards stay in English.' },
-  { icon: 'ph:chart-line-up', title: 'No re-score yet', body: 'Every heuristic has fixes, but I haven’t re-scored the app. The 4.9 average from before the fixes is the only measured score.' },
-];
-
-// What changed, built only from claims already made elsewhere on this page
-// (the summary, the flow notes, the services list, and the testimonials).
-const results = [
-  {
-    label: 'For providers like Renee, Tanya, and Marisol',
-    items: [
-      'Records logged in the moment, hands-free, instead of from memory at 8pm',
-      'Menus checked against CACFP rules while they’re planned',
-      'Significantly fewer voice logging complaints after adding Spanish, though we didn’t formally measure it',
-    ],
-  },
-  {
-    label: 'For families',
-    items: [
-      'The day’s events for one child, in one place',
-      'Email-link sign-in instead of a password',
-      'A daily summary by email',
-    ],
-  },
-  {
-    label: 'For the business',
-    items: [
-      'Shipped as a paid product',
-      'Sold directly and through child care associations',
-    ],
-  },
-];
+// Captured from the seeded demo account, signed in as the provider, on the
+// last full day in the seed data (Friday, October 30). Desktop 1440×900 @2x,
+// phone 390×844 @2x, kiosk 1180×820 @2x.
+const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/projects/logatot/redesign/*.png', { eager: true });
+const shot = (slug: string) => shots[`../../assets/projects/logatot/redesign/${slug}.png`].default;
 ---
 
 <ProjectLayout title={title} description={description}>
 
-  <ProjectHero project="logatot" />
+  <CaseHero
+    project="logatot"
+    layout="tilted"
+    screen={{
+      src: shot('provider-voiceboard'),
+      alt: 'The Voiceboard for Friday, October 30, signed in as the provider: a sidebar with Voiceboard, Children, Activity log, and Meals, a Ready to listen panel with a microphone and the example “Logatot, Ava woke up,” count pills for 0 here, 12 expected, 11 picked up, and 1 absent, and a three-column grid of child tiles, each with a photo, the pickup time, and colored moment chips.',
+    }}
+    phones={[
+      { src: shot('phone-provider-voiceboard'), alt: 'The same Voiceboard on a phone: the Ready to listen panel, a date control for Friday, October 30, the four count pills, then the Children heading with an Add event button and Ava Johnson’s tile.' },
+    ]}
+  />
 
-  <CaseReview links={jumpLinks} />
+  <CaseOverview project="logatot" />
 
-  <Tldr problem={tldr.problem} decision={tldr.decision} evidence={tldr.evidence} />
+  <CaseStats
+    project="logatot"
+    items={[
+      { value: '2+ hrs', label: 'saved on daily data entry', note: 'Reported by providers' },
+      { value: '21', label: 'reusable ViewComponents', note: 'Across nine namespaces' },
+    ]}
+  />
 
-  <CaseSection id="context" title="Audience">
-    <CaseProse>
-      <p>
-        A home daycare provider is caregiver, cook, and record-keeper through a
-        twelve-hour day, answering to three sets of rules. Logatot moves the
-        record-keeping from 8pm into the moment, hands-free. Providers say what happened and it appears on the Voiceboard, the app’s main screen. <a href="#persona-renee" class="hero-link">Renee, Tanya, and Marisol</a> show how that plays out for different providers.
-      </p>
-    </CaseProse>
+  <CaseQuote
+    variant="centered"
+    name="Margaret Balko"
+    role="Home-based provider"
+    quote="I never realized how much time I had to spend filling in paperwork until I didn’t have to. Logatot has given me my evenings back."
+  />
 
-    <CaseCards label="Three sets of rules" items={regimes} />
+  <CaseSummary
+    title="A Voiceboard that shows where every child is"
+    problem={tldr.problem}
+    decision={tldr.decision}
+    evidence={tldr.evidence}
+    asideLabel="For providers like Renee"
+    aside={[
+      'Records logged in the moment, hands-free',
+      'Misheard entries wait for review instead of being guessed',
+      'Menus checked against CACFP rules while they’re planned',
+      'English or Spanish, set per person',
+    ]}
+  />
 
-    <CaseCards label="Problems with logging from memory" items={problems} />
-  </CaseSection>
+  <CaseStrip
+    items={[
+      { src: shot('provider-repair'), title: 'Needs review', caption: 'Misheard entries wait here with their words.', alt: 'The Activity log with the Needs review tab selected: two failed entries, each with Name not heard and Event not recognized tags, a large quote such as “Log a diaper change for, um, the little one in the blue shirt,” a hint to tap the word that was the child’s name, and Child and What happened selects with a Save event button.' },
+      { src: shot('kiosk-children'), title: 'Kiosk', caption: 'A parent holding the tablet reaches only their own child.', alt: 'The kiosk after the PIN 0317 is entered: Liam Carter with a Check In checkbox, a signature pad labeled Signature for Megan Carter, and Clear Signature and Continue buttons.' },
+      { src: shot('provider-menu-calendar'), title: 'Menu calendar', caption: 'Each meal is checked against CACFP rules.', alt: 'The menu calendar in month view: a legend for Breakfast, Snack, Lunch, Dinner, and Missing a required food component, and a calendar grid where each day lists meals such as Toast and Bananas and Pasta and Meatballs, with warning triangles on some breakfasts.' },
+    ]}
+  />
 
-  <CaseSection id="research" title="Research" tone="ink" wide>
-    <CaseProse>
-      <Heading level={3} visual="h2">Requirements gathering</Heading>
-      <p>
-        I was hired to bring UX design and research to what was still a prototype. Its design
-        decisions had come from hunches or followed the database, so screens were laid out the
-        way the data was stored.
-      </p>
-      <p>
-        The team knew the market existed. Its picture of these providers didn’t go much further
-        than what an accounting ledger could show. Everyone agreed that providers were exhausted
-        and overworked. My job was to reduce their workload.
-      </p>
-      <p>
-        To replace the guesses with evidence, I interviewed three providers separately. I also
-        spoke with food-program administrators and child care influencers.
-      </p>
-    </CaseProse>
+  <CaseApproach
+    project="logatot"
+    intro="One 154-icon set, a contrast-checked pastel palette, and shared helpers for buttons, forms, surfaces, tables, and filters. Then I rebuilt screens, most-used first."
+    stack={['Rails', 'ViewComponent', 'Alpine', 'htmx', 'Web Speech API', 'Picovoice Porcupine']}
+    shots={[
+      { src: shot('provider-child'), alt: 'Liam Carter’s profile signed in as the provider: his photo, name, birth date, age, an Active badge, Archive child and Edit buttons, Health tiles for allergies, medications, diapers, and diet restrictions, then legal guardians, a Monday-to-Friday attendance strip, and billing.' },
+      { src: shot('provider-voiceboard-dark'), alt: 'The Voiceboard for October 30 in dark mode: a near-black sidebar with the Dark mode switch on, a navy Ready to listen panel, dark count pills, and a grid of dark child tiles.' },
+      { src: shot('phone-provider-repair'), alt: 'A failed voice entry on a phone: Name not heard and Event not recognized tags, the quote “Log a diaper change for, um, the little one in the blue shirt,” a hint to tap the word that was the child’s name, and Child and What happened selects.', kind: 'phone' },
+    ]}
+    features={[
+      { title: 'A review step for misheard entries', body: 'Providers asked to capture by voice in the moment and review later. When the app can’t match an entry to a child or an event, it sends the entry to review.' },
+      { title: 'A kiosk that shows a parent only their own child', body: 'Kiosk mode signs the provider out first, so a parent holding the tablet can reach only their own child.' },
+      { title: 'Menus checked against CACFP rules while they’re planned', body: 'A lunch missing a vegetable used to be found at month end, when it couldn’t be fixed. Menus are now checked per meal against the age group’s food requirements while they’re planned.' },
+    ]}
+    deepDive={{
+      href: '/projects/logatot/deep-dive/',
+      label: 'Read the deep dive',
+      note: 'The providers and the rules they work under, the research, every design decision with its screens, the engineering, and the limitations.',
+    }}
+  />
 
-    <CaseCards label="Changes from the research calls" items={research} />
-
-    <figure class="my-12 border-l-2 border-accent pl-6">
-      <blockquote class="font-display text-2xl md:text-3xl tracking-tight text-ink leading-snug">
-        &ldquo;I would want to review it. Names can be difficult. A system
-        may misunderstand a child&rsquo;s name or a Spanish word. It should
-        show me what it heard and let me approve or correct it.&rdquo;
-      </blockquote>
-      <figcaption class="mono-label mt-5">
-        Lena, on trusting voice entry for official records
-      </figcaption>
-    </figure>
-
-    <CaseProse>
-      <p class="text-sm">
-        Interviews, with participants’ names changed:
-        <a href="/projects/interview-notes/logatot/carla/" class="hero-link">Carla</a>,
-        <a href="/projects/interview-notes/logatot/joanne/" class="hero-link">Joanne</a>,
-        <a href="/projects/interview-notes/logatot/lena/" class="hero-link">Lena</a>, and the
-        <a href="/projects/interview-notes/logatot/interview-analysis/" class="hero-link">cross-interview theme analysis</a>.
-      </p>
-    </CaseProse>
-
-    <CaseProse class="mt-12">
-      <Heading level={3} visual="h2">Watching customers use voice logging</Heading>
-      <p>
-        Some customers complained that voice logging didn’t work, though it worked well for
-        many others. I replied to them by email and watched Hotjar sessions, and we
-        worked through the usual troubleshooting: browser, browser version, operating system,
-        and device.
-      </p>
-      <p>
-        We found the cause by sitting down and watching them use it. Many of the people having
-        trouble were <strong class="text-ink font-semibold">Spanish speakers who spoke very little
-        English</strong>, the group Marisol represents. The system couldn’t understand their
-        accents. Lena’s interview, quoted above, came after we found this.
-      </p>
-      <p>
-        What people say in questionnaires and conversations doesn’t always match what they do.
-        Watching them work showed where they ran into trouble.
-      </p>
-    </CaseProse>
-
-    <CaseProse class="mt-12">
-      <p>
-        The screens around the voice workflow had drifted: two icon sets, colors picked page by
-        page, and controls that looked alike but did different things. I ran a front-end audit
-        and kept the brand and every route.
-      </p>
-    </CaseProse>
-
-    <CaseFindings title="Front-end audit findings" items={systemAudit} />
-
-    <CaseProse class="mt-12">
-      <p>
-        The audit also found leftover scaffold pages that could show data across accounts. I
-        removed them first, and a test now checks every page for server errors.
-      </p>
-    </CaseProse>
-
-      <CaseProse class="mt-12">
-        <Heading level={3} visual="h2">Heuristic audit</Heading>
-        <p>
-          I scored all 119 pages against Nielsen’s ten heuristics, tying every finding
-          to a file and line. The lowest scores had one cause. Rails confirm prompts and
-          double-submit guards need Turbo, and the app loads htmx, so none of them worked.
-          One shared fix covered every page.
-        </p>
-      </CaseProse>
-
-          <div class="mt-8 grid gap-x-8 gap-y-8 py-8 sm:grid-cols-2 md:gap-x-24">
-            <Metric value="4.9" label="average score before" caption="across ten heuristics and 119 page captures" />
-            <Metric value="3" label="lowest scores" caption="error prevention and recovering from errors" />
-          </div>
-
-          <HeuristicScores level={4} items={heuristics} caption="Each heuristic’s score before the fixes and the change made." />
-
-    <CaseProse class="mt-12">
-      <p>
-        All three providers asked for the same fix: <strong class="text-ink font-semibold">capture
-        entries by voice in the moment and review them later</strong>.
-      </p>
-    </CaseProse>
-
-    <Fragment slot="media">
-      <div class="case-band mt-16">
-        <Container width="wide">
-          <CasePersonas items={logatotPersonas} />
-        </Container>
-      </div>
-
-      <Container width="wide" class="mt-16">
-        <CaseJourney title="Journey map: a provider’s day" stages={logatotJourney} />
-      </Container>
-    </Fragment>
-  </CaseSection>
-
-  <CaseSection id="decisions" title="A Voiceboard that shows where every child is">
-    <CaseFor project="logatot" personas={["renee"]} stage="day" />
-    <CaseProse>
-      <p>
-        Providers check the Voiceboard most often to see where every child is and whether each
-        has had the basics today. Each child gets <strong class="text-ink font-semibold">one
-        compact tile</strong> with a status and an icon chip for each kind of moment logged today.
-      </p>
-      <p>
-        A missing chip stands out. A child with no nap chip in the afternoon is easy to spot.
-        Compact is the default. Detailed is one tap away and is used to write the end-of-day report.
-      </p>
-    </CaseProse>
-
-    <Fragment slot="media">
-      <Container width="wide" class="mt-16">
-        <Plate
-          title="Voiceboard, Compact"
-          caption="One compact tile per child, with a chip for each kind of moment."
-          src={rd('provider-voiceboard')}
-          alt="The Voiceboard for Friday, October 30, signed in as the provider: a sidebar with Voiceboard, Children, Activity log, and Meals, then Modules and Resources groups and a Dark mode switch. The main area has a Ready to listen panel with a microphone and the example “Logatot, Ava woke up,” count pills for 0 here, 12 expected, 11 picked up, and 1 absent, a date control, and a Children heading with a Compact and Detailed switch above a three-column grid of child tiles, each with a photo, the pickup time, and colored moment chips."
-        />
-      </Container>
-    </Fragment>
-  </CaseSection>
-
-  <CaseSection id="decision-review" title="A review step for misheard entries">
-    <CaseProse>
-      <p>
-        Providers asked to capture by voice in the moment and review later. When the
-        app can’t match an entry to a child or an event, it sends the entry to review.
-      </p>
-      <p>
-        A failed entry is saved with its words, translation, recording, and whatever
-        the app partly understood. Tapping the word that was the child’s name adds
-        that mishearing to the child’s name variants.
-      </p>
-      <p>
-        Out loud, the app says <em>&ldquo;processing unknown event for
-        unrecognized child&rdquo;</em> instead of announcing a failure to a room of
-        children.
-      </p>
-    </CaseProse>
-
-    <Fragment slot="media">
-      <Container width="wide" class="mt-16">
-        <Plate
-          title="Activity log: needs review"
-          caption="What Logatot heard on the left, the fields to fix it on the right."
-          src={rd('provider-repair')}
-          alt="The Activity log with the Needs review tab selected, showing 2, beside Logged 819, Processing, and Recently deleted. Two failed entries, each with Name not heard and Event not recognized tags and a time, a large quote such as “Log a diaper change for, um, the little one in the blue shirt,” a hint to tap the word that was the child’s name, and on the right Child and What happened selects, an Edit transcript or time link, a Delete link, and a Save event button."
-        />
-      </Container>
-
-      <CaseProse continued>
-        <Heading level={3} visual="h2">Spanish</Heading>
-        <p>
-          Lena said: <em>&ldquo;A translated button is not enough. We
-          need the instructions, warnings, support, and official documents to be
-          clear too.&rdquo;</em> All of it ships in English and Spanish.
-        </p>
-        <p>
-          After researching best practices and prototyping Spanish support, I convinced the
-          team that internationalization was worth the work. Speech turned out to be simpler
-          than we expected: changing
-          <span class="font-mono text-sm text-ink">lang="en"</span> to
-          <span class="font-mono text-sm text-ink">lang="es-us"</span> told the browser how to
-          interpret what the customer said.
-        </p>
-        <p>
-          The wording took more care. Google Translate was an acceptable starting point, but
-          its translations weren’t culturally or contextually accurate. We hired a contractor
-          to make sure the language made sense to Spanish-speaking providers. The work also
-          prepared the app for Russian and Ukrainian, which smaller groups of customers speak.
-        </p>
-        <p>
-          Every new label, hint, and error was written in English and Spanish together.
-          Layouts were checked in Spanish at phone width.
-        </p>
-      </CaseProse>
-
-      <Container width="wide" class="mt-16">
-        <Plate
-          title="Registro de actividades"
-          caption="Labels are translated. The quote stays as heard."
-          src={rd('es-provider-repair')}
-          alt="The Needs review screen in Spanish: tabs Por revisar 2, Registrados 819, Procesando, and Eliminados recientemente, entries tagged No se escuchó el nombre and Evento no reconocido, the hint “Toque la palabra que era el nombre del niño,” Niño and Tipo de evento selects, and Eliminar and Guardar evento buttons."
-        />
-      </Container>
-    </Fragment>
-  </CaseSection>
-
-  <CaseSection id="decision-confirm" title="Deletes that ask first and forms that submit once">
-    <CaseProse>
-      <p>
-        The front-end audit traced the lowest heuristic scores to one cause. The app loads
-        htmx instead of Turbo or rails-ujs, so every Rails confirm prompt and submit guard in
-        the views did nothing. “Cancel my account” deleted the account on the first click,
-        the htmx deletes fell back to the browser’s “Are you sure?” box, and none of about
-        fifty forms blocked a second submit.
-      </p>
-      <p>
-        Instead of patching each page, I wrote one shared script that handles the attributes
-        the views already used. Existing markup started working, and new pages get the same
-        behavior by default. I then rewrote the messages to name what gets deleted.
-      </p>
-    </CaseProse>
-
-    <CaseCards label="Keyboard and screen reader behavior" items={confirmBehavior} />
-
-    <CaseProse class="mt-12">
-      <Heading level={3} visual="h2">Double-submit guard</Heading>
-      <p>
-        The same script marks a form busy as soon as it submits. It disables only the submit
-        buttons, never the inputs, so filters that update on change keep working. The pressed
-        button shows a loading mark with “Saving” for screen readers, and focus returns to it when
-        the request finishes. If a download never navigates away, the button unlocks itself
-        after 15 seconds.
-      </p>
-    </CaseProse>
-
-    <Fragment slot="media">
-      <Container width="wide" class="mt-16">
-        <Plate
-          title="Cancel my account"
-          caption="Opened from the keyboard, focus lands on Cancel."
-          src={rd('confirm-cancel-account')}
-          alt="The Edit User page dimmed behind a dialog titled Please confirm, with a red warning icon and the message “Delete your Logatot login and all of its settings? This can't be undone.” The Cancel button has a visible focus ring, next to a red Delete my account button."
-        />
-      </Container>
-    </Fragment>
-  </CaseSection>
-
-  <CaseSection id="decision-kiosk" title="A kiosk that shows a parent only their own child">
-    <CaseFor project="logatot" personas={["tanya"]} stage="arrive" />
-    <CaseProse>
-      <p>
-        Kiosk mode signs the provider out first, so a parent holding the tablet can
-        reach only their own child.
-      </p>
-    </CaseProse>
-
-    <Fragment slot="media">
-      <Container width="wide" class="mt-16">
-        <div class="stage-grid grid grid-cols-1 gap-y-14 lg:grid-cols-2">
-          <Plate
-            size="half"
-            title="Kiosk: enter a PIN"
-            caption="The PIN field is the only control."
-            src={rd('kiosk-pin')}
-            alt="The check-in kiosk on a tablet: a single white card with the Logatot logo, the heading Check In/Out, “Enter your PIN for Little Acorns Home Daycare,” and a large PIN field."
-          />
-          <Plate
-            size="half"
-            title="Kiosk: after the PIN"
-            caption="Only this person’s children, then a signature."
-            src={rd('kiosk-children')}
-            alt="The kiosk after the PIN 0317 is entered: Liam Carter with a Check In checkbox, a signature pad labeled Signature for Megan Carter, and Clear Signature and Continue buttons."
-          />
-        </div>
-      </Container>
-
-      <CaseProse continued>
-        <p>
-          Families use the app about a dozen times a year, so they sign in with an email link
-          instead of a password. They see the provider’s events for their own child and have
-          nothing to manage. The family channel adds no work to the provider’s day.
-        </p>
-      </CaseProse>
-
-      <CaseProse continued>
-        <Heading level={3} visual="h2">Roles and access</Heading>
-        <p>
-          Four kinds of people use Logatot. Each signs in differently and sees a
-          different set of screens built from the same components.
-        </p>
-      </CaseProse>
-
-      <Container width="content" class="mt-12">
-        <div class="case-layout-cont">
-          <ul class="border-t border-line">
-            {roles.map((r) => (
-              <li class="flex gap-4 border-b border-line py-4">
-                <Icon name={r.icon} size={22} class="mt-0.5 shrink-0 text-ink-muted" />
-                <div class="min-w-0 flex-1">
-                  <p class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <span class="font-medium text-ink leading-snug">{r.name}</span>
-                    <span class="font-mono text-xs text-ink-muted">Sign-in: {r.signIn}</span>
-                  </p>
-                  <p class="mt-1 text-sm text-ink-muted leading-relaxed">{r.access}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Container>
-    </Fragment>
-  </CaseSection>
-
-  <CaseSection id="decision-menus" title="Menus checked against CACFP rules while they’re planned">
-    <CaseProse>
-      <p>
-        A lunch missing a vegetable used to be found at month end, when it couldn’t be fixed.
-        Menus are now checked per meal against the age group’s food requirements while they’re
-        planned, and the month-end claim comes from records that already exist.
-      </p>
-    </CaseProse>
-
-    <Fragment slot="media">
-      <Container width="wide" class="mt-16">
-        <Plate
-          title="Menu calendar"
-          caption="Meals missing a required component get a warning."
-          src={rd('provider-menu-calendar')}
-          alt="The menu calendar in month view: My meals, Menu calendar, and Shopping list tabs, Today and month controls, a legend for Breakfast, Snack, Lunch, Dinner, and Missing a required food component, and a calendar grid where each day lists meals such as Toast and Bananas, Apples and Cheese ×2, and Pasta and Meatballs, with warning triangles on some breakfasts and today’s date highlighted."
-        />
-      </Container>
-    </Fragment>
-  </CaseSection>
-
-  <CaseSection id="decision-system" title="One set of rules for every screen">
-    <CaseProse>
-      <p>
-        To keep the screens consistent, I started with the shared pieces: one 154-icon set, a
-        contrast-checked pastel palette, and shared helpers for buttons, forms, surfaces, tables,
-        and filters. Then I
-        rebuilt screens, most-used first.
-      </p>
-    </CaseProse>
-
-    <CaseCards label="Design decisions" items={redesignDecisions} />
-
-    <CaseProse class="mt-12">
-      <Heading level={3} visual="h2">Accessibility</Heading>
-      <p>
-        Everything you can say can also be entered by hand. Focus outlines are visible, status
-        changes are announced to screen readers, and reports print in black on white.
-      </p>
-    </CaseProse>
-
-
-    <Fragment slot="media">
-      <Container width="wide" class="mt-16">
-        <Plate
-          title="Children"
-          caption="The roster raised, quick add recessed beside it."
-          src={rd('provider-children')}
-          alt="The Children page: Active, Inactive, All, and Archived segments, a search field, and a two-column grid of child cards with photos, Active status, and labeled chips such as Diapers, Meds, and Diet. On the right, a recessed Add a child panel with first name, last name, and date of birth fields, an Add child button, and a Use the full form link."
-        />
-      </Container>
-
-      <CaseProse continued>
-        <Heading level={3} visual="h2">Dark mode</Heading>
-        <p>
-          Providers log naps in darkened rooms. Dark mode follows the device until
-          someone flips the sidebar switch, and every token is contrast-checked in
-          both themes. Recessed panels get darker in dark mode, so they stay distinct
-          from raised cards.
-        </p>
-      </CaseProse>
-
-      <Container width="wide" class="mt-16">
-        <Plate
-          title="Voiceboard, dark"
-          caption="Module hues keep their meaning on navy."
-          src={rd('provider-voiceboard-dark')}
-          alt="The Voiceboard for October 30 in dark mode: a near-black sidebar with the Dark mode switch turned on, a navy Ready to listen panel, dark count pills, and a grid of dark child tiles with photos, pickup times, and colored moment chips."
-        />
-      </Container>
-
-      <CaseProse continued>
-        <Heading level={3} visual="h2">Mobile</Heading>
-        <p>
-          Every rebuilt screen was checked at 390 pixels wide, in both themes and in
-          Spanish. Layouts are rearranged for small screens. Calendars become lists,
-          tables become cards, and the sidebar becomes a drawer.
-        </p>
-      </CaseProse>
-
-      <Container width="wide" class="mt-16">
-        <ul class="stage-grid stage-grid--phones grid grid-cols-2 gap-y-10">
-          {phones.map((p) => (
-            <li>
-              <Plate size="half" title={p.title} caption={p.note} src={rd(p.slug)} alt={p.alt} />
-            </li>
-          ))}
-        </ul>
-      </Container>
-
-      <CaseProse continued>
-        <Heading level={3} visual="h2">Public site</Heading>
-        <p>
-          The homepage previews are the app’s own components with demo data, so the
-          site can’t fall out of date. The hero plays a voice demo that respects
-          reduced motion and is announced to screen readers.
-        </p>
-      </CaseProse>
-    </Fragment>
-  </CaseSection>
-
-  <CaseSection id="process" title="Engineering">
-    <CaseProse>
-      <p>
-        The wake word is detected on the device, so no audio leaves the device to
-        listen for “Logatot.” Providers asked about this first.
-      </p>
-      <p>
-        Speech is matched against known phrases and the class roster without AI. A
-        live model would be slower and could log a nap that never happened. The
-        rules either match an entry or send it to review.
-      </p>
-      <p>
-        AI runs only when a child is added. It lists likely mishearings of the name,
-        and corrections in the review queue add to that list. Spanish is translated
-        before matching, so one phrase set covers both languages.
-      </p>
-    </CaseProse>
-
-    <CaseCards label="Services" items={integrations.map((s) => ({ icon: s.icon, title: s.name, body: s.role }))} />
-
-    <CaseProse class="mt-12">
-      <p>
-        Attendance is calculated from check-in history, so it always matches what
-        happened. A wrong headcount is a licensing problem.
-      </p>
-    </CaseProse>
-
-    <div class="mt-12">
-      <Heading level={3} visual="h2" class="mb-6">System-level decisions</Heading>
-      <ul class="grid gap-x-8 gap-y-3 sm:grid-cols-2">
-        {structural.map((item) => (
-          <li class="flex items-center gap-3 text-sm text-ink">
-            <Icon name={item.icon} size={20} class="shrink-0 text-ink-muted" />
-            {item.label}
-          </li>
-        ))}
-      </ul>
-    </div>
-
-    <Fragment slot="media">
-      <CaseProse continued>
-        <Heading level={3} visual="h2" id="process-htmx" class="scroll-mt-32">htmx and Alpine instead of Hotwire</Heading>
-        <p>
-          Rails 7 comes with Hotwire: Turbo for updating pages and Stimulus for JavaScript. I
-          chose htmx and Alpine instead. Turbo and Stimulus were switched off two days into the
-          front-end work, and nothing in the app uses them.
-        </p>
-        <p>
-          With htmx, a piece of markup asks the server for HTML and says where to put it. The
-          server answers from an ordinary controller action with an ordinary partial, and one
-          helper, <code>htmx_request?</code>, tells the action which to send. That made it easy
-          to load parts of a page from the server and refresh them when something changed.
-        </p>
-        <p>
-          Alpine keeps a widget’s state in the markup that renders it. The back-end developer
-          found that easier than Stimulus, where the behavior lives in a separate controller
-          file connected by data attributes.
-        </p>
-        <p>
-          77 views use htmx attributes and about 75 hold an Alpine component. The app’s own
-          JavaScript is 16 files and about 1,350 lines. Four features show why the pair fit.
-        </p>
-        <p>
-          <strong class="text-ink font-semibold">A panel that refreshes itself.</strong> The
-          Voiceboard’s shift panel loads when the page opens. When another device logs a shift,
-          Pusher fires an event and the panel asks for itself again, so nothing else in the app
-          has to know it exists.
-        </p>
-        <p>
-          <strong class="text-ink font-semibold">Saving a form in a modal.</strong> Saving a shift
-          answers with the names of three events: close the modal, show a snackbar, and refresh
-          the shift panel. With Turbo Streams, the save would have to load and render the panel
-          itself, so every form that changes the panel would have to know about it.
-        </p>
-        <p>
-          <strong class="text-ink font-semibold">Filters that update as you type.</strong>
-          Expense filters are a real GET form, so the address keeps the filters and the form works
-          without JavaScript. The wait between keystrokes, the target, and the address all sit in
-          the form tag. Turbo has no wait between keystrokes, so it would need a Stimulus
-          controller.
-        </p>
-        <p>
-          <strong class="text-ink font-semibold">Selecting rows to delete.</strong> The selection
-          state, the select-all rule, and the confirm text that counts the selection sit in one
-          partial, and the delete itself is htmx. In Stimulus, the same change would span the
-          partial, a controller file, and target and action names that have to match.
-        </p>
-      </CaseProse>
-
-      <CaseProse continued>
-        <Heading level={3} visual="h2">The shared confirm script</Heading>
-        <p>
-          The confirm dialog and the double-submit guard are one script. It reads the
-          attributes the views already used, so existing markup started working without
-          edits.
-        </p>
-        <CaseCards label="How a view asks for confirmation" items={confirmApi} />
-      </CaseProse>
-
-      <Container width="wide" class="mt-16">
-        <div class="code-grid">
-          <CodeBlock
-            filename="registrations/edit.html.erb (before)"
-            lang="erb"
-            code={confirmBefore}
-            caption="Neither attribute did anything: Turbo was commented out and rails-ujs was never loaded."
-          />
-          <CodeBlock
-            filename="registrations/edit.html.erb (after)"
-            lang="erb"
-            code={confirmAfter}
-            caption="The shared dialog reads data-confirm, with a translated question and a named action."
-          />
-        </div>
-      </Container>
-    </Fragment>
-  </CaseSection>
-
-  <CaseSection id="outcomes" title="Results" tone="ink" wide>
-    <CaseResults
-      metrics={[
-        { value: '2+ hrs', label: 'saved on daily data entry', caption: 'Reported by providers' },
-      ]}
-      groups={results}
-    />
-
-    <div class="mt-12">
-      <Heading level={3} visual="h3" tone="ink" class="mb-1.5">Post-launch feedback</Heading>
-      <Text size="sm" tone="muted" class="measure mb-4">
-        A questionnaire led to a readable menu calendar, clearer pages, and a compact Voiceboard.
-      </Text>
-      <a href="/projects/logatot/feedback/" class="editorial-link">
-        Read the follow-up case study
-      </a>
-    </div>
-
-  </CaseSection>
-
-  {quotes.map((q, i) => (
-    <CaseQuote quote={q.body} name={q.name} role={q.role} label={i === 0 ? 'Testimonials' : ''} />
-  ))}
-
-  <CaseLimitations items={edges} later={{ label: 'Still open', items: redesignEdges }} />
-
-  <GalleryLink project="logatot" />
-
-  <ProjectNext project="logatot" />
+  <ProjectNext project="logatot" variant="band" />
 
 </ProjectLayout>

@@ -121,7 +121,7 @@
     },
     {
       "id": "one-accent",
-      "rule": "There is exactly one accent hue. Don't add a second highlight color, gradient, or 'candy' palette for variety; hierarchy comes from type weight and size. Page titles are one typeface with no colored end mark (the site's round dots are the accent cue; a heavy period reads as a square and competes with them); the serif italic is reserved for quotes and asides, never a phrase inside a heading."
+      "rule": "There is exactly one accent hue. Don't add a second highlight color, gradient, or 'candy' palette for variety; hierarchy comes from type weight and size. The one sanctioned exception is a case study's own product palette (tokens.json color.project), confined to its hero band, stat figures and next-project card. Page titles are one typeface with no colored end mark (the site's round dots are the accent cue; a heavy period reads as a square and competes with them); the serif italic is reserved for quotes and asides, never a phrase inside a heading."
     },
     {
       "id": "no-default-cards",

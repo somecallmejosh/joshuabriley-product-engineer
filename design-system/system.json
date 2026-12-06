@@ -143,6 +143,39 @@
           }
         }
       },
+      "status": {
+        "$description": "Severity marks for status lists (alert levels): non-text only, as borders or glyph fills beside a written level name, never as the sole cue or as text colour. Same values in both themes.",
+        "ok": {
+          "$type": "color",
+          "$value": "#3C7A4E",
+          "$description": "Normal / within range.",
+          "$extensions": {
+            "site": {
+              "cssVar": "--status-ok"
+            }
+          }
+        },
+        "warn": {
+          "$type": "color",
+          "$value": "#C7811E",
+          "$description": "Warning / needs attention.",
+          "$extensions": {
+            "site": {
+              "cssVar": "--status-warn"
+            }
+          }
+        },
+        "crit": {
+          "$type": "color",
+          "$value": "#C13A22",
+          "$description": "Critical / emergency.",
+          "$extensions": {
+            "site": {
+              "cssVar": "--status-crit"
+            }
+          }
+        }
+      },
       "accent": {
         "$type": "color",
         "$value": "#2E5C8A",
@@ -326,6 +359,137 @@
                 "colors.lemon"
               ]
             }
+          }
+        }
+      },
+      "project": {
+        "$description": "Case-study palettes. Each client case study wears its product's colour in its hero band, stat figures and next-project card, and nowhere else on the site. site.css scopes them as --project-band, --project-band-ink, --project-band-muted, --project-accent under [data-project='<key>'] (accent-on-dark replaces accent on dark surfaces and in the dark theme; the light bands take their dark set in the dark theme). Every text pair clears AA (audit:contrast). Band ink is paper (#FAFBFC) where no band-ink token is listed.",
+        "vmspark": {
+          "band": {
+            "$type": "color",
+            "$value": "#0B1834",
+            "$description": "VMSpark navy hero band."
+          },
+          "band-muted": {
+            "$type": "color",
+            "$value": "#B9C6DE",
+            "$description": "Secondary text on the VMSpark band (10.2:1)."
+          },
+          "accent": {
+            "$type": "color",
+            "$value": "#1F5FB4",
+            "$description": "VMSpark blue for figures and rules on paper and tint (5.6:1 on tint)."
+          },
+          "accent-on-dark": {
+            "$type": "color",
+            "$value": "#7AAEEA",
+            "$description": "VMSpark blue on the band and in the dark theme (7.3:1 on dark tint)."
+          }
+        },
+        "ivfcryo": {
+          "band": {
+            "$type": "color",
+            "$value": "#E4F0F5",
+            "$description": "IVFCRYO pale blue hero band."
+          },
+          "band-ink": {
+            "$type": "color",
+            "$value": "#0E3D6B",
+            "$description": "Text on the IVFCRYO band (9.5:1)."
+          },
+          "band-muted": {
+            "$type": "color",
+            "$value": "#3F6787",
+            "$description": "Secondary text on the IVFCRYO band (5.2:1)."
+          },
+          "accent": {
+            "$type": "color",
+            "$value": "#0E5A8A",
+            "$description": "IVFCRYO blue for figures and rules on paper and tint (6.6:1 on tint)."
+          },
+          "accent-on-dark": {
+            "$type": "color",
+            "$value": "#7CC3DA",
+            "$description": "IVFCRYO cyan on dark surfaces (8.6:1 on dark tint)."
+          },
+          "dark-band": {
+            "$type": "color",
+            "$value": "#0E2433",
+            "$description": "IVFCRYO band in the dark theme."
+          },
+          "dark-band-ink": {
+            "$type": "color",
+            "$value": "#E4F0F5",
+            "$description": "Text on the dark IVFCRYO band (13.7:1)."
+          },
+          "dark-band-muted": {
+            "$type": "color",
+            "$value": "#9DBFD3",
+            "$description": "Secondary text on the dark IVFCRYO band (8.2:1)."
+          }
+        },
+        "logatot": {
+          "band": {
+            "$type": "color",
+            "$value": "#FBE8DA",
+            "$description": "Logatot peach hero band."
+          },
+          "band-ink": {
+            "$type": "color",
+            "$value": "#3B2418",
+            "$description": "Text on the Logatot band (12.2:1)."
+          },
+          "band-muted": {
+            "$type": "color",
+            "$value": "#7A5543",
+            "$description": "Secondary text on the Logatot band (5.5:1)."
+          },
+          "accent": {
+            "$type": "color",
+            "$value": "#A5521A",
+            "$description": "Logatot orange for figures and rules on paper and tint (4.9:1 on tint)."
+          },
+          "accent-on-dark": {
+            "$type": "color",
+            "$value": "#F09048",
+            "$description": "Logatot orange on dark surfaces (7.1:1 on dark tint)."
+          },
+          "dark-band": {
+            "$type": "color",
+            "$value": "#2A1A12",
+            "$description": "Logatot band in the dark theme."
+          },
+          "dark-band-ink": {
+            "$type": "color",
+            "$value": "#FBE8DA",
+            "$description": "Text on the dark Logatot band (14.1:1)."
+          },
+          "dark-band-muted": {
+            "$type": "color",
+            "$value": "#C9A48F",
+            "$description": "Secondary text on the dark Logatot band (7.3:1)."
+          }
+        },
+        "rudiment-ui": {
+          "band": {
+            "$type": "color",
+            "$value": "#1B1313",
+            "$description": "Rudiment near-black hero band."
+          },
+          "band-muted": {
+            "$type": "color",
+            "$value": "#C9B8B5",
+            "$description": "Secondary text on the Rudiment band (9.6:1)."
+          },
+          "accent": {
+            "$type": "color",
+            "$value": "#B52713",
+            "$description": "Rudiment red for figures and rules on paper and tint (5.8:1 on tint)."
+          },
+          "accent-on-dark": {
+            "$type": "color",
+            "$value": "#F26A52",
+            "$description": "Rudiment red on dark surfaces (5.6:1 on dark tint)."
           }
         }
       },
@@ -564,7 +728,7 @@
       },
       {
         "id": "one-accent",
-        "rule": "There is exactly one accent hue. Don't add a second highlight color, gradient, or 'candy' palette for variety; hierarchy comes from type weight and size. Page titles are one typeface with no colored end mark (the site's round dots are the accent cue; a heavy period reads as a square and competes with them); the serif italic is reserved for quotes and asides, never a phrase inside a heading."
+        "rule": "There is exactly one accent hue. Don't add a second highlight color, gradient, or 'candy' palette for variety; hierarchy comes from type weight and size. The one sanctioned exception is a case study's own product palette (tokens.json color.project), confined to its hero band, stat figures and next-project card. Page titles are one typeface with no colored end mark (the site's round dots are the accent cue; a heavy period reads as a square and competes with them); the serif italic is reserved for quotes and asides, never a phrase inside a heading."
       },
       {
         "id": "no-default-cards",
@@ -1036,7 +1200,7 @@
       "path": "src/components/islands/CopyButton.astro",
       "group": "islands",
       "note": "A clipboard action with visible and announced feedback.",
-      "href": "/projects/ivfcryo/",
+      "href": "/projects/ivfcryo/deep-dive/",
       "props": [
         {
           "name": "text",
@@ -1193,7 +1357,7 @@
       "path": "src/components/islands/ViewSource.astro",
       "group": "islands",
       "note": "An optional Alt/Option-hover overlay for elements carrying source metadata.",
-      "href": "/projects/ivfcryo/",
+      "href": "/projects/ivfcryo/deep-dive/",
       "props": []
     },
     {
@@ -1289,7 +1453,7 @@
       "path": "src/components/patterns/CaseReview.astro",
       "group": "patterns",
       "note": "Case-study shortcuts to the summary, interface, and outcomes.",
-      "href": "/projects/ivfcryo/",
+      "href": "/projects/ivfcryo/deep-dive/",
       "props": [
         {
           "name": "links",
@@ -1318,7 +1482,7 @@
       "path": "src/components/patterns/case/CaseSection.astro",
       "group": "patterns",
       "note": "One case-study section: sticky heading, body column, and a media slot for full-width plates.",
-      "href": "/projects/vmspark/#context",
+      "href": "/projects/vmspark/deep-dive/#context",
       "props": [
         {
           "name": "id",
@@ -1351,7 +1515,7 @@
       "path": "src/components/patterns/case/CaseFindings.astro",
       "group": "patterns",
       "note": "Counted audit findings: a large figure, what it counts, and one line of detail.",
-      "href": "/projects/logatot/#research",
+      "href": "/projects/logatot/deep-dive/#research",
       "props": [
         {
           "name": "items",
@@ -1375,7 +1539,7 @@
       "path": "src/components/patterns/case/CaseProse.astro",
       "group": "patterns",
       "note": "Case-study body paragraphs, in the body column or continued between plates.",
-      "href": "/projects/vmspark/#decision-inbox",
+      "href": "/projects/vmspark/deep-dive/#decision-inbox",
       "props": [
         {
           "name": "continued",
@@ -1401,7 +1565,7 @@
       "path": "src/components/patterns/case/CaseCards.astro",
       "group": "patterns",
       "note": "A grid of titled points with icons, with optional checklists for audience needs.",
-      "href": "/projects/vmspark/#context",
+      "href": "/projects/vmspark/deep-dive/#context",
       "props": [
         {
           "name": "items",
@@ -1426,7 +1590,7 @@
       "path": "src/components/patterns/case/HeuristicScores.astro",
       "group": "patterns",
       "note": "Nielsen heuristic scores before and after, with the fix and what's still open.",
-      "href": "/projects/vmspark/#research",
+      "href": "/projects/vmspark/deep-dive/#research",
       "props": [
         {
           "name": "items",
@@ -1452,7 +1616,7 @@
       "path": "src/components/patterns/case/CasePersonas.astro",
       "group": "patterns",
       "note": "Personas with needs, frustrations, and a line saying what each one is based on.",
-      "href": "/projects/vmspark/#research",
+      "href": "/projects/vmspark/deep-dive/#research",
       "props": [
         {
           "name": "items",
@@ -1466,7 +1630,7 @@
       "path": "src/components/patterns/case/CaseJourney.astro",
       "group": "patterns",
       "note": "A journey map as live text on a route of stage icons that draws in on scroll: stages side by side on large screens, a vertical timeline on small ones, with design responses in one accent-tinted band.",
-      "href": "/projects/vmspark/#research",
+      "href": "/projects/vmspark/deep-dive/#research",
       "props": [
         {
           "name": "title",
@@ -1485,7 +1649,7 @@
       "path": "src/components/patterns/case/CaseFor.astro",
       "group": "patterns",
       "note": "A line tying a design decision to its personas and journey stage, with links to both.",
-      "href": "/projects/vmspark/#decisions",
+      "href": "/projects/vmspark/deep-dive/#decisions",
       "props": [
         {
           "name": "project",
@@ -1509,7 +1673,7 @@
       "path": "src/components/patterns/case/CaseResults.astro",
       "group": "patterns",
       "note": "Headline metrics and results grouped by who they changed things for.",
-      "href": "/projects/vmspark/#outcomes",
+      "href": "/projects/vmspark/deep-dive/#outcomes",
       "props": [
         {
           "name": "metrics",
@@ -1562,6 +1726,252 @@
           "type": "string",
           "required": false,
           "default": "'Testimonial'"
+        },
+        {
+          "name": "variant",
+          "type": "'split' | 'centered'",
+          "required": false,
+          "default": "'split'"
+        }
+      ]
+    },
+    {
+      "name": "CaseHero",
+      "path": "src/components/patterns/case/CaseHero.astro",
+      "group": "patterns",
+      "note": "Case-study opening on the project's own band: kind, title, and the main screen; browser between two phones, split with the browser bleeding right, or tilted beside one phone.",
+      "href": "/projects/vmspark/",
+      "props": [
+        {
+          "name": "project",
+          "type": "ProjectKey",
+          "required": true
+        },
+        {
+          "name": "screen",
+          "type": "{ src: ImageMetadata; alt: string; kind?: 'browser' | 'phone'; }",
+          "required": true,
+          "description": "The main desktop screen."
+        },
+        {
+          "name": "phones",
+          "type": "{ src: ImageMetadata; alt: string; kind?: 'browser' | 'phone'; }[]",
+          "required": false,
+          "default": "[]",
+          "description": "Up to two side screens (phones unless `kind: 'browser'`), shown either side on wide screens."
+        },
+        {
+          "name": "layout",
+          "type": "'centered' | 'split' | 'tilted'",
+          "required": false,
+          "default": "'centered'"
+        }
+      ]
+    },
+    {
+      "name": "DeviceFrame",
+      "path": "src/components/patterns/case/DeviceFrame.astro",
+      "group": "patterns",
+      "note": "A screen capture in a browser window or a phone; the frame keeps its colours in both themes.",
+      "href": "/projects/vmspark/",
+      "props": [
+        {
+          "name": "kind",
+          "type": "'browser' | 'phone'",
+          "required": false,
+          "default": "'browser'"
+        },
+        {
+          "name": "src",
+          "type": "ImageMetadata",
+          "required": true
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "widths",
+          "type": "number[]",
+          "required": false,
+          "default": "kind === 'phone' ? [240, 390, 560] : [480, 800, 1200, 1600]",
+          "description": "Rendered widths for the srcset."
+        },
+        {
+          "name": "sizes",
+          "type": "string",
+          "required": false,
+          "default": "kind === 'phone' ? '(min-width: 64em) 16rem, 40vw' : '(min-width: 64em) 48rem, 100vw'"
+        },
+        {
+          "name": "loading",
+          "type": "'eager' | 'lazy'",
+          "required": false,
+          "default": "'lazy'"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "CaseOverview",
+      "path": "src/components/patterns/case/CaseOverview.astro",
+      "group": "patterns",
+      "note": "What the project is and what I did: the intro as a lede, the facts in one ruled row, and outside links.",
+      "href": "/projects/vmspark/",
+      "props": [
+        {
+          "name": "project",
+          "type": "ProjectKey",
+          "required": true
+        },
+        {
+          "name": "intro",
+          "type": "boolean",
+          "required": false,
+          "default": "true"
+        }
+      ]
+    },
+    {
+      "name": "CaseStats",
+      "path": "src/components/patterns/case/CaseStats.astro",
+      "group": "patterns",
+      "note": "Headline numbers on the tint band, figures in the project's accent.",
+      "href": "/projects/vmspark/",
+      "props": [
+        {
+          "name": "project",
+          "type": "ProjectKey",
+          "required": true
+        },
+        {
+          "name": "items",
+          "type": "{ value: string; label: string; note?: string; }[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "default": "'Results'"
+        }
+      ]
+    },
+    {
+      "name": "CaseSummary",
+      "path": "src/components/patterns/case/CaseSummary.astro",
+      "group": "patterns",
+      "note": "The decision record (problem, decision, result) beside what it gave the product's users.",
+      "href": "/projects/vmspark/",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "problem",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "decision",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "evidence",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "asideLabel",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "aside",
+          "type": "string[]",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "CaseStrip",
+      "path": "src/components/patterns/case/CaseStrip.astro",
+      "group": "patterns",
+      "note": "Three product screens in browser frames, each with a one-line caption.",
+      "href": "/projects/vmspark/",
+      "props": [
+        {
+          "name": "items",
+          "type": "{ src: ImageMetadata; alt: string; title: string; caption: string; links?: Link[]; }[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "default": "'Screens from the product'"
+        },
+        {
+          "name": "intro",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "CaseApproach",
+      "path": "src/components/patterns/case/CaseApproach.astro",
+      "group": "patterns",
+      "note": "How it was built, on the project band: stack and tool pills, a screen collage, three decisions in short, and the link to the deep dive.",
+      "href": "/projects/vmspark/",
+      "props": [
+        {
+          "name": "project",
+          "type": "ProjectKey",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "default": "'How it was built'"
+        },
+        {
+          "name": "intro",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "shots",
+          "type": "[Shot, Shot, Shot]",
+          "required": false,
+          "description": "Optional collage of three screens."
+        },
+        {
+          "name": "features",
+          "type": "{ title: string; body: string; }[]",
+          "required": true
+        },
+        {
+          "name": "stack",
+          "type": "string[]",
+          "required": false,
+          "default": "[]",
+          "description": "The tech stack and tools, shown as pills under the intro."
+        },
+        {
+          "name": "deepDive",
+          "type": "{ href: string; label: string; note: string }",
+          "required": false,
+          "description": "The deep-dive page with the full write-up."
         }
       ]
     },
@@ -1570,7 +1980,7 @@
       "path": "src/components/patterns/case/CaseLimitations.astro",
       "group": "patterns",
       "note": "The closing list of limitations and next steps, with an optional later group.",
-      "href": "/projects/vmspark/#edges",
+      "href": "/projects/vmspark/deep-dive/#edges",
       "props": [
         {
           "name": "items",
@@ -1688,7 +2098,7 @@
       "path": "src/components/patterns/FidelityBand.astro",
       "group": "patterns",
       "note": "A case-study comparison of design fidelity and implementation.",
-      "href": "/projects/ivfcryo/",
+      "href": "/projects/ivfcryo/deep-dive/",
       "props": [
         {
           "name": "title",
@@ -1738,7 +2148,7 @@
       "path": "src/components/patterns/Lightbox.astro",
       "group": "patterns",
       "note": "The shared artifact viewer, with zoom and keyboard dismissal.",
-      "href": "/projects/ivfcryo/",
+      "href": "/projects/ivfcryo/deep-dive/",
       "props": []
     },
     {
@@ -1746,7 +2156,7 @@
       "path": "src/components/patterns/Metric.astro",
       "group": "patterns",
       "note": "A measured result with a label and supporting context.",
-      "href": "/projects/ivfcryo/",
+      "href": "/projects/ivfcryo/deep-dive/",
       "props": [
         {
           "name": "value",
@@ -1786,7 +2196,7 @@
       "path": "src/components/patterns/Plate.astro",
       "group": "patterns",
       "note": "A full design sheet with a caption and keyboard-accessible zoom.",
-      "href": "/projects/ivfcryo/",
+      "href": "/projects/ivfcryo/deep-dive/",
       "props": [
         {
           "name": "src",
@@ -1887,25 +2297,11 @@
       ]
     },
     {
-      "name": "ProjectHero",
-      "path": "src/components/patterns/ProjectHero.astro",
-      "group": "patterns",
-      "note": "A project title, ownership details, evidence, and interface preview.",
-      "href": "/projects/ivfcryo/",
-      "props": [
-        {
-          "name": "project",
-          "type": "ProjectKey",
-          "required": true
-        }
-      ]
-    },
-    {
       "name": "GalleryLink",
       "path": "src/components/patterns/GalleryLink.astro",
       "group": "patterns",
       "note": "Points from a case study to its gallery of extra screens and wireframes.",
-      "href": "/projects/ivfcryo/",
+      "href": "/projects/ivfcryo/deep-dive/",
       "props": [
         {
           "name": "project",
@@ -1925,6 +2321,12 @@
           "name": "project",
           "type": "ProjectKey",
           "required": true
+        },
+        {
+          "name": "variant",
+          "type": "'line' | 'band'",
+          "required": false,
+          "default": "'line'"
         }
       ]
     },
@@ -2065,7 +2467,7 @@
       "path": "src/components/patterns/Tldr.astro",
       "group": "patterns",
       "note": "A project summary with expandable decisions, evidence, and reflection.",
-      "href": "/projects/ivfcryo/#tldr",
+      "href": "/projects/ivfcryo/deep-dive/#tldr",
       "props": [
         {
           "name": "situation",
@@ -2156,7 +2558,7 @@
       "path": "src/components/patterns/ProjectIllustration.astro",
       "group": "patterns",
       "note": "An explanatory SVG for each case-study hero, drawn in the same style as the tool illustrations.",
-      "href": "/projects/ivfcryo/",
+      "href": "/",
       "props": [
         {
           "name": "project",
@@ -2259,7 +2661,7 @@
       "path": "src/components/primitives/Heading.astro",
       "group": "primitives",
       "note": "Heading semantics and visual size controlled independently.",
-      "href": "/projects/ivfcryo/",
+      "href": "/projects/ivfcryo/deep-dive/",
       "props": [
         {
           "name": "level",
