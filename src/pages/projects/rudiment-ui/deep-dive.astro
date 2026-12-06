@@ -101,9 +101,9 @@ const done = [
 ];
 
 const results = [
-  { label: 'For engineers like Kenji', items: ['A data table, forms, date pickers, toasts, and app chrome', 'No third-party imports or internal class names to make a component work'] },
-  { label: 'For people like Ruth using the apps', items: ['Text fields in tables keep their keys', 'Kanban moves announced once', 'Field borders that meet WCAG 3:1', 'Screens that hold at 375px'] },
-  { label: 'For designers like Sofia', items: ['A whole brand in one stylesheet of token overrides', 'Eight themes with no theme code in any component', 'One control height across every field and button'] },
+  { label: 'For engineers like Kenji', items: ['Tables, forms, date pickers, notifications, and app layout ready to use', 'Components work out of the box, with nothing extra to install or wire up'] },
+  { label: 'For people like Ruth using the apps', items: ['Arrow keys work as expected when typing in a table', 'Screen readers announce each card move once, not over and over', 'Form fields that people with low vision can see', 'Screens that work on small phones'] },
+  { label: 'For designers like Sofia', items: ['A whole brand applied from one file', 'Eight ready-made themes, switchable without touching components', 'Fields and buttons that line up, the same height everywhere'] },
 ];
 
 const edges = [
@@ -482,8 +482,8 @@ claude mcp add rudiment-ui -- npx --no rudiment-ui-mcp`;
   <CaseSection id="outcomes" title="Results" tone="ink" wide>
     <CaseResults
       metrics={[
-        { value: '476 → 0', label: 'inline styles needed to build a screen', caption: '26 demo pages before, Vitrea’s 14 screens after' },
-        { value: '905', label: 'library components in Vitrea’s screens', caption: 'of 72 kinds; the only raw markup is the logo' },
+        { value: 'None', label: 'of Vitrea’s 14 screens needed a one-off style fix', caption: 'The older demo pages needed 476' },
+        { value: '905', label: 'pieces of Vitrea’s screens, all from the library', caption: 'The logo is the only exception' },
       ]}
       groups={results}
       note="Measured against my own builds and review, not outside teams."

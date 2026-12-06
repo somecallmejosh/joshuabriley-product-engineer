@@ -911,8 +911,8 @@ end
 const shown = elementGroups.flatMap((g) => g.examples).find((ex) => ex.id === featuredExample)!;
 
 const results = [
-  { label: 'For the team', items: ['One component library and one style guide', 'Checks that fail the build on drift', 'Bootstrap, jQuery, and page-level scripts removed', 'Widgets as HTML elements, 31 controllers down to 8', 'About 13,000 fewer lines of view code'] },
-  { label: 'For investors like Graham and the business', items: ['A demo that matches vmspark.com', 'Fewer ways to reprocess an account by accident', 'Routes, params, and integrations unchanged', 'Two security holes closed'] },
+  { label: 'For the team', items: ['One set of building blocks for every screen', 'Automatic checks that stop inconsistent screens from shipping', 'Old frameworks removed, so there’s less to update and patch', 'About 13,000 fewer lines of code to maintain'] },
+  { label: 'For investors like Graham and the business', items: ['A product demo that looks like the company website', 'Fewer ways to rerun a whole account by accident', 'Nothing broke for customers: links and integrations work as before', 'Two security holes closed'] },
 ];
 
 const edges = [
@@ -1343,7 +1343,7 @@ const edges = [
   <CaseSection id="outcomes" title="Results" tone="ink" wide>
     <CaseResults
       metrics={[
-        { value: '28 of 28', label: 'deletes confirm first', caption: 'up from 10 of 43', compare: { before: { label: 'Before: 10 of 43', value: 10 / 43 }, after: { label: 'After: 28 of 28', value: 1 } } },
+        { value: '100%', label: 'of delete buttons now ask “Are you sure?”', caption: 'Before, only 10 of 43 did', compare: { before: { label: 'Before: 10 of 43', value: 10 / 43 }, after: { label: 'After: 28 of 28', value: 1 } } },
       ]}
       groups={results}
     />
