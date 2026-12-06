@@ -77,6 +77,7 @@ const skillGroups = skills.map((skill) => ({
               <p class="experience-period">{job.period.replace(' - ', ' – ')}</p>
               <h3 class="experience-company">{job.company}</h3>
               <p class="experience-role">{job.role}</p>
+              {job.officialRole && <p class="experience-official">Official title: {job.officialRole}</p>}
             </div>
             <div class="experience-contribution">
               <p class="experience-lead">{job.bullets[0]}</p>
@@ -191,6 +192,11 @@ const skillGroups = skills.map((skill) => ({
     font-weight: 600;
     line-height: 1.4;
     letter-spacing: -.015em;
+  }
+  .experience-official {
+    margin-top: .25rem;
+    font-size: var(--type-small);
+    color: var(--ink-muted);
   }
   .experience-lead {
     max-width: 45ch;

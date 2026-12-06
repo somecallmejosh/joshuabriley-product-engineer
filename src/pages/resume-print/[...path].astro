@@ -66,6 +66,7 @@ const contactLines = [
           </h3>
           <p class="job__period">{job.period}</p>
         </div>
+        {job.officialRole && <p class="job__official">Official title: {job.officialRole}</p>}
         <ul class="job__bullets">
           {job.bullets.map((b) => <li>{b}</li>)}
         </ul>
@@ -232,6 +233,12 @@ const contactLines = [
   }
   .job__co { font-weight: 400; color: var(--ink-muted); }
   .sep { color: var(--ink-faint); }
+
+  .job__official {
+    margin: 0.01in 0 0;
+    font-size: 8.6pt;
+    color: var(--ink-muted);
+  }
 
   .job__period {
     font-family: var(--font-geist-mono), ui-monospace, monospace;

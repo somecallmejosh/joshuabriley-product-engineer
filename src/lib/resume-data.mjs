@@ -13,11 +13,16 @@ export const CONTACT = {
 export const SUMMARY =
   'Product design engineer with 20+ years of designing and building accessible production interfaces with product, design, and engineering teams. Works across design systems, reusable components, Web Components, and interaction design, in Vue, Stencil, React, Ruby on Rails, TypeScript, HTML, and CSS. Currently builds and maintains Stencil components for a design system used by about 3,500 designers and engineers.'
 
+/**
+ * `role` describes the work. Where an employer's HR title differs, `officialRole`
+ * carries it verbatim so background checks still match; both résumé views print it.
+ */
 export const EXPERIENCE = [
   {
     period: '2025 - Present',
     company: 'Travelers',
-    role: 'Software Engineer II, Design System',
+    role: 'UX Engineer, Design System',
+    officialRole: 'Software Engineer II',
     bullets: [
       'Build and maintain accessible Stencil Web Components for a design system used by about 3,500 designers and engineers, so teams on different frameworks share one component set instead of rebuilding it.',
       'Document component APIs, accessibility expectations, and cross-framework usage, so consuming teams ship correct patterns without asking.',
@@ -28,7 +33,7 @@ export const EXPERIENCE = [
   {
     period: '2010 - 2025',
     company: 'Independent',
-    role: 'Freelance UI Designer/Developer',
+    role: 'Product Designer & Front-End Developer',
     bullets: [
       "Rebuilt the front end of VMSpark's Rails admin app on a design system made for its operators after a heuristic audit scored it 3.5 out of 10. The production release re-scored 7.5 on the same rubric, and every delete now asks for confirmation.",
       "Gave five parties one shipment record at IVFCRYO after interviews showed the hard part was getting everyone ready before a shipment could start, cutting support calls 75% and shipping errors 55%.",
@@ -38,7 +43,7 @@ export const EXPERIENCE = [
   {
     period: '2023 - 2024',
     company: 'Logatot, Inc.',
-    role: 'Senior UX/UI Developer',
+    role: 'Senior UX Designer & Developer',
     bullets: [
       'Built the provider and family interfaces in Ruby on Rails with ViewComponent, htmx, and Alpine.js, working with the back-end developers.',
       'Moved documentation from evening paperwork to hands-free voice capture after interviews showed providers were filling in records from memory at night. Providers reported saving more than two hours a day.',
@@ -50,7 +55,8 @@ export const EXPERIENCE = [
   {
     period: '2022 - 2023',
     company: "America's Test Kitchen",
-    role: 'Senior Software Engineer (UI)',
+    role: 'Senior UX Engineer',
+    officialRole: 'Senior Software Engineer (UI)',
     bullets: [
       'Moved consumer-facing experiences off a legacy Rails platform onto one documented React and Next.js component library that serves multiple editorial brands without separate implementations.',
       'Kept behavior in components and brand differences in tokens, so every brand gets the same keyboard and focus handling.',
@@ -74,7 +80,8 @@ export const EXPERIENCE = [
   {
     period: '2016 - 2018',
     company: "America's Test Kitchen",
-    role: 'Lead UI Developer',
+    role: 'Lead UX/UI Developer',
+    officialRole: 'Lead UI Developer',
     bullets: [
       'Sped up development while improving consistency, accessibility, SEO, and performance across digital properties with a scalable UI utility system.',
       "Raised the team's baseline by training engineers on accessible markup, performance, and durable UI practices.",
