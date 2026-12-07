@@ -1,5 +1,12 @@
-/** Case studies. This order is deliberate and used everywhere: IVFCRYO, Logatot, Rudiment UI, Berxi. The home page features the first one. */
+/** Case studies. This order is deliberate and used everywhere: Berxi, IVFCRYO, Logatot, Rudiment UI. The home page features the first one. */
 export const selectedWork = [
+  {
+    name: 'Berxi', href: '/projects/berxi/', kind: 'Company work · Business insurance',
+    title: 'Moving online insurance quotes off a no-code platform.',
+    summary: 'Berxi’s product ran on a no-code platform that was slow to change and slow to use. I won approval to replace it by prototyping the alternative in Vue. I then led the new front end for four lines of insurance, starting with quotes.',
+    ownership: 'Front-end architecture, user flows, and design system',
+    illustration: 'berxi' as const, caption: 'Quotes for four kinds of insurance', result: 'Hours', resultNote: 'to change a layout, down from days or weeks', action: 'Read the case study',
+  },
   {
     name: 'IVFCRYO', href: '/projects/ivfcryo/', kind: 'Client project · Fertility logistics',
     title: 'Getting five parties ready before a shipment moves.',
@@ -20,12 +27,5 @@ export const selectedWork = [
     summary: 'An accessible React component library built on React Aria and design tokens, with themes that change only token values. A coding agent builds Frontend Mentor challenges with it from its docs and the challenges’ Figma files.',
     ownership: 'Design and front-end engineering',
     illustration: 'rudiment-ui' as const, caption: 'A kanban board a coding agent built with Rudiment UI', result: '24', resultNote: 'kinds of Rudiment component in the agent-built kanban app', action: 'Read the case study',
-  },
-  {
-    name: 'Berxi', href: '/projects/berxi/', kind: 'Company work · Business insurance',
-    title: 'Moving online insurance quotes off a no-code platform.',
-    summary: 'Berxi’s product ran on a no-code platform that was slow to change and slow to use. I won approval to replace it by prototyping the alternative in Vue. I then led the new front end for four lines of insurance, starting with quotes.',
-    ownership: 'Front-end architecture, user flows, and design system',
-    illustration: 'berxi' as const, caption: 'Quotes for four kinds of insurance', result: 'Hours', resultNote: 'to change a layout, down from days or weeks', action: 'Read the case study',
   },
 ];
