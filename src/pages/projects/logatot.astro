@@ -17,7 +17,7 @@ import type { ImageMetadata } from 'astro';
 
 const title = 'Logatot | Joshua Briley';
 const description =
-  "Case study: a voice-controlled app that lets home child care providers log the day hands-free and generates their paperwork from it.";
+  "Case study: a voice-controlled app that lets home child care providers log the day hands-free, in English or Spanish, and generates their paperwork from it.";
 
 // Captured from the seeded demo account, signed in as the provider, on the
 // last full day in the seed data (Friday, October 30). Desktop 1440×900 @2x,
@@ -91,8 +91,8 @@ const shot = (slug: string) => shots[`../../assets/projects/logatot/redesign/${s
       { src: shot('phone-provider-repair'), alt: 'A failed voice entry on a phone: Name not heard and Event not recognized tags, the quote “Log a diaper change for, um, the little one in the blue shirt,” a hint to tap the word that was the child’s name, and Child and What happened selects.', kind: 'phone' },
     ]}
     features={[
+      { title: 'Spanish support after watching customers struggle', body: 'Some customers said voice logging didn’t work. We sat down and watched them use it, and many spoke very little English, which we hadn’t planned for. I prototyped Spanish support and convinced the team it was worth the work. Complaints fell significantly, though we didn’t formally measure it.' },
       { title: 'A review step for misheard entries', body: 'Providers asked to capture by voice in the moment and review later. When the app can’t match an entry to a child or an event, it sends the entry to review.' },
-      { title: 'A kiosk that shows a parent only their own child', body: 'Kiosk mode signs the provider out first, so a parent holding the tablet can reach only their own child.' },
       { title: 'Menus checked against CACFP rules while they’re planned', body: 'A lunch missing a vegetable used to be found at month end, when it couldn’t be fixed. Menus are now checked per meal against the age group’s food requirements while they’re planned.' },
     ]}
     deepDive={{

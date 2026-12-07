@@ -305,7 +305,7 @@ const results = [
     </CaseProse>
 
     <CaseProse class="mt-12">
-      <Heading level={3} visual="h2">Watching customers use voice logging</Heading>
+      <Heading level={3} visual="h2" id="research-voice" class="scroll-mt-32">Watching customers use voice logging</Heading>
       <p>
         Some customers complained that voice logging didn’t work, though it worked well for
         many others. I replied to them by email and watched Hotjar sessions, and we
@@ -427,34 +427,43 @@ const results = [
           alt="The Activity log with the Needs review tab selected, showing 2, beside Logged 819, Processing, and Recently deleted. Two failed entries, each with Name not heard and Event not recognized tags and a time, a large quote such as “Log a diaper change for, um, the little one in the blue shirt,” a hint to tap the word that was the child’s name, and on the right Child and What happened selects, an Edit transcript or time link, a Delete link, and a Save event button."
         />
       </Container>
+    </Fragment>
+  </CaseSection>
 
-      <CaseProse continued>
-        <Heading level={3} visual="h2">Spanish</Heading>
-        <p>
-          Lena said: <em>&ldquo;A translated button is not enough. We
-          need the instructions, warnings, support, and official documents to be
-          clear too.&rdquo;</em> All of it ships in English and Spanish.
-        </p>
-        <p>
-          After researching best practices and prototyping Spanish support, I convinced the
-          team that internationalization was worth the work. Speech turned out to be simpler
-          than we expected: changing
-          <span class="font-mono text-sm text-ink">lang="en"</span> to
-          <span class="font-mono text-sm text-ink">lang="es-us"</span> told the browser how to
-          interpret what the customer said.
-        </p>
-        <p>
-          The wording took more care. Google Translate was an acceptable starting point, but
-          its translations weren’t culturally or contextually accurate. We hired a contractor
-          to make sure the language made sense to Spanish-speaking providers. The work also
-          prepared the app for Russian and Ukrainian, which smaller groups of customers speak.
-        </p>
-        <p>
-          Every new label, hint, and error was written in English and Spanish together.
-          Layouts were checked in Spanish at phone width.
-        </p>
-      </CaseProse>
+  <CaseSection id="decision-spanish" title="Spanish support after watching customers struggle">
+    <CaseFor project="logatot" personas={["marisol"]} stage="day" />
+    <CaseProse>
+      <p>
+        We had assumed everyone spoke English. <a href="#research-voice" class="hero-link">Watching
+        customers use voice logging</a> showed that many of the people having trouble spoke very
+        little English. Our browser and device troubleshooting had missed the cause.
+      </p>
+      <p>
+        I researched best practices, prototyped Spanish support, and <strong class="text-ink font-semibold">convinced
+        the team that internationalization was worth the work</strong>. Speech turned out to be
+        simpler than we expected. A <a href="#process-spanish" class="hero-link">language setting</a> told
+        the browser how to interpret what the customer said.
+      </p>
+      <p>
+        The wording took more care. Google Translate was an acceptable starting point, but
+        its translations weren’t culturally or contextually accurate. We hired a contractor
+        to make sure the language made sense to Spanish-speaking providers.
+      </p>
+      <p>
+        Lena said: <em>&ldquo;A translated button is not enough. We
+        need the instructions, warnings, support, and official documents to be
+        clear too.&rdquo;</em> Every new label, hint, and error was written in English and
+        Spanish together, and layouts were checked in Spanish at phone width. A few entries
+        are <a href="#edges" class="hero-link">still untranslated</a>.
+      </p>
+      <p>
+        Voice logging complaints fell significantly after we added Spanish, though we didn’t
+        formally measure it. The work also prepared the app for Russian and Ukrainian, which
+        smaller groups of customers speak.
+      </p>
+    </CaseProse>
 
+    <Fragment slot="media">
       <Container width="wide" class="mt-16">
         <Plate
           title="Registro de actividades"
@@ -673,6 +682,12 @@ const results = [
         AI runs only when a child is added. It lists likely mishearings of the name,
         and corrections in the review queue add to that list. Spanish is translated
         before matching, so one phrase set covers both languages.
+      </p>
+      <p id="process-spanish" class="scroll-mt-32">
+        For speech in Spanish, changing
+        <span class="font-mono text-sm text-ink">lang="en"</span> to
+        <span class="font-mono text-sm text-ink">lang="es-us"</span> told the browser how to
+        interpret what the customer said.
       </p>
     </CaseProse>
 

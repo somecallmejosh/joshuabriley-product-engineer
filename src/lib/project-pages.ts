@@ -35,7 +35,7 @@ export const projectPages = {
     ],
     next: { name: 'Logatot', href: '/projects/logatot/', description: 'Voice input, repair flows, and reusable UI for home child care.' },
   },
-  logatot: { // Next links follow the portfolio order and loop: VMSpark, IVFCRYO, Logatot, Rudiment UI.
+  logatot: { // Next links follow the portfolio order and loop: IVFCRYO, Logatot, Rudiment UI, VMSpark.
     illustration: 'logatot',
     name: 'Logatot', kind: 'Product work · Home child care',
     headline: 'Helping child care providers', emphasis: 'log their day by voice.',

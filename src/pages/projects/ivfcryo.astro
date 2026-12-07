@@ -17,7 +17,7 @@ import type { ImageMetadata } from 'astro';
 
 const title = 'IVFCRYO | Joshua Briley';
 const description =
-  "Case study: designing the app IVFCRYO uses to ship frozen embryos between clinics, so five parties confirm they're ready before a shipment starts.";
+  'Case study: an app that gets five parties ready before frozen embryos ship, and the customer prototype that talked us out of one-click shipping.';
 
 // Screenshots of the app, captured from the seeded demo accounts (admin and
 // clinic). Desktop 1440×900 @2x, phone 390×844 @2x.
@@ -85,9 +85,9 @@ const shot = (slug: string) => appShots[`../../assets/projects/ivfcryo/app/${slu
       { src: shot('phone-list-active'), alt: 'The shipments list on a phone: Export and New Shipment buttons, four stage tiles in a two-by-two grid with In transit selected, and stacked search and company filters.', kind: 'phone' },
     ]}
     features={[
+      { title: 'A prototype that talked us out of one-click shipping', body: 'Stakeholders pushed for one-click shipping, and customers liked the idea. I timed a prototype with several customers. They needed about 30 matching shipments to recover the setup time, and most shipped far fewer in a year. Stakeholders agreed to drop the upfront defaults.' },
       { title: 'One shipment record for customers and staff', body: 'Customers need a short path from request to tracking. Staff need to see every shipment at once. Two apps would have kept two records that could disagree, so customers and staff read the same shipment record.' },
       { title: 'Forms that prevent mistakes and let people fix them', body: 'Every form lets people fix mistakes without calling support. Addresses are checked against map data, and specimen details use structured fields.' },
-      { title: 'Shared components for 226 views', body: 'Most views improved before I edited them directly. I then rebuilt screens in order of importance without rewriting the app.' },
     ]}
     deepDive={{
       href: '/projects/ivfcryo/deep-dive/',

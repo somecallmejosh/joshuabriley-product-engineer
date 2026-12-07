@@ -1,12 +1,5 @@
-/** Case studies. This order is deliberate and used everywhere: VMSpark, IVFCRYO, Logatot, Rudiment UI. */
+/** Case studies. This order is deliberate and used everywhere: IVFCRYO, Logatot, Rudiment UI, VMSpark. The home page features the first one. */
 export const selectedWork = [
-  {
-    name: 'VMSpark', href: '/projects/vmspark/', kind: 'Client project · Healthcare staffing operations',
-    title: 'A new interface for a reliable data pipeline.',
-    summary: 'VMSpark’s pipeline was reliable, but the admin app around it looked unfinished and scored 3.5 out of 10 in a heuristic audit. I rebuilt its interface on a new design system. The interface supports light mode, dark mode, and phones. The pipeline itself did not change.',
-    ownership: 'Product design and front-end engineering',
-    illustration: 'vmspark' as const, caption: 'Rules reorder by drag or arrows', result: '3.5 → 7.5', resultNote: 'average heuristic score out of 10, before and after', action: 'Read the case study',
-  },
   {
     name: 'IVFCRYO', href: '/projects/ivfcryo/', kind: 'Client project · Fertility logistics',
     title: 'Getting five parties ready before a shipment moves.',
@@ -27,5 +20,12 @@ export const selectedWork = [
     summary: 'An accessible React component library built on React Aria and design tokens, with themes that change only token values. A coding agent builds Frontend Mentor challenges with it from its docs and the challenges’ Figma files.',
     ownership: 'Design and front-end engineering',
     illustration: 'rudiment-ui' as const, caption: 'A kanban board a coding agent built with Rudiment UI', result: '24', resultNote: 'kinds of Rudiment component in the agent-built kanban app', action: 'Read the case study',
+  },
+  {
+    name: 'VMSpark', href: '/projects/vmspark/', kind: 'Client project · Healthcare staffing operations',
+    title: 'A new interface for a reliable data pipeline.',
+    summary: 'VMSpark’s pipeline was reliable, but the admin app around it looked unfinished and scored 3.5 out of 10 in a heuristic audit. I rebuilt its interface on a new design system. The interface supports light mode, dark mode, and phones. The pipeline itself did not change.',
+    ownership: 'Product design and front-end engineering',
+    illustration: 'vmspark' as const, caption: 'Rules reorder by drag or arrows', result: '3.5 → 7.5', resultNote: 'average heuristic score out of 10, before and after', action: 'Read the case study',
   },
 ];

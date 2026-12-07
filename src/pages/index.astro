@@ -16,9 +16,9 @@ const [featured] = selectedWork;
 // Skills, not project summaries: each card links to where the skill shows,
 // but its copy carries no project facts or metrics.
 const needs = [
-  { title: 'Workflow research and measured outcomes', body: 'I map the workflow before designing screens, weigh the alternatives, and measure the result after launch.', href: '/projects/ivfcryo/', link: 'See it in the IVFCRYO case study', illustration: 'ivfcryo' as const },
+  { title: 'Workflow research', body: 'I map the workflow before designing screens, weigh the alternatives, and measure the result after launch.', href: '/projects/ivfcryo/', link: 'See it in the IVFCRYO case study', illustration: 'ivfcryo' as const },
   { title: 'Complete interface states', body: 'I build the interfaces I design, including the loading, error, and recovery states that mockups often leave out.', href: '/projects/logatot/', link: 'See it in the Logatot case study', illustration: 'logatot-review' as const },
-  { title: 'Design systems and Web Components', body: 'I build accessible components that teams use across frameworks, with design tokens, documented APIs, and the Storybook and Figma setup around them.', href: '/projects/rudiment-ui/', link: 'See it in the Rudiment UI case study', illustration: 'rudiment-ui' as const },
+  { title: 'Design systems', body: 'I build accessible components and design tokens, test them in real screens, and fix the gaps in the library instead of in each app.', href: '/projects/rudiment-ui/', link: 'See it in the Rudiment UI case study', illustration: 'rudiment-ui' as const },
 ];
 ---
 <BaseLayout title="Joshua Briley | Product Design Engineer" description="Product design engineer with 20+ years of experience. I work with product teams to decide what to build, design the workflow, and ship accessible interfaces. Each case study states what I owned.">
@@ -101,7 +101,7 @@ const needs = [
   @media (min-width: 1024px) {
     /* Subgrid rows line up the titles, text, and links across the three
        columns. The mats hang 1.25rem, so a 4.5rem gap leaves 2rem between them. */
-    .areas-list { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 4.5rem; }
+    .areas-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 4.5rem; }
     .areas-list > article { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; }
     .areas-list > article > .editorial-link { justify-self: start; align-self: start; }
     .area-media { max-width: none; }

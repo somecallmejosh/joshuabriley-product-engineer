@@ -70,11 +70,12 @@ export const EXPERIENCE = [
     company: 'Berkshire Hathaway Specialty Insurance',
     role: 'Principal Design Engineer',
     bullets: [
-      "Led the move of Berxi, the company's direct-to-consumer insurance platform, off the Mendix no-code platform onto Vue, Nuxt, and TypeScript across four lines of business, owning the front-end architecture, user flows, and design system.",
-      'Gave Berxi a design system with two-tier tokens, so marketing could launch campaigns and landing pages without waiting on engineering, and brand updates reached every component automatically.',
-      'Focused the roadmap on the screens underwriters and agents used most, based on Segment and Heap data from the portals.',
-      'Made underwriting, administration, customer service, and agent workflows usable at scale through data-heavy tables, filters, forms, and dashboards.',
-      'Standardized front-end work across internal, agent, and customer portals with one shared UI library, so teams stopped rebuilding the same patterns.',
+      "Won approval to move Berxi, the company's direct-to-consumer insurance platform, off the Mendix no-code platform by prototyping the alternative in Vue, then started with the quoting engine, the part most useful to customers.",
+      'Led the Vue and Nuxt build for four lines of business, owning front-end architecture, user flows, and the design system.',
+      'Gave Berxi a design system with two-tier tokens, so marketing could launch landing pages without waiting on engineering.',
+      'Used Segment and Heap data to focus the roadmap on the screens underwriters used most, improve quote questions, and send underwriters data with referred quotes, which saved them time.',
+      'Made underwriting, administration, and customer service work usable at scale with data-heavy tables, forms, and dashboards.',
+      'Gave internal and customer portals one shared UI library, so teams stopped rebuilding the same patterns.',
     ],
   },
   {
