@@ -48,7 +48,7 @@ export interface GalleryScrollShot {
 /** A live-site screenshot from public/, rendered with SiteShot. Props mirror SiteShot's. */
 export interface GallerySiteShot {
   type: 'site';
-  /** Public URL, e.g. /images/projects/vmspark/vmspark-live.webp */
+  /** Public URL, e.g. /images/projects/ivfcryo/ivfcryo-live.webp */
   src: string;
   alt: string;
   /** Live URL the plate links to. */
@@ -100,8 +100,6 @@ const ivfcryoApp = pick(import.meta.glob<{ default: ImageMetadata }>('../assets/
 const logatotSheet = pick(import.meta.glob<{ default: ImageMetadata }>('../assets/projects/logatot/wires-and-flows/*.png', { eager: true }), 'logatot/wires-and-flows');
 const logatotApp = pick(import.meta.glob<{ default: ImageMetadata }>('../assets/projects/logatot/app/*.png', { eager: true }), 'logatot/app');
 const logatotFeedback = pick(import.meta.glob<{ default: ImageMetadata }>('../assets/projects/logatot/feedback/*.png', { eager: true }), 'logatot/feedback');
-const vmsparkSheet = pick(import.meta.glob<{ default: ImageMetadata }>('../assets/projects/vmspark/wires-and-flows/*.png', { eager: true }), 'vmspark/wires-and-flows');
-const vmsparkApp = pick(import.meta.glob<{ default: ImageMetadata }>('../assets/projects/vmspark/app/*.png', { eager: true }), 'vmspark/app');
 const logatotRedesign = pick(import.meta.glob<{ default: ImageMetadata }>('../assets/projects/logatot/redesign/*.png', { eager: true }), 'logatot/redesign');
 const rudimentApp = pick(import.meta.glob<{ default: ImageMetadata }>('../assets/projects/rudiment-ui/app/*.png', { eager: true }), 'rudiment-ui/app');
 
@@ -502,116 +500,6 @@ export const projectGalleries: ProjectGallery[] = [
             alt: 'The full Logatot homepage: a header with an EN/ES switch, the hero “Child Care’s Only Voice-Controlled Assistant” beside a live listening panel and Ava Johnson’s card of the day’s moments, Try it phrase chips, a Why Logatot section with four benefits, a Speak, record, comply section with live Voiceboard tiles, a Ready for anything section with Olivia Bennett’s profile, guardians, and pickups, a Simplified, effective management section with report cards, Pricing at $30 a month or $300 a year, testimonials, and a footer with a contact form.',
             label: 'Logatot homepage',
             caption: 'Every preview is a live app component with demo data.',
-            size: 'band',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    project: 'vmspark',
-    section: 'projects',
-    slug: 'vmspark',
-    intro: 'The wireframes and flow diagrams I drew to document the system for the team, plus more screens from the shipped app.',
-    groups: [
-      {
-        heading: 'Key screens',
-        items: [
-          ['01-app-shell', 'Application shell', 'A two-tier sidebar, workspace context, and global search. Every screen sits inside this frame.'],
-          ['02-job-listings', 'Job listings', 'The main place operators filter, inspect, and reprocess incoming requisitions.'],
-          ['03-inspector', 'Listing inspector', 'Open a single requisition without losing the filtered list behind it.'],
-          ['04-data-mapping', 'Data mapping', 'Matching messy VMS terms to the agency’s own reference data.'],
-          ['05-custom-rules', 'Custom rules and rate plans', 'Ordered conditions and results that rewrite listings as they’re processed.'],
-        ].map(([slug, title, caption], i) => ({
-          ...wireframe(vmsparkSheet(slug), title, caption),
-          size: 'band' as const,
-          index: String(i + 1).padStart(2, '0'),
-        })),
-      },
-      {
-        heading: 'Flows',
-        items: [
-          ['flow-01-ingestion', 'Ingestion to ATS sync', 'The core pipeline, from vendor feed to applicant tracking system.'],
-          ['flow-02-mapping-resolution', 'Mapping resolution', 'How an operator clears mapping gaps, and how many listings one change can reprocess.'],
-          ['flow-05-journeys', 'Role-based journeys', 'Who does what, where they start, and which screens they spend their time in.'],
-        ].map(([slug, title, caption]) => ({
-          src: vmsparkSheet(slug),
-          title,
-          caption,
-          size: 'band' as const,
-          alt: `Flow diagram: ${title.toLowerCase()}. ${caption}`,
-        })),
-      },
-      {
-        heading: 'Other screens',
-        items: [
-          ['06-candidate-profiles', 'Candidate profiles', 'A searchable roster and a tabbed detail view for recruiters.'],
-          ['07-applications-matches', 'Applications and matches', 'Candidate applications and system matches in one queue.'],
-          ['08-settings', 'Account settings', 'Integrations, managed lists, and each user’s table layout.'],
-          ['09-candidate-portal', 'Candidate portal', 'A separate, agency-branded experience for applicants.'],
-          ['10-ai-usage', 'AI usage', 'An owner-only view of what AI-generated rule results cost.'],
-          ['11-design-system', 'Component inventory', 'The shared building blocks every screen uses.'],
-        ].map(([slug, title, caption]) => wireframe(vmsparkSheet(slug), title, caption)),
-      },
-      {
-        heading: "Light and dark",
-        items: [
-          { src: vmsparkApp('desktop-signin-dark'), title: "Sign in, dark", size: 'half', caption: "Dark mode keeps the same structure, so nothing moves when the theme changes.", alt: "The same sign-in page in dark mode, with the form card on a dark slate surface and the button in a lighter brand blue." },
-          { src: vmsparkApp('desktop-job-listings-light'), title: 'Job listings', size: 'half', caption: 'Operators use this screen most. The header states its purpose and the last import time above the table operators already knew.', alt: 'The Job listings page: a header saying every job from the VMS feeds and manual jobs appears here after mapping and rules run, 1,976 listings and the last import time, Email CSV export and Reprocess all buttons, All, Processed, and Skipped tabs, and a table with view, reprocess, and open actions, notes, job status, start date, facility name, city, and state.' },
-          { src: vmsparkApp('desktop-job-listings-dark'), title: "Job listings, dark", size: 'half', caption: "The same page, the same tokens, mapped for dark.", alt: "The Job listings page: a header saying every job from the VMS feeds and manual jobs appears here after mapping and rules run, 1,976 listings and the last import time, Email CSV export and Reprocess all buttons, All, Processed, and Skipped tabs, and a table with view, reprocess, and open actions, notes, job status, start date, facility name, city, and state. Shown in dark mode." },
-          { src: vmsparkApp('desktop-inspector-dark'), title: "Job details drawer, dark", size: 'half', caption: "The drawer, its tabs, and its status read the same in either theme.", alt: "The job details drawer open over the job listings table: a Processed status, the title CNA Certified Nursing Assistant, facility, schedule, hours, bill rate of $37.60 an hour, dates and job ID, then Overview, All fields, and Raw data tabs above the job description, with Close and Reprocess buttons at the bottom. Shown in dark mode." },
-          { src: vmsparkApp('desktop-custom-rules-light'), title: "Custom rules", size: 'half', caption: "Conditions read as sentences, and order changes by drag or by the arrow buttons.", alt: "The Custom rules page: a filter bar for name, status, and changed field with a Search button, a note that says to drag a row or use the arrow buttons, and a table of numbered rules with drag handles, up and down buttons, an Active switch, conditions such as “Job: Title contains Caregiver”, the field each rule changes, and the date it was updated." },
-          { src: vmsparkApp('desktop-custom-rules-dark'), title: "Custom rules, dark", size: 'half', caption: "The same page, the same tokens, mapped for dark.", alt: "The Custom rules page: a filter bar for name, status, and changed field with a Search button, a note that says to drag a row or use the arrow buttons, and a table of numbered rules with drag handles, up and down buttons, an Active switch, conditions such as “Job: Title contains Caregiver”, the field each rule changes, and the date it was updated. Shown in dark mode." },
-          { src: vmsparkApp('desktop-confirm-reprocess-dark'), title: 'Reprocess all, dark', size: 'half', caption: 'Every confirmation in the app uses this dialog.', alt: 'The same Reprocess all confirm dialog in dark mode.' },
-        ],
-      },
-      {
-        heading: "On a phone",
-        items: [
-          { src: vmsparkApp('phone-signin-light'), title: "Sign in", size: 'half', caption: "Labels above fields, password managers welcome.", alt: "The sign-in page on a phone in light mode: the VMS Spark logo on a navy band, Sign in, email and password fields, Show password, Forgot your password, Keep me signed in, and a full-width Sign in button." },
-          { src: vmsparkApp('phone-professions-dark'), title: "Professions", size: 'half', caption: "Each mapping row stacks into one column.", alt: "The Professions mapping page on a phone in dark mode: “47 professions need a value in your ATS. Pick one and save each row.”, Unmapped and Mapped tabs, a search field with a Search button, and the first row stacked with a profession picker." },
-          { src: vmsparkApp('phone-job-listings-dark'), title: "Job listings, dark", size: 'half', caption: "Same tokens, same contrast checks.", alt: "The Job listings page on a phone in dark mode, matching the light version." },
-          { src: vmsparkApp('phone-signin-dark'), title: "Sign in, dark", size: 'half', caption: "The brand panel steps aside on small screens.", alt: "The sign-in page on a phone in dark mode, matching the light version." },
-          { src: vmsparkApp('phone-nav-dark'), title: 'Navigation', size: 'half', caption: 'The same labeled sidebar, as a drawer.', alt: 'The navigation drawer on a phone in dark mode: Jobs, Candidates, and Mapping groups, with Needs mapping selected and unmapped counts beside Facilities, Professions, Specialties, and the other lists.' },
-          { src: vmsparkApp('phone-needs-mapping-light'), title: 'Needs mapping', size: 'half', caption: 'Counts stay on the same line as each list.', alt: 'The Needs mapping page on a phone in light mode: the purpose sentence, 2,614 unmapped values across 8 lists, the next step to start with facilities, and the list of mapping areas with their unmapped counts.' },
-        ],
-      },
-      {
-        heading: 'More screens',
-        items: [
-          {
-            src: vmsparkApp('elements-rich-text-dialog'),
-            title: 'Add action, with the rich text value',
-            size: 'band',
-            caption: 'The rule action dialog: the Value field is the editor, with the Rich text switch beside its label and the merge tags under it.',
-            alt: 'The Add action dialog for a rate plan: a Field picker set to Position title with a hint, a Use AI to write the value switch, an AI prompt disclosure, then a Value field with a Rich text switch turned on, a hint about merge tags, a formatting toolbar with text style, bold, italic, underline, strikethrough, quote, link, list, and clear buttons, an editor containing “Hi {{city}}”, an Insert a job field disclosure, an Override the VMS rate checkbox, and Cancel and Add action buttons.',
-          },
-        ],
-      },
-      {
-        heading: 'Style guide',
-        items: [
-          {
-            type: 'scroll',
-            src: '/images/projects/vmspark/styleguide-patterns-light.webp',
-            alt: 'The style guide’s Patterns section: a filter bar ending in a Search button, a data table, the mapping ledger used on every mapping page, a grouped list, and the details drawer.',
-            label: 'Patterns',
-            kind: 'Style guide',
-            caption: 'Full-page patterns that use real copy from the app.',
-            size: 'band',
-          },
-        ],
-      },
-      {
-        heading: 'The marketing site',
-        items: [
-          {
-            type: 'site',
-            src: '/images/projects/vmspark/vmspark-live.webp',
-            alt: 'The existing VMSpark marketing site, which I didn’t design or build. It’s the source of the app’s navy, brand blue, and Spark orange.',
-            href: 'https://vmspark.com/',
-            label: 'vmspark.com',
-            kind: 'Existing site by others',
             size: 'band',
           },
         ],

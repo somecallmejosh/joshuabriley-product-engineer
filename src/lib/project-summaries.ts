@@ -1,8 +1,8 @@
-/** The beckit decision record, taken from Josh's write-up in notes/portfolio-writeup.md. */
-export const vmsparkSummary = {
-  problem: `Staffing operators spend their day in VMSpark fixing feeds that won't map. A heuristic audit scored the app 3.5 out of 10: failure reasons hid in hover popovers, 33 of 43 delete buttons ran without a confirmation, and nothing told an operator what to do next.`,
-  decision: `I chose <strong class="text-ink font-semibold">a design system built from scratch</strong> over theming Bootstrap again, so every page could say its one job, show its state in words, and work the same in light, dark, and on a phone.`,
-  evidence: `A re-score with the same rubric went from 3.5 to 7.5. Every delete now confirms, operators get one inbox for unmapped values, and lint and contrast checks keep all 318 views and 178 color pairings on the system.`,
+/** The Berxi decision record, from Josh's own account of the migration. */
+export const berxiSummary = {
+  problem: `Changes to core features were difficult on Mendix, and pages were slow. The back button didn’t work, and customers couldn’t link directly to the page they needed.`,
+  decision: `I built <strong class="text-ink font-semibold">working prototypes in Vue</strong> to show the business what would improve: simpler changes, faster pages, a better experience, and easier tracking of how people used the product. The prototypes convinced them to go ahead, and we migrated gradually.`,
+  evidence: `Layout changes went from days or weeks to hours. Usage data helped us ask better questions and give clearer feedback. Quotes that needed an underwriter’s review arrived with useful data, which saved underwriters time.`,
 };
 
 /** The same decision record is shown in the case study and style guide. */

@@ -1,7 +1,7 @@
 import type { ImageMetadata } from 'astro';
 import ivfcryo from '~/assets/projects/ivfcryo/teaser.png';
 import logatot from '~/assets/projects/logatot/teaser.png';
-import vmspark from '~/assets/projects/vmspark/teaser.png';
+import berxi from '~/assets/projects/berxi/teaser.png';
 import rudiment from '~/assets/projects/rudiment-ui/teaser.png';
 
 /**
@@ -19,12 +19,12 @@ export const projectTeasers: Record<string, { src: ImageMetadata; alt: string }>
     src: logatot,
     alt: 'The Logatot Voiceboard on a phone: a microphone card reading “Ready to listen. Say Logatot to record a moment,” with the example “Logatot, Ava woke up,” above the day picker.',
   },
-  '/projects/vmspark/': {
-    src: vmspark,
-    alt: 'VMSpark custom rules: a table of numbered rules with drag handles, up and down buttons, Active switches, and conditions such as “Job: Profession contains RN” and “Job: Status is Open.”',
-  },
   '/projects/rudiment-ui/': {
     src: rudiment,
     alt: 'The Rudi Kanban board, built with Rudiment UI: the Doing column, with task cards such as “Add account management endpoints, 2 of 3 subtasks,” between the Todo and Done columns.',
+  },
+  '/projects/berxi/': {
+    src: berxi,
+    alt: 'The Errors & Omissions card from Berxi’s insurance picker, with “Who’s it for?” and “What’s covered?” links above a “get a quote” button, between the Dental Malpractice and General Liability cards.',
   },
 };

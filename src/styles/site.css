@@ -262,15 +262,15 @@ html {
    only the hero and approach bands, stat figures and next-project card read
    these. --project-band-accent is the accent that reads on the band. The band
    keeps its colour in both themes (dark bands) or swaps to its dark set (the
-   light IVFCRYO and Logatot bands). --project-accent is for paper and tint;
+   light Berxi, IVFCRYO and Logatot bands). --project-accent is for paper and tint;
    on a dark band or in the dark theme it becomes the on-dark value. */
-[data-project='vmspark'] {
-  --project-band-accent: var(--project-accent-on-dark);
-  --project-band: #0b1834;
-  --project-band-ink: #fafbfc;
-  --project-band-muted: #b9c6de;
-  --project-accent: #1f5fb4;
-  --project-accent-on-dark: #7aaeea;
+[data-project='berxi'] {
+  --project-band-accent: var(--project-accent);
+  --project-band: #daede8;
+  --project-band-ink: #001e42;
+  --project-band-muted: #3b5c6b;
+  --project-accent: #17648c;
+  --project-accent-on-dark: #6cc6e4;
 }
 [data-project='ivfcryo'] {
   --project-band-accent: var(--project-accent);
@@ -299,6 +299,11 @@ html {
 @media screen {
   :root[data-theme='dark'] [data-project] {
     --project-accent: var(--project-accent-on-dark);
+  }
+  :root[data-theme='dark'] [data-project='berxi'] {
+    --project-band: #06243f;
+    --project-band-ink: #daede8;
+    --project-band-muted: #a3c4cc;
   }
   :root[data-theme='dark'] [data-project='ivfcryo'] {
     --project-band: #0e2433;
@@ -973,23 +978,13 @@ html {
   }
 }
 
-p,
-li,
-td,
-th {
+/* No widows: all text inherits `pretty` from the body. h1 balances its lines
+   instead; add `text-wrap: balance` only where a short block needs it. */
+body {
   text-wrap: pretty;
 }
-
-/* Display headings balance their lines; every other heading avoids orphans. */
 h1 {
   text-wrap: balance;
-}
-h2,
-h3,
-h4,
-h5,
-h6 {
-  text-wrap: pretty;
 }
 
 /* ─────────────────────────────────────────────────────────────────────────

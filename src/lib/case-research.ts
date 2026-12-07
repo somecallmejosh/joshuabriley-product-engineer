@@ -209,77 +209,6 @@ export const ivfcryoJourney: JourneyStage[] = [
   },
 ];
 
-export const vmsparkPersonas: Persona[] = [
-  {
-    id: 'graham',
-    name: 'Graham Whitlock',
-    role: 'The investor',
-    context: 'A venture capitalist or angel investor deciding whether VMSpark is a finished business worth backing. Investors were the main audience for this work.',
-    quote: 'If I have to be told to ignore part of the demo, I start wondering what else is unfinished.',
-    needs: ['A product that looks as reliable as the pipeline is', 'An app and marketing site that feel like one company', 'Evidence that problems are visible and under control'],
-    frustrations: ['A dashboard copied from an example page, with a chart that never loaded', 'Mixed styles and five icon sets', 'Unfinished screens that need explaining during a demo'],
-    basis: 'A working persona based on the client’s goal. No investors were interviewed.',
-  },
-  {
-    id: 'nadia',
-    name: 'Nadia Hassan',
-    role: 'The operator',
-    context: 'Works at a staffing agency and spends the day making sure every hospital job maps correctly and reaches the applicant tracking system.',
-    quote: 'Don’t make me hover to find out what broke. Tell me what failed and what to do next.',
-    needs: ['Know what needs fixing without hunting', 'See why a job failed, in words', 'A screen that’s comfortable to read all day'],
-    frustrations: ['Failure reasons hidden in hover popovers', 'Delete buttons that ran without a confirmation', 'Nothing saying what to do next'],
-    basis: 'A working persona based on the heuristic audit and stakeholder reviews. No operators were interviewed.',
-  },
-];
-
-export const vmsparkJourney: JourneyStage[] = [
-  {
-    id: 'marketing',
-    stage: 'Reads the marketing site',
-    icon: 'ph:browser',
-    href: '#decisions',
-    doing: 'The investor forms a first impression of the company.',
-    problem: 'The app and the marketing site had drifted apart.',
-    design: 'The app borrows the site’s navy, blue, Spark bolt, and line drawings.',
-  },
-  {
-    id: 'signin',
-    stage: 'Signs in to the demo',
-    icon: 'ph:sign-in',
-    href: '#decision-themes',
-    doing: 'The investor moves from the pitch to the product.',
-    problem: 'The app mixed Bootstrap 4 and 5 and used five icon sets.',
-    design: 'One design system behind sign-in and every screen, in light and dark.',
-  },
-  {
-    id: 'tour',
-    stage: 'Looks around the app',
-    icon: 'ph:compass',
-    href: '#decisions',
-    doing: 'The investor checks whether this looks like a finished product.',
-    problem: 'The dashboard came from a Bootstrap example, and its chart never loaded.',
-    design: 'Every page says its one job and shows its state in words.',
-  },
-  {
-    id: 'failure',
-    stage: 'Asks what happens when a job fails',
-    icon: 'ph:warning-circle',
-    href: '#decision-inbox',
-    doing: 'The investor wants to know the pipeline’s problems are visible.',
-    problem: 'Failure reasons were hidden on hover, and nothing said what to do next.',
-    design: 'One inbox for unmapped values, which block jobs from reaching a customer’s ATS.',
-  },
-  {
-    id: 'risk',
-    stage: 'Weighs the risk',
-    icon: 'ph:scales',
-    href: '#decision-safety',
-    doing: 'The investor considers what could go wrong in daily use.',
-    problem: 'Most delete buttons ran without a confirmation.',
-    design: 'Confirmations say what will happen before it happens.',
-  },
-];
-
 export const rudimentPersonas: Persona[] = [
   {
     id: 'kenji',
@@ -364,7 +293,6 @@ export const rudimentJourney: JourneyStage[] = [
 export const caseResearch = {
   logatot: { personas: logatotPersonas, journey: logatotJourney },
   ivfcryo: { personas: ivfcryoPersonas, journey: ivfcryoJourney },
-  vmspark: { personas: vmsparkPersonas, journey: vmsparkJourney },
   'rudiment-ui': { personas: rudimentPersonas, journey: rudimentJourney },
 };
 

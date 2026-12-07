@@ -35,7 +35,7 @@ export const projectPages = {
     ],
     next: { name: 'Logatot', href: '/projects/logatot/', description: 'Voice input, repair flows, and reusable UI for home child care.' },
   },
-  logatot: { // Next links follow the portfolio order and loop: IVFCRYO, Logatot, Rudiment UI, VMSpark.
+  logatot: { // Next links follow the portfolio order and loop: IVFCRYO, Logatot, Rudiment UI, Berxi.
     illustration: 'logatot',
     name: 'Logatot', kind: 'Product work · Home child care',
     headline: 'Helping child care providers', emphasis: 'log their day by voice.',
@@ -51,22 +51,6 @@ export const projectPages = {
       { value: '21', label: 'reusable ViewComponents', note: 'Across nine namespaces' },
     ],
     next: { name: 'Rudiment UI', href: '/projects/rudiment-ui/', description: 'A React component library, tested by building a working app with it.' },
-  },
-  vmspark: {
-    illustration: 'vmspark',
-    name: 'VMSpark', kind: 'Client project · Healthcare staffing operations',
-    headline: 'A new interface for', emphasis: 'a reliable data pipeline.',
-    intro: 'VMSpark moves hospital job feeds into staffing agencies’ applicant tracking systems. The pipeline was reliable, but the admin app looked unfinished just as the company began showing it to investors. I audited it, then rebuilt its interface on a design system made for the people who use it all day.',
-    facts: [
-      { label: 'My role', value: 'Product design and front-end engineering' },
-      { label: 'Owned', value: 'Usability audit, navigation, design system, style guide, every view' },
-      { label: 'Built with', value: 'Rails 7, Stimulus, HTMX, plain CSS on three-tier tokens, PostgreSQL' },
-    ],
-    figures: [
-      { value: '3.5 → 7.5', label: 'heuristic score, same rubric, re-scored from the code' },
-      { value: '178', label: 'color pairings passing WCAG AA, light and dark' },
-    ],
-    next: { name: 'IVFCRYO', href: '/projects/ivfcryo/', description: 'A shared workflow for patients and staff shipping fertility specimens between clinics.' },
   },
   'rudiment-ui': {
     illustration: 'rudiment-ui',
@@ -87,7 +71,24 @@ export const projectPages = {
       { href: 'https://rudiment-ui.netlify.app/', label: 'Explore Storybook' },
       { href: 'https://github.com/Rudiment-UI/rudiment-ui', label: 'View on GitHub' },
     ],
-    next: { name: 'VMSpark', href: '/projects/vmspark/', description: 'An admin app rebuilt on a design system for the people who use it all day.' },
+    next: { name: 'Berxi', href: '/projects/berxi/', description: 'Moving an online insurance product off a no-code platform, starting with quotes.' },
+  },
+  berxi: {
+    illustration: 'berxi',
+    name: 'Berxi', kind: 'Company work · Business insurance',
+    headline: 'Moving online insurance quotes', emphasis: 'off a no-code platform.',
+    intro: 'Berxi is Berkshire Hathaway Specialty Insurance’s direct-to-consumer brand for professionals and small businesses. Its product ran on Mendix, a no-code platform chosen before there was a development team. I prototyped the alternative, then led the front end that replaced it, starting with the questionnaire and quoting engine.',
+    facts: [
+      { label: 'My role', value: 'Principal Design Engineer' },
+      { label: 'Owned', value: 'Front-end architecture, user flows, design system' },
+      { label: 'Partnered with', value: 'Product, marketing, and legal' },
+      { label: 'Built with', value: 'Vue, Nuxt, TypeScript, Tailwind CSS' },
+    ],
+    figures: [
+      { value: '4', label: 'insurance lines on one front end' },
+      { value: 'Hours', label: 'to change a layout', note: 'Days or weeks on the old platform' },
+    ],
+    next: { name: 'IVFCRYO', href: '/projects/ivfcryo/', description: 'A shared workflow for patients and staff shipping fertility specimens between clinics.' },
   },
 } satisfies Record<string, ProjectPage>;
 export type ProjectKey = keyof typeof projectPages;

@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('the header is Work, About, and Résumé, marking the current section', async ({ page }) => {
-  await page.goto('/projects/vmspark/');
+  await page.goto('/projects/berxi/');
   const nav = page.getByRole('navigation', { name: 'Primary' });
   const links = nav.getByRole('link');
   expect((await links.allTextContents()).map((t) => t.trim())).toEqual(['Work', 'About', 'Résumé']);
@@ -33,7 +33,7 @@ test('the header is Work, About, and Résumé, marking the current section', asy
 test('the footer index lists the case studies and only blog topic sections that exist', async ({ page }) => {
   await page.goto('/');
   const work = page.getByRole('navigation', { name: 'Footer: Work' });
-  for (const name of [/^VMSpark/, /^IVFCRYO/, /^Logatot/, /^Rudiment UI/]) await expect(work.getByRole('link', { name })).toBeVisible();
+  for (const name of [/^IVFCRYO/, /^Logatot/, /^Rudiment UI/, /^Berxi/]) await expect(work.getByRole('link', { name })).toBeVisible();
   await expect(work.getByRole('link', { name: 'All case studies' })).toHaveAttribute('href', '/projects/');
   await expect(page.locator('.site-footer').getByRole('link', { name: /^(Tools|Play)\b/ })).toHaveCount(0);
   const anchors = await page.getByRole('navigation', { name: 'Footer: Writing' }).locator('.footer-link').evaluateAll((links) => links.map((a) => (a as HTMLAnchorElement).hash));

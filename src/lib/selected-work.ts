@@ -1,4 +1,4 @@
-/** Case studies. This order is deliberate and used everywhere: IVFCRYO, Logatot, Rudiment UI, VMSpark. The home page features the first one. */
+/** Case studies. This order is deliberate and used everywhere: IVFCRYO, Logatot, Rudiment UI, Berxi. The home page features the first one. */
 export const selectedWork = [
   {
     name: 'IVFCRYO', href: '/projects/ivfcryo/', kind: 'Client project · Fertility logistics',
@@ -22,10 +22,10 @@ export const selectedWork = [
     illustration: 'rudiment-ui' as const, caption: 'A kanban board a coding agent built with Rudiment UI', result: '24', resultNote: 'kinds of Rudiment component in the agent-built kanban app', action: 'Read the case study',
   },
   {
-    name: 'VMSpark', href: '/projects/vmspark/', kind: 'Client project · Healthcare staffing operations',
-    title: 'A new interface for a reliable data pipeline.',
-    summary: 'VMSpark’s pipeline was reliable, but the admin app around it looked unfinished and scored 3.5 out of 10 in a heuristic audit. I rebuilt its interface on a new design system. The interface supports light mode, dark mode, and phones. The pipeline itself did not change.',
-    ownership: 'Product design and front-end engineering',
-    illustration: 'vmspark' as const, caption: 'Rules reorder by drag or arrows', result: '3.5 → 7.5', resultNote: 'average heuristic score out of 10, before and after', action: 'Read the case study',
+    name: 'Berxi', href: '/projects/berxi/', kind: 'Company work · Business insurance',
+    title: 'Moving online insurance quotes off a no-code platform.',
+    summary: 'Berxi’s product ran on a no-code platform that was slow to change and slow to use. I won approval to replace it by prototyping the alternative in Vue. I then led the new front end for four lines of insurance, starting with quotes.',
+    ownership: 'Front-end architecture, user flows, and design system',
+    illustration: 'berxi' as const, caption: 'Quotes for four kinds of insurance', result: 'Hours', resultNote: 'to change a layout, down from days or weeks', action: 'Read the case study',
   },
 ];

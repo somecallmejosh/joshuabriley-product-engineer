@@ -1,0 +1,97 @@
+---
+import ProjectLayout from '~/layouts/ProjectLayout.astro';
+import ProjectNext from '~/components/patterns/ProjectNext.astro';
+import CaseHero from '~/components/patterns/case/CaseHero.astro';
+import CaseOverview from '~/components/patterns/case/CaseOverview.astro';
+import CaseStats from '~/components/patterns/case/CaseStats.astro';
+import CaseQuote from '~/components/patterns/case/CaseQuote.astro';
+import CaseSummary from '~/components/patterns/case/CaseSummary.astro';
+import CaseStrip from '~/components/patterns/case/CaseStrip.astro';
+import CaseApproach from '~/components/patterns/case/CaseApproach.astro';
+import CaseLimitations from '~/components/patterns/case/CaseLimitations.astro';
+import { berxiSummary as tldr } from '~/lib/project-summaries';
+import type { ImageMetadata } from 'astro';
+
+// One page, no deep dive: the source material is Josh's own account of the
+// migration and notes/berxi-insurance.astro.
+
+const title = 'Berxi | Joshua Briley';
+const description =
+  'Case study: how Vue prototypes won approval to move Berxi’s online insurance product off a no-code platform, and why the migration started with the quoting engine.';
+
+// The public first steps of the live quote flow, with nothing filled in or
+// submitted. Desktop 1440×900 @2x, phone 390×844 @2x.
+const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/projects/berxi/*.png', { eager: true });
+const shot = (slug: string) => shots[`../../assets/projects/berxi/${slug}.png`].default;
+---
+
+<ProjectLayout title={title} description={description}>
+
+  <CaseHero
+    project="berxi"
+    screen={{
+      src: shot('selector-desktop'),
+      alt: 'Berxi’s insurance picker, headed “What type of insurance are you looking for?”, with a card each for Medical Malpractice, Dental Malpractice, Errors & Omissions, and General Liability. Each card has “Who’s it for?” and “What’s covered?” links and a “get a quote” button.',
+    }}
+    phones={[
+      { src: shot('selector-phone'), alt: 'The insurance picker on a phone, with the cards stacked in one column and each “get a quote” button beside its links.' },
+      { src: shot('eo-page1-phone'), alt: 'The first questions of an errors and omissions quote on a phone: when coverage should start, where you work, what you do, and whether the coverage is for you or your company.' },
+    ]}
+  />
+
+  <CaseOverview project="berxi" />
+
+  <CaseStats
+    project="berxi"
+    items={[
+      { value: '4', label: 'lines of insurance on one front end', note: 'Medical malpractice, dental malpractice, errors and omissions, and general liability' },
+      { value: 'Hours', label: 'to change a layout', note: 'On the old platform, a simple layout change could take days or weeks' },
+    ]}
+  />
+
+  <CaseQuote
+    variant="centered"
+    name="Adam Yasan"
+    role="Managing Director, Berxi"
+    photo="/images/testimonials/adam-yasan.jpeg"
+    quote="Josh led our move off Mendix onto a front end we finally owned… the product got faster to change and better to use."
+  />
+
+  <CaseSummary
+    title="Prototypes that made the case"
+    problem={tldr.problem}
+    decision={tldr.decision}
+    evidence={tldr.evidence}
+    asideLabel="For people buying insurance"
+    aside={['Faster pages', 'A back button that works', 'Links they can save and share', 'Clearer questions and feedback']}
+  />
+
+  <CaseStrip
+    intro={'These are the first steps of <a href="https://quote.berxi.com/d/product-selector/">Berxi’s live quote flow</a>. It may have changed since I worked on it.'}
+    items={[
+      { src: shot('who-medical-desktop'), title: 'Individual or group', caption: 'One question on the page, with a way back and a link to a saved quote.', alt: 'A page asking “Are you buying insurance for an individual or a group?” with Individual and Group buttons, a “Go back” link, and a “View your saved quote” link.' },
+      { src: shot('eo-page1-desktop'), title: 'Errors and omissions', caption: 'Plain questions, with help text where an answer needs explaining.', alt: 'The “Start Your Quote” page for errors and omissions: a coverage start date, a state menu, a searchable occupation field, who the coverage is for, and whether the customer already has this insurance.' },
+      { src: shot('gl-page1-desktop'), title: 'General liability', caption: 'The start date is filled in, and customers can change it later.', alt: 'The first General Liability page, with a “Where do you work?” menu, a start date already filled in above the note “Don’t worry, you can change the start date later”, and a continue button.' },
+    ]}
+  />
+
+  <CaseApproach
+    project="berxi"
+    intro="Each line of insurance has its own rules. A shared component library and two tiers of design tokens keep them consistent, with keyboard support, focus handling, and contrast built into the components. Marketing could launch landing pages without waiting on engineering."
+    stack={['Vue', 'Nuxt', 'TypeScript', 'Tailwind CSS', 'Design tokens']}
+    features={[
+      { title: 'The quoting engine came first', body: 'We migrated gradually. I chose to start with the online questionnaire and quoting engine because it was the most useful part for customers.' },
+      { title: 'Time to build it safely', body: 'The hard part was pushing back on timelines. We needed enough time to design and build a safe, secure tool that served customers as well as stakeholders.' },
+      { title: 'Questions shaped by real use', body: 'I listened to support calls to hear where customers got stuck, and worked through the wording with product, marketing, and legal. Usage data then showed us which questions and feedback to improve.' },
+    ]}
+  />
+
+  <CaseLimitations
+    items={[
+      { icon: 'ph:gauge', title: 'We ran two analytics tools', body: 'Two parts of the business each wanted their own tool. I was concerned about page speed, so I showed them performance data for running none, one, and both. Neither side gave up its tool, and we ran both. The data still helped us improve the questions and the referrals to underwriters.' },
+    ]}
+  />
+
+  <ProjectNext project="berxi" variant="band" />
+
+</ProjectLayout>

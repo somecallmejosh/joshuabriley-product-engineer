@@ -222,7 +222,7 @@ export const componentCatalogue = [
     "path": "src/components/patterns/case/CaseSection.astro",
     "group": "patterns",
     "note": "One case-study section: sticky heading, body column, and a media slot for full-width plates.",
-    "href": "/projects/vmspark/deep-dive/#context"
+    "href": "/projects/ivfcryo/deep-dive/#context"
   },
   {
     "name": "CaseFindings",
@@ -236,112 +236,112 @@ export const componentCatalogue = [
     "path": "src/components/patterns/case/CaseProse.astro",
     "group": "patterns",
     "note": "Case-study body paragraphs, in the body column or continued between plates.",
-    "href": "/projects/vmspark/deep-dive/#decision-inbox"
+    "href": "/projects/ivfcryo/deep-dive/#decision-shared-record"
   },
   {
     "name": "CaseCards",
     "path": "src/components/patterns/case/CaseCards.astro",
     "group": "patterns",
     "note": "A grid of titled points with icons, with optional checklists for audience needs.",
-    "href": "/projects/vmspark/deep-dive/#context"
+    "href": "/projects/ivfcryo/deep-dive/#context"
   },
   {
     "name": "HeuristicScores",
     "path": "src/components/patterns/case/HeuristicScores.astro",
     "group": "patterns",
     "note": "Nielsen heuristic scores before and after, with the fix and what's still open.",
-    "href": "/projects/vmspark/deep-dive/#research"
+    "href": "/projects/ivfcryo/deep-dive/#research"
   },
   {
     "name": "CasePersonas",
     "path": "src/components/patterns/case/CasePersonas.astro",
     "group": "patterns",
     "note": "Personas with needs, frustrations, and a line saying what each one is based on.",
-    "href": "/projects/vmspark/deep-dive/#research"
+    "href": "/projects/ivfcryo/deep-dive/#research"
   },
   {
     "name": "CaseJourney",
     "path": "src/components/patterns/case/CaseJourney.astro",
     "group": "patterns",
     "note": "A journey map as live text on a route of stage icons that draws in on scroll: stages side by side on large screens, a vertical timeline on small ones, with design responses in one accent-tinted band.",
-    "href": "/projects/vmspark/deep-dive/#research"
+    "href": "/projects/ivfcryo/deep-dive/#research"
   },
   {
     "name": "CaseFor",
     "path": "src/components/patterns/case/CaseFor.astro",
     "group": "patterns",
     "note": "A line tying a design decision to its personas and journey stage, with links to both.",
-    "href": "/projects/vmspark/deep-dive/#decisions"
+    "href": "/projects/ivfcryo/deep-dive/#decisions"
   },
   {
     "name": "CaseResults",
     "path": "src/components/patterns/case/CaseResults.astro",
     "group": "patterns",
     "note": "Headline metrics and results grouped by who they changed things for.",
-    "href": "/projects/vmspark/deep-dive/#outcomes"
+    "href": "/projects/ivfcryo/deep-dive/#outcomes"
   },
   {
     "name": "CaseQuote",
     "path": "src/components/patterns/case/CaseQuote.astro",
     "group": "patterns",
     "note": "A client or user testimonial with name, role, and optional photo.",
-    "href": "/projects/vmspark/"
+    "href": "/projects/ivfcryo/"
   },
   {
     "name": "CaseHero",
     "path": "src/components/patterns/case/CaseHero.astro",
     "group": "patterns",
     "note": "Case-study opening on the project's own band: kind, title, and the main screen; browser between two phones, split with the browser bleeding right, or tilted beside one phone.",
-    "href": "/projects/vmspark/"
+    "href": "/projects/ivfcryo/"
   },
   {
     "name": "DeviceFrame",
     "path": "src/components/patterns/case/DeviceFrame.astro",
     "group": "patterns",
     "note": "A screen capture in a browser window or a phone; the frame keeps its colours in both themes.",
-    "href": "/projects/vmspark/"
+    "href": "/projects/ivfcryo/"
   },
   {
     "name": "CaseOverview",
     "path": "src/components/patterns/case/CaseOverview.astro",
     "group": "patterns",
     "note": "What the project is and what I did: the intro as a lede, the facts in one ruled row, and outside links.",
-    "href": "/projects/vmspark/"
+    "href": "/projects/ivfcryo/"
   },
   {
     "name": "CaseStats",
     "path": "src/components/patterns/case/CaseStats.astro",
     "group": "patterns",
     "note": "Headline numbers on the tint band, figures in the project's accent.",
-    "href": "/projects/vmspark/"
+    "href": "/projects/ivfcryo/"
   },
   {
     "name": "CaseSummary",
     "path": "src/components/patterns/case/CaseSummary.astro",
     "group": "patterns",
     "note": "The decision record (problem, decision, result) beside what it gave the product's users.",
-    "href": "/projects/vmspark/"
+    "href": "/projects/ivfcryo/"
   },
   {
     "name": "CaseStrip",
     "path": "src/components/patterns/case/CaseStrip.astro",
     "group": "patterns",
     "note": "Three product screens in browser frames, each with a one-line caption.",
-    "href": "/projects/vmspark/"
+    "href": "/projects/ivfcryo/"
   },
   {
     "name": "CaseApproach",
     "path": "src/components/patterns/case/CaseApproach.astro",
     "group": "patterns",
     "note": "How it was built, on the project band: stack and tool pills, a screen collage, three decisions in short, and the link to the deep dive.",
-    "href": "/projects/vmspark/"
+    "href": "/projects/ivfcryo/"
   },
   {
     "name": "CaseLimitations",
     "path": "src/components/patterns/case/CaseLimitations.astro",
     "group": "patterns",
     "note": "The closing list of limitations and next steps, with an optional later group.",
-    "href": "/projects/vmspark/deep-dive/#edges"
+    "href": "/projects/ivfcryo/deep-dive/#edges"
   },
   {
     "name": "DriftSample",
@@ -438,14 +438,14 @@ export const componentCatalogue = [
     "path": "src/components/patterns/ScrollShot.astro",
     "group": "patterns",
     "note": "A scrollable long-page screenshot with an inspection control.",
-    "href": "/projects/vmspark/"
+    "href": "/projects/ivfcryo/"
   },
   {
     "name": "SiteShot",
     "path": "src/components/patterns/SiteShot.astro",
     "group": "patterns",
     "note": "A website screenshot with a caption and optional image viewer.",
-    "href": "/projects/vmspark/"
+    "href": "/projects/ivfcryo/"
   },
   {
     "name": "Tldr",
