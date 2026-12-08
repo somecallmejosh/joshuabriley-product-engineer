@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import ArticleIllustration from '~/components/patterns/ArticleIllustration.astro';
+import GameIllustration from '~/components/patterns/GameIllustration.astro';
+import HeroDrawing from '~/components/patterns/HeroDrawing.astro';
+import Portrait from '~/components/patterns/Portrait.astro';
+import RoleIllustration from '~/components/patterns/RoleIllustration.astro';
+import ToolIllustration from '~/components/patterns/ToolIllustration.astro';
+import DeviceFrame from '~/components/patterns/case/DeviceFrame.astro';
+import berxi from '~/assets/projects/berxi/selector-desktop.png';
+import ivfcryo from '~/assets/projects/ivfcryo/app/phone-detail.png';
+import logatot from '~/assets/projects/logatot/redesign/phone-provider-voiceboard.png';
+import { bandForCategory } from '~/lib/writing-topics';
+import resumePage from '~/assets/resume/page-1.png';
+
+/**
+ * The artwork for each PageHero: the site's own drawings, screens and photos.
+ * A fan is left, centre, right; phones show the centre piece only.
+ * resume/page-1.png is written by `npm run resume:pdf`.
+ */
+export type HeroArtName = 'about' | 'projects' | 'testimonials' | 'resume' | 'contact' | 'blog' | 'tools' | 'play' | 'style-guide';
+interface Props { name: HeroArtName }
+const { name } = Astro.props;
+
+const faces = name === 'testimonials'
+  ? (await getCollection('testimonials')).sort((a, b) => a.data.order - b.data.order).flatMap(({ data }) => data.image ?? [])
+  : [];
+---
+{name === 'about' && (
+  <div class="hero-fan hero-fan--portrait">
+    <RoleIllustration role="ux-designer" />
+    <Portrait eager class="hero-fan-photo" />
+    <RoleIllustration role="front-end-developer" />
+  </div>
+)}
+{name === 'projects' && (
+  <div class="hero-fan hero-fan--devices">
+    <DeviceFrame kind="phone" src={logatot} alt="" loading="eager" />
+    <DeviceFrame src={berxi} alt="" loading="eager" sizes="(min-width: 64em) 50rem, 100vw" />
+    <DeviceFrame kind="phone" src={ivfcryo} alt="" loading="eager" />
+  </div>
+)}
+{name === 'testimonials' && (
+  <div class="hero-faces">{faces.map((src) => <img src={src} alt="" width="160" height="160" decoding="async" />)}</div>
+)}
+{name === 'resume' && (
+  <div class="hero-sheet"><Image src={resumePage} alt="" widths={[480, 800, 1200]} sizes="(min-width: 64em) 30rem, 80vw" loading="eager" /></div>
+)}
+{name === 'contact' && <div class="hero-single"><HeroDrawing drawing="postcard" /></div>}
+{name === 'blog' && (
+  <div class="hero-fan">
+    <ArticleIllustration post="the-modal-in-its-natural-habitat" band={bandForCategory('Wild Interfaces')} />
+    <ArticleIllustration post="ted-lasso-ux-engineer" band={bandForCategory('Fictional UX Engineers')} />
+    <ArticleIllustration post="the-people-v-the-carousel" band={bandForCategory('UI Court')} />
+  </div>
+)}
+{name === 'tools' && (
+  <div class="hero-fan">
+    <ToolIllustration tool="RoiCalculator" />
+    <ToolIllustration tool="TokenPlayground" />
+    <ToolIllustration tool="Diagnostic" />
+  </div>
+)}
+{name === 'play' && (
+  <div class="hero-fan">
+    <GameIllustration game="use-the-platform" />
+    <GameIllustration game="name-that-token" />
+    <GameIllustration game="spot-the-drift" />
+  </div>
+)}
+{name === 'style-guide' && (
+  <div class="hero-fan">
+    <HeroDrawing drawing="color" />
+    <HeroDrawing drawing="type" />
+    <HeroDrawing drawing="controls" />
+  </div>
+)}

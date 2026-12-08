@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import PageHero from '~/components/patterns/PageHero.astro';
 import Container from '~/components/layout/Container.astro';
 import ComponentDoc from '~/components/style-guide/ComponentDoc.astro';
 import Ticks from '~/components/style-guide/Ticks.astro';
@@ -68,8 +69,8 @@ const colorTokens = Object.entries(tokens.color as unknown as Record<string, Tok
   });
 const cssValue = (name: string) => portfolioStyles.match(new RegExp(`${name}:\\s*([^;]+);`))?.[1]?.trim() ?? '';
 const pageFamily = [
-  { cssVar: '--portfolio-blue', note: 'Primary actions, editorial italics, and feature bands. It is close to accent. Use accent in new work.' },
-  { cssVar: '--portfolio-tint', note: 'Tool workspaces, related content, and example stages.' },
+  { cssVar: '--portfolio-blue', note: 'Primary actions and editorial italics. On a page with its own colour it is the same as accent. Use accent in new work.' },
+  { cssVar: '--portfolio-tint', note: 'Tinted sections, tool workspaces, and example stages. It is mixed from the page’s pastel.' },
 ].map((item) => ({ ...item, hex: cssValue(item.cssVar).toUpperCase() }));
 const spacing = ['--space-section', '--space-block', '--space-item'].map((name) => ({ name, value: cssValue(name) }));
 
@@ -79,7 +80,15 @@ const darkTokens = Object.entries(darkGroup)
   .filter(([name]) => !name.startsWith('$'))
   .map(([name, token]) => ({ name, hex: (token as { $value: string }).$value, description: (token as { $description: string }).$description }));
 
-/* ── Type and motion, also from tokens.json ── */
+/* Page colours: one pastel per page family. */
+const heroGroup = tokens.color.hero as unknown as Record<string, { $value: string; $description: string }> & { $description: string };
+const heroTokens = Object.entries(heroGroup)
+  .filter(([name]) => !name.startsWith('$') && !name.endsWith('-dark'))
+  .map(([name, token]) => ({ name, hex: (token as { $value: string }).$value, description: (token as { $description: string }).$description }));
+
+/* ── Type, corners and motion, also from tokens.json ── */
+const { $description: radiusNote, ...radiusGroup } = tokens.radius;
+const radii = Object.entries(radiusGroup).map(([name, token]) => ({ name, value: token.$value, description: token.$description, cssVar: token.$extensions.site.cssVar }));
 const fonts = Object.entries(tokens.font).map(([key, token]) => ({ key, family: token.$value[0], stack: token.$value.join(', '), description: token.$description, cssVar: token.$extensions.site.cssVar }));
 const motion = Object.entries(tokens.motion) as [string, { $type: string; $value: number[] | string; $description: string; $extensions: { site: { cssVar: string } } }][];
 const easings = motion.filter(([, token]) => token.$type === 'cubicBezier').map(([key, token]) => {
@@ -115,23 +124,23 @@ const markup = {
 };
 ---
 
-<BaseLayout title="Style guide | Joshua Briley" description="The tokens, components, and patterns used across this portfolio, with live examples, props, usage rules, and a JSON version for coding agents." mainClass="style-guide">
+<BaseLayout band="denim" title="Style guide | Joshua Briley" description="The tokens, components, and patterns used across this portfolio, with live examples, props, usage rules, and a JSON version for coding agents." mainClass="style-guide">
   <link slot="head" rel="alternate" type="application/json" href="/style-guide/system.json" title="Design system data" />
 
-  <header class="page-opener sg-opener">
-    <Container width="wide">
-      <h1 class="page-type hero-in hero-in-2">Style guide</h1>
-      <p class="page-lede hero-in hero-in-3">The tokens, components, and patterns behind this site, with live examples, props, and usage rules.</p>
+  <PageHero
+    title="Style guide"
+    lede="The tokens, components, and patterns behind this site, with live examples, props, and usage rules."
+    art="style-guide"
+  >
       <p class="sg-opener-agents hero-in hero-in-4">A JSON version of this guide is available for coding agents. <a class="editorial-link" href="/style-guide/system.json">Open system.json</a></p>
-    </Container>
-  </header>
+  </PageHero>
 
   <CaseReview label="Style guide sections" intro="Jump to a section" links={sections} />
 
   <!-- ─────────────── Foundations ─────────────── -->
   <section id="color" class="editorial-section" aria-labelledby="color-title">
     <Container width="wide">
-      <div class="section-heading"><h2 id="color-title" class="section-type">Color tokens</h2><p>The palette has cool paper, charcoal ink, and one denim accent. Values and descriptions are read from <code>design-system/tokens.json</code> at build time.</p></div>
+      <div class="section-heading"><h2 id="color-title" class="section-type">Color tokens</h2><p>The palette has soft white paper, deep blue ink, and one hue per page: a pastel for surfaces and a deep shade for actions and accents. Denim is the default. Values and descriptions are read from <code>design-system/tokens.json</code> at build time.</p></div>
       <ul class="sg-tokens">{colorTokens.map((token) => (
         <li>
           <div class="sg-swatch" style={`background: ${token.hex}`} aria-hidden="true"></div>
@@ -149,14 +158,20 @@ const markup = {
       <h3 class="sg-subhead">Dark theme</h3>
       <p class="sg-note"><Ticks text={darkGroup.$description} /> Use the theme switch in the header to see this page in dark.</p>
       <ul class="sg-tokens sg-tokens--compact">{darkTokens.map((token) => <li><div class="sg-swatch" style={`background: ${token.hex}`} aria-hidden="true"></div><h3><code>dark.{token.name}</code></h3><p class="sg-token-value">{token.hex}</p><p><Ticks text={token.description} /></p></li>)}</ul>
+      <h3 class="sg-subhead">Page colors</h3>
+      <p class="sg-note"><Ticks text={heroGroup.$description} /></p>
+      <ul class="sg-tokens sg-tokens--compact">{heroTokens.map((token) => <li><div class="sg-swatch" style={`background: ${token.hex}`} aria-hidden="true"></div><h3><code>hero.{token.name}</code></h3><p class="sg-token-value">{token.hex}</p><p>{token.description}</p></li>)}</ul>
       <h3 class="sg-subhead">Page-family values</h3>
       <p class="sg-note">Defined in <code>redesign.css</code> for the portfolio pages. These values are not in <code>tokens.json</code>. Use the tokens above in new work.</p>
       <ul class="sg-tokens sg-tokens--compact">{pageFamily.map((item) => <li><div class="sg-swatch" style={`background: var(${item.cssVar})`} aria-hidden="true"></div><h3><code>{item.cssVar}</code></h3><p class="sg-token-value">{item.hex}</p><p><Ticks text={item.note} /></p></li>)}</ul>
+      <h3 class="sg-subhead">Corners</h3>
+      <p class="sg-note">{radiusNote}</p>
+      <ul class="sg-tokens sg-tokens--compact">{radii.map((token) => <li><div class="sg-swatch sg-swatch--corner" style={`border-radius: var(${token.cssVar})`} aria-hidden="true"></div><h3><code>{token.cssVar}</code></h3><p class="sg-token-value">{token.value}</p><p>{token.description}</p></li>)}</ul>
       <h3 class="sg-subhead">Surfaces</h3>
       <div class="sg-surface-grid">
         <div class="sg-surface bg-paper"><h4>Paper & ink</h4><p>Primary text stays dark. Descriptions use muted ink. Readable text never uses faint ink.</p><a class="editorial-link" href="/blog/">Browse writing</a></div>
-        <div class="sg-surface sg-surface--tint"><h4>Tint & ink</h4><p>Feature bands, cards, and tool stages use the light tint with ink text and muted supporting text. Links and actions keep their paper-surface styles.</p><a class="editorial-link" href="/testimonials/">Read recommendations</a></div>
-        <div class="sg-surface bg-ink"><h4>Ink & paper</h4><p>The footer, project navigation, and code use light text on ink. The accent brightens automatically on this surface.</p><a class="editorial-link editorial-link--light" href="/contact/">Get in touch</a></div>
+        <div class="sg-surface sg-surface--tint"><h4>Tint & ink</h4><p>Feature bands, cards, and tool stages use a pale mix of the page’s color with ink text and muted supporting text. Links and actions keep their paper-surface styles.</p><a class="editorial-link" href="/testimonials/">Read recommendations</a></div>
+        <div class="sg-surface bg-ink"><h4>Ink & paper</h4><p>The footer, project navigation, and code use light text on ink. The accent switches to its bright shade on this surface.</p><a class="editorial-link editorial-link--light" href="/contact/">Get in touch</a></div>
       </div>
     </Container>
   </section>
@@ -184,7 +199,7 @@ const markup = {
         <li><code>{'<Text size="lg" tone="muted">'}</code><Text size="lg" tone="muted">Explain the situation, the alternatives, and the reason for a decision.</Text></li>
         <li><code>{'<Text size="sm" tone="muted">'}</code><Text size="sm" tone="muted">Captions describe what the reader is seeing.</Text></li>
       </ol>
-      <p class="sg-note">Every page opens with <code>.page-opener</code>: the big title, then the intro.</p>
+      <p class="sg-note">Every page opens with <code>.page-opener</code>: the big title, then the intro, on the page’s pastel, set by the <code>band</code> prop on <code>BaseLayout</code>. Case-study pages use their project’s band, and the home and legal pages stay on paper.</p>
       <ComponentDoc id="heading" name="<Heading>" path="src/components/primitives/Heading.astro" purpose="Renders every heading. level sets the tag and visual sets the size. The visual size never changes the document outline." code={markup.heading}
         dos={['Pick level from the outline and visual from the design.', 'Set page titles in one typeface, with no serif-italic phrase and no colored end mark.']}
         donts={['Skip heading levels to get a smaller size.', 'Use tone="faint" or deprecated tones such as navy and coral.']} />
@@ -234,15 +249,15 @@ const markup = {
   <!-- ─────────────── Components ─────────────── -->
   <section id="actions" class="editorial-section" aria-labelledby="actions-title">
     <Container width="wide">
-      <div class="section-heading"><h2 class="section-type" id="actions-title">Actions and links</h2><p>Use a filled denim action for the next important step and an underlined editorial link for a supporting route.</p></div>
+      <div class="section-heading"><h2 class="section-type" id="actions-title">Actions and links</h2><p>Use a filled pill for the next important step and an underlined editorial link for a supporting route.</p></div>
       <ComponentDoc id="action-link" name=".action-link" purpose="The primary action. Use one per view, for the most important step." href="/" code={markup.action} filename="Primary action"
-        classes={[{ name: 'action-link', description: 'Filled denim block in an offset hairline frame, with the accent dot on the frame\'s corner. Hover draws the frame in; a press seats the block.' }]}
+        classes={[{ name: 'action-link', description: 'A pill filled with the page\'s accent. Hover deepens it and a press shrinks it slightly. In the dark theme the fill is bright and the label is dark.' }]}
         dos={['Name the destination in the visible words.']}
         donts={['Use two primary actions side by side. Make the second an editorial link.']}
         a11y={['It is at least 52px tall.', 'Arrow glyphs are aria-hidden. The link text names the destination.']}>
         <a class="action-link" href="/projects/">Explore my work</a>
       </ComponentDoc>
-      <ComponentDoc id="editorial-link" name=".editorial-link" purpose="The supporting link. It is underlined at rest and ends in an accent dot, like the period after the logo. Hover turns it accent and swells the dot." href="/resume/" code={markup.editorial} filename="Editorial link"
+      <ComponentDoc id="editorial-link" name=".editorial-link" purpose="The supporting link. It is underlined at rest, and hover turns it the page's accent." href="/resume/" code={markup.editorial} filename="Editorial link"
         classes={[{ name: 'editorial-link', description: 'Default, for paper surfaces.' }, { name: 'editorial-link--light', description: 'For ink surfaces.' }]}
         dos={['Keep the underline visible before hover.']}
         donts={['Add a one-off border or box to make a link stand out. Change its placement or wording instead.']}

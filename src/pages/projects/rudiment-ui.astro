@@ -50,7 +50,7 @@ const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/project
 const shot = (slug: string) => shots[`../../assets/projects/rudiment-ui/case/${slug}.png`].default;
 ---
 
-<ProjectLayout title={title} description={description}>
+<ProjectLayout project="rudiment-ui" title={title} description={description}>
 
   <CaseHero
     project="rudiment-ui"

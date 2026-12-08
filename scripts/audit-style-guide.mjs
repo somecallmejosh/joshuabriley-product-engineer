@@ -80,6 +80,12 @@ const isLarge = (px, weight) => (weight >= 700 ? px >= 18.66 : px >= 24);
 
 function collectInPage() {
   const parse = (str) => {
+    // color-mix() values compute to color(srgb r g b / a), with 0-1 channels.
+    const mixed = str.match(/color\(srgb ([^)]+)\)/);
+    if (mixed) {
+      const [r, g, b, a = 1] = mixed[1].split(/[\s/]+/).map(Number);
+      return { r: Math.round(r * 255), g: Math.round(g * 255), b: Math.round(b * 255), a };
+    }
     const m = str.match(/rgba?\(([^)]+)\)/);
     if (!m) return null;
     const p = m[1].split(',').map((v) => parseFloat(v.trim()));

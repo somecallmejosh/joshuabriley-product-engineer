@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import PageHero from '~/components/patterns/PageHero.astro';
 import Container from '~/components/layout/Container.astro';
 import GameIllustration from '~/components/patterns/GameIllustration.astro';
 import { GAMES } from '~/lib/games';
@@ -10,19 +11,15 @@ import { hasGameIllustration } from '~/lib/game-illustrations';
 const [featured, ...rest] = GAMES;
 ---
 
-<BaseLayout
+<BaseLayout band="butter"
   title="Play: small games about accessible interfaces | Joshua Briley"
   description="Short browser games about accessibility and front-end craft: contrast, alt text, button names, and choosing the right HTML element. Each takes a minute or two and needs no signup."
 >
-  <section class="page-opener">
-    <Container width="wide">
-      <h1 class="page-type hero-in hero-in-2">Games about accessible interfaces</h1>
-      <p class="page-lede hero-in hero-in-3">
-        There are {GAMES.length} games. Each takes a minute or two and teaches one thing about accessibility,
-        front-end code, or design systems. The games run in your browser and send nothing to a server.
-      </p>
-    </Container>
-  </section>
+  <PageHero
+    title="Games about accessible interfaces"
+    lede={`There are ${GAMES.length} games. Each takes a minute or two and teaches one thing about accessibility, front-end code, or design systems. The games run in your browser and send nothing to a server.`}
+    art="play"
+  />
 
   <section class="play-list-section" aria-labelledby="play-list-title">
     <Container width="wide">
@@ -82,13 +79,13 @@ const [featured, ...rest] = GAMES;
 </BaseLayout>
 
 <style>
-  .play-list-section { padding-bottom: var(--space-section); }
+  .play-list-section { padding-block: var(--space-block) var(--space-section); }
   .play-bigger { background: var(--portfolio-tint); }
   .play-bigger .prose-lede .editorial-link { margin-top: 1.25rem; }
   /* The tiles' padding hangs outside the content column, so the text inside lines
      up with the heading above. */
   .arcade { --tile-pad: 1.25rem; display: grid; gap: 1rem; margin: 0 calc(-1 * var(--tile-pad)); padding: 0; list-style: none; }
-  .tile { min-width: 0; background: var(--portfolio-tint); }
+  .tile { border-radius: var(--radius-lg); min-width: 0; background: var(--portfolio-tint); }
   .tile-link { height: 100%; padding: var(--tile-pad); color: var(--ink); }
   /* Phones: a small drawing beside the title, so eleven games stay a short list. */
   .tile-link { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: 1.25rem; align-content: start; }
@@ -118,11 +115,11 @@ const [featured, ...rest] = GAMES;
 
   .round { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
   /* A picture of text to judge, so its low contrast is the point. */
-  .round-sample { margin-top: auto; background: var(--paper); }
+  .round-sample { border-radius: var(--radius-md); margin-top: auto; background: var(--paper); }
   .round-sample svg { display: block; width: 100%; height: auto; }
   .round-sample text { font-family: var(--font-hanken), sans-serif; font-size: 40px; font-weight: 600; letter-spacing: -1px; }
   .round-choices { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .round-button, .round-next { min-height: 2.75rem; padding: 0 1.25rem; border: 1px solid var(--line-strong); font-size: var(--type-caption); font-weight: 600; color: var(--ink); }
+  .round-button, .round-next { border-radius: var(--radius-pill); min-height: 2.75rem; padding: 0 1.25rem; border: 1px solid var(--line-strong); font-size: var(--type-caption); font-weight: 600; color: var(--ink); }
   .round-button:hover, .round-next:hover { border-color: var(--ink); }
   .round-button[aria-pressed='true'] { background: var(--denim); border-color: var(--denim); color: var(--paper); }
   .round-button:disabled { cursor: default; }

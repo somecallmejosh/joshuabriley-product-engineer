@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import PageHero from '~/components/patterns/PageHero.astro';
 import Container from '~/components/layout/Container.astro';
 import ToolBench from '~/components/islands/ToolBench.astro';
 
@@ -8,13 +9,12 @@ const tools = (await getCollection('tools', ({ data }) => !data.draft)).sort(
   (a, b) => a.data.order - b.data.order,
 );
 ---
-<BaseLayout title="Free design system tools | Joshua Briley" description="Assess your design system, estimate UI rework costs, explore design tokens, and inspect sample audit findings. All four tools are free and run in your browser without signup.">
-  <section class="page-opener tools-opener">
-    <Container width="wide">
-      <h1 class="page-type hero-in hero-in-2">Tools for planning design system work</h1>
-      <p class="page-lede hero-in hero-in-3">These tools assess a design system, estimate the cost of UI rework, demonstrate design tokens, and show sample audit findings. All four are free. Each one has a working sample on this page.</p>
-    </Container>
-  </section>
+<BaseLayout band="aqua" title="Free design system tools | Joshua Briley" description="Assess your design system, estimate UI rework costs, explore design tokens, and inspect sample audit findings. All four tools are free and run in your browser without signup.">
+  <PageHero
+    title="Tools for planning design system work"
+    lede="These tools assess a design system, estimate the cost of UI rework, demonstrate design tokens, and show sample audit findings. All four are free. Each one has a working sample on this page."
+    art="tools"
+  />
 
   <section class="tools-bench" aria-label="The tools">
     <Container width="wide">
@@ -44,9 +44,7 @@ const tools = (await getCollection('tools', ({ data }) => !data.draft)).sort(
 </BaseLayout>
 
 <style>
-  .tools-opener .page-type { max-width: 19ch; }
-  .tools-opener .page-lede { max-width: 53ch; }
-  .tools-bench { padding-bottom: var(--space-section); }
+  .tools-bench { padding-block: var(--space-block) var(--space-section); }
   .tools-notes { display: grid; gap: 1rem; margin-top: 2rem; font-size: var(--type-caption); line-height: 1.65; color: var(--ink-muted); }
   .tools-notes p { max-width: 58ch; }
   .tools-evidence { background: var(--portfolio-tint); }

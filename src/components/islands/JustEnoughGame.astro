@@ -31,7 +31,7 @@ const ROUNDS = [
   </p>
 
   {ROUNDS.map((r, i) => (
-    <div class="je-round" data-je-round={i} data-fg={r.fg} data-fg-label={r.fgLabel} data-bg={r.bg} data-bg-label={r.bgLabel} hidden>
+    <div class="je-round" data-band="denim" data-je-round={i} data-fg={r.fg} data-fg-label={r.fgLabel} data-bg={r.bg} data-bg-label={r.bgLabel} hidden>
       <div class="je-sample" style={`background-color: var(${r.bg})`}>
         <svg class="je-art" role="img" data-je-art>
           <text x="0" y="50%" dominant-baseline="middle" data-je-text>{r.line}</text>
@@ -67,11 +67,12 @@ const ROUNDS = [
   </div>
 
   <p class="sr-only" aria-live="polite" data-je-live></p>
-  <span data-je-probe hidden></span>
+  <span data-band="denim" data-je-probe hidden></span>
 </section>
 
 <style>
   .je-sample {
+    border-radius: var(--radius-md);
     margin-top: 0.5rem;
     padding: 2.25rem 1.5rem;
     border: 1px solid var(--line);

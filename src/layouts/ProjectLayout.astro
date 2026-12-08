@@ -1,6 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import '~/styles/projects.css';
-interface Props { title: string; description: string; }
+interface Props { title: string; description: string; /** Palette key: tokens.json color.project. */ project: string; }
 ---
 <BaseLayout {...Astro.props} mainClass="project-page"><slot /></BaseLayout>

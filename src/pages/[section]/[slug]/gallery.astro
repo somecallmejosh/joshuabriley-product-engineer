@@ -27,15 +27,19 @@ const caseStudy = `/${gallery.section}/${gallery.slug}/`;
 const sectionCrumb = { href: '/projects/', label: 'Projects' };
 ---
 
-<ProjectLayout title={`${name} gallery | Joshua Briley`} description={`${name}: ${gallery.intro}`}>
-  <section class="project-opening pb-24">
+<ProjectLayout project={gallery.project} title={`${name} gallery | Joshua Briley`} description={`${name}: ${gallery.intro}`}>
+  <section class="project-opening">
     <Container width="wide">
       <Breadcrumbs items={[sectionCrumb, { href: caseStudy, label: name }]} current="Gallery" />
       <h1 class="page-type">{name} gallery</h1>
       <p class="page-lede">{gallery.intro}</p>
+    </Container>
+  </section>
 
-      {gallery.groups.map((group) => (
-        <div class="mt-20">
+  <section>
+    <Container width="wide">
+      {gallery.groups.map((group, i) => (
+        <div class:list={[i > 0 && 'mt-20']}>
           <Heading level={2} visual="h2" tone="ink" class="mb-3">{group.heading}</Heading>
           {group.intro && <Text tone="muted" class="measure mb-10">{group.intro}</Text>}
           {group.fidelity && <FidelityBand class={group.intro ? 'mb-14' : 'mt-10 mb-14'} {...group.fidelity} />}

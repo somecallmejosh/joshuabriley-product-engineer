@@ -128,7 +128,7 @@ const zoomImg = zoom ? await getImage({ src, width: 2000, format: 'webp' }) : nu
      chrome. */
   .plate__frame {
     overflow: hidden;
-    border-radius: 4px;
+    border-radius: var(--radius-lg);
     border: 1px solid var(--line);
     /* Fixed light stage: the artwork is dark-on-white and does not invert, so
        the frame stays a lightbox in either theme rather than fighting the

@@ -26,7 +26,7 @@ describe('checkSource', () => {
   });
 
   it('separates hardcoded token values from off-palette colors', () => {
-    expect(rulesIn('<b style="color:#1a1b1e">')).toEqual(['hardcoded-token-color']);
+    expect(rulesIn('<b style="color:#1c2536">')).toEqual(['hardcoded-token-color']);
     expect(rulesIn('<b style="color:#3366cc">')).toEqual(['off-palette-color']);
     expect(rulesIn('.x { box-shadow: 0 0 0 rgba(46, 92, 138, 0.2); }', 'src/styles/x.css')).toEqual(['hardcoded-token-color']);
     expect(rulesIn('.x { color: rgba(27, 26, 23, .5); }', 'src/styles/x.css')).toEqual(['off-palette-color']);
@@ -45,7 +45,7 @@ describe('checkSource', () => {
   });
 
   it('lets token sources define token values but not invent new ones', () => {
-    expect(rulesIn(':root { --ink: #1a1b1e; }', 'src/styles/site.css')).toEqual([]);
+    expect(rulesIn(':root { --ink: #1c2536; }', 'src/styles/site.css')).toEqual([]);
     expect(rulesIn('.x { color: #2e2e30; }', 'src/styles/site.css')).toEqual(['off-palette-color']);
   });
 
@@ -85,7 +85,7 @@ describe('checkSource', () => {
     const text = '/* retired: #C13A22, text-navy */\n<!-- old bg-plum -->\n<b class="text-[3px]">';
     expect(blankComments(text).split('\n')).toHaveLength(3);
     expect(checkSource(text, page, system)).toEqual([expect.objectContaining({ rule: 'arbitrary-value', line: 3 })]);
-    expect(rulesIn("import.meta.glob('../content/**/*.mdx'); const c = '#C13A22';")).toEqual(['off-palette-color']);
+    expect(rulesIn("import.meta.glob('../content/**/*.mdx'); const c = '#C13A99';")).toEqual(['off-palette-color']);
   });
 });
 
@@ -98,7 +98,7 @@ describe('checkTokenSync', () => {
   });
 
   it('catches a changed CSS value, a changed Tailwind value and an unclaimed Tailwind color', () => {
-    const css = siteCss.replace('--ink: #1a1b1e;', '--ink: #1b1a17;');
+    const css = siteCss.replace('--ink: #1c2536;', '--ink: #1b1a17;');
     const drifted = {
       ...theme,
       colors: { ...theme.colors, paper: '#FFFFFF', brand: '#FF0000' },

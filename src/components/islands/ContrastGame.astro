@@ -43,7 +43,8 @@ const ROUNDS = 10;
   {/* The sample is a picture of text to be judged, so its contrast is incidental
        (WCAG 1.4.3). It is drawn as SVG text with an accessible name that carries
        the same information in words. */}
-  <div class="cg-sample" data-cg-sample tabindex="-1">
+  <!-- The samples are named blues, so they keep the denim hue on this page. -->
+  <div class="cg-sample" data-band="denim" data-cg-sample tabindex="-1">
     <svg class="cg-sample-art" role="img" data-cg-art>
       <text x="0" y="50%" dominant-baseline="middle" data-cg-text></text>
     </svg>
@@ -71,11 +72,12 @@ const ROUNDS = 10;
   </div>
 
   <p class="sr-only" aria-live="polite" data-cg-live></p>
-  <span data-cg-probe hidden></span>
+  <span data-band="denim" data-cg-probe hidden></span>
 </section>
 
 <style>
   .cg {
+    border-radius: var(--radius-lg);
     /* Padding hangs outside the column (minus the border) so the text lines up
        with the page around the game. */
     --game-pad: clamp(1.25rem, .75rem + 2vw, 2.25rem);
@@ -108,6 +110,7 @@ const ROUNDS = 10;
     color: var(--ink-muted);
   }
   .cg-sample {
+    border-radius: var(--radius-md);
     margin-top: 0.75rem;
     padding: 2.25rem 1.5rem;
     border: 1px solid var(--line);
@@ -137,6 +140,7 @@ const ROUNDS = 10;
     margin-top: 1.25rem;
   }
   .cg-button {
+    border-radius: var(--radius-pill);
     min-height: 48px;
     padding: 0.75rem 1.25rem;
     border: 1px solid var(--line-strong);

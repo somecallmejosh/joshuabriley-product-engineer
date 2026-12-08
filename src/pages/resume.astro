@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import PageHero from '~/components/patterns/PageHero.astro';
 import Section from '~/components/layout/Section.astro';
 import Container from '~/components/layout/Container.astro';
 
@@ -8,7 +9,7 @@ import Container from '~/components/layout/Container.astro';
 // then re-run `npm run resume:pdf`.
 import {
   CONTACT,
-  SUMMARY as summary,
+  HERO_INTRO as heroIntro,
   EXPERIENCE as experience,
   SKILLS as skills,
   EDUCATION as education,
@@ -34,35 +35,24 @@ const skillGroups = skills.map((skill) => ({
 
 ---
 
-<BaseLayout title="Resume | Joshua Briley | Product Design Engineer" description={description} mainClass="resume-page">
+<BaseLayout band="sage" title="Resume | Joshua Briley | Product Design Engineer" description={description} mainClass="resume-page">
 
-  <section class="page-opener">
-    <Container width="wide">
-      <div class="grid gap-10 lg:grid-cols-12 lg:gap-16 lg:items-end">
-        <div class="lg:col-span-8">
-          <div class="print-only">
-            <h1>{CONTACT.name}</h1>
-            <p><strong>{CONTACT.title}</strong></p>
-            <p>{CONTACT.location} · <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> · {CONTACT.phone}</p>
-          </div>
-          <h1 class="page-type hero-in hero-in-2" data-print-screen>Joshua Briley, Product Design Engineer</h1>
-          <p class="page-lede hero-in hero-in-3">{summary}</p>
-        </div>
-
-        <div class="hero-in hero-in-4 lg:col-span-4 lg:flex lg:flex-col lg:items-end" data-print-screen>
-          <div class="flex flex-wrap items-center gap-x-8 gap-y-4 lg:justify-end">
-            <a class="action-link" href="/resume.pdf" target="_blank" rel="noopener">
-              Download PDF<span class="sr-only"> (opens in a new tab)</span>
-            </a>
-            <a class="editorial-link" href="/contact/">
-              Get in touch
-            </a>
-          </div>
-          <p class="mt-4 text-sm text-ink-muted">Updated {updated}</p>
-        </div>
+  <PageHero title="Joshua Briley, Product Design Engineer" lede={heroIntro} art="resume" layout="split">
+    <div slot="print" class="print-only">
+      <h1>{CONTACT.name}</h1>
+      <p><strong>{CONTACT.title}</strong></p>
+      <p>{CONTACT.location} · <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> · {CONTACT.phone}</p>
+    </div>
+    <div class="hero-in hero-in-4" data-print-screen>
+      <div class="hero-actions">
+        <a class="action-link" href="/resume.pdf" target="_blank" rel="noopener">
+          Download PDF<span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        <a class="editorial-link" href="/contact/">Get in touch</a>
       </div>
-    </Container>
-  </section>
+      <p class="mt-4 text-sm text-ink-muted">Updated {updated}</p>
+    </div>
+  </PageHero>
 
   <Section id="experience" tone="paper" padding="default" class="resume-experience">
     <Container width="wide">

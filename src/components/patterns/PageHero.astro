@@ -1,0 +1,39 @@
+---
+import Container from '~/components/layout/Container.astro';
+import HeroArt, { type HeroArtName } from '~/components/patterns/HeroArt.astro';
+
+/**
+ * A page opening in the case studies' language: the title on the page's pastel
+ * (BaseLayout `band`), then
+ * large artwork that bridges the band and the page below. Styles: redesign.css.
+ *
+ * - `centered` (default): centred title and intro, artwork underneath.
+ * - `split`: copy left, artwork right, for pages where the content should start
+ *   high (contact, résumé).
+ *
+ * The default slot holds anything after the intro (actions, an aside).
+ */
+interface Props {
+  title: string;
+  lede: string;
+  art: HeroArtName;
+  layout?: 'centered' | 'split';
+  /** Surface of the next section, which the artwork's lower edge sits on. */
+  floor?: 'paper' | 'tint';
+}
+const { title, lede, art, layout = 'centered', floor = 'paper' } = Astro.props;
+---
+<section class="page-opener page-hero" data-layout={layout} data-floor={floor}>
+  <Container width="wide">
+    <div class="page-hero-layout">
+      <div class="page-hero-copy">
+        <slot name="print" />
+        <h1 class="page-type hero-in hero-in-2" data-print-screen={Astro.slots.has('print') ? true : undefined}>{title}</h1>
+        <p class="page-lede hero-in hero-in-3">{lede}</p>
+        <slot />
+      </div>
+      {/* Decoration: every image here is shown again, with its text, further on. */}
+      <div class="page-hero-art hero-in hero-in-4" aria-hidden="true" data-print-screen><HeroArt name={art} /></div>
+    </div>
+  </Container>
+</section>

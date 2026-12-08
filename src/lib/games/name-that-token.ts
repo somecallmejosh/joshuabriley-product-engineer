@@ -43,7 +43,7 @@ export const nameThatToken: QuizQuestion[] = [
   },
   {
     id: 'accent',
-    prompt: 'Links, primary buttons and the italic words in headlines share one deep denim blue. Which token is it?',
+    prompt: 'Primary buttons, hovered links and focus rings share one deep color, matched to the page. Which token is it?',
     visual: { kind: 'token', sample: 'accent' },
     choices: [
       { id: 'ink', label: '--ink', code: true },
@@ -52,7 +52,7 @@ export const nameThatToken: QuizQuestion[] = [
     ],
     answer: 'accent',
     explanation:
-      'There is exactly one accent. It also changes on dark surfaces, switching to a lighter blue so it keeps its contrast, which a hard-coded hex value could never do.',
+      'Each page has exactly one accent. It also changes on dark surfaces, switching to a brighter shade so it keeps its contrast, which a hard-coded hex value could never do.',
   },
   {
     id: 'surfaces',

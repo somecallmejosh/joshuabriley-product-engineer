@@ -1,15 +1,15 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import PageHero from '~/components/patterns/PageHero.astro';
 import Container from '~/components/layout/Container.astro';
 import WorkList from '~/components/patterns/WorkList.astro';
 ---
-<BaseLayout title="Case studies | Joshua Briley" description="Case studies by Joshua Briley: product work for Berxi, IVFCRYO, and Logatot, and the Rudiment UI component library. Each one covers the problem, the design decisions, his role, and the outcome.">
-  <section class="page-opener">
-    <Container width="wide">
-      <h1 class="page-type hero-in hero-in-2">Case studies</h1>
-      <p class="page-lede hero-in hero-in-3">Start with the one closest to your team’s work: Berxi for leading a platform migration at a large insurer, IVFCRYO for research and workflow design, Logatot for interaction design and front-end leadership, and Rudiment UI for component engineering.</p>
-    </Container>
-  </section>
+<BaseLayout band="denim" title="Case studies | Joshua Briley" description="Case studies by Joshua Briley: product work for Berxi, IVFCRYO, and Logatot, and the Rudiment UI component library. Each one covers the problem, the design decisions, his role, and the outcome.">
+  <PageHero
+    title="Case studies"
+    lede="Start with the one closest to your team’s work: Berxi for leading a platform migration at a large insurer, IVFCRYO for research and workflow design, Logatot for interaction design and front-end leadership, and Rudiment UI for component engineering."
+    art="projects"
+  />
   <section class="editorial-section work-section" aria-label="Project details">
     <Container width="wide"><WorkList /></Container>
   </section>

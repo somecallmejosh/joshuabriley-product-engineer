@@ -25,7 +25,7 @@ const appShots = import.meta.glob<{ default: ImageMetadata }>('../../assets/proj
 const shot = (slug: string) => appShots[`../../assets/projects/ivfcryo/app/${slug}.png`].default;
 ---
 
-<ProjectLayout title={title} description={description}>
+<ProjectLayout project="ivfcryo" title={title} description={description}>
 
   <CaseHero
     project="ivfcryo"

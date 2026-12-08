@@ -16,7 +16,7 @@ const { game } = Astro.props as { game: Game };
 const next = GAMES[(GAMES.indexOf(game) + 1) % GAMES.length];
 ---
 
-<BaseLayout title={`${game.title} | Play | Joshua Briley`} description={`${game.summary} A short accessibility game with no signup.`}>
+<BaseLayout band="butter" title={`${game.title} | Play | Joshua Briley`} description={`${game.summary} A short accessibility game with no signup.`}>
   <section class="page-opener">
     <Container width="wide">
       <Breadcrumbs class="hero-in hero-in-1" items={[{ href: '/play/', label: 'Play' }]} current={game.title} />
@@ -75,7 +75,7 @@ const next = GAMES[(GAMES.indexOf(game) + 1) % GAMES.length];
     }
   }
   .game-section {
-    padding-top: 0;
+    padding-top: var(--space-block);
   }
   .game-layout {
     display: grid;
@@ -98,12 +98,12 @@ const next = GAMES[(GAMES.indexOf(game) + 1) % GAMES.length];
 
   /* Both cards hang their padding outside the column, so their text lines up
      with the Up next label and the All games link. */
-  .learn { --card-pad: 1.25rem; margin-inline: calc(-1 * var(--card-pad)); padding: 2rem var(--card-pad); background: var(--portfolio-tint); }
+  .learn { border-radius: var(--radius-lg); --card-pad: 1.25rem; margin-inline: calc(-1 * var(--card-pad)); padding: 2rem var(--card-pad); background: var(--portfolio-tint); }
   .learn .aside-label { color: var(--ink-muted); }
   .learn-text { margin-top: .75rem; font-size: var(--type-lede); font-weight: 600; line-height: 1.4; letter-spacing: -.02em; color: var(--ink); text-wrap: pretty; }
 
   .up-next { display: grid; justify-items: start; gap: .75rem; padding-top: 1rem; }
-  .next-tile { --card-pad: 1.25rem; display: block; justify-self: stretch; margin-inline: calc(-1 * var(--card-pad)); padding: 1.5rem var(--card-pad); background: var(--portfolio-tint); color: var(--ink); }
+  .next-tile { border-radius: var(--radius-lg); --card-pad: 1.25rem; display: block; justify-self: stretch; margin-inline: calc(-1 * var(--card-pad)); padding: 1.5rem var(--card-pad); background: var(--portfolio-tint); color: var(--ink); }
   @media (min-width: 768px) { .learn { --card-pad: 2rem; } .next-tile { --card-pad: 1.5rem; } }
   .next-art { display: block; margin-bottom: 1.25rem; }
   .next-art :global(.illustration) { --mat: 0rem; background: none; }

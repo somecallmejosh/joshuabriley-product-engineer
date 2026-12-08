@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import PageHero from '~/components/patterns/PageHero.astro';
 import Container from '~/components/layout/Container.astro';
 import RoleIllustration from '~/components/patterns/RoleIllustration.astro';
 const principles = [
@@ -24,15 +25,16 @@ const personal = [
   { title: 'Family travel', body: 'We travel with our kids whenever we can. Iceland is still our favorite. Closer to home we look for less-visited places.' },
 ];
 ---
-<BaseLayout title="About | Joshua Briley | Product Design Engineer" description="Joshua Briley is a product design engineer with 20+ years of designing and building accessible products, from insurance platforms to consumer apps.">
-  <section class="page-opener">
-    <Container width="wide">
-      <h1 class="page-type hero-in hero-in-2">About Joshua Briley</h1>
-      <p class="page-lede hero-in hero-in-3">I’m a product design engineer. For more than twenty years I’ve designed interfaces with product teams and built them in front-end code, from insurance platforms to consumer products.</p>
+<BaseLayout band="apricot" title="About | Joshua Briley | Product Design Engineer" description="Joshua Briley is a product design engineer with 20+ years of designing and building accessible products, from insurance platforms to consumer apps.">
+  <PageHero
+    title="About Joshua Briley"
+    lede="I’m a product design engineer. For more than twenty years I’ve designed interfaces with product teams and built them in front-end code, from insurance platforms to consumer products."
+    art="about"
+    floor="tint"
+  >
       <p class="quiet-aside hero-in hero-in-3">I live in Connecticut. My roots are in Louisiana.</p>
       <div class="hero-actions hero-in hero-in-4"><a href="/resume/" class="action-link">View résumé</a><a href="/projects/" class="editorial-link">See the case studies</a></div>
-    </Container>
-  </section>
+  </PageHero>
   {/* The page's shape: paper opener, a tinted statement, two paper sections,
       then a denim close. */}
   <section class="editorial-section about-statement">

@@ -22,7 +22,7 @@ test('print always uses the light palette', async ({ page }) => {
   await page.goto('/about/');
   await page.emulateMedia({ media: 'print', colorScheme: 'dark' });
   const paper = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--paper').trim().toLowerCase());
-  expect(paper).toBe('#fafbfc');
+  expect(paper).toBe('#fdfcfa');
 });
 
 for (const path of ['/', '/resume/', '/projects/ivfcryo/', '/blog/', '/tools/', '/tools/roi-calculator/', '/play/', '/testimonials/']) {

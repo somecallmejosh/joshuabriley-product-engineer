@@ -21,14 +21,20 @@ interface Props {
 }
 
 const { title, description, project, projectHref } = Astro.props.frontmatter;
+// '/projects/logatot/' → 'logatot', the key of the project's palette.
+const projectKey = projectHref.split('/').filter(Boolean).at(-1)!;
 ---
 
-<ProjectLayout title={`${title} | Joshua Briley`} description={description}>
-  <section class="project-opening pb-24">
+<ProjectLayout project={projectKey} title={`${title} | Joshua Briley`} description={description}>
+  <section class="project-opening">
     <Container width="wide">
       <Breadcrumbs items={[{ href: '/projects/', label: 'Projects' }, { href: projectHref, label: project }]} current={title} />
       <Heading level={1} visual="display-md" tone="ink" class="mt-8 mb-4 measure">{title.replace(/\.$/, '')}</Heading>
-      <Text tone="muted" size="sm" class="mb-12">Participants’ names are changed.</Text>
+      <Text tone="muted" size="sm">Participants’ names are changed.</Text>
+    </Container>
+  </section>
+  <section>
+    <Container width="wide">
       <article class="prose-whimsy article-prose interview-notes measure">
         <slot />
       </article>

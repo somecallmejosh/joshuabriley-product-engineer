@@ -1,15 +1,20 @@
 /* Shared drawing language for ToolIllustration, ArticleIllustration, GameIllustration and
    ProjectIllustration: a tinted mat around a paper frame. The frame stays
-   square, the drawing tilts inside it and straightens when a parent link is
+   upright, the drawing tilts inside it and straightens when a parent link is
    hovered. Everything is scoped under .illustration because several of these
    names (.rule, .label) are global classes elsewhere in site.css. */
 /* The mat hangs outside the content column: negative inline margins pull it
    out by its own width, so the paper frame inside lines up with the text above
    and below. */
-.illustration { --mat: 2rem; --tilt: -4deg; display: block; margin-inline: calc(-1 * var(--mat)); padding: var(--mat); background: color-mix(in srgb, var(--accent) 12%, var(--paper)); }
-.illustration-frame { display: block; overflow: hidden; background: var(--paper); border: 1px solid var(--line); }
+.illustration { --mat: 2rem; --tilt: -4deg; display: block; margin-inline: calc(-1 * var(--mat)); padding: var(--mat); border-radius: var(--radius-lg); background: var(--mat-fill); }
+.illustration-frame { display: block; overflow: hidden; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-md); }
 .illustration-drawing { display: block; width: 100%; height: auto; font-family: var(--font-hanken), sans-serif; transform: rotate(var(--tilt)); transition: transform var(--dur-enter) var(--ease-out); }
 a:is(:hover, :focus-visible) .illustration-drawing { transform: rotate(0deg) scale(1.03); }
+/* Drawn boxes take soft corners like the interface, unless the drawing sets its own rx. */
+.illustration rect:not([rx]) { rx: 6px; }
+/* A drawn button is a pill, like the real ones. SVG clamps rx and ry apart, so
+   a huge radius would draw an ellipse. */
+.illustration rect:has(+ text.button) { rx: 20px; }
 .illustration .frame { fill: var(--raised); stroke: var(--line-strong); }
 .illustration .rule { stroke: var(--line); }
 .illustration .connector { stroke: var(--line-strong); stroke-width: 1.5; }
@@ -116,6 +121,8 @@ a:is(:hover, :focus-visible) .illustration-shot { transform: rotateX(14deg) rota
    caption fade keep the light paper and ink (the light-stage rule in site.css).
    Drawn illustrations use the theme. */
 @media screen {
-  :root[data-theme='dark'] .illustration { background: color-mix(in srgb, var(--accent) 14%, var(--dark-bg)); }
-  :root[data-theme='dark'] .work-section--stage .illustration { background: color-mix(in srgb, var(--dark-fg) 7%, var(--dark-bg)); }
 }
+/* HeroDrawing: the style guide's type specimen and color chips. */
+.illustration .specimen { font-size: 150px; font-weight: 800; letter-spacing: -9px; }
+.illustration .specimen--serif { font-family: var(--font-fraunces), serif; font-style: italic; font-weight: 400; letter-spacing: -4px; }
+.illustration .band-fill { fill: var(--hero-band); stroke: var(--line-strong); }

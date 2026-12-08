@@ -399,6 +399,27 @@ export const componentCatalogue = [
     "href": "/projects/ivfcryo/deep-dive/"
   },
   {
+    "name": "PageHero",
+    "path": "src/components/patterns/PageHero.astro",
+    "group": "patterns",
+    "note": "A page opening: the title on a pastel band, with artwork that bridges the band and the page.",
+    "href": "/about/"
+  },
+  {
+    "name": "HeroArt",
+    "path": "src/components/patterns/HeroArt.astro",
+    "group": "patterns",
+    "note": "The screens, drawings, and photos shown in each page opening.",
+    "href": "/projects/"
+  },
+  {
+    "name": "HeroDrawing",
+    "path": "src/components/patterns/HeroDrawing.astro",
+    "group": "patterns",
+    "note": "The postcard and design-system drawings made for page openings.",
+    "href": "/contact/"
+  },
+  {
     "name": "Portrait",
     "path": "src/components/patterns/Portrait.astro",
     "group": "patterns",

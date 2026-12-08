@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import Section from '~/components/layout/Section.astro';
 import Container from '~/components/layout/Container.astro';
 import ContrastGame from '~/components/islands/ContrastGame.astro';
 
@@ -15,8 +14,8 @@ const detours = [
 ];
 ---
 
-<BaseLayout title="Page not found | Joshua Briley" description={description} noindex>
-  <Section tone="paper" padding="tight">
+<BaseLayout band="apricot" title="Page not found | Joshua Briley" description={description} noindex>
+  <section class="page-opener">
     <Container width="wide">
       <div class="notfound-layout">
         <div class="notfound-copy">
@@ -49,7 +48,7 @@ const detours = [
         <ContrastGame />
       </div>
     </Container>
-  </Section>
+  </section>
 </BaseLayout>
 
 <style>
@@ -82,7 +81,7 @@ const detours = [
     font-size: 150px;
     font-weight: 800;
     letter-spacing: -0.065em;
-    fill: var(--line-strong);
+    fill: color-mix(in srgb, var(--accent) 22%, var(--hero-band));
   }
   .notfound-mark figcaption {
     margin-top: 0.6rem;

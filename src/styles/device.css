@@ -1,0 +1,21 @@
+/* Device frames: a light browser window and a dark phone. */
+.device { min-width: 0; overflow: hidden; box-shadow: 0 1.5rem 3.75rem -1.25rem color-mix(in srgb, var(--device-body) 40%, transparent); }
+.device img { display: block; width: 100%; height: auto; }
+.device--browser { border-radius: var(--radius-md); border: 1px solid color-mix(in srgb, var(--device-body) 10%, transparent); background: var(--device-bar); }
+.device--browser::before {
+  content: ""; display: block; height: 1.375rem; background-color: var(--device-bar); border-bottom: 1px solid color-mix(in srgb, var(--device-body) 8%, transparent);
+  background-image: radial-gradient(circle at .875rem 50%, var(--device-dot) .25rem, transparent .28rem), radial-gradient(circle at 1.75rem 50%, var(--device-dot) .25rem, transparent .28rem), radial-gradient(circle at 2.625rem 50%, var(--device-dot) .25rem, transparent .28rem);
+}
+.device--phone { padding: .375rem; border-radius: 2.125rem; background: color-mix(in srgb, var(--device-body) 72%, var(--device-bar)); }
+/* The screen: a static iOS status bar over the sampled top colour of the
+   capture (DeviceFrame sets --status-bg), then the capture. Sized in cqw so
+   the bar scales with the phone. */
+.device-screen { container-type: inline-size; overflow: hidden; border-radius: 1.75rem; background: var(--status-bg, var(--device-bar)); color: var(--device-body); }
+.device-screen--dark { color: var(--device-bar); }
+.device--phone img { aspect-ratio: 390 / 760; object-fit: cover; object-position: top; }
+.device-status { position: relative; display: flex; align-items: center; justify-content: space-between; height: 12cqw; padding: 1.5cqw 7cqw 0 9cqw; }
+.device-status-time { font-size: 4.4cqw; font-weight: 600; line-height: 1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.device-status-island { position: absolute; top: 2.75cqw; left: 50%; translate: -50% 0; width: 29cqw; height: 8.25cqw; border-radius: 99px; background: var(--device-body); }
+.device-status-icons { display: flex; align-items: center; gap: 1.4cqw; }
+.device-status-icons svg { display: block; height: 3.1cqw; width: auto; fill: currentColor; }
+.device-status-icons .device-status-battery { height: 3.4cqw; }

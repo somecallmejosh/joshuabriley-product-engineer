@@ -1,4 +1,4 @@
-/* Shared portfolio language: bold grotesk, editorial italic, denim and paper.
+/* Shared portfolio language: bold grotesk, editorial italic, one hue per page.
    --portfolio-blue, --denim and --portfolio-tint live in site.css :root. */
 /* Vertical rhythm, three tiers, fluid from phone to desktop. Each tier is clearly
    larger than the one below so items group into blocks and blocks into sections.
@@ -137,69 +137,48 @@ body {
   align-items: center;
   margin-top: 3rem;
 }
-/* The primary action wears the hero portrait's signature: an offset hairline
-   frame. The fill sits on ::before and the frame on ::after so both paint
-   behind the label on any surface. Hover draws the frame in, a press seats the
-   block in it, and a busy form pulses the frame. Surfaces retint it through the
-   --action-* properties, never by overriding background. */
+/* The primary action: a pill in the page's deep hue (bright hue, dark text in
+   the dark theme). Hover deepens it, a press settles it, and a busy form pulses.
+   Retint it with --action-fill, never by overriding background. */
 .action-link {
   --action-fill: var(--denim);
-  --action-fill-hover: #183a59;
-  --action-frame: rgb(var(--accent-rgb) / 0.45);
-  --action-offset: 5px;
-  position: relative;
-  isolation: isolate;
   display: inline-flex;
   justify-content: center;
   align-items: center;
   gap: 0.75rem;
   min-height: 52px;
+  padding: 0.85rem 1.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--action-fill);
   color: var(--paper);
-  padding: 0.85rem 1.6rem;
   font-size: var(--type-small);
   font-weight: 600;
+  transition:
+    background-color var(--dur-ui) var(--ease-out),
+    scale var(--dur-ui) var(--ease-out);
 }
-.action-link::before,
-.action-link::after {
-  content: '';
-  position: absolute;
-  border-radius: inherit;
-  pointer-events: none;
+.action-link:not(:disabled):is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--action-fill) 82%, var(--ink));
 }
-.action-link::before {
-  z-index: -1;
-  inset: 0;
-  background: var(--action-fill);
-  transition: background-color var(--dur-ui) var(--ease-out);
+.action-link:not(:disabled):active {
+  scale: 0.97;
 }
-.action-link::after {
-  z-index: -2;
-  inset: 0;
-  border: 1px solid var(--action-frame);
-  transform: translate(var(--action-offset), calc(var(--action-offset) * -1));
-  transition: transform var(--dur-ui) var(--ease-out);
-}
-.action-link:hover::before,
-.action-link:focus-visible::before {
-  background: var(--action-fill-hover);
-}
-.action-link:is(:hover, :focus-visible)::after {
-  transform: translate(calc(var(--action-offset) * 0.4), calc(var(--action-offset) * -0.4));
-}
-.action-link:active::after {
-  transform: none;
-}
-.action-link:is(:disabled, [aria-busy='true'])::after {
-  transform: translate(var(--action-offset), calc(var(--action-offset) * -1));
-}
-.action-link[aria-busy='true']::after {
+.action-link[aria-busy='true'] {
   animation: brand-dot-breathe 1.4s ease-in-out infinite;
 }
+/* On ink the hue is bright, so the label goes dark. */
+:is(.bg-ink, [data-surface='dark']) .action-link {
+  --action-fill: var(--accent);
+  color: var(--ink);
+}
 @media (prefers-reduced-motion: reduce) {
-  .action-link::after {
+  .action-link {
     transition: none;
   }
-  .action-link[aria-busy='true']::after {
+  .action-link:not(:disabled):active {
+    scale: none;
+  }
+  .action-link[aria-busy='true'] {
     animation: none;
   }
 }
@@ -234,6 +213,7 @@ body {
 .hero-portrait picture {
   display: block;
   overflow: hidden;
+  border-radius: var(--radius-lg);
   background: var(--portfolio-tint);
 }
 .hero-portrait img {
@@ -253,7 +233,8 @@ body {
   color: var(--ink-muted);
 }
 /* An offset hairline outline behind the photo, with a dot on its top-right
-   corner like the period after the logo. */
+   corner like the period after the logo. The dot sits on the curve: a rounded
+   corner's midpoint is 0.293 of its radius in from each edge. */
 .hero-portrait::before {
   content: '';
   position: absolute;
@@ -263,22 +244,24 @@ body {
   width: 100%;
   height: calc(100% - 1.7rem);
   border: 1px solid rgb(var(--accent-rgb) / 0.38);
+  border-radius: var(--radius-lg);
 }
 .hero-portrait::after {
   content: '';
   position: absolute;
   z-index: -1;
-  right: -1rem;
-  top: -1rem;
+  right: calc(0.293 * var(--radius-lg) - 1rem);
+  top: calc(0.293 * var(--radius-lg) - 1rem);
   width: 7px;
   height: 7px;
   margin: -3.5px -3.5px 0 0;
   border-radius: 50%;
   background: var(--accent);
 }
-/* Square headshot with the hero portrait's offset outline and corner dot,
+/* Rounded headshot with the hero portrait's offset outline and corner dot,
    scaled to the avatar. Set --frame-size and --frame-offset per use. */
 .offset-frame {
+  --frame-radius: calc(var(--frame-size, 48px) * 0.24);
   position: relative;
   isolation: isolate;
   display: block;
@@ -294,6 +277,7 @@ body {
   transform: translate(var(--frame-offset, 5px), calc(var(--frame-offset, 5px) * -1));
   /* A shade fainter than the hero portrait's outline; follows the surface accent. */
   border: 1px solid rgb(var(--accent-rgb) / 0.28);
+  border-radius: var(--frame-radius);
 }
 /* The outline's top-right corner carries a dot, sized to the avatar. */
 .offset-frame::after {
@@ -301,8 +285,8 @@ body {
   content: '';
   position: absolute;
   z-index: 1;
-  top: calc(var(--frame-offset, 5px) * -1 - var(--dot) / 2);
-  right: calc(var(--frame-offset, 5px) * -1 - var(--dot) / 2);
+  top: calc(0.293 * var(--frame-radius) - var(--frame-offset, 5px) - var(--dot) / 2);
+  right: calc(0.293 * var(--frame-radius) - var(--frame-offset, 5px) - var(--dot) / 2);
   width: var(--dot);
   height: var(--dot);
   border-radius: 50%;
@@ -310,6 +294,8 @@ body {
 }
 .offset-frame > * {
   display: block;
+  overflow: hidden;
+  border-radius: var(--frame-radius);
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -380,9 +366,6 @@ body {
   line-height: 1.6;
   max-width: 52ch;
   color: var(--ink-muted);
-}
-.work-section {
-  background: var(--portfolio-tint);
 }
 .work-entry {
   display: grid;
@@ -490,11 +473,9 @@ body {
 .work-section--stage :focus-visible {
   outline-color: var(--paper);
 }
-/* On the stage, the mat is a narrow band a shade lighter than the ink: the
-   dark-surface version of the tinted mat around screen grabs elsewhere. */
+/* On the stage, the mat in the project's colour narrows to a thin frame. */
 .work-section--stage .illustration {
   --mat: clamp(0.625rem, 1.2vw, 1rem);
-  background: color-mix(in srgb, var(--paper) 8%, var(--ink));
 }
 .approach-layout {
   display: grid;
@@ -534,7 +515,7 @@ body {
    entry's own link on the home stage is one of them. */
 .editorial-link--light,
 .work-section--stage .work-copy .editorial-link {
-  --accent-rgb: 107 166 216;
+  --accent-rgb: var(--hue-bright, 107 166 216);
   --accent: rgb(var(--accent-rgb));
   color: var(--paper);
   text-decoration-color: #787f88;
@@ -563,6 +544,180 @@ body {
   line-height: 1.6;
   max-width: 55ch;
   color: var(--ink-muted);
+}
+/* Pages open on a light colour band, like the case studies: the page's
+   pastel, or the project's own band on project pages. BaseLayout sets either on <body>.
+   The home hero and legal pages stay on paper. */
+:is(.page-opener:not(.legal-page), .project-opening) {
+  background: var(--project-band, var(--hero-band));
+  color: var(--ink);
+}
+[data-project] .project-opening {
+  --ink: var(--project-band-ink);
+  --ink-muted: var(--project-band-muted);
+  --accent: var(--project-band-accent);
+}
+/* Paper-surface hairlines and drawing mats vanish on the band; step them down. */
+:is(.page-opener:not(.legal-page), .project-opening) :is(.editorial-link, .breadcrumbs) {
+  --line-strong: color-mix(in srgb, var(--ink) 32%, transparent);
+}
+.page-opener .illustration {
+  background: color-mix(in srgb, var(--paper) 50%, var(--hero-band));
+}
+/* PageHero: the band stops partway up the artwork, so the art bridges the band
+   and the next section (--hero-floor is that section's surface). */
+.page-opener.page-hero {
+  --hero-floor: var(--paper);
+  --hero-overlap: clamp(4rem, 9vw, 9rem);
+  padding-bottom: 0;
+  overflow-x: clip;
+  background: linear-gradient(to top, var(--hero-floor) var(--hero-overlap), var(--hero-band) var(--hero-overlap));
+}
+.page-opener.page-hero[data-floor='tint'] {
+  --hero-floor: var(--portfolio-tint);
+}
+/* A jump strip follows directly: keep the artwork off it. */
+.page-opener.page-hero:has(+ .case-review) {
+  padding-bottom: 3.5rem;
+}
+.page-hero-layout {
+  display: grid;
+  gap: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+}
+.page-hero-layout > * {
+  min-width: 0;
+}
+.page-hero[data-layout='centered'] .page-hero-copy {
+  text-align: center;
+}
+.page-hero[data-layout='centered'] :is(.page-type, .page-lede) {
+  margin-inline: auto;
+  text-wrap: balance;
+}
+.page-hero[data-layout='centered'] .page-lede {
+  margin-top: 2rem;
+  text-wrap: pretty;
+}
+.page-hero[data-layout='centered'] .hero-actions {
+  justify-content: center;
+}
+/* Drawings lie on the band as loose cards: no mat, a soft shadow. */
+.page-hero-art .illustration {
+  --tilt: 0deg;
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+.page-hero-art :is(.illustration-frame, .hero-fan-photo, .hero-sheet img) {
+  box-shadow: 0 1.5rem 3.75rem -1.25rem color-mix(in srgb, var(--device-body) 40%, transparent);
+}
+.hero-fan > :not(:nth-child(2)) {
+  display: none;
+}
+.hero-fan-photo {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+.hero-fan-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 20%;
+}
+.hero-single {
+  max-width: 34rem;
+  rotate: 2deg;
+}
+.hero-sheet {
+  max-width: 30rem;
+  margin-inline: auto;
+}
+.hero-sheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  rotate: 2deg;
+}
+/* Everyone who wrote a recommendation, in two offset rows. */
+.hero-faces {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(0.5rem, 1vw, 1rem);
+}
+.hero-faces img {
+  display: block;
+  border-radius: var(--radius-md);
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.hero-faces img:nth-child(n + 19) {
+  display: none;
+}
+@media (min-width: 860px) {
+  .hero-fan {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: center;
+    max-width: 72rem;
+    margin-inline: auto;
+  }
+  .hero-fan > :not(:nth-child(2)) {
+    display: block;
+  }
+  .hero-fan > :nth-child(1) {
+    rotate: -5deg;
+    translate: 2% 0;
+  }
+  .hero-fan > :nth-child(2) {
+    position: relative;
+    z-index: 1;
+  }
+  .hero-fan > :nth-child(3) {
+    rotate: 5deg;
+    translate: -2% 0;
+  }
+  .hero-fan--portrait {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+  /* Same staging as the case-study heroes: upright screens, stepped heights. */
+  .hero-fan--devices {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 1.75rem;
+    max-width: none;
+  }
+  .hero-fan--devices > :nth-child(1) {
+    rotate: none;
+    translate: 0 -1.5rem;
+  }
+  .hero-fan--devices > :nth-child(3) {
+    rotate: none;
+    translate: 0 -3.5rem;
+  }
+  .hero-faces {
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+  }
+  .hero-faces img:nth-child(n + 19) {
+    display: block;
+  }
+}
+@media (min-width: 1024px) {
+  .page-hero[data-layout='split'] .page-hero-layout {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 5rem;
+    align-items: end;
+  }
+  .page-hero[data-layout='split'] .page-type {
+    font-size: var(--type-section);
+  }
+  .page-hero[data-layout='split'] .page-hero-copy {
+    padding-bottom: calc(var(--hero-overlap) + var(--space-block));
+  }
 }
 /* Legal pages are one document: opener spacing on top, a full section below. */
 .page-opener.legal-page {
@@ -894,6 +1049,7 @@ body {
       display: flex;
       align-items: center;
       pointer-events: none;
+      --image-focus: none; /* the crossfade replaces the shared image fade */
       animation: pin-swap linear both;
     }
     .pin-media > * { flex: 1; pointer-events: auto; }
@@ -933,14 +1089,26 @@ body {
   18%, 100% { opacity: 1; visibility: visible; translate: 0 0; rotate: 0deg; }
 }
 
-/* Dark theme: the primary action keeps a denim block (white text 6.7:1, and it
-   still reads against the page). Tint surfaces need no override: --portfolio-tint turns to a translucent sky. */
-@media screen {
-  :root[data-theme='dark'] .action-link {
-    --action-fill: var(--action-dark);
-    --action-fill-hover: var(--action-dark-hover);
-    --action-frame: rgb(var(--accent-rgb) / 0.45);
-    color: var(--dark-fg);
+/* Images come into focus as they scroll in, a quieter version of the work
+   close-ups (illustration.css). The frame animates, not the image: a frame that
+   clips is a scroll container, so view() on the image inside it never advances.
+   A new image component adds its frame here. Skipped where something else
+   already animates the image: page heroes (.hero-in), the work close-ups, and
+   the pinned list while it is pinned (--image-focus: none). Bare pages (OG cards, the résumé PDF) stay still, as does
+   everything with reduced motion or without scroll timelines. */
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    body[data-print-layout='site'] main :is(
+      .illustration-frame, .plate__frame, .fband__frame, .device, .offset-frame,
+      .site-shot-mount, .scroll-shot-mount, .gallery-strip > img, .case-for__faces
+    ):not(.hero-in *, .work-image *) {
+      animation: var(--image-focus, image-focus) linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
   }
-  :root[data-theme='dark'] .work-section { background: var(--dark-bg); }
+}
+@keyframes image-focus {
+  from { opacity: .35; filter: blur(8px); scale: .97; }
+  to { opacity: 1; filter: none; scale: 1; }
 }

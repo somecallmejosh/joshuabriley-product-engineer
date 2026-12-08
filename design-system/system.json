@@ -29,8 +29,8 @@
     "color": {
       "paper": {
         "$type": "color",
-        "$value": "#FAFBFC",
-        "$description": "Page background. Near-white with a faint cool cast.",
+        "$value": "#FDFCFA",
+        "$description": "Page background. Soft white.",
         "$extensions": {
           "site": {
             "cssVar": "--paper",
@@ -42,7 +42,7 @@
       },
       "raised": {
         "$type": "color",
-        "$value": "#FDFDFC",
+        "$value": "#FFFFFF",
         "$description": "Raised surfaces that lift off paper. Use sparingly. Too many white cards on paper make a page look generated (see rules.json guidelines).",
         "$extensions": {
           "site": {
@@ -68,8 +68,8 @@
       },
       "ink": {
         "$type": "color",
-        "$value": "#1A1B1E",
-        "$description": "Primary text and dark (ink) surfaces.",
+        "$value": "#1C2536",
+        "$description": "Primary text and dark surfaces (footer, home work section). Deep blue, so dark areas sit with the pastels.",
         "$extensions": {
           "site": {
             "cssVar": "--ink",
@@ -81,7 +81,7 @@
       },
       "ink-soft": {
         "$type": "color",
-        "$value": "#292A2E",
+        "$value": "#2A3448",
         "$description": "Slightly lifted ink for layered dark surfaces.",
         "$extensions": {
           "site": {
@@ -93,8 +93,8 @@
       },
       "ink-muted": {
         "$type": "color",
-        "$value": "#565760",
-        "$description": "Secondary text. It is 6.9:1 on paper, so it passes AA.",
+        "$value": "#525A6B",
+        "$description": "Secondary text. It is 6.7:1 on paper, so it passes AA.",
         "$extensions": {
           "site": {
             "cssVar": "--ink-muted",
@@ -119,7 +119,7 @@
       },
       "line": {
         "$type": "color",
-        "$value": "#E5E7EB",
+        "$value": "#E8E6E6",
         "$description": "Hairline rules and borders.",
         "$extensions": {
           "site": {
@@ -132,7 +132,7 @@
       },
       "line-strong": {
         "$type": "color",
-        "$value": "#D4D7DD",
+        "$value": "#D6D5D9",
         "$description": "Emphasized rules and input borders.",
         "$extensions": {
           "site": {
@@ -192,7 +192,7 @@
       "accent-on-ink": {
         "$type": "color",
         "$value": "#6BA6D8",
-        "$description": "Accent value on dark ink surfaces (6.6:1). The surface rules in site.css apply it automatically. Do not select it directly."
+        "$description": "Accent value on dark ink surfaces (5.9:1). The surface rules in site.css apply it automatically. Do not select it directly."
       },
       "accent-pressed": {
         "$type": "color",
@@ -209,7 +209,7 @@
       "denim": {
         "$type": "color",
         "$value": "#244C71",
-        "$description": "Deep denim for filled actions and selected states (paper text 8.6:1), and for editorial text accents. Fill with var(--denim), colour text with var(--portfolio-blue): they split in dark mode. Never a section or card background; surfaces use tint.",
+        "$description": "Deep denim: the default fill for actions and selected states (paper text 8.6:1) and for editorial text accents. Fill with var(--denim), colour text with var(--portfolio-blue); under data-band or data-project both become that page's accent. Never a section or card background; surfaces use tint.",
         "$extensions": {
           "site": {
             "cssVar": "--portfolio-blue"
@@ -218,12 +218,155 @@
       },
       "tint": {
         "$type": "color",
-        "$value": "#F0F3F6",
-        "$description": "The one light tint surface: feature bands, cards, tool stages, and workspaces. Ink and ink-muted text both pass AA on it. In dark mode it becomes a translucent sky over the page.",
+        "$value": "#EDF2F7",
+        "$description": "The light tint surface: feature sections, cards, tool stages, and workspaces. This pale denim is the default. Under data-band or data-project, site.css mixes it from that colour (50% over paper, or 60% over the page in the dark theme), so a page's tinted sections match its opening. Ink, ink-muted and accent text pass AA on every mix (audit:contrast).",
         "$extensions": {
           "site": {
             "cssVar": "--portfolio-tint"
           }
+        }
+      },
+      "hero": {
+        "$description": "Page colours: one hue per page family. BaseLayout's band prop sets data-band on <body>. The pastel colours the opening and picture mats at full strength (--hero-band, --mat-fill) and tinted sections use the paler mix (--portfolio-tint). The -deep shade is the page's accent on light surfaces (buttons, links, focus rings, figures, drawings); the -bright shade is the accent on ink and in the dark theme, where buttons carry dark text. The -dark value is the band in the dark theme. Ink, ink-muted and the page's own accent pass AA on each (audit:contrast). Case studies use color.project the same way. The home and legal pages use the default denim on paper.",
+        "denim": {
+          "$type": "color",
+          "$value": "#DCE8F3",
+          "$description": "Denim band: case studies, style guide."
+        },
+        "denim-deep": {
+          "$type": "color",
+          "$value": "#2E5C8A",
+          "$description": "Denim accent on light surfaces (--hue-deep)."
+        },
+        "denim-bright": {
+          "$type": "color",
+          "$value": "#6BA6D8",
+          "$description": "Denim accent on ink and in the dark theme (--hue-bright)."
+        },
+        "denim-dark": {
+          "$type": "color",
+          "$value": "#111E2B",
+          "$description": "Denim band in the dark theme."
+        },
+        "apricot": {
+          "$type": "color",
+          "$value": "#FBE7D3",
+          "$description": "Apricot band: about, 404, Fictional UX Engineers posts."
+        },
+        "apricot-deep": {
+          "$type": "color",
+          "$value": "#8F4A1C",
+          "$description": "Apricot accent on light surfaces (--hue-deep)."
+        },
+        "apricot-bright": {
+          "$type": "color",
+          "$value": "#EEAA76",
+          "$description": "Apricot accent on ink and in the dark theme (--hue-bright)."
+        },
+        "apricot-dark": {
+          "$type": "color",
+          "$value": "#2A1C10",
+          "$description": "Apricot band in the dark theme."
+        },
+        "sage": {
+          "$type": "color",
+          "$value": "#E0ECDC",
+          "$description": "Sage band: résumé, Wild Interfaces posts."
+        },
+        "sage-deep": {
+          "$type": "color",
+          "$value": "#3B6642",
+          "$description": "Sage accent on light surfaces (--hue-deep)."
+        },
+        "sage-bright": {
+          "$type": "color",
+          "$value": "#8FC397",
+          "$description": "Sage accent on ink and in the dark theme (--hue-bright)."
+        },
+        "sage-dark": {
+          "$type": "color",
+          "$value": "#15221A",
+          "$description": "Sage band in the dark theme."
+        },
+        "butter": {
+          "$type": "color",
+          "$value": "#F8EFCF",
+          "$description": "Butter band: contact, games."
+        },
+        "butter-deep": {
+          "$type": "color",
+          "$value": "#80520E",
+          "$description": "Butter accent on light surfaces (--hue-deep)."
+        },
+        "butter-bright": {
+          "$type": "color",
+          "$value": "#DCBC55",
+          "$description": "Butter accent on ink and in the dark theme (--hue-bright)."
+        },
+        "butter-dark": {
+          "$type": "color",
+          "$value": "#262010",
+          "$description": "Butter band in the dark theme."
+        },
+        "lavender": {
+          "$type": "color",
+          "$value": "#E8E4F5",
+          "$description": "Lavender band: testimonials, UI Court posts."
+        },
+        "lavender-deep": {
+          "$type": "color",
+          "$value": "#5B4A94",
+          "$description": "Lavender accent on light surfaces (--hue-deep)."
+        },
+        "lavender-bright": {
+          "$type": "color",
+          "$value": "#B3A4E6",
+          "$description": "Lavender accent on ink and in the dark theme (--hue-bright)."
+        },
+        "lavender-dark": {
+          "$type": "color",
+          "$value": "#1E1A2E",
+          "$description": "Lavender band in the dark theme."
+        },
+        "blush": {
+          "$type": "color",
+          "$value": "#F9E3EA",
+          "$description": "Blush band: the writing index."
+        },
+        "blush-deep": {
+          "$type": "color",
+          "$value": "#963F62",
+          "$description": "Blush accent on light surfaces (--hue-deep)."
+        },
+        "blush-bright": {
+          "$type": "color",
+          "$value": "#EA9DB7",
+          "$description": "Blush accent on ink and in the dark theme (--hue-bright)."
+        },
+        "blush-dark": {
+          "$type": "color",
+          "$value": "#2A1620",
+          "$description": "Blush band in the dark theme."
+        },
+        "aqua": {
+          "$type": "color",
+          "$value": "#D8EDEF",
+          "$description": "Aqua band: tools."
+        },
+        "aqua-deep": {
+          "$type": "color",
+          "$value": "#1C6470",
+          "$description": "Aqua accent on light surfaces (--hue-deep)."
+        },
+        "aqua-bright": {
+          "$type": "color",
+          "$value": "#72C2CD",
+          "$description": "Aqua accent on ink and in the dark theme (--hue-bright)."
+        },
+        "aqua-dark": {
+          "$type": "color",
+          "$value": "#0E2327",
+          "$description": "Aqua band in the dark theme."
         }
       },
       "legacy": {
@@ -256,7 +399,7 @@
         },
         "plum": {
           "$type": "color",
-          "$value": "#1A1B1E",
+          "$value": "#1C2536",
           "$extensions": {
             "site": {
               "deprecated": true,
@@ -269,7 +412,7 @@
         },
         "navy": {
           "$type": "color",
-          "$value": "#1A1B1E",
+          "$value": "#1C2536",
           "$extensions": {
             "site": {
               "deprecated": true,
@@ -282,7 +425,7 @@
         },
         "charcoal": {
           "$type": "color",
-          "$value": "#1A1B1E",
+          "$value": "#1C2536",
           "$extensions": {
             "site": {
               "deprecated": true,
@@ -295,7 +438,7 @@
         },
         "sage": {
           "$type": "color",
-          "$value": "#565760",
+          "$value": "#525A6B",
           "$extensions": {
             "site": {
               "deprecated": true,
@@ -308,7 +451,7 @@
         },
         "sky": {
           "$type": "color",
-          "$value": "#565760",
+          "$value": "#525A6B",
           "$extensions": {
             "site": {
               "deprecated": true,
@@ -363,7 +506,7 @@
         }
       },
       "project": {
-        "$description": "Case-study palettes. Each client case study wears its product's colour in its hero band, stat figures and next-project card, and nowhere else on the site. site.css scopes them as --project-band, --project-band-ink, --project-band-muted, --project-accent under [data-project='<key>'] (accent-on-dark replaces accent on dark surfaces and in the dark theme; the light bands take their dark set in the dark theme). Every text pair clears AA (audit:contrast). Band ink is paper (#FAFBFC) where no band-ink token is listed.",
+        "$description": "Case-study palettes. Each case study wears its product's colour in its hero and approach bands, tinted sections, picture mats, stat figures and next-project card, and across its deep-dive, feedback, gallery and interview pages. Elsewhere only the mat around that project's picture uses it. site.css scopes them as --project-band, --project-band-ink, --project-band-muted, --project-accent under [data-project='<key>'] (accent-on-dark replaces accent on dark surfaces and in the dark theme; the light bands take their dark set in the dark theme). Every text pair clears AA (audit:contrast).",
         "berxi": {
           "band": {
             "$type": "color",
@@ -493,23 +636,43 @@
         "rudiment-ui": {
           "band": {
             "$type": "color",
-            "$value": "#1B1313",
-            "$description": "Rudiment near-black hero band."
+            "$value": "#F9E1E3",
+            "$description": "Rudiment pale rose hero band."
+          },
+          "band-ink": {
+            "$type": "color",
+            "$value": "#3A1216",
+            "$description": "Text on the Rudiment band (13.2:1)."
           },
           "band-muted": {
             "$type": "color",
-            "$value": "#C9B8B5",
-            "$description": "Secondary text on the Rudiment band (9.6:1)."
+            "$value": "#7A474C",
+            "$description": "Secondary text on the Rudiment band (6.0:1)."
           },
           "accent": {
             "$type": "color",
             "$value": "#B52713",
-            "$description": "Rudiment red for figures and rules on paper and tint (5.8:1 on tint)."
+            "$description": "Rudiment red for figures and rules on paper and tint (5.2:1 on the band)."
           },
           "accent-on-dark": {
             "$type": "color",
-            "$value": "#F26A52",
-            "$description": "Rudiment red on dark surfaces (5.6:1 on dark tint)."
+            "$value": "#F58A76",
+            "$description": "Rudiment coral on dark surfaces (7.6:1 on the dark band; AA on lifted ink panels too)."
+          },
+          "dark-band": {
+            "$type": "color",
+            "$value": "#1B1313",
+            "$description": "Rudiment band in the dark theme."
+          },
+          "dark-band-ink": {
+            "$type": "color",
+            "$value": "#FAFBFC",
+            "$description": "Text on the dark Rudiment band."
+          },
+          "dark-band-muted": {
+            "$type": "color",
+            "$value": "#C9B8B5",
+            "$description": "Secondary text on the dark Rudiment band (9.6:1)."
           }
         }
       },
@@ -517,12 +680,12 @@
         "$description": "Dark theme values. site.css applies them on screen under :root[data-theme='dark'] by reassigning the light custom properties (--paper, --ink, ...), so components keep using the same tokens. Inside ink bands --ink and --paper swap, so bands take the page colour and hairlines mark their edges instead of a fill. Print always uses the light values.",
         "paper": {
           "$type": "color",
-          "$value": "#0F1012",
+          "$value": "#10141C",
           "$description": "Dark page background (--paper, --dark-bg). Ink bands blend into it."
         },
         "raised": {
           "$type": "color",
-          "$value": "#17181B",
+          "$value": "#181D27",
           "$description": "Dark raised surface (--raised)."
         },
         "surface-warm": {
@@ -537,33 +700,23 @@
         },
         "ink-muted": {
           "$type": "color",
-          "$value": "#A0A3AB",
+          "$value": "#A0A7B5",
           "$description": "Dark-theme secondary text (--ink-muted). AA on dark paper and raised."
         },
         "ink-faint": {
           "$type": "color",
-          "$value": "#5C5F66",
+          "$value": "#5B6170",
           "$description": "Dark-theme decoration only (--ink-faint). Never text."
         },
         "line": {
           "$type": "color",
-          "$value": "#26282C",
+          "$value": "#262C38",
           "$description": "Dark-theme hairline (--line). Also marks where a band starts and ends."
         },
         "line-strong": {
           "$type": "color",
-          "$value": "#34373C",
+          "$value": "#353C4A",
           "$description": "Dark-theme emphasized hairline (--line-strong)."
-        },
-        "action": {
-          "$type": "color",
-          "$value": "#386C9F",
-          "$description": "Primary action fill in dark (--action-dark). White text 5.5:1; 3.4:1 against dark paper so the block reads as a control."
-        },
-        "action-hover": {
-          "$type": "color",
-          "$value": "#2E5C8A",
-          "$description": "Primary action hover in dark (--action-dark-hover): deepens on hover, as in light."
         }
       }
     },
@@ -696,6 +849,49 @@
           }
         }
       }
+    },
+    "radius": {
+      "$description": "Corner scale. Nothing on the site uses another radius except circles, drawn devices, and tool or game samples whose radius is the subject. Full-width bands stay square.",
+      "sm": {
+        "$type": "dimension",
+        "$value": "0.5rem",
+        "$description": "Inline code, small thumbnails, pictures at the inner edge of a mat. Tailwind rounded-sm.",
+        "$extensions": {
+          "site": {
+            "cssVar": "--radius-sm"
+          }
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "0.875rem",
+        "$description": "Fields, code blocks, framed pictures, small panels. Tailwind rounded.",
+        "$extensions": {
+          "site": {
+            "cssVar": "--radius-md"
+          }
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "1.5rem",
+        "$description": "Cards, mats, large panels, portraits. Tailwind rounded-lg.",
+        "$extensions": {
+          "site": {
+            "cssVar": "--radius-lg"
+          }
+        }
+      },
+      "pill": {
+        "$type": "dimension",
+        "$value": "999px",
+        "$description": "Every button, chip, tab and meter. Tailwind rounded-full.",
+        "$extensions": {
+          "site": {
+            "cssVar": "--radius-pill"
+          }
+        }
+      }
     }
   },
   "rules": {
@@ -748,7 +944,11 @@
       },
       {
         "id": "one-accent",
-        "rule": "There is exactly one accent hue. Don't add a second highlight color, gradient, or 'candy' palette for variety; hierarchy comes from type weight and size. The one sanctioned exception is a case study's own product palette (tokens.json color.project), confined to its hero band, stat figures and next-project card. Page titles are one typeface with no colored end mark (the site's round dots are the accent cue; a heavy period reads as a square and competes with them); the serif italic is reserved for quotes and asides, never a phrase inside a heading."
+        "rule": "Each page has exactly one hue. BaseLayout's band prop (tokens.json color.hero) or a case study's project prop (color.project) sets it: the pastel colours surfaces (the opening, tinted sections, picture mats) and its deep shade is the accent for buttons, links, focus rings, figures and drawings. On ink and in the dark theme the accent is the bright shade. Home and legal pages use the default denim. Don't add a second highlight color or gradient to a page. An element shows another page's hue only when it represents that page or project: the mat around a project's picture, the next-project card, home's testimonials in the Testimonials lavender, a post or series on the writing index in its category's colour (band in src/lib/writing-topics.ts; every category has its own). Body text and headings stay ink. Page titles are one typeface with no colored end mark (the site's round dots are the accent cue; a heavy period reads as a square and competes with them); the serif italic is reserved for quotes and asides, never a phrase inside a heading."
+      },
+      {
+        "id": "soft-corners",
+        "rule": "Corners come from the radius scale (tokens.json radius): sm for inline code and pictures inside a mat, md for fields, code blocks and framed pictures, lg for cards, mats, panels and portraits, pill for every button, chip, tab and meter. A rounded box inside another uses a smaller step than its parent. Full-width bands stay square. Buttons are flat pills with no outline frame or dot; the offset outline belongs to photos."
       },
       {
         "id": "no-default-cards",
@@ -760,7 +960,7 @@
       },
       {
         "id": "tools-stay-on-brand",
-        "rule": "Interactive islands must look like the site, not third-party widgets: navy accent plus in-key editorial hues, the site's type and controls."
+        "rule": "Interactive islands must look like the site, not third-party widgets: the page's accent plus in-key editorial hues, the site's type, controls and corners."
       },
       {
         "id": "case-study-plates",
@@ -2270,6 +2470,71 @@
       ]
     },
     {
+      "name": "PageHero",
+      "path": "src/components/patterns/PageHero.astro",
+      "group": "patterns",
+      "note": "A page opening: the title on a pastel band, with artwork that bridges the band and the page.",
+      "href": "/about/",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "lede",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "art",
+          "type": "HeroArtName",
+          "required": true
+        },
+        {
+          "name": "layout",
+          "type": "'centered' | 'split'",
+          "required": false,
+          "default": "'centered'"
+        },
+        {
+          "name": "floor",
+          "type": "'paper' | 'tint'",
+          "required": false,
+          "default": "'paper'",
+          "description": "Surface of the next section, which the artwork's lower edge sits on."
+        }
+      ]
+    },
+    {
+      "name": "HeroArt",
+      "path": "src/components/patterns/HeroArt.astro",
+      "group": "patterns",
+      "note": "The screens, drawings, and photos shown in each page opening.",
+      "href": "/projects/",
+      "props": [
+        {
+          "name": "name",
+          "type": "'about' | 'projects' | 'testimonials' | 'resume' | 'contact' | 'blog' | 'tools' | 'play' | 'style-guide'",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "HeroDrawing",
+      "path": "src/components/patterns/HeroDrawing.astro",
+      "group": "patterns",
+      "note": "The postcard and design-system drawings made for page openings.",
+      "href": "/contact/",
+      "props": [
+        {
+          "name": "drawing",
+          "type": "'postcard' | 'type' | 'color' | 'controls'",
+          "required": true
+        }
+      ]
+    },
+    {
       "name": "Portrait",
       "path": "src/components/patterns/Portrait.astro",
       "group": "patterns",
@@ -2640,6 +2905,12 @@
           "name": "post",
           "type": "IllustratedPost",
           "required": true
+        },
+        {
+          "name": "band",
+          "type": "HeroBand",
+          "required": false,
+          "description": "The post's category colour, when it differs from the page's."
         },
         {
           "name": "class",

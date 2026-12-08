@@ -1,32 +1,33 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import PageHero from '~/components/patterns/PageHero.astro';
 import Container from '~/components/layout/Container.astro';
 import ContactForm from '~/components/islands/ContactForm.astro';
 import Portrait from '~/components/patterns/Portrait.astro';
 ---
-<BaseLayout title="Contact | Joshua Briley" description="Write to Joshua Briley about a project, appeal a UI Court verdict, suggest the next Fictional UX Engineer, or compare notes on design systems.">
-  <section class="page-opener contact-opener">
+<BaseLayout band="butter" title="Contact | Joshua Briley" description="Write to Joshua Briley about a project, appeal a UI Court verdict, suggest the next Fictional UX Engineer, or compare notes on design systems.">
+  <PageHero
+    title="Contact Joshua Briley"
+    lede="Write about a project, a design system, or a UI Court verdict you’d like to appeal."
+    art="contact"
+    layout="split"
+  />
+  <section class="contact-section" aria-label="Contact form and details">
     <Container width="wide">
-      <div class="contact-layout">
-        <div class="contact-invite">
-          <h1 class="page-type hero-in hero-in-2">Contact Joshua Briley</h1>
-          <p class="page-lede hero-in hero-in-3">Write about a project, a design system, or a UI Court verdict you’d like to appeal.</p>
+      <div class="contact-body">
+        <div class="contact-stage hero-in hero-in-4">
+          <ContactForm />
         </div>
-        <div class="contact-body">
-          <div class="contact-stage hero-in hero-in-4">
-            <ContactForm />
-          </div>
-          <div class="contact-card hero-in hero-in-4">
-            <span class="offset-frame contact-avatar-frame"><Portrait class="contact-avatar" /></span>
-            <div>
-              <p class="contact-name">Joshua Briley</p>
-              <p class="contact-role">Product Design Engineer</p>
-              <p class="contact-place">Barkhamsted, Connecticut</p>
-              <ul class="contact-direct">
-                <li><a class="editorial-link" href="mailto:josh@thebrileys.com">josh@thebrileys.com</a></li>
-                <li><a class="editorial-link" href="https://www.linkedin.com/in/joshuabriley/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></li>
-              </ul>
-            </div>
+        <div class="contact-card hero-in hero-in-4">
+          <span class="offset-frame contact-avatar-frame"><Portrait class="contact-avatar" /></span>
+          <div>
+            <p class="contact-name">Joshua Briley</p>
+            <p class="contact-role">Product Design Engineer</p>
+            <p class="contact-place">Barkhamsted, Connecticut</p>
+            <ul class="contact-direct">
+              <li><a class="editorial-link" href="mailto:josh@thebrileys.com">josh@thebrileys.com</a></li>
+              <li><a class="editorial-link" href="https://www.linkedin.com/in/joshuabriley/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></li>
+            </ul>
           </div>
         </div>
       </div>
@@ -35,7 +36,7 @@ import Portrait from '~/components/patterns/Portrait.astro';
 </BaseLayout>
 
 <style>
-  .contact-opener { padding-bottom: var(--space-section); }
+  .contact-section { padding-block: var(--space-block) var(--space-section); }
   .contact-card {
     display: flex;
     gap: 1rem;
@@ -50,8 +51,7 @@ import Portrait from '~/components/patterns/Portrait.astro';
   .contact-name { font-weight: 600; color: var(--ink); }
   .contact-role, .contact-place { font-size: var(--type-small); color: var(--ink-muted); }
   .contact-direct { display: grid; justify-items: start; margin-top: -0.25rem; }
-  .contact-body { margin-top: 2.5rem; }
-  .contact-stage { max-width: 44rem; padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); background: var(--portfolio-tint); }
+  .contact-stage { border-radius: var(--radius-lg); max-width: 44rem; padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); background: var(--portfolio-tint); }
   @media (min-width: 1024px) {
     .contact-body { display: grid; grid-template-columns: minmax(0, 44rem) minmax(23rem, 1fr); gap: 4rem; align-items: start; }
     .contact-card { position: sticky; top: 7rem; gap: 1.25rem; margin-top: 0; }

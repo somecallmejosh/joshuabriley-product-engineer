@@ -13,6 +13,10 @@ export const CONTACT = {
 export const SUMMARY =
   'Product design engineer with 20+ years of designing and building accessible production interfaces with product, design, and engineering teams. Works across design systems, reusable components, Web Components, and interaction design, in Vue, Stencil, React, Ruby on Rails, TypeScript, HTML, and CSS. Currently builds and maintains Stencil components for a design system used by about 3,500 designers and engineers.'
 
+/** Short version of SUMMARY for the /resume/ hero. The PDF keeps the full one. */
+export const HERO_INTRO =
+  '20+ years of designing and building accessible interfaces with product, design, and engineering teams. Currently building components for a design system used by about 3,500 designers and engineers.'
+
 /**
  * `role` describes the work. Where an employer's HR title differs, `officialRole`
  * carries it verbatim so background checks still match; both résumé views print it.

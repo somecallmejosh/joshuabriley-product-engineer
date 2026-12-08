@@ -10,6 +10,8 @@ import Footer from '~/components/chrome/Footer.astro';
 import InspectorMode from '~/components/islands/InspectorMode.astro';
 import ViewSource from '~/components/islands/ViewSource.astro';
 import Lightbox from '~/components/patterns/Lightbox.astro';
+import tokens from '../../design-system/tokens.json';
+import type { HeroBand } from '~/lib/hero-bands';
 import { ogImageForPath } from '~/lib/og-pages.mjs';
 
 interface ArticleMeta {
@@ -28,6 +30,10 @@ interface Props {
   /** Disable rendering header/footer (e.g. for the inventory showcase landing). */
   bare?: boolean;
   mainClass?: string;
+  /** The page's hue: a pastel for its opening, tinted sections and mats, and a deep shade for buttons, links and accents. */
+  band?: HeroBand;
+  /** A case study's palette key, used instead of `band`. */
+  project?: string;
   /** Absolute or root-relative path to the social share image. */
   image?: string;
   /** Open Graph type. Defaults to 'website' (or 'article' if `article` is provided). */
@@ -51,6 +57,8 @@ const {
   pathname = Astro.url.pathname,
   bare = false,
   mainClass,
+  band,
+  project,
   image: imageProp,
   ogType,
   article,
@@ -153,7 +161,7 @@ const jsonLdGraph = {
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#1A1B1E" />
+    <meta name="theme-color" content={tokens.color.ink.$value} />
     {/* Theme before first paint: stored choice, else the OS. Bare pages (OG
          cards, the résumé PDF source) always render light. */}
     {!bare && <script is:inline>
@@ -210,7 +218,7 @@ const jsonLdGraph = {
 
     <slot name="head" />
   </head>
-  <body class="text-ink font-body antialiased" data-print-layout={bare ? 'document' : 'site'}>
+  <body class="text-ink font-body antialiased" data-print-layout={bare ? 'document' : 'site'} data-band={band} data-project={project}>
     <SkipLink />
     {!bare && <Header />}
     {!bare && <div class="print-only print-masthead" aria-hidden="true"><span>Joshua Briley · Product design engineer</span><span>{new URL(SITE_URL).host}</span></div>}

@@ -48,8 +48,8 @@
 .article-prose :where(h4):not(:where(.not-prose, .not-prose *)) { font-size: var(--type-body); }
 .article-prose .lede { font-size: var(--type-lede); line-height: 1.6; letter-spacing: -.02em; }
 .article-prose .pullquote { text-align: left; font-size: var(--type-subsection); color: var(--portfolio-blue); border-left: 3px solid var(--portfolio-blue); padding-left: 1.25rem; margin-block: 2.5rem; }
-.article-prose :where(pre):not(:where(.not-prose, .not-prose *)) { border-radius: 0; max-width: 100%; padding: 1.25rem; font-size: var(--type-caption); overscroll-behavior-x: contain; }
-.article-prose :where(:not(pre) > code):not(:where(.not-prose, .not-prose *)) { border-radius: 0; }
+.article-prose :where(pre):not(:where(.not-prose, .not-prose *)) { border-radius: var(--radius-md); max-width: 100%; padding: 1.25rem; font-size: var(--type-caption); overscroll-behavior-x: contain; }
+.article-prose :where(:not(pre) > code):not(:where(.not-prose, .not-prose *)) { border-radius: var(--radius-sm); }
 .article-prose .article-table-frame { position: relative; margin: 2.5rem 0; }
 .article-prose .article-table { overflow-x: auto; overscroll-behavior-x: contain; }
 .article-prose .article-table table { display: table; width: 100%; min-width: 38rem; margin: 0; font-size: var(--type-small); border: 0; border-radius: 0; box-shadow: none; line-height: 1.6; }
@@ -60,7 +60,7 @@
 .article-prose .article-table th { font-family: var(--font-hanken), system-ui, sans-serif; text-transform: none; letter-spacing: 0; font-size: var(--type-caption); font-weight: 700; color: var(--ink); border-bottom-color: var(--line-strong) !important; }
 .article-prose .article-table td:first-child { font-size: inherit; color: var(--ink); }
 .article-prose .article-table tbody tr:last-child td { border-bottom: 0 !important; }
-.article-prose .article-table code { border-radius: 0; }
+.article-prose .article-table code { border-radius: var(--radius-sm); }
 .article-prose .footnotes { font-size: var(--type-small); overflow-wrap: anywhere; }
 .article-real-work { margin-top: var(--space-block); }
 .article-real-work p { margin-top: .5rem; max-width: 60ch; font-size: var(--type-body); line-height: 1.6; }

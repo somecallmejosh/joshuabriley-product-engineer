@@ -121,7 +121,11 @@
     },
     {
       "id": "one-accent",
-      "rule": "There is exactly one accent hue. Don't add a second highlight color, gradient, or 'candy' palette for variety; hierarchy comes from type weight and size. The one sanctioned exception is a case study's own product palette (tokens.json color.project), confined to its hero band, stat figures and next-project card. Page titles are one typeface with no colored end mark (the site's round dots are the accent cue; a heavy period reads as a square and competes with them); the serif italic is reserved for quotes and asides, never a phrase inside a heading."
+      "rule": "Each page has exactly one hue. BaseLayout's band prop (tokens.json color.hero) or a case study's project prop (color.project) sets it: the pastel colours surfaces (the opening, tinted sections, picture mats) and its deep shade is the accent for buttons, links, focus rings, figures and drawings. On ink and in the dark theme the accent is the bright shade. Home and legal pages use the default denim. Don't add a second highlight color or gradient to a page. An element shows another page's hue only when it represents that page or project: the mat around a project's picture, the next-project card, home's testimonials in the Testimonials lavender, a post or series on the writing index in its category's colour (band in src/lib/writing-topics.ts; every category has its own). Body text and headings stay ink. Page titles are one typeface with no colored end mark (the site's round dots are the accent cue; a heavy period reads as a square and competes with them); the serif italic is reserved for quotes and asides, never a phrase inside a heading."
+    },
+    {
+      "id": "soft-corners",
+      "rule": "Corners come from the radius scale (tokens.json radius): sm for inline code and pictures inside a mat, md for fields, code blocks and framed pictures, lg for cards, mats, panels and portraits, pill for every button, chip, tab and meter. A rounded box inside another uses a smaller step than its parent. Full-width bands stay square. Buttons are flat pills with no outline frame or dot; the offset outline belongs to photos."
     },
     {
       "id": "no-default-cards",
@@ -133,7 +137,7 @@
     },
     {
       "id": "tools-stay-on-brand",
-      "rule": "Interactive islands must look like the site, not third-party widgets: navy accent plus in-key editorial hues, the site's type and controls."
+      "rule": "Interactive islands must look like the site, not third-party widgets: the page's accent plus in-key editorial hues, the site's type, controls and corners."
     },
     {
       "id": "case-study-plates",

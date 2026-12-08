@@ -13,16 +13,17 @@
  * after any edit to that file.
  */
 import { chromium } from 'playwright';
-import { statSync } from 'node:fs';
+import { mkdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = resolve(ROOT, 'public/resume.pdf');
+const PREVIEW = resolve(ROOT, 'src/assets/resume/page-1.png');
 const URL_ = process.env.RESUME_URL ?? 'http://localhost:4321/resume-print/';
 
 const browser = await chromium.launch();
-const page = await browser.newPage();
+const page = await browser.newPage({ deviceScaleFactor: 2 });
 
 try {
   const res = await page.goto(URL_, { waitUntil: 'networkidle', timeout: 20_000 });
@@ -42,7 +43,21 @@ try {
     margin: { top: '0', right: '0', bottom: '0', left: '0' },
   });
 
+  // The /resume/ hero shows page 1. Screenshots ignore @page, so recreate the
+  // letter sheet and its margins (0.62in 0.68in) at 96dpi.
+  await page.setViewportSize({ width: 816, height: 1056 });
+  await page.addStyleTag({ content: 'body { box-sizing: border-box; width: 816px !important; padding: 0.62in 0.68in !important; }' });
+  // End the sheet on a whole line, above the bottom margin.
+  await page.evaluate(() => {
+    for (const el of document.querySelectorAll('h1, h2, h3, p, li, dt, dd')) {
+      if (el.getBoundingClientRect().bottom > 1056 - 60 && !el.querySelector('p, li, h3')) el.style.visibility = 'hidden';
+    }
+  });
+  mkdirSync(dirname(PREVIEW), { recursive: true });
+  await page.screenshot({ path: PREVIEW, clip: { x: 0, y: 0, width: 816, height: 1056 } });
+
   const kb = (statSync(OUT).size / 1024).toFixed(1);
+  console.log('✓ src/assets/resume/page-1.png');
   console.log(`✓ public/resume.pdf  (${kb} KB)`);
 } finally {
   await browser.close();

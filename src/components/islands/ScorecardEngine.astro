@@ -435,7 +435,7 @@ const labels = [
   .subject-card {
     position: relative;
     background: transparent;
-    border-radius: 4px;
+    border-radius: var(--radius-lg);
     border: 1px solid var(--line);
     transition: border-color 0.35s var(--ease-out);
   }
@@ -529,6 +529,7 @@ const labels = [
   }
   .choice-bar {
     display: block;
+    border-radius: 0.25rem;
     height: 0.5rem;
     background: color-mix(in srgb, var(--line-strong) 55%, transparent);
     transform-origin: bottom;

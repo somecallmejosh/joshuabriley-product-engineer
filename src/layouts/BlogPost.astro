@@ -4,6 +4,7 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 import Container from '~/components/layout/Container.astro';
 import ArticleIllustration from '~/components/patterns/ArticleIllustration.astro';
 import { writing } from '~/lib/writing';
+import { bandForCategory } from '~/lib/writing-topics';
 import { hasIllustration } from '~/lib/article-illustrations';
 import GameStage from '~/components/patterns/GameStage.astro';
 import { gameForPost } from '~/lib/games';
@@ -42,7 +43,7 @@ const neighbours = [
 ].filter((post) => !!post);
 ---
 
-<BaseLayout title={`${title} | Joshua Briley`} description={description} pathname={pathname} mainClass="article-page" article={{ publishedTime: date, section: category, author: 'Joshua Briley' }}>
+<BaseLayout band={bandForCategory(category)} title={`${title} | Joshua Briley`} description={description} pathname={pathname} mainClass="article-page" article={{ publishedTime: date, section: category, author: 'Joshua Briley' }}>
   <header class="page-opener article-opener">
     <Container width="wide">
       <Breadcrumbs class="hero-in hero-in-1" items={[{ href: '/blog/', label: 'Writing' }]} current={title} />

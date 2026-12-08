@@ -1,8 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 import { writing } from '~/lib/writing';
-import { writingTopics } from '~/lib/writing-topics';
+import { bandForCategory, writingTopics } from '~/lib/writing-topics';
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import PageHero from '~/components/patterns/PageHero.astro';
 import Container from '~/components/layout/Container.astro';
 import ArticleIllustration from '~/components/patterns/ArticleIllustration.astro';
 import { hasIllustration } from '~/lib/article-illustrations';
@@ -17,7 +18,7 @@ const known = new Set(topics.map((topic) => topic.category));
 // Posts with an unlisted category remain visible without requiring an index edit.
 const groups = [
   ...topics.map((topic) => ({ ...topic, label: topic.category, posts: rest.filter((post) => post.data.category === topic.category) })),
-  { id: 'more-writing', title: 'More', emphasis: 'writing', label: 'More writing', description: 'Notes on interfaces and the teams that build them.', posts: rest.filter((post) => !known.has(post.data.category)) },
+  { id: 'more-writing', band: bandForCategory(''), title: 'More', emphasis: 'writing', label: 'More writing', description: 'Notes on interfaces and the teams that build them.', posts: rest.filter((post) => !known.has(post.data.category)) },
 ].filter((group) => group.posts.length > 0);
 // The series lineup: a compact index of the series, linking to their sections below.
 const countNoun: Record<string, string> = { 'wild-interfaces': 'episodes', 'ui-court': 'cases', 'fictional-ux-engineers': 'profiles' };
@@ -27,18 +28,17 @@ const lineup = topics
   .map((series) => ({ ...series, unit: countNoun[series.id] ?? 'articles' }));
 ---
 
-<BaseLayout title="Writing about interfaces | Joshua Briley" description="Three comedy series about interface design. In UI Court, bad patterns stand trial. Wild Interfaces narrates common components like a nature documentary. In Fictional UX Engineers, famous characters join product teams. Each story covers a real interface lesson.">
-  <section class="page-opener writing-opener">
-    <Container width="wide">
-      <h1 class="page-type hero-in hero-in-2">Writing about interfaces</h1>
-      <p class="page-lede hero-in hero-in-3">Three comedy series about interface design. In UI Court, bad patterns stand trial. Wild Interfaces narrates common components like a nature documentary. In Fictional UX Engineers, famous characters join product teams. Each story covers a real interface lesson.</p>
-    </Container>
-  </section>
+<BaseLayout band="blush" title="Writing about interfaces | Joshua Briley" description="Three comedy series about interface design. In UI Court, bad patterns stand trial. Wild Interfaces narrates common components like a nature documentary. In Fictional UX Engineers, famous characters join product teams. Each story covers a real interface lesson.">
+  <PageHero
+    title="Writing about interfaces"
+    lede="Three comedy series about interface design. In UI Court, bad patterns stand trial. Wild Interfaces narrates common components like a nature documentary. In Fictional UX Engineers, famous characters join product teams. Each story covers a real interface lesson."
+    art="blog"
+  />
 
   {lead && (
     <section class="latest-writing" aria-labelledby="latest-title">
       <Container width="wide">
-        <div class="latest-layout">
+        <div class="latest-layout" data-band={bandForCategory(lead.data.category)}>
           <div class="latest-copy">
             <p class="latest-context">Latest {writing[lead.id]?.format?.toLowerCase() ?? 'article'}</p>
             <h2 id="latest-title"><a href={`/blog/${lead.id}/`}>{lead.data.title}</a></h2>
@@ -58,7 +58,7 @@ const lineup = topics
       <h2 id="series-lineup-title" class="mono-label series-lineup-title">Series</h2>
       <ul role="list">
         {lineup.map((series) => (
-          <li>
+          <li data-band={series.band}>
             <a href={`#${series.id}`}>
               <span class="series-name">{series.category}</span>
               <span class="series-description">{series.description}</span>
@@ -71,7 +71,7 @@ const lineup = topics
   </nav>
 
   {groups.map((group) => (
-    <section id={group.id} class="editorial-section writing-section" aria-labelledby={`${group.id}-title`}>
+    <section id={group.id} class="editorial-section writing-section" data-band={group.band} aria-labelledby={`${group.id}-title`}>
       <Container width="wide">
         <div class="writing-group">
           <div class="writing-topic">
@@ -96,7 +96,6 @@ const lineup = topics
 </BaseLayout>
 
 <style>
-  .writing-opener .page-type { max-width: 19ch; }
   /* The series lineup: a hairline index of the series, kept plain so it doesn't read as another set of post cards. */
   /* The first series section supplies the space below the lineup. */
   .series-lineup { padding-bottom: 0; }
@@ -125,7 +124,8 @@ const lineup = topics
   @media (prefers-reduced-motion: reduce) {
     .series-name, .post-link h3 { transition: none; }
   }
-  .latest-writing { background: var(--portfolio-tint); color: var(--ink); padding: 4.5rem 0; }
+  /* The series lineup supplies the space below. */
+  .latest-writing { padding-top: 4.5rem; }
   .latest-layout { display: grid; gap: 3rem; }
   .latest-context { color: var(--ink-muted); font-size: var(--type-caption); margin-bottom: 1.4rem; }
   .latest-copy h2 { max-width: 17ch; font-size: var(--type-section); font-weight: 800; letter-spacing: -.055em; line-height: 1.03; }
@@ -160,6 +160,6 @@ const lineup = topics
     .latest-action { justify-self: start; }
   }
   @media (max-width: 639px) {
-    .latest-writing { padding: 3.5rem 0; }
+    .latest-writing { padding-top: 3.5rem; }
   }
 </style>

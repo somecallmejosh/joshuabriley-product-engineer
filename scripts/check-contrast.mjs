@@ -7,21 +7,37 @@
  * colors over their surface, and reports the resulting contrast ratio against
  * AA (4.5 normal / 3.0 large) and AAA (7.0 normal / 4.5 large).
  *
- * The system is monochrome + one surface-aware accent: cool paper/ink neutrals
- * with a denim-navy accent that brightens to sky-denim on ink surfaces.
+ * The system is paper/ink neutrals + one hue per page: a pastel band, a deep
+ * accent for light surfaces and a bright accent for ink and the dark theme.
  *
  * Run: `node scripts/check-contrast.mjs`  (or `npm run audit:contrast`)
  * Exit code: 1 if any AA / non-text combination fails.
  */
 
+import { readFileSync } from 'node:fs';
+
+const COLOR = JSON.parse(readFileSync(new URL('../design-system/tokens.json', import.meta.url), 'utf8')).color;
+const entries = (group) => Object.entries(group).filter(([name]) => !name.startsWith('$'));
+const HERO_BANDS = entries(COLOR.hero).filter(([name]) => !/-(deep|bright)$/.test(name));
+/** A page's own accent: the deep shade on light surfaces, the bright one in dark. */
+const bandAccent = (name) => {
+  const dark = name.endsWith('-dark');
+  return COLOR.hero[`${name.replace(/-dark$/, '')}-${dark ? 'bright' : 'deep'}`].$value;
+};
+/** Every page hue as [name, deep, bright]. */
+const HUES = [
+  ...HERO_BANDS.filter(([name]) => !name.endsWith('-dark')).map(([name]) => [name, bandAccent(name), bandAccent(`${name}-dark`)]),
+  ...entries(COLOR.project).map(([name, p]) => [name, p.accent.$value, p['accent-on-dark'].$value]),
+];
+
 const TOKENS = {
-  paper:         '#fafbfc', // page background
+  paper:         '#fdfcfa', // page background
   raised:        '#ffffff', // cards / raised surfaces
-  ink:           '#1a1b1e', // primary text, dark surfaces
-  'ink-muted':   '#565760', // secondary text (AA min on paper)
+  ink:           '#1c2536', // primary text, dark surfaces
+  'ink-muted':   '#525a6b', // secondary text (AA min on paper)
   'ink-faint':   '#9a9aa1', // decorative only, never body text
-  line:          '#e5e7eb', // hairline dividers
-  'line-strong': '#d4d7dd', // emphasised hairline
+  line:          '#e8e6e6', // hairline dividers
+  'line-strong': '#d6d5d9', // emphasised hairline
   accent:        '#2e5c8a', // denim navy — accent on LIGHT surfaces
   'accent-dark': '#6ba6d8', // sky denim — accent on INK/dark surfaces
   'accent-ink':  '#234a70', // pressed accent (light-surface press state)
@@ -74,13 +90,11 @@ const contrast = (a, b) => {
 
 const T = TOKENS;
 
-/* Dark theme values (tokens.json color.dark). denim = action-hover (#2E5C8A) mixed 85% over paper,
-   the fill site.css uses for denim surfaces in dark. */
+/* Dark theme values (tokens.json color.dark). */
 const DARK = {
-  paper: '#0f1012', raised: '#17181b', ink: '#eceef1', 'ink-muted': '#a0a3ab', 'ink-faint': '#5c5f66',
-  line: '#26282c', 'line-strong': '#34373c', action: '#386c9f', denimBase: '#2e5c8a',
+  paper: '#10141c', raised: '#181d27', ink: '#eceef1', 'ink-muted': '#a0a7b5', 'ink-faint': '#5b6170',
+  line: '#262c38', 'line-strong': '#353c4a',
 };
-DARK.denim = compositeOver(DARK.denimBase, 0.85, DARK.paper);
 const D = DARK;
 
 const cases = [
@@ -96,6 +110,42 @@ const cases = [
   { context: 'accent link / text on paper',              fg: T.accent,        bg: T.paper },
   { context: 'accent link / text on raised',             fg: T.accent,        bg: T.raised },
   { context: 'accent pressed (accent-ink) on raised',    fg: T['accent-ink'], bg: T.raised },
+
+  // ── Page openings (tokens.json color.hero) ──
+  ...HERO_BANDS.flatMap(([name, { $value: bg }]) => {
+    const dark = name.endsWith('-dark');
+    const t = dark ? D : T;
+    return [
+      { context: `title (ink) on ${name} band`,            fg: t.ink,          bg },
+      { context: `intro (ink-muted) on ${name} band`,      fg: t['ink-muted'], bg },
+      { context: `accent on ${name} band`,                 fg: bandAccent(name), bg },
+    ];
+  }),
+
+  // ── Tinted sections: site.css mixes each page or project colour over the page ──
+  ...[
+    ...HERO_BANDS.map(([name, { $value }]) => [name, $value, name.endsWith('-dark'), bandAccent(name)]),
+    ...entries(COLOR.project).flatMap(([name, p]) => [
+      [name, p.band.$value, false, p.accent.$value],
+      [`${name}-dark`, p['dark-band'].$value, true, p['accent-on-dark'].$value],
+    ]),
+  ].flatMap(([name, band, dark, accent]) => {
+    const t = dark ? D : T;
+    const bg = compositeOver(band, dark ? 0.6 : 0.5, t.paper);
+    return [
+      { context: `ink on ${name} tint`,                      fg: t.ink,          bg },
+      { context: `ink-muted on ${name} tint`,                fg: t['ink-muted'], bg },
+      { context: `accent on ${name} tint`,                   fg: accent, bg },
+    ];
+  }),
+
+  // ── Primary action and other accent fills, in every page hue ──
+  ...HUES.flatMap(([name, deep, bright]) => [
+    { context: `${name} button (paper label)`,             fg: T.paper,         bg: deep },
+    { context: `${name} button, dark theme (dark label)`,  fg: D.paper,         bg: bright },
+    { context: `${name} accent on ink`,                    fg: bright,          bg: T.ink },
+    { context: `${name} accent on dark raised`,            fg: bright,          bg: D.raised },
+  ]),
 
   // ── Buttons / badges (monochrome) ──
   { context: 'primary button (paper on ink)',            fg: T.paper,         bg: T.ink },
@@ -130,12 +180,8 @@ const cases = [
   { context: 'dark: accent link on paper',               fg: T['accent-dark'], bg: D.paper },
   { context: 'dark: accent link on raised',              fg: T['accent-dark'], bg: D.raised },
   { context: 'dark: band text (ink at 72%) on paper',    fg: D.ink, alpha: 0.72, bg: D.paper },
-  { context: 'dark: white on primary action',            fg: '#ffffff',       bg: D.action },
-  { context: 'dark: white on denim fill',                fg: '#ffffff',       bg: D.denim },
-  { context: 'dark: ink at 75% on denim fill',           fg: D.ink, alpha: 0.75, bg: D.denim },
   { context: 'dark: selection (ink on sky/32 over paper)', fg: D.ink,         bg: compositeOver(T['accent-dark'], 0.32, D.paper) },
   { context: 'dark: focus ring (accent) on paper',       fg: T['accent-dark'], bg: D.paper, role: 'nonText' },
-  { context: 'dark: primary action vs paper',            fg: D.action,        bg: D.paper,   role: 'nonText' },
   { context: 'dark: ink-faint decoration on paper',      fg: D['ink-faint'],  bg: D.paper,   role: 'decorative' },
   { context: 'dark: hairline (line) on paper',           fg: D.line,          bg: D.paper,   role: 'decorative' },
 ];

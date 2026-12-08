@@ -16,9 +16,9 @@ const [featured] = selectedWork;
 // Skills, not project summaries: each card links to where the skill shows,
 // but its copy carries no project facts or metrics.
 const needs = [
-  { title: 'Workflow research', body: 'I map the workflow before designing screens, weigh the alternatives, and measure the result after launch.', href: '/projects/ivfcryo/', link: 'See it in the IVFCRYO case study', illustration: 'ivfcryo' as const },
-  { title: 'Complete interface states', body: 'I build the interfaces I design, including the loading, error, and recovery states that mockups often leave out.', href: '/projects/logatot/', link: 'See it in the Logatot case study', illustration: 'logatot-review' as const },
-  { title: 'Design systems', body: 'I build accessible components and design tokens, test them in real screens, and fix the gaps in the library instead of in each app.', href: '/projects/rudiment-ui/', link: 'See it in the Rudiment UI case study', illustration: 'rudiment-ui' as const },
+  { title: 'Workflow research', body: 'I map the workflow before designing screens, weigh the alternatives, and measure the result after launch.', href: '/projects/ivfcryo/', link: 'See it in the IVFCRYO case study', illustration: 'ivfcryo' as const, project: 'ivfcryo' },
+  { title: 'Complete interface states', body: 'I build the interfaces I design, including the loading, error, and recovery states that mockups often leave out.', href: '/projects/logatot/', link: 'See it in the Logatot case study', illustration: 'logatot-review' as const, project: 'logatot' },
+  { title: 'Design systems', body: 'I build accessible components and design tokens, test them in real screens, and fix the gaps in the library instead of in each app.', href: '/projects/rudiment-ui/', link: 'See it in the Rudiment UI case study', illustration: 'rudiment-ui' as const, project: 'rudiment-ui' },
 ];
 ---
 <BaseLayout title="Joshua Briley | Product Design Engineer" description="Product design engineer with 20+ years of experience. I work with product teams to decide what to build, design the workflow, and ship accessible interfaces. Each case study states what I owned.">
@@ -59,7 +59,7 @@ const needs = [
       <div class="approach-list areas-list">
         {needs.map((need) => (
           <article>
-            <a href={need.href} class="area-media" tabindex="-1" aria-hidden="true">
+            <a href={need.href} class="area-media" data-project={need.project} tabindex="-1" aria-hidden="true">
               <ProjectIllustration project={need.illustration} />
             </a>
             <h3>{need.title}</h3>
@@ -71,7 +71,7 @@ const needs = [
     </Container>
   </section>
   {testimonials.length > 0 && (
-    <section class="editorial-section surface-tint home-testimonial" aria-label="Testimonials">
+    <section class="editorial-section surface-tint home-testimonial" data-band="lavender" aria-label="Testimonials">
       <Container width="wide">
         {testimonials.map((entry) => (
           <div data-home-quote hidden={entry.id !== defaultTestimonial.id}>

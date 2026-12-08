@@ -1,0 +1,80 @@
+---
+import '~/styles/illustration.css';
+
+/** Drawings made for page openings, in the shared illustration language. */
+interface Props { drawing: 'postcard' | 'type' | 'color' | 'controls' }
+const { drawing } = Astro.props;
+const swatches = ['denim', 'lavender', 'blush', 'apricot', 'butter', 'sage'];
+---
+{/* Decorative: PageHero hides its artwork from assistive tech. */}
+<span class="illustration" data-surface="light">
+<span class="illustration-frame">
+<svg viewBox="0 0 480 360" fill="none" class="illustration-drawing">
+  {drawing === 'postcard' && (
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <text x="32" y="50" class="label">POSTCARD</text>
+      <path class="connector" d="M258 72V318" />
+      <text x="32" y="112" class="result">Hi Josh,</text>
+      <path class="ink-stroke" stroke-width="2" d="M32 146q10-8 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0M32 180q10-8 20 0t20 0 20 0 20 0 20 0 20 0 20 0M32 214q10-8 20 0t20 0 20 0 20 0 20 0" />
+      <text x="32" y="290" class="result result--sm">Talk soon</text>
+      <path class="accent-stroke" stroke-width="2.5" d="M32 304q52-10 108-3" />
+      {/* Stamp: an envelope, with a postmark across its corner. */}
+      <rect x="368" y="32" width="80" height="96" class="note accent-stroke" stroke-width="2" stroke-dasharray="1 6" />
+      <rect x="384" y="62" width="48" height="34" class="paper-fill ink-stroke" stroke-width="2" />
+      <path class="ink-stroke" stroke-width="2" d="M384 64l24 19 24-19" />
+      <circle cx="342" cy="98" r="32" class="ink-stroke" stroke-width="1.5" />
+      <circle cx="342" cy="98" r="25" class="ink-stroke" stroke-width="1" />
+      <path class="ink-stroke" stroke-width="1.5" d="M376 88q9-6 18 0t18 0 18 0M376 100q9-6 18 0t18 0 18 0" />
+      <text x="342" y="104" text-anchor="middle" class="code--sm">CT</text>
+      <text x="284" y="196" class="body--lg">Joshua Briley</text>
+      <path class="connector" d="M284 210H448M284 250H448M284 290H448" />
+      <text x="284" y="238" class="small">Barkhamsted</text>
+      <text x="284" y="278" class="small">Connecticut</text>
+    </g>
+  )}
+  {drawing === 'type' && (
+    <g>
+      <text x="40" y="56" class="label">TYPOGRAPHY</text>
+      <path class="rule" d="M40 76H440" />
+      <text x="34" y="216" class="specimen">Aa</text>
+      <path class="accent-stroke" stroke-width="1.5" stroke-dasharray="4 5" d="M40 216H440M40 130H440" />
+      <text x="290" y="180" class="specimen specimen--serif">Aa</text>
+      <text x="40" y="270" class="title">Hanken Grotesk</text>
+      <text x="290" y="270" class="result result--sm">Newsreader</text>
+      <text x="40" y="312" class="code">Geist Mono 0123</text>
+    </g>
+  )}
+  {drawing === 'color' && (
+    <g>
+      <text x="40" y="56" class="label">COLOR</text>
+      <path class="rule" d="M40 76H440" />
+      <rect x="40" y="100" width="190" height="92" class="ink" />
+      <rect x="250" y="100" width="190" height="92" class="accent" />
+      <text x="56" y="176" class="small on-accent">ink</text>
+      <text x="266" y="176" class="small on-accent">accent</text>
+      {swatches.map((band, i) => <g data-band={band}><rect x={40 + i * 68} y="212" width="60" height="60" class="band-fill" /></g>)}
+      <text x="40" y="318" class="result result--sm">One hue, soft edges</text>
+    </g>
+  )}
+  {drawing === 'controls' && (
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <text x="40" y="56" class="label">COMPONENTS</text>
+      <path class="rule" d="M40 76H440" />
+      <text x="40" y="112" class="small">Email</text>
+      <rect x="40.5" y="124.5" width="400" height="46" class="frame" />
+      <text x="56" y="153" class="small">you@example.com</text>
+      <rect x="40" y="200" width="150" height="46" class="accent" />
+      <text x="115" y="229" text-anchor="middle" class="button">Send</text>
+      <rect x="250" y="206" width="60" height="32" rx="16" class="accent" />
+      <circle cx="294" cy="222" r="11" class="paper-fill" />
+      <text x="324" y="228" class="small">On</text>
+      <path class="ink-stroke" stroke-width="1.5" d="M40 300H440" />
+      <path class="accent-stroke" stroke-width="3" d="M40 300H124" />
+      <text x="40" y="288" class="body">Overview</text>
+      <text x="150" y="288" class="small">Usage</text>
+      <text x="230" y="288" class="small">Props</text>
+    </g>
+  )}
+</svg>
+</span>
+</span>

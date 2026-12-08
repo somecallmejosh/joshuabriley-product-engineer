@@ -170,7 +170,7 @@
   body[data-print-layout='site'] #main :is(.experience-company, .experience-lead, .experience-details) { max-width: none !important; }
   body[data-print-layout='site'] #main .experience-entry::before,
   body[data-print-layout='site'] #main .experience-entry::after,
-  body[data-print-layout='site'] #main .hero-portrait::before, body[data-print-layout='site'] #main .hero-portrait::after { display: none !important; }
+  body[data-print-layout='site'] #main :is(.hero-portrait, .offset-frame)::before, body[data-print-layout='site'] #main :is(.hero-portrait, .offset-frame)::after { display: none !important; }
   body[data-print-layout='site'] #main .experience-list { padding-left: 0 !important; border: 0 !important; }
   body[data-print-layout='site'] #main .experience-entry { padding: 4mm 0 !important; margin: 5mm 0 !important; }
   body[data-print-layout='site'] #main :is(.experience-details, .experience-links, .skill-tools) { margin-top: 3mm !important; gap: 3mm !important; }
@@ -218,7 +218,7 @@
   body[data-print-layout='site'] #main :is(.verdict-grade .g, .radar-data, .mini-bar-fill, .bd-row, .dx-issues li, .rc-foot-note) { opacity: 1 !important; }
   body[data-print-layout='site'] #main :is(.verdict-meter i, .mini-bar-fill) { width: var(--w, 0%) !important; }
   body[data-print-layout='site'] #main a.tool-control-button { display: none !important; }
-  body[data-print-layout='site'] #main .contact-layout > div:has(form) { display: none !important; }
+  body[data-print-layout='site'] #main .contact-stage { display: none !important; }
   body[data-print-layout='site'] #main a[href='/resume.pdf'] { display: none !important; }
   body[data-print-layout='site'] #main.resume-page :is(p, li, dd) { font-size: 9.2pt !important; line-height: 1.5 !important; max-width: none !important; }
   body[data-print-layout='site'] #main.resume-page p { margin-block: 2mm !important; }

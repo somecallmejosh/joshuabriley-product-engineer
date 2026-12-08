@@ -68,6 +68,7 @@ const total = questions.length;
 
 <style>
   .qz {
+    border-radius: var(--radius-lg);
     /* Padding hangs outside the column (minus the border) so the text lines up
        with the page around the game. */
     --game-pad: clamp(1.25rem, .75rem + 2vw, 2.25rem);
@@ -102,6 +103,7 @@ const total = questions.length;
     margin-top: 1.25rem;
   }
   .qz-choice {
+    border-radius: var(--radius-md);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -169,6 +171,7 @@ const total = questions.length;
     color: var(--ink-muted);
   }
   .qz-next {
+    border-radius: var(--radius-pill);
     min-height: 48px;
     margin-top: 1.25rem;
     padding: 0.75rem 1.25rem;

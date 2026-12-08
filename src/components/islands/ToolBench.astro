@@ -62,8 +62,8 @@ const hours = DEFAULTS.team * DEFAULTS.reworkHours * WEEKS_PER_YEAR;
       </div>
       <div class="slider">
         <label for="bench-radius">Corner radius</label>
-        <output for="bench-radius" aria-live="off" data-radius-out>0px</output>
-        <input id="bench-radius" type="range" min="0" max="28" step="1" value="0" data-radius />
+        <output for="bench-radius" aria-live="off" data-radius-out>24px</output>
+        <input id="bench-radius" type="range" min="0" max="40" step="1" value="24" data-radius />
       </div>
       <div class="slider">
         <label for="bench-space">Spacing</label>
@@ -136,7 +136,7 @@ const hours = DEFAULTS.team * DEFAULTS.reworkHours * WEEKS_PER_YEAR;
      gaps only, so a slider's width stays put while it's being dragged. */
   /* The tiles' padding hangs outside the content column, so the text inside lines
      up with the heading and notes above and below the bench. */
-  .bench { --bench-radius: 0px; --bench-space: 1; --tile-pad: 1.25rem; display: grid; gap: calc(1rem * var(--bench-space)); margin-inline: calc(-1 * var(--tile-pad)); }
+  .bench { --bench-radius: 24px; --bench-space: 1; --tile-pad: 1.25rem; display: grid; gap: calc(1rem * var(--bench-space)); margin-inline: calc(-1 * var(--tile-pad)); }
   .tile {
     display: flex; flex-direction: column; gap: calc(1.75rem * var(--bench-space)); min-width: 0;
     padding: calc(2rem * var(--bench-space)) calc(var(--tile-pad) - 1px);
@@ -182,7 +182,7 @@ const hours = DEFAULTS.team * DEFAULTS.reworkHours * WEEKS_PER_YEAR;
   .sample-button { padding: .55rem 1.3rem; border-radius: var(--bench-radius); background: var(--accent); color: var(--paper); font-size: var(--type-caption); font-weight: 600; }
   .sample-tab { padding-bottom: .3rem; border-bottom: 2px solid var(--accent); font-size: var(--type-caption); font-weight: 600; }
   .sample-check { display: inline-flex; align-items: center; gap: .5rem; font-size: var(--type-caption); }
-  .sample-check i { width: 1.1rem; height: 1.1rem; border-radius: min(var(--bench-radius), .55rem); background: var(--accent); }
+  .sample-check i { width: 1.1rem; height: 1.1rem; border-radius: min(var(--bench-radius), .3rem); background: var(--accent); }
 
   .result { font-size: var(--type-section); font-weight: 800; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
   .result em { margin-left: .1em; font-family: var(--font-fraunces), Georgia, serif; font-size: .5em; font-weight: 400; letter-spacing: -.03em; color: var(--portfolio-blue); }
@@ -191,7 +191,7 @@ const hours = DEFAULTS.team * DEFAULTS.reworkHours * WEEKS_PER_YEAR;
   .audit { display: grid; gap: 1.5rem; }
   /* The specimen is deliberately off-system, so it ignores the bench's values. */
   .specimen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; align-content: start; }
-  .specimen-card { display: grid; gap: 1.25rem; padding: 1rem; border-radius: 4px; background: var(--raised); transition: outline-color .25s; outline: 2px dashed transparent; outline-offset: 2px; }
+  .specimen-card { display: grid; gap: 1.25rem; padding: 1rem; border-radius: 16px; background: var(--raised); transition: outline-color .25s; outline: 2px dashed transparent; outline-offset: 2px; }
   .specimen-card b { font-size: .85rem; }
   .specimen-card i { height: .4rem; border-radius: 2px; background: var(--line-strong); }
   .specimen-card--radius { border-radius: 4px; }

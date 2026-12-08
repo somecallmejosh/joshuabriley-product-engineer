@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import PageHero from '~/components/patterns/PageHero.astro';
 import Container from '~/components/layout/Container.astro';
 import Recommendation from '~/components/patterns/Recommendation.astro';
 
@@ -19,13 +20,13 @@ const groups = themes.map(theme => ({
 })).filter(group => group.entries.length > 0);
 const description = `Recommendations from ${sorted.length} clients and colleagues on Joshua Briley’s design systems work, accessibility, delivery, and collaboration.`;
 ---
-<BaseLayout title="Testimonials | Joshua Briley" description={description}>
-  <section class="page-opener">
-    <Container width="wide">
-      <h1 class="page-type hero-in hero-in-2">Client & colleague recommendations</h1>
-      <p class="page-lede hero-in hero-in-3">These {sorted.length} recommendations cover design quality, reliable delivery, and work across teams.</p>
-    </Container>
-  </section>
+<BaseLayout band="lavender" title="Testimonials | Joshua Briley" description={description}>
+  <PageHero
+    title="Client & colleague recommendations"
+    lede={`These ${sorted.length} recommendations cover design quality, reliable delivery, and work across teams.`}
+    art="testimonials"
+    floor="tint"
+  />
 
   {featured && <section class="testimonials-feature" aria-label="Featured recommendation">
     <Container width="wide"><Recommendation testimonial={featured} featured /></Container>

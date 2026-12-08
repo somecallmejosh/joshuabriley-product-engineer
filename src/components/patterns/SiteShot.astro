@@ -77,7 +77,7 @@ const { src, alt, href, label, index, kind = 'Live site', class: className } = A
   .site-shot-mount {
     display: block;
     padding: 8px;
-    border-radius: 4px;
+    border-radius: var(--radius-md);
     background: var(--raised);
     border: 1px solid var(--line);
     transition: border-color var(--dur-ui) var(--ease-out);
@@ -90,7 +90,7 @@ const { src, alt, href, label, index, kind = 'Live site', class: className } = A
     position: relative;
     display: block;
     line-height: 0;
-    border-radius: 2px;
+    border-radius: var(--radius-sm);
     overflow: hidden;
     border: 1px solid var(--line);
   }

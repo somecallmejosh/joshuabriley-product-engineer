@@ -65,8 +65,7 @@ const {
 </button>
 
 <style>
-  .submit-button[data-size='md'] { min-height: 44px; padding: .5rem 1rem; font-size: var(--type-caption); gap: 1rem; }
-  .submit-button:disabled { --action-fill-hover: var(--action-fill); }
-  /* Busy keeps full strength so the pulsing dot reads; only a true disabled state dims. */
+  .submit-button[data-size='md'] { min-height: 44px; padding: .5rem 1.25rem; font-size: var(--type-caption); gap: 1rem; }
+  /* Busy keeps full strength so the label reads; only a true disabled state dims. */
   .submit-button:disabled:not([aria-busy='true']) { opacity: .5; }
 </style>
