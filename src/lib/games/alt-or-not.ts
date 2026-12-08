@@ -6,7 +6,7 @@ export const altOrNot: QuizQuestion[] = [
     id: 'bio-portrait',
     prompt:
       'A profile card shows a portrait, with the name "Joshua Briley" and the role "Product design engineer" printed right next to it. What should the portrait\'s alt text be?',
-    visual: { kind: 'bio', src: '/images/about/josh-casual-avatar-192.webp', name: 'Joshua Briley', role: 'Product design engineer' },
+    visual: { kind: 'bio', src: '/images/about/josh-casual-light-avatar-192.webp', name: 'Joshua Briley', role: 'Product design engineer' },
     choices: [
       { id: 'name', label: 'alt="Joshua Briley"', code: true },
       { id: 'empty', label: 'alt=""', code: true },

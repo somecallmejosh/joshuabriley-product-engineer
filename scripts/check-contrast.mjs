@@ -15,8 +15,14 @@
  */
 
 import { readFileSync } from 'node:fs';
+import { flattenTokens } from './lib/design-rules.mjs';
 
-const COLOR = JSON.parse(readFileSync(new URL('../design-system/tokens.json', import.meta.url), 'utf8')).color;
+const SOURCE = JSON.parse(readFileSync(new URL('../design-system/tokens.json', import.meta.url), 'utf8'));
+// Resolve {references}: lemon, peach and every project borrow another hue's values.
+for (const token of flattenTokens(SOURCE)) {
+  if (token.ref) token.path.split('.').reduce((node, key) => node[key], SOURCE).$value = token.value;
+}
+const COLOR = SOURCE.color;
 const entries = (group) => Object.entries(group).filter(([name]) => !name.startsWith('$'));
 const HERO_BANDS = entries(COLOR.hero).filter(([name]) => !/-(deep|bright)$/.test(name));
 /** A page's own accent: the deep shade on light surfaces, the bright one in dark. */
@@ -31,15 +37,15 @@ const HUES = [
 ];
 
 const TOKENS = {
-  paper:         '#fdfcfa', // page background
+  paper:         '#ffffff', // page background
   raised:        '#ffffff', // cards / raised surfaces
   ink:           '#1c2536', // primary text, dark surfaces
   'ink-muted':   '#525a6b', // secondary text (AA min on paper)
   'ink-faint':   '#9a9aa1', // decorative only, never body text
   line:          '#e8e6e6', // hairline dividers
   'line-strong': '#d6d5d9', // emphasised hairline
-  accent:        '#2e5c8a', // denim navy — accent on LIGHT surfaces
-  'accent-dark': '#6ba6d8', // sky denim — accent on INK/dark surfaces
+  accent:        COLOR.accent.$value, // denim navy — accent on LIGHT surfaces
+  'accent-dark': COLOR['accent-on-ink'].$value, // sky denim — accent on INK/dark surfaces
   'accent-ink':  '#234a70', // pressed accent (light-surface press state)
 };
 
@@ -122,6 +128,16 @@ const cases = [
     ];
   }),
 
+  // ── Case-study openings (tokens.json color.project) ──
+  ...entries(COLOR.project).flatMap(([name, p]) => [
+    { context: `title (ink) on ${name} band`,              fg: T.ink,           bg: p.band.$value },
+    { context: `intro (ink-muted) on ${name} band`,        fg: T['ink-muted'],  bg: p.band.$value },
+    { context: `accent on ${name} band`,                   fg: p.accent.$value, bg: p.band.$value },
+    { context: `title (ink) on ${name} dark band`,         fg: D.ink,           bg: p['dark-band'].$value },
+    { context: `intro (ink-muted) on ${name} dark band`,   fg: D['ink-muted'],  bg: p['dark-band'].$value },
+    { context: `accent on ${name} dark band`,              fg: p['accent-on-dark'].$value, bg: p['dark-band'].$value },
+  ]),
+
   // ── Tinted sections: site.css mixes each page or project colour over the page ──
   ...[
     ...HERO_BANDS.map(([name, { $value }]) => [name, $value, name.endsWith('-dark'), bandAccent(name)]),
@@ -153,11 +169,11 @@ const cases = [
   { context: 'solid badge (paper on ink)',               fg: T.paper,         bg: T.ink },
   { context: 'outlined badge (ink-muted on raised)',     fg: T['ink-muted'],  bg: T.raised },
 
-  // ── Text on ink / dark surfaces (footer, reveal card, CTA) ──
+  // ── Text on ink / dark surfaces (code, case-study ink sections) ──
   { context: 'body (paper) on ink',                      fg: T.paper,         bg: T.ink },
-  { context: 'footer link (paper/70) on ink',            fg: T.paper,         bg: T.ink, alpha: 0.70 },
-  { context: 'footer muted (paper/60) on ink',           fg: T.paper,         bg: T.ink, alpha: 0.60 },
-  { context: 'footer small mono (paper/55) on ink',      fg: T.paper,         bg: T.ink, alpha: 0.55 },
+  { context: 'secondary text (paper/70) on ink',         fg: T.paper,         bg: T.ink, alpha: 0.70 },
+  { context: 'muted text (paper/60) on ink',             fg: T.paper,         bg: T.ink, alpha: 0.60 },
+  { context: 'small mono (paper/55) on ink',             fg: T.paper,         bg: T.ink, alpha: 0.55 },
   { context: 'accent link (accent-dark) on ink',         fg: T['accent-dark'],bg: T.ink },
 
   // ── Text selection highlight (surface-aware) ──

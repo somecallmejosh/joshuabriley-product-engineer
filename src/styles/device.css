@@ -1,10 +1,29 @@
 /* Device frames: a light browser window and a dark phone. */
 .device { min-width: 0; overflow: hidden; box-shadow: 0 1.5rem 3.75rem -1.25rem color-mix(in srgb, var(--device-body) 40%, transparent); }
 .device img { display: block; width: 100%; height: auto; }
-.device--browser { border-radius: var(--radius-md); border: 1px solid color-mix(in srgb, var(--device-body) 10%, transparent); background: var(--device-bar); }
-.device--browser::before {
-  content: ""; display: block; height: 1.375rem; background-color: var(--device-bar); border-bottom: 1px solid color-mix(in srgb, var(--device-body) 8%, transparent);
-  background-image: radial-gradient(circle at .875rem 50%, var(--device-dot) .25rem, transparent .28rem), radial-gradient(circle at 1.75rem 50%, var(--device-dot) .25rem, transparent .28rem), radial-gradient(circle at 2.625rem 50%, var(--device-dot) .25rem, transparent .28rem);
+.device--browser { container-type: inline-size; border-radius: var(--radius-md); border: 1px solid color-mix(in srgb, var(--device-body) 16%, transparent); background: var(--device-bar); }
+/* A static Safari toolbar. Everything inside is in em, so one font size scales
+   the whole bar with the window. */
+.device-toolbar {
+  display: grid; grid-template-columns: minmax(0, 1fr) 40% minmax(0, 1fr); align-items: center; gap: 1em; height: 3.2em; padding-inline: 1.15em;
+  font-size: clamp(.5625rem, .35rem + 1cqw, .875rem); line-height: 1; user-select: none;
+  color: color-mix(in srgb, var(--device-body) 72%, var(--device-bar));
+  border-bottom: 1px solid color-mix(in srgb, var(--device-body) 14%, transparent);
+}
+.device-toolbar svg { display: block; flex: none; width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.device-toolbar .device-toolbar-off { opacity: .4; }
+.device-toolbar-group { display: flex; align-items: center; gap: .9em; }
+.device-toolbar-group--end { justify-content: flex-end; }
+.device-lights { display: flex; flex: none; gap: .55em; margin-right: .5em; }
+.device-lights i { flex: none; width: .82em; height: .82em; border-radius: 50%; background: color-mix(in srgb, var(--device-body) 12%, var(--device-dot)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--device-body) 14%, transparent); }
+.device-address { position: relative; display: flex; align-items: center; justify-content: center; gap: .4em; min-width: 0; height: 2em; padding-inline: 2em; border-radius: .55em; background: color-mix(in srgb, var(--device-body) 8%, var(--device-bar)); color: var(--device-body); }
+.device-address span { overflow: hidden; font-size: .9em; line-height: 1.4; white-space: nowrap; text-overflow: ellipsis; }
+.device-address svg { width: .85em; height: .85em; opacity: .6; }
+.device-address .device-address-reload { position: absolute; right: .65em; width: .95em; height: .95em; }
+@container (max-width: 32rem) {
+  .device-toolbar { grid-template-columns: minmax(0, 1fr) 50% minmax(0, 1fr); gap: .75em; }
+  .device-toolbar .device-toolbar-extra { display: none; }
+  .device-address { padding-inline: 1.75em; }
 }
 .device--phone { padding: .375rem; border-radius: 2.125rem; background: color-mix(in srgb, var(--device-body) 72%, var(--device-bar)); }
 /* The screen: a static iOS status bar over the sampled top colour of the

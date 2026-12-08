@@ -1,87 +1,56 @@
 ---
-import BaseLayout from '~/layouts/BaseLayout.astro';
-import PageHero from '~/components/patterns/PageHero.astro';
-import Container from '~/components/layout/Container.astro';
 import GameIllustration from '~/components/patterns/GameIllustration.astro';
 import { GAMES } from '~/lib/games';
 import { hasGameIllustration } from '~/lib/game-illustrations';
 
-// "Pass or fail?" gets the featured tile with one playable round; the rest are
-// illustrated tiles, three to a row, like the tools page's bench.
+/**
+ * The Learn page's list of games. "Pass or fail?" gets the featured tile with
+ * one playable round; the rest are illustrated tiles, three to a row, like the
+ * ToolBench below it. Without script the round is hidden.
+ */
 const [featured, ...rest] = GAMES;
 ---
 
-<BaseLayout band="butter"
-  title="Play: small games about accessible interfaces | Joshua Briley"
-  description="Short browser games about accessibility and front-end craft: contrast, alt text, button names, and choosing the right HTML element. Each takes a minute or two and needs no signup."
->
-  <PageHero
-    title="Games about accessible interfaces"
-    lede={`There are ${GAMES.length} games. Each takes a minute or two and teaches one thing about accessibility, front-end code, or design systems. The games run in your browser and send nothing to a server.`}
-    art="play"
-  />
-
-  <section class="play-list-section" aria-labelledby="play-list-title">
-    <Container width="wide">
-      <h2 id="play-list-title" class="sr-only">Games</h2>
-      <ul class="arcade" role="list">
-        <li class="tile tile--featured surface-tint">
-          <div class="tile-copy">
-            <p class="tile-topic">{featured.topic}</p>
-            <h3 class="featured-title">Pass or fail?</h3>
-            <p class="tile-summary">{featured.summary}</p>
-            <dl class="featured-facts">
-              <div><dt>Lesson</dt><dd>{featured.teaches}</dd></div>
-              <div><dt>Length</dt><dd>10 rounds in a minute or two</dd></div>
-            </dl>
-            <a class="action-link" href={`/play/${featured.slug}/`}>Play all 10 rounds<span class="sr-only"> of {featured.title}</span></a>
-          </div>
-          <div class="round" data-round>
-            {hasGameIllustration(featured.slug) && <span class="featured-art" aria-hidden="true"><GameIllustration game={featured.slug} /></span>}
-            <div class="round-sample">
-              <svg viewBox="0 0 400 110" role="img" aria-label="Sample text" data-round-art>
-                <text x="24" y="70" data-round-text>Does this pass?</text>
-              </svg>
-            </div>
-            <div class="round-choices" data-round-choices>
-              <button type="button" class="round-button" data-answer="pass">Passes</button>
-              <button type="button" class="round-button" data-answer="fail">Fails</button>
-              <button type="button" class="round-next" data-round-next hidden>Try another</button>
-            </div>
-            <p class="round-result" aria-live="polite" data-round-result></p>
-          </div>
-        </li>
-        {rest.map((game) => (
-          <li class="tile">
-            <a class="tile-link" href={`/play/${game.slug}/`} aria-labelledby={`game-${game.slug}`} aria-describedby={`game-${game.slug}-summary`}>
-              {hasGameIllustration(game.slug) && <span class="tile-art" aria-hidden="true"><GameIllustration game={game.slug} /></span>}
-              <span class="tile-topic">{game.topic}</span>
-              <h3 class="tile-title"><span id={`game-${game.slug}`}>{game.title}</span></h3>
-              <span class="tile-summary" id={`game-${game.slug}-summary`}>{game.summary}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </Container>
-  </section>
-
-  <section class="editorial-section play-bigger" aria-labelledby="play-bigger-title">
-    <Container width="wide">
-      <div class="approach-layout">
-        <div><h2 id="play-bigger-title" class="section-type">Token Adventure</h2></div>
-        <div class="prose-lede">
-          <p>Token Adventure was my first attempt at a larger learning game. You write design tokens in a code editor across 20 levels. The game checks your code against the W3C Design Tokens spec.</p>
-          <a class="editorial-link" href="https://token-galaga.netlify.app/">Play Token Adventure</a>
-        </div>
+<ul class="arcade" role="list">
+  <li class="tile tile--featured surface-tint">
+    <div class="tile-copy">
+      <p class="tile-topic">{featured.topic}</p>
+      <h3 class="featured-title">Pass or fail?</h3>
+      <p class="tile-summary">{featured.summary}</p>
+      <dl class="featured-facts">
+        <div><dt>Lesson</dt><dd>{featured.teaches}</dd></div>
+        <div><dt>Length</dt><dd>10 rounds in a minute or two</dd></div>
+      </dl>
+      <a class="action-link" href={`/play/${featured.slug}/`}>Play all 10 rounds<span class="sr-only"> of {featured.title}</span></a>
+    </div>
+    <div class="round" data-round>
+      {hasGameIllustration(featured.slug) && <span class="featured-art" aria-hidden="true"><GameIllustration game={featured.slug} /></span>}
+      <div class="round-sample">
+        <svg viewBox="0 0 400 110" role="img" aria-label="Sample text" data-round-art>
+          <text x="24" y="70" data-round-text>Does this pass?</text>
+        </svg>
       </div>
-    </Container>
-  </section>
-</BaseLayout>
+      <div class="round-choices" data-round-choices>
+        <button type="button" class="round-button" data-answer="pass">Passes</button>
+        <button type="button" class="round-button" data-answer="fail">Fails</button>
+        <button type="button" class="round-next" data-round-next hidden>Try another</button>
+      </div>
+      <p class="round-result" aria-live="polite" data-round-result></p>
+    </div>
+  </li>
+  {rest.map((game) => (
+    <li class="tile">
+      <a class="tile-link" href={`/play/${game.slug}/`} aria-labelledby={`game-${game.slug}`} aria-describedby={`game-${game.slug}-summary`}>
+        {hasGameIllustration(game.slug) && <span class="tile-art" aria-hidden="true"><GameIllustration game={game.slug} /></span>}
+        <span class="tile-topic">{game.topic}</span>
+        <h3 class="tile-title"><span id={`game-${game.slug}`}>{game.title}</span></h3>
+        <span class="tile-summary" id={`game-${game.slug}-summary`}>{game.summary}</span>
+      </a>
+    </li>
+  ))}
+</ul>
 
 <style>
-  .play-list-section { padding-block: var(--space-block) var(--space-section); }
-  .play-bigger { background: var(--portfolio-tint); }
-  .play-bigger .prose-lede .editorial-link { margin-top: 1.25rem; }
   /* The tiles' padding hangs outside the content column, so the text inside lines
      up with the heading above. */
   .arcade { --tile-pad: 1.25rem; display: grid; gap: 1rem; margin: 0 calc(-1 * var(--tile-pad)); padding: 0; list-style: none; }

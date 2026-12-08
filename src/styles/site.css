@@ -1,13 +1,13 @@
 /* ─────────────────────────────────────────────────────────────────────────
    EDITORIAL TECHNICAL — base layer (2026 redesign)
-   Soft white paper, deep blue ink, and one hue per page: a pastel for its opening,
+   White paper, deep blue ink, and one hue per page: a pastel for its opening,
    tinted sections and picture mats, and a deep shade of it for buttons, links
    and other accents. Denim is the default hue. Corners are soft throughout. Hanken Grotesk + Geist
    Mono. Legacy font-var names are aliased onto the two new families so any
    page that still references the old vars renders in-system, not a fallback.
    ───────────────────────────────────────────────────────────────────────── */
 :root {
-  --paper: #fdfcfa;
+  --paper: #ffffff;
   --raised: #ffffff;
   /* Warm paper. Reserved for small inline callouts (e.g. the blog post author
      card) — not for full-width section washes, which read as an unbalanced,
@@ -29,28 +29,29 @@
      below). Default = denim navy for light paper (#2E5C8A, AA 6.7:1). */
   --accent-rgb: 46 92 138;
   --accent: rgb(var(--accent-rgb));
-  /* Deep denim: filled actions and selected states (--denim) and editorial
-     text accents (--portfolio-blue). They split in dark mode. */
-  --portfolio-blue: #244c71;
+  /* The accent under its older names: filled actions and selected states
+     (--denim) and editorial text accents (--portfolio-blue). */
+  --portfolio-blue: #2e5c8a;
   --denim: var(--portfolio-blue);
   /* The light tint surface: sections, cards, stages and tool workspaces. This
      pale denim is the default; a page colour replaces it (see Page colours). */
-  --portfolio-tint: #edf2f7;
-  /* The page's pastel: full strength behind its title and around its pictures.
+  --portfolio-tint: #f6fafe;
+  /* The page's pastel: full strength behind its title only. Sections and picture
+     mats below the opening use the lighter --portfolio-tint and --mat-fill.
      BaseLayout's `band` sets it (see Page colours); denim is the default. */
-  --hero-band: #dce8f3;
-  --mat-fill: var(--hero-band);
+  --hero-band: #edf4fd;
+  --mat-fill: var(--portfolio-tint);
   /* Device frames around case-study screens (DeviceFrame). Fixed in both
      themes: the frames depict hardware and a light browser, not the page. */
   --device-body: #1c2536;
-  --device-bar: #edf2f7;
+  --device-bar: #edf4fd;
   --device-dot: #d6d5d9;
   /* Text selection. Every pair is OPAQUE with a FIXED text colour, so selected
      text stays legible whatever sits behind it (project bands, accent fills,
      light stages, dark surfaces). Never use a translucent tint or var(--ink)
      here: both change with the surface and can vanish into it. Default = the
      navy/16 tint flattened over paper, with ink text (14:1). */
-  --selection-bg: color-mix(in srgb, #2e5c8a 16%, #fdfcfa);
+  --selection-bg: color-mix(in srgb, #2e5c8a 16%, #ffffff);
   --selection-fg: #1c2536;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
@@ -156,7 +157,7 @@ body {
 
 /* ── Surface-aware accent ────────────────────────────────────────────────────
    The denim navy is legible on light paper but goes muddy on dark ink. These
-   rules brighten the accent to a sky-denim that clears AA on ink (5.9:1) for any
+   rules brighten the accent to a sky-denim that clears AA on ink (8.3:1) for any
    element sitting on a dark surface, and reset it to the deep navy on light
    surfaces — so nested light cards inside dark sections self-correct. Because
    the background utilities themselves carry the override, every text-accent /
@@ -164,13 +165,13 @@ body {
 .bg-ink,
 .ix-toast,
 [data-surface='dark'] {
-  --accent-rgb: var(--hue-bright, 107 166 216); /* #6BA6D8 by default; every bright hue is AA on ink */
+  --accent-rgb: var(--hue-bright, 146 195 245); /* #92C3F5 by default; every bright hue is AA on ink */
   /* Re-derive here: a custom property computed on :root inherits as a value, so
      --accent would otherwise keep the root's navy on every surface. */
   --accent: rgb(var(--accent-rgb));
-  /* Solid sky-denim highlight with near-black text (#1c2536 on #6BA6D8 is
-     5.9:1) so a selection stands out on dark surfaces. */
-  --selection-bg: #6ba6d8;
+  /* Solid sky-denim highlight with near-black text (#1c2536 on #92C3F5 is
+     8.3:1) so a selection stands out on dark surfaces. */
+  --selection-bg: #92c3f5;
   --selection-fg: #1c2536;
 }
 .bg-paper,
@@ -179,7 +180,7 @@ body {
 [data-surface='light'] {
   --accent-rgb: var(--hue-deep, 46 92 138); /* #2E5C8A by default */
   --accent: rgb(var(--accent-rgb));
-  --selection-bg: color-mix(in srgb, #2e5c8a 16%, #fdfcfa);
+  --selection-bg: color-mix(in srgb, #2e5c8a 16%, #ffffff);
   --selection-fg: #1c2536;
 }
 
@@ -189,8 +190,7 @@ body {
    else the OS setting). Values are mirrored in design-system/tokens.json under
    $extensions.site.dark.
 
-   The ink bands (Selected work, the footer)
-   don't become light slabs. They blend into the page: inside a dark surface
+   The ink bands don't become light slabs. They blend into the page: inside a dark surface
    --ink and --paper swap, so `background: var(--ink)` is the page colour and
    `color: var(--paper)` is light text, and hairlines mark where a band starts
    and ends. Light surfaces nested in a band swap back. */
@@ -206,15 +206,15 @@ body {
     --ink-faint: #5b6170;
     --line: #262c38;
     --line-strong: #353c4a;
-    --accent-rgb: 107 166 216;
+    --accent-rgb: 146 195 245;
     --accent: rgb(var(--accent-rgb));
     /* sky-denim/32 flattened over the dark page, light text (9:1+). */
-    --selection-bg: color-mix(in srgb, #6ba6d8 32%, #10141c);
+    --selection-bg: color-mix(in srgb, #92c3f5 32%, #10141c);
     --selection-fg: #eceef1;
-    --portfolio-blue: rgb(107 166 216);
+    --portfolio-blue: rgb(146 195 245);
     --denim: var(--portfolio-blue);
     --portfolio-tint: color-mix(in srgb, var(--hero-band) 60%, var(--dark-bg));
-    --hero-band: #111e2b;
+    --hero-band: #12202f;
     --mat-fill: color-mix(in srgb, var(--dark-fg) 6%, var(--hero-band));
     color-scheme: dark;
   }
@@ -225,7 +225,7 @@ body {
   /* Light stages: content that depicts a light interface (screen captures, the
      token playground's sample UI) keeps the full light palette in dark mode. */
   :root[data-theme='dark'] :is(.light-stage, .illustration-frame--shot, .tp-preview-frame) {
-    --paper: #fdfcfa;
+    --paper: #ffffff;
     --raised: #ffffff;
     --ink: #1c2536;
     --ink-muted: #525a6b;
@@ -236,7 +236,7 @@ body {
     --accent: rgb(var(--accent-rgb));
     --portfolio-blue: var(--accent);
     --denim: var(--accent);
-    --portfolio-tint: #edf2f7;
+    --portfolio-tint: #f6fafe;
     color: var(--ink);
     background-color: var(--paper);
   }
@@ -248,151 +248,54 @@ body {
   :root[data-theme='dark'] :is(.bg-paper, .bg-raised, [data-surface='light']) {
     --ink: var(--dark-fg);
     --paper: var(--dark-bg);
-    --accent-rgb: var(--hue-bright, 107 166 216);
+    --accent-rgb: var(--hue-bright, 146 195 245);
     --accent: rgb(var(--accent-rgb));
-    --selection-bg: color-mix(in srgb, #6ba6d8 32%, #10141c);
+    --selection-bg: color-mix(in srgb, #92c3f5 32%, #10141c);
     --selection-fg: #eceef1;
   }
-  :root[data-theme='dark'] :is(section.bg-ink, section[data-surface='dark'], .site-footer) {
+  :root[data-theme='dark'] :is(section.bg-ink, section[data-surface='dark']) {
     border-block: 1px solid var(--line);
   }
-  :root[data-theme='dark'] :is(section.bg-ink, section[data-surface='dark']) + :is(section.bg-ink, section[data-surface='dark'], .site-footer) {
+  :root[data-theme='dark'] :is(section.bg-ink, section[data-surface='dark']) + :is(section.bg-ink, section[data-surface='dark']) {
     border-top: 0;
   }
 }
 
 /* ── Page colours ────────────────────────────────────────────────────────────
-   One hue per page family. BaseLayout sets data-band (or data-project) on
-   <body>. The pastel colours the page's opening, tinted sections and picture
-   mats. --hue-deep (light surfaces) and --hue-bright (ink and the dark theme)
-   are the same hue as RGB channels: they become the accent, so buttons, links,
-   focus rings and drawings match the page. An element can carry its own band to
-   show another page's colour. Mirrored in tokens.json color.hero; ink, ink-muted
-   and the page's own accent pass AA on every band (audit:contrast). */
-[data-band='denim'] { --hero-band: #dce8f3; --hue-deep: 46 92 138; --hue-bright: 107 166 216; }
-[data-band='apricot'] { --hero-band: #fbe7d3; --hue-deep: 143 74 28; --hue-bright: 238 170 118; }
-[data-band='sage'] { --hero-band: #e0ecdc; --hue-deep: 59 102 66; --hue-bright: 143 195 151; }
-[data-band='butter'] { --hero-band: #f8efcf; --hue-deep: 128 82 14; --hue-bright: 220 188 85; }
-[data-band='lavender'] { --hero-band: #e8e4f5; --hue-deep: 91 74 148; --hue-bright: 179 164 230; }
-[data-band='blush'] { --hero-band: #f9e3ea; --hue-deep: 150 63 98; --hue-bright: 234 157 183; }
-[data-band='aqua'] { --hero-band: #d8edef; --hue-deep: 28 100 112; --hue-bright: 114 194 205; }
-@media screen {
-  :root[data-theme='dark'] [data-band='denim'] { --hero-band: #111e2b; }
-  :root[data-theme='dark'] [data-band='apricot'] { --hero-band: #2a1c10; }
-  :root[data-theme='dark'] [data-band='sage'] { --hero-band: #15221a; }
-  :root[data-theme='dark'] [data-band='butter'] { --hero-band: #262010; }
-  :root[data-theme='dark'] [data-band='lavender'] { --hero-band: #1e1a2e; }
-  :root[data-theme='dark'] [data-band='blush'] { --hero-band: #2a1620; }
-  :root[data-theme='dark'] [data-band='aqua'] { --hero-band: #0e2327; }
-}
+   The site's pastel palette (tokens.json color.hero). BaseLayout sets data-band
+   or data-project on <body>; a project uses one of the page hues. Each hue has a
+   light band, a dark-theme band (--hue-night), a deep accent for light surfaces
+   and a bright one for ink and the dark theme. Across hues a shade keeps the
+   same lightness and strength. Lemon and peach borrow lavender's and blush's
+   accents and dark bands, because their own deep shades turn mustard and brown.
+   An element can carry its own band or project to show that page's colour. */
+[data-band='denim'], [data-project='ivfcryo'] { --hue-band: #edf4fd; --hue-night: #12202f; --hue-deep: 46 92 138; --hue-bright: 146 195 245; }
+[data-band='aqua'], [data-project='berxi'] { --hue-band: #e9f6f8; --hue-night: #082428; --hue-deep: 0 101 113; --hue-bright: 116 206 219; }
+[data-band='mint'] { --hue-band: #ecf6f0; --hue-night: #102419; --hue-deep: 21 106 67; --hue-bright: 140 207 168; }
+[data-band='lavender'] { --hue-band: #f4f2fc; --hue-night: #211c2e; --hue-deep: 95 76 139; --hue-bright: 194 179 241; }
+[data-band='blush'], [data-project='rudiment-ui'] { --hue-band: #fcf0f3; --hue-night: #291927; --hue-deep: 133 63 89; --hue-bright: 237 166 189; }
+[data-band='lemon'] { --hue-band: #fefbe5; --hue-night: #211c2e; --hue-deep: 95 76 139; --hue-bright: 194 179 241; }
+[data-band='peach'], [data-project='logatot'] { --hue-band: #fff2ec; --hue-night: #291927; --hue-deep: 133 63 89; --hue-bright: 237 166 189; }
 
-/* ── Case-study palettes ─────────────────────────────────────────────────────
-   tokens.json color.project. Each case study sets data-project on its page;
-   only the hero and approach bands, stat figures and next-project card read
-   these. --project-band-accent is the accent that reads on the band. Every band
-   is light and swaps to its dark set in the dark theme. --project-accent is for paper and tint;
-   on a dark band or in the dark theme it becomes the on-dark value. */
-[data-project='berxi'] {
-  --hue-deep: 23 100 140;
-  --hue-bright: 108 198 228;
-  --project-band-accent: var(--project-accent);
-  --project-band: #daede8;
-  --project-band-ink: #001e42;
-  --project-band-muted: #3b5c6b;
-  --project-accent: #17648c;
-  --project-accent-on-dark: #6cc6e4;
-}
-[data-project='ivfcryo'] {
-  --hue-deep: 14 90 138;
-  --hue-bright: 124 195 218;
-  --project-band-accent: var(--project-accent);
-  --project-band: #e4f0f5;
-  --project-band-ink: #0e3d6b;
-  --project-band-muted: #3f6787;
-  --project-accent: #0e5a8a;
-  --project-accent-on-dark: #7cc3da;
-}
-[data-project='logatot'] {
-  --hue-deep: 165 82 26;
-  --hue-bright: 240 144 72;
-  --project-band-accent: var(--project-accent);
-  --project-band: #fbe8da;
-  --project-band-ink: #3b2418;
-  --project-band-muted: #7a5543;
-  --project-accent: #a5521a;
-  --project-accent-on-dark: #f09048;
-}
-[data-project='rudiment-ui'] {
-  --hue-deep: 181 39 19;
-  --hue-bright: 245 138 118;
-  --project-band-accent: var(--project-accent);
-  --project-band: #f9e1e3;
-  --project-band-ink: #3a1216;
-  --project-band-muted: #7a474c;
-  --project-accent: #b52713;
-  --project-accent-on-dark: #f58a76;
-}
-@media screen {
-  :root[data-theme='dark'] [data-project] {
-    --project-accent: var(--project-accent-on-dark);
-  }
-  :root[data-theme='dark'] [data-project='berxi'] {
-    --project-band: #06243f;
-    --project-band-ink: #daede8;
-    --project-band-muted: #a3c4cc;
-  }
-  :root[data-theme='dark'] [data-project='ivfcryo'] {
-    --project-band: #0e2433;
-    --project-band-ink: #e4f0f5;
-    --project-band-muted: #9dbfd3;
-  }
-  :root[data-theme='dark'] [data-project='logatot'] {
-    --project-band: #2a1a12;
-    --project-band-ink: #fbe8da;
-    --project-band-muted: #c9a48f;
-  }
-  :root[data-theme='dark'] [data-project='rudiment-ui'] {
-    --project-band: #1b1313;
-    --project-band-ink: #fafbfc;
-    --project-band-muted: #c9b8b5;
-  }
-}
-
-/* Surfaces made from the page or project colour. Redeclared on each scope: a
-   custom property computed on :root inherits as a finished value. */
+/* The surfaces and accent made from the hue. Redeclared on each scope: a custom
+   property computed on :root inherits as a finished value. */
 [data-band],
 [data-project] {
+  --hero-band: var(--hue-band);
+  --portfolio-tint: color-mix(in srgb, var(--hero-band) 50%, #ffffff);
+  --mat-fill: var(--portfolio-tint);
   --accent-rgb: var(--hue-deep);
   --accent: rgb(var(--accent-rgb));
   --portfolio-blue: var(--accent);
   --denim: var(--accent);
 }
-[data-band='denim'] {
-  --portfolio-blue: #244c71;
-  --denim: var(--portfolio-blue);
-}
-[data-band] {
-  --mat-fill: var(--hero-band);
-  --portfolio-tint: color-mix(in srgb, var(--hero-band) 50%, #fdfcfa);
-}
-[data-project] {
-  --mat-fill: var(--project-band);
-  --portfolio-tint: color-mix(in srgb, var(--project-band) 50%, #fdfcfa);
-}
 @media screen {
   :root[data-theme='dark'] :is([data-band], [data-project]) {
+    --hero-band: var(--hue-night);
+    --portfolio-tint: color-mix(in srgb, var(--hero-band) 60%, var(--dark-bg));
+    --mat-fill: color-mix(in srgb, var(--dark-fg) 6%, var(--hero-band));
     --accent-rgb: var(--hue-bright);
     --accent: rgb(var(--accent-rgb));
-    --portfolio-blue: var(--accent);
-    --denim: var(--accent);
-  }
-  :root[data-theme='dark'] [data-band] {
-    --mat-fill: color-mix(in srgb, var(--dark-fg) 6%, var(--hero-band));
-    --portfolio-tint: color-mix(in srgb, var(--hero-band) 60%, var(--dark-bg));
-  }
-  :root[data-theme='dark'] [data-project] {
-    --mat-fill: color-mix(in srgb, var(--dark-fg) 6%, var(--project-band));
-    --portfolio-tint: color-mix(in srgb, var(--project-band) 60%, var(--dark-bg));
   }
 }
 

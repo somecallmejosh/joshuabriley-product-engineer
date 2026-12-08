@@ -1,16 +1,27 @@
 ---
 import Icon from '~/components/primitives/Icon.astro';
-import { HEADER_LINKS } from '~/lib/nav';
+import { HEADER_LINKS, NAV_SECTIONS, SECONDARY_LINKS } from '~/lib/nav';
+import { selectedWork } from '~/lib/selected-work';
 import { currentMatcher, sectionCurrent } from '~/lib/nav-features';
 import { cx } from '~/lib/cx';
 
 /**
- * Mobile navigation: a modal sheet with the header's three section links, in
- * large type, and the contact action.
+ * Mobile navigation: a modal sheet with the header's section links in large
+ * type, the case studies under their section in their own colours, the sections the
+ * desktop header leaves to the footer, and the contact action.
  */
 interface Props { class?: string; }
 const { class: className } = Astro.props;
 const isCurrent = currentMatcher(Astro.url.pathname);
+const descriptions = new Map(NAV_SECTIONS.flatMap((section) => section.links).map((link) => [link.href, link.description]));
+// A section with its own link here doesn't also mark its header parent as current.
+const ownLinks = new Set(SECONDARY_LINKS.map((link) => link.href));
+const sections = HEADER_LINKS.map((link) => ({
+  ...link,
+  id: `mobile-link-${link.href.replaceAll('/', '')}`,
+  match: link.match.filter((path) => !ownLinks.has(path)),
+  description: descriptions.get(link.href),
+}));
 ---
 
 <button
@@ -30,15 +41,43 @@ const isCurrent = currentMatcher(Astro.url.pathname);
       <h2 id="mobile-menu-title">Menu</h2>
       <button class="mobile-menu-close" type="button" autofocus>Close <Icon name="ph:x" size={22} /></button>
     </div>
-    <nav class="mobile-menu-content" aria-label="Mobile primary">
-      <ul class="mobile-sections" role="list">
-        {HEADER_LINKS.map((section, index) => (
-          <li class="mobile-section" style={`--i: ${index}`}>
-            <a class="mobile-section-link" href={section.href} aria-current={sectionCurrent(Astro.url.pathname, section)}>{section.label}</a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <div class="mobile-menu-scroll scroll-fade" data-scroll-fade>
+      <nav class="mobile-menu-content" aria-label="Mobile primary">
+        <ul class="mobile-sections" role="list">
+          {sections.map((section, index) => (
+            <li class="mobile-section" style={`--i: ${index}`}>
+              <a
+                class="mobile-section-link"
+                href={section.href}
+                aria-current={sectionCurrent(Astro.url.pathname, section)}
+                aria-labelledby={section.id}
+                aria-describedby={section.description && `${section.id}-description`}
+              >
+                <span id={section.id} class="mobile-section-name">{section.label}</span>
+                {section.description && <span id={`${section.id}-description`} class="mobile-section-description">{section.description}</span>}
+              </a>
+              {section.href === '/projects/' && (
+                <ul class="mobile-projects" role="list" aria-label="Case studies">
+                  {selectedWork.map((work) => (
+                    <li>
+                      <a class="mobile-project" href={work.href} data-project={work.illustration} aria-current={sectionCurrent(Astro.url.pathname, { href: work.href, match: [work.href] })}>
+                        <span class="mobile-project-name">{work.name}</span>
+                        <span class="mobile-project-field">{work.kind.split(' · ').at(-1)}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+        <ul class="mobile-more" role="list" aria-label="More pages" style={`--i: ${sections.length}`}>
+          {SECONDARY_LINKS.map((link) => (
+            <li><a class="mobile-more-link" href={link.href} aria-current={sectionCurrent(Astro.url.pathname, link)}>{link.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
     <div class="mobile-menu-footer">
       <a class="action-link mobile-contact" href="/contact/" aria-current={isCurrent('/contact/') ? 'page' : undefined}>Contact me</a>
     </div>
@@ -62,19 +101,42 @@ const isCurrent = currentMatcher(Astro.url.pathname);
   .mobile-menu-panel { display: flex; flex-direction: column; max-height: calc(100dvh - 1rem - 2px); }
   .mobile-menu-heading { display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; gap: 1rem; padding: .75rem 1.25rem .25rem; }
   .mobile-menu-heading h2 { font-size: var(--type-label); font-weight: 500; color: var(--ink-muted); }
+  .mobile-menu-scroll { display: flex; flex-direction: column; min-height: 0; }
   .mobile-menu-content { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 1.25rem .5rem; }
 
   .mobile-sections { margin: 0; padding: 0; list-style: none; }
 
-  /* Section links: the header's three links, as large type. */
-  .mobile-section-link {
-    display: flex; align-items: center; min-height: 64px; padding: .5rem 0;
-    font-size: var(--type-subsection); font-weight: 800; line-height: 1.05; letter-spacing: -.045em; color: var(--ink);
-    text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 8px;
+  /* Section links: the header's links as large type, each with its one-line description below. */
+  .mobile-section-link { display: flex; flex-direction: column; justify-content: center; gap: .375rem; min-height: 56px; padding: .625rem 0; }
+  .mobile-section-name {
+    font-size: var(--type-heading); font-weight: 800; line-height: 1.1; letter-spacing: -.035em;
+    text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 6px;
     transition: color var(--dur-ui) var(--ease-out), text-decoration-color var(--dur-ui) var(--ease-out);
   }
-  .mobile-section-link[aria-current] { text-decoration-color: var(--accent); }
-  .mobile-section-link:hover { color: var(--accent); }
+  .mobile-section-description { font-size: var(--type-caption); line-height: 1.4; color: var(--ink-muted); }
+  .mobile-section-link[aria-current] .mobile-section-name { text-decoration-color: var(--accent); }
+  .mobile-section-link:hover .mobile-section-name { color: var(--accent); }
+
+  /* Case studies: each tile carries its project's own colour. */
+  .mobile-projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin: .25rem 0 .75rem; padding: 0; list-style: none; }
+  .mobile-project {
+    display: flex; flex-direction: column; gap: .125rem; height: 100%; min-height: 64px; padding: .75rem .875rem;
+    border-radius: var(--radius-md); background: var(--hero-band);
+    transition: box-shadow var(--dur-ui) var(--ease-out);
+  }
+  .mobile-project-name { font-size: var(--type-small); font-weight: 700; line-height: 1.3; letter-spacing: -.015em; color: var(--accent); }
+  .mobile-project-field { font-size: var(--type-caption); line-height: 1.35; color: var(--ink-muted); }
+  .mobile-project:is(:hover, [aria-current]) { box-shadow: inset 0 0 0 2px var(--accent); }
+
+  .mobile-more { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: .5rem 0 0; padding: .5rem 0 0; border-top: 1px solid var(--line); list-style: none; }
+  .mobile-more-link {
+    display: inline-flex; align-items: center; min-height: 44px; font-size: var(--type-small); font-weight: 600; letter-spacing: -.01em;
+    text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 6px;
+    transition: color var(--dur-ui) var(--ease-out), text-decoration-color var(--dur-ui) var(--ease-out);
+  }
+  .mobile-more-link[aria-current] { text-decoration-color: var(--accent); }
+  .mobile-more-link:hover { color: var(--accent); }
+  @media (min-width: 560px) { .mobile-projects { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
   .mobile-menu-footer { flex-shrink: 0; padding: .75rem 1.25rem 1.25rem; }
   .mobile-contact { width: 100%; }
@@ -88,12 +150,12 @@ const isCurrent = currentMatcher(Astro.url.pathname);
   @media (prefers-reduced-motion: no-preference) {
     .mobile-menu[open] { animation: mobile-sheet-in var(--dur-enter) var(--ease-out); transform-origin: top center; }
     .mobile-menu[open]::backdrop { animation: mobile-backdrop-in var(--dur-enter) var(--ease-out); }
-    .mobile-menu[open] :is(.mobile-section, .mobile-menu-footer) { animation: mobile-row-in .5s var(--ease-out) both; animation-delay: calc(var(--i, 3) * 55ms + 90ms); }
+    .mobile-menu[open] :is(.mobile-section, .mobile-more, .mobile-menu-footer) { animation: mobile-row-in .5s var(--ease-out) both; animation-delay: calc(var(--i, 4) * 55ms + 90ms); }
     .mobile-menu[data-closing] { animation: mobile-sheet-out var(--dur-ui) ease-in forwards; }
     .mobile-menu[data-closing]::backdrop { animation: mobile-backdrop-out var(--dur-ui) ease-in forwards; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .mobile-section-link { transition: none; }
+    .mobile-section-name, .mobile-project, .mobile-more-link { transition: none; }
   }
   @keyframes mobile-sheet-in { from { opacity: 0; transform: translateY(-14px) scale(.98); } }
   @keyframes mobile-sheet-out { to { opacity: 0; transform: translateY(-8px) scale(.99); } }

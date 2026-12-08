@@ -27,16 +27,23 @@ export interface HeaderLink extends NavLink {
 
 /** Header links, in order, followed by the contact link. Writing lives in the footer only. */
 export const HEADER_LINKS: HeaderLink[] = [
-  { label: 'Work', href: '/projects/', match: ['/projects/'] },
+  { label: 'Case studies', href: '/projects/', match: ['/projects/'] },
   { label: 'About', href: '/about/', match: ['/about/', '/testimonials/'] },
   { label: 'Résumé', href: '/resume/', match: ['/resume/'] },
+]
+
+/** Sections outside the header. The mobile menu lists them under the header links. */
+export const SECONDARY_LINKS: HeaderLink[] = [
+  { label: 'Testimonials', href: '/testimonials/', match: ['/testimonials/'] },
+  { label: 'Writing', href: '/blog/', match: ['/blog/'] },
+  { label: 'Games and tools', href: '/learn/', match: ['/learn/', '/play/', '/tools/'] },
 ]
 
 /** Footer index groups, in order. */
 export const NAV_SECTIONS: NavSection[] = [
   {
     id: 'work',
-    label: 'Work',
+    label: 'Case studies',
     href: '/projects/',
     links: selectedWork
       .filter((work) => work.href.startsWith('/projects/'))
@@ -59,5 +66,14 @@ export const NAV_SECTIONS: NavSection[] = [
     href: '/blog/',
     links: writingTopics.map((topic) => ({ href: `/blog/#${topic.id}`, label: topic.category, description: topic.description })),
     overview: { href: '/blog/', label: 'All writing' },
+  },
+  {
+    id: 'learn',
+    label: 'Learn',
+    href: '/learn/',
+    links: [
+      { href: '/learn/#games', label: 'Games', description: 'Short games about accessibility, front-end code, and design systems.' },
+      { href: '/learn/#tools', label: 'Tools', description: 'Free tools for planning design system work.' },
+    ],
   },
 ]

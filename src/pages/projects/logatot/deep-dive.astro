@@ -192,10 +192,10 @@ const phones = [
 // or is recorded in the project's task notes.
 const redesignEdges = [
   { icon: 'ph:globe-hemisphere-west', title: 'Recurring time zone bugs', body: 'Most recent updates were time zone fixes, and the underlying cause remains.' },
-  { icon: 'ph:house-line', title: 'The family channel is behind', body: 'It still uses the old layout, and its welcome note is nearly unreadable in dark mode. It’s the next screen to rebuild.' },
+  { icon: 'ph:house-line', title: 'The family channel is behind', body: 'It still uses the old layout, and its welcome note is nearly unreadable in dark mode. It was the next screen I planned to rebuild.' },
   { icon: 'ph:arrows-clockwise', title: 'Family menu links loop back', body: 'My children, Chat, and Reports are staff-only, so each redirects a parent to the family channel.' },
   { icon: 'ph:translate', title: 'Spanish isn’t complete', body: 'Spanish is missing 67 of 2,313 entries, and the home page demo cards stay in English.' },
-  { icon: 'ph:chart-line-up', title: 'No re-score yet', body: 'Every heuristic has fixes, but I haven’t re-scored the app. The 4.9 average from before the fixes is the only measured score.' },
+  { icon: 'ph:chart-line-up', title: 'Never re-scored', body: 'Every heuristic has fixes, but I didn’t re-score the app. The 4.9 average from before the fixes is the only measured score.' },
 ];
 
 // What changed, built only from claims already made elsewhere on this page
@@ -239,7 +239,8 @@ const results = [
       <div class="project-introduction hero-in hero-in-3">
         <p>
           Who the app is for, what the research found, each design decision with its screens,
-          how it was built, and what still falls short.
+          how it was built, and what still falls short. Logatot has since closed, so the product
+          is no longer live.
         </p>
         <div class="project-actions"><a href="/projects/logatot/" class="editorial-link">Back to the case study</a></div>
       </div>
@@ -812,7 +813,7 @@ const results = [
     <CaseQuote quote={q.body} name={q.name} role={q.role} label={i === 0 ? 'Testimonials' : ''} />
   ))}
 
-  <CaseLimitations items={edges} later={{ label: 'Still open', items: redesignEdges }} />
+  <CaseLimitations items={edges} later={{ label: 'Left unfinished', items: redesignEdges }} />
 
   <GalleryLink project="logatot" />
 

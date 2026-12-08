@@ -12,14 +12,14 @@ export function getStaticPaths() {
 }
 
 const { game } = Astro.props as { game: Game };
-// The next game in the Play page's order, looping back to the first.
+// The next game in the Learn page's order, looping back to the first.
 const next = GAMES[(GAMES.indexOf(game) + 1) % GAMES.length];
 ---
 
-<BaseLayout band="butter" title={`${game.title} | Play | Joshua Briley`} description={`${game.summary} A short accessibility game with no signup.`}>
+<BaseLayout band="lemon" title={`${game.title} | Learn | Joshua Briley`} description={`${game.summary} A short accessibility game with no signup.`}>
   <section class="page-opener">
     <Container width="wide">
-      <Breadcrumbs class="hero-in hero-in-1" items={[{ href: '/play/', label: 'Play' }]} current={game.title} />
+      <Breadcrumbs class="hero-in hero-in-1" items={[{ href: '/learn/', label: 'Learn' }]} current={game.title} />
       <div class="game-hero hero-split">
         <div class="hero-split-copy">
           <h1 class="page-type hero-in hero-in-2">{game.heading.lead} {game.heading.emphasis.replace(/\.$/, '')}</h1>
@@ -50,7 +50,7 @@ const next = GAMES[(GAMES.indexOf(game) + 1) % GAMES.length];
               <span class="next-title"><span>{next.title}</span></span>
               <span class="next-summary">{next.summary}</span>
             </a>
-            <a class="editorial-link" href="/play/">All {GAMES.length} games</a>
+            <a class="editorial-link" href="/learn/#games">All {GAMES.length} games</a>
           </section>
         </aside>
       </div>

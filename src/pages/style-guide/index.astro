@@ -69,7 +69,7 @@ const colorTokens = Object.entries(tokens.color as unknown as Record<string, Tok
   });
 const cssValue = (name: string) => portfolioStyles.match(new RegExp(`${name}:\\s*([^;]+);`))?.[1]?.trim() ?? '';
 const pageFamily = [
-  { cssVar: '--portfolio-blue', note: 'Primary actions and editorial italics. On a page with its own colour it is the same as accent. Use accent in new work.' },
+  { cssVar: '--portfolio-blue', note: 'Primary actions and editorial italics. It is the same as accent. Use accent in new work.' },
   { cssVar: '--portfolio-tint', note: 'Tinted sections, tool workspaces, and example stages. It is mixed from the page’s pastel.' },
 ].map((item) => ({ ...item, hex: cssValue(item.cssVar).toUpperCase() }));
 const spacing = ['--space-section', '--space-block', '--space-item'].map((name) => ({ name, value: cssValue(name) }));
@@ -80,10 +80,10 @@ const darkTokens = Object.entries(darkGroup)
   .filter(([name]) => !name.startsWith('$'))
   .map(([name, token]) => ({ name, hex: (token as { $value: string }).$value, description: (token as { $description: string }).$description }));
 
-/* Page colours: one pastel per page family. */
+/* Page colours: one pastel per page family. Borrowed shades ({references}) are covered by the note. */
 const heroGroup = tokens.color.hero as unknown as Record<string, { $value: string; $description: string }> & { $description: string };
 const heroTokens = Object.entries(heroGroup)
-  .filter(([name]) => !name.startsWith('$') && !name.endsWith('-dark'))
+  .filter(([name, token]) => !name.startsWith('$') && !(token as { $value: string }).$value.startsWith('{'))
   .map(([name, token]) => ({ name, hex: (token as { $value: string }).$value, description: (token as { $description: string }).$description }));
 
 /* ── Type, corners and motion, also from tokens.json ── */
@@ -140,7 +140,7 @@ const markup = {
   <!-- ─────────────── Foundations ─────────────── -->
   <section id="color" class="editorial-section" aria-labelledby="color-title">
     <Container width="wide">
-      <div class="section-heading"><h2 id="color-title" class="section-type">Color tokens</h2><p>The palette has soft white paper, deep blue ink, and one hue per page: a pastel for surfaces and a deep shade for actions and accents. Denim is the default. Values and descriptions are read from <code>design-system/tokens.json</code> at build time.</p></div>
+      <div class="section-heading"><h2 id="color-title" class="section-type">Color tokens</h2><p>The palette has white paper, deep blue ink, and one hue per page: a pastel for surfaces and a deep shade for actions and accents. There are seven pastels and five accents, matched in lightness and strength. Case studies use the same set. Denim is the default. Values and descriptions are read from <code>design-system/tokens.json</code> at build time.</p></div>
       <ul class="sg-tokens">{colorTokens.map((token) => (
         <li>
           <div class="sg-swatch" style={`background: ${token.hex}`} aria-hidden="true"></div>
@@ -170,8 +170,8 @@ const markup = {
       <h3 class="sg-subhead">Surfaces</h3>
       <div class="sg-surface-grid">
         <div class="sg-surface bg-paper"><h4>Paper & ink</h4><p>Primary text stays dark. Descriptions use muted ink. Readable text never uses faint ink.</p><a class="editorial-link" href="/blog/">Browse writing</a></div>
-        <div class="sg-surface sg-surface--tint"><h4>Tint & ink</h4><p>Feature bands, cards, and tool stages use a pale mix of the page’s color with ink text and muted supporting text. Links and actions keep their paper-surface styles.</p><a class="editorial-link" href="/testimonials/">Read recommendations</a></div>
-        <div class="sg-surface bg-ink"><h4>Ink & paper</h4><p>The footer, project navigation, and code use light text on ink. The accent switches to its bright shade on this surface.</p><a class="editorial-link editorial-link--light" href="/contact/">Get in touch</a></div>
+        <div class="sg-surface sg-surface--tint"><h4>Tint & ink</h4><p>Feature bands, cards, tool stages, and the footer use a pale mix of the page’s color with ink text and muted supporting text. Links and actions keep their paper-surface styles.</p><a class="editorial-link" href="/testimonials/">Read recommendations</a></div>
+        <div class="sg-surface bg-ink"><h4>Ink & paper</h4><p>Code and the dark case-study sections use light text on ink. The accent switches to its bright shade on this surface.</p><a class="editorial-link editorial-link--light" href="/contact/">Get in touch</a></div>
       </div>
     </Container>
   </section>
@@ -279,8 +279,8 @@ const markup = {
 
   <section id="forms" class="editorial-section" aria-labelledby="forms-title">
     <Container width="wide">
-      <div class="section-heading"><h2 class="section-type" id="forms-title">Forms and feedback</h2><p>Forms use visible labels, useful hints, specific errors, and a sending state. The contact page uses the same components.</p></div>
-      <ComponentDoc id="field" name="<Field>" path="src/components/form/Field.astro" purpose="Wraps a control with its label, hint, required marker, and error, and wires the ids between them." code={markup.field} filename="Contact field pattern"
+      <div class="section-heading"><h2 class="section-type" id="forms-title">Forms and feedback</h2><p>Forms use visible labels, useful hints, specific errors, and a sending state. No live page has a form right now, so these are kept as reference.</p></div>
+      <ComponentDoc id="field" name="<Field>" path="src/components/form/Field.astro" purpose="Wraps a control with its label, hint, required marker, and error, and wires the ids between them." code={markup.field} filename="Field pattern"
         dos={['Put the label above the control. The error appears as a speech bubble right under it, above the hint.', 'Write errors that say how to fix the value without blaming the reader.']}
         donts={['Use a placeholder as the label.']}
         a11y={['Hint and error are joined to the control with aria-describedby.', 'Invalid fields get aria-invalid. On submit, focus moves to the first one.', 'The bubble eases in, unless the reader prefers reduced motion.']}>
@@ -361,7 +361,7 @@ const markup = {
         dos={['Link to the sections a reviewer is most likely to want, in page order.']}
         a11y={['It is a labeled nav landmark. On phones the intro hides and the links scroll sideways with edge fades.']} />
       <ComponentDoc id="skip-link" name="<SkipLink>" path="src/components/chrome/SkipLink.astro" purpose="The first keyboard stop on every page. It takes readers straight to the main content." />
-      <ComponentDoc id="mobile-nav" name="<MobileNav>" path="src/components/chrome/MobileNav.astro" purpose="Phone navigation in a native modal dialog."
+      <ComponentDoc id="mobile-nav" name="<MobileNav>" path="src/components/chrome/MobileNav.astro" purpose="Phone navigation in a native modal dialog: the header links, the case studies in their own colours, and the sections the desktop header leaves to the footer."
         a11y={['Contains focus, locks background scrolling, and closes on Escape or an outside click.', 'Returns focus to the menu button when it closes.']} />
       <h3 class="sg-subhead">Shared behaviors</h3>
       <ul class="sg-behaviors">

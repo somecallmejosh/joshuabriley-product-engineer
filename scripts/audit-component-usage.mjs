@@ -54,14 +54,19 @@ for (const file of files) {
   if ((name.startsWith('src/pages/') && !name.startsWith('src/pages/style-guide/')) || name.startsWith('src/content/')) visit(file);
 }
 const components = files.filter((file) => relative(file).startsWith('src/components/') && file.endsWith('.astro') && !relative(file).startsWith('src/components/style-guide/'));
-const unused = components.filter((file) => !reachable.has(file)).map(relative);
 const catalogue = await readFile(path.join(src, 'lib/component-catalogue.ts'), 'utf8');
+// Entries that link to the style guide are kept as reference: no live page uses them, but the guide must.
+const reference = new Set([...catalogue.matchAll(/"path": "([^"]+)"[^}]*"href": "\/style-guide\/#/g)].map((match) => match[1]));
+const production = new Set(reachable);
+visit(path.join(src, 'pages/style-guide/index.astro'));
+const isLive = (file) => production.has(file) || (reference.has(relative(file)) && reachable.has(file));
+const unused = components.filter((file) => !isLive(file)).map(relative);
 const documented = new Set([...catalogue.matchAll(/"path": "([^"]+)"/g)].map((match) => match[1]));
-const live = new Set(components.filter((file) => reachable.has(file)).map(relative));
+const live = new Set(components.filter(isLive).map(relative));
 const undocumented = [...live].filter((file) => !documented.has(file));
 const stale = [...documented].filter((file) => !live.has(file));
 const issues = { 'Missing imports': missing, 'Unused components': unused, 'Missing catalogue entries': undocumented, 'Obsolete catalogue entries': stale };
 for (const [label, entries] of Object.entries(issues)) if (entries.length) console.error(`${label}:\n${entries.map((entry) => `  ${entry}`).join('\n')}`);
 const failed = Object.values(issues).some((entries) => entries.length);
-console.log(`${live.size} production components; ${documented.size} documented. ${failed ? 'Audit failed.' : 'No unused components or stale entries.'}`);
+console.log(`${components.filter((file) => production.has(file)).length} production components, ${reference.size} reference only; ${documented.size} documented. ${failed ? 'Audit failed.' : 'No unused components or stale entries.'}`);
 process.exitCode = failed ? 1 : 0;

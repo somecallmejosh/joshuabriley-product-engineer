@@ -23,6 +23,9 @@ export default defineConfig({
     '/blog/what-inconsistency-costs': '/tools/roi-calculator',
     '/scorecard': '/tools/scorecard',
     '/scorecard/results': '/tools/scorecard/results',
+    // The tools and games indexes were combined 2026-12-08. Each tool and game kept its URL.
+    '/tools': '/learn/#tools',
+    '/play': '/learn/#games',
     // Rudiment UI was promoted from a personal project to a case study.
     '/personal-projects/rudiment-ui': '/projects/rudiment-ui',
     // VMSpark was replaced by Berxi (archived in notes/vmspark/).
@@ -36,8 +39,8 @@ export default defineConfig({
     '/personal-projects/clempo': '/projects',
     '/personal-projects/clempo/gallery': '/projects',
     '/personal-projects/beckit/gallery': '/projects',
-    '/personal-projects/token-galaga': '/play',
-    '/personal-projects/token-galaga/gallery': '/play',
+    '/personal-projects/token-galaga': '/learn/#games',
+    '/personal-projects/token-galaga/gallery': '/learn/#games',
     // Retired 2026-10-28 when the writing moved from guides to opinion pieces.
     '/blog/staff-level-ui-engineering-for-dummies': '/blog',
     '/blog/native-lit-or-stencil': '/blog',

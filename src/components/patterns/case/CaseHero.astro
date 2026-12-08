@@ -6,64 +6,39 @@ import DeviceFrame from '~/components/patterns/case/DeviceFrame.astro';
 import { projectPages, type ProjectKey } from '~/lib/project-pages';
 
 /**
- * Case-study opening on the project's own band (tokens.json color.project):
- * breadcrumb, kind, title, then the product's main screen. The lower part of
- * the stage sits on paper, so the screens bridge the band and the page.
- *
- * - `centered` (default): centred title; the browser flanked by up to two phones,
- *   or by two smaller browsers when the side shots set `kind: 'browser'`.
- * - `split`: title left, the project intro right; the browser runs off the
- *   right edge with one phone beside it. Pair with `<CaseOverview intro={false}>`
- *   so the intro isn't repeated.
- * - `tilted`: centred title; the browser and one phone at slight, opposing
- *   angles.
+ * Case-study opening on the project's hue (tokens.json color.project), the same
+ * for every project: breadcrumb, kind, centred title, then the main screen in a
+ * browser with a phone beside it on the same baseline (wide screens only). The
+ * lower part of the stage sits on paper, so the screens bridge the band and the
+ * page. Nothing overlaps or tilts. Screens are 16:10 desktop and 390×844 phone.
  */
-interface Shot { src: ImageMetadata; alt: string; /** Side shots only; defaults to 'phone'. */ kind?: 'browser' | 'phone'; }
+interface Shot { src: ImageMetadata; alt: string; }
 interface Props {
   project: ProjectKey;
   /** The main desktop screen. */
   screen: Shot;
-  /** Up to two side screens (phones unless `kind: 'browser'`), shown either side on wide screens. */
-  phones?: Shot[];
-  layout?: 'centered' | 'split' | 'tilted';
+  /** The same screen on a phone. */
+  phone: Shot;
 }
-const { project, screen, phones = [], layout = 'centered' } = Astro.props;
+const { project, screen, phone } = Astro.props;
 const data = projectPages[project];
-const [left, right] = phones;
-const sideKind = left?.kind ?? 'phone';
 ---
-<section class="case-hero" data-project={project} data-layout={layout}>
+<section class="case-hero" data-project={project}>
   <div class="case-hero-band">
     <Container width="wide">
       <Breadcrumbs class="hero-in hero-in-1" items={[{ href: '/projects/', label: 'Projects' }]} current={data.name} />
       <div class="case-hero-head">
-        <div>
-          <p class="case-hero-kind hero-in hero-in-1">{data.kind}</p>
-          <h1 class="case-hero-title hero-in hero-in-2">{data.headline} {data.emphasis.replace(/\.$/, '')}</h1>
-        </div>
-        {layout === 'split' && <p class="case-hero-intro hero-in hero-in-2">{data.intro}</p>}
+        <p class="case-hero-kind hero-in hero-in-1">{data.kind}</p>
+        <h1 class="case-hero-title hero-in hero-in-2">{data.headline} {data.emphasis.replace(/\.$/, '')}</h1>
       </div>
     </Container>
   </div>
   <div class="case-hero-stage hero-in hero-in-3">
     <Container width="wide">
-      {layout === 'split' ? (
-        <div class="case-hero-devices case-hero-devices--split" data-phones={left ? 1 : 0}>
-          <DeviceFrame src={screen.src} alt={screen.alt} loading="eager" sizes="(min-width: 64em) 60rem, 100vw" class="case-hero-screen" />
-          {left && <DeviceFrame kind="phone" src={left.src} alt={left.alt} loading="eager" class="case-hero-phone case-hero-phone--side" />}
-        </div>
-      ) : layout === 'tilted' ? (
-        <div class="case-hero-devices case-hero-devices--tilted" data-phones={left ? 1 : 0}>
-          <DeviceFrame src={screen.src} alt={screen.alt} loading="eager" sizes="(min-width: 64em) 48rem, 100vw" />
-          {left && <DeviceFrame kind="phone" src={left.src} alt={left.alt} loading="eager" class="case-hero-phone" />}
-        </div>
-      ) : (
-        <div class="case-hero-devices" data-phones={phones.length} data-sides={sideKind}>
-          {left && <DeviceFrame kind={sideKind} src={left.src} alt={left.alt} loading="eager" sizes={sideKind === 'browser' ? '(min-width: 64em) 20rem, 40vw' : undefined} class="case-hero-phone case-hero-phone--left" />}
-          <DeviceFrame src={screen.src} alt={screen.alt} loading="eager" sizes="(min-width: 64em) 50rem, 100vw" />
-          {right && <DeviceFrame kind={right.kind ?? 'phone'} src={right.src} alt={right.alt} loading="eager" sizes={right.kind === 'browser' ? '(min-width: 64em) 20rem, 40vw' : undefined} class="case-hero-phone case-hero-phone--right" />}
-        </div>
-      )}
+      <div class="case-hero-devices">
+        <DeviceFrame src={screen.src} alt={screen.alt} address={data.address} loading="eager" sizes="(min-width: 64em) 60rem, 100vw" />
+        <DeviceFrame kind="phone" src={phone.src} alt={phone.alt} loading="eager" class="case-hero-phone" />
+      </div>
     </Container>
   </div>
 </section>

@@ -2,10 +2,10 @@
 import type { ImageMetadata } from 'astro';
 import Container from '~/components/layout/Container.astro';
 import DeviceFrame from '~/components/patterns/case/DeviceFrame.astro';
-import type { ProjectKey } from '~/lib/project-pages';
+import { projectPages, type ProjectKey } from '~/lib/project-pages';
 
 /**
- * How it was built, on the project's band: the stack and tools as pills, a
+ * How it was built, on the project's tint: the stack and tools as pills, a
  * collage of three screens (a large browser, a second browser, and a phone or
  * third browser), the three main decisions in short, and the link to the
  * deep-dive page.
@@ -26,6 +26,7 @@ interface Props {
 }
 const { project, title = 'How it was built', intro, shots, features, stack = [], deepDive } = Astro.props;
 const [main, second, third] = shots ?? [];
+const { address } = projectPages[project];
 ---
 <section class="case-approach" data-project={project} aria-labelledby="case-approach-title">
   <Container width="wide">
@@ -39,9 +40,9 @@ const [main, second, third] = shots ?? [];
     )}
     {main && second && third ? (
       <div class="case-approach-collage" data-third={third.kind ?? 'browser'}>
-        <DeviceFrame src={main.src} alt={main.alt} class="case-approach-main" sizes="(min-width: 64em) 44rem, 100vw" />
-        <DeviceFrame src={second.src} alt={second.alt} sizes="(min-width: 64em) 30rem, 100vw" />
-        <DeviceFrame kind={third.kind ?? 'browser'} src={third.src} alt={third.alt} class="case-approach-third" />
+        <DeviceFrame src={main.src} alt={main.alt} address={address} class="case-approach-main" sizes="(min-width: 64em) 44rem, 100vw" />
+        <DeviceFrame src={second.src} alt={second.alt} address={address} sizes="(min-width: 64em) 30rem, 100vw" />
+        <DeviceFrame kind={third.kind ?? 'browser'} src={third.src} alt={third.alt} address={address} class="case-approach-third" />
       </div>
     ) : <div class="case-approach-gap"></div>}
     <div class="case-approach-features">

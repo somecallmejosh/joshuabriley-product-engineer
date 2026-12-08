@@ -5,7 +5,7 @@ import { projectPages, type ProjectKey } from '~/lib/project-pages';
 /**
  * The link to the next case study.
  * - `line` (default): a ruled row on paper.
- * - `band`: a card in the next project's own band colour (tokens.json color.project).
+ * - `band`: a card in the lighter tint of the next project's colour (tokens.json color.project).
  */
 interface Props { project: ProjectKey; variant?: 'line' | 'band'; }
 const { project, variant = 'line' } = Astro.props;

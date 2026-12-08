@@ -1,60 +1,39 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import PageHero from '~/components/patterns/PageHero.astro';
-import Container from '~/components/layout/Container.astro';
-import ContactForm from '~/components/islands/ContactForm.astro';
-import Portrait from '~/components/patterns/Portrait.astro';
+import CopyButton from '~/components/islands/CopyButton.astro';
+import { CONTACT } from '~/lib/resume-data.mjs';
 ---
-<BaseLayout band="butter" title="Contact | Joshua Briley" description="Write to Joshua Briley about a project, appeal a UI Court verdict, suggest the next Fictional UX Engineer, or compare notes on design systems.">
+<BaseLayout band="lemon" title="Contact | Joshua Briley" description="Write to Joshua Briley about a project, appeal a UI Court verdict, suggest the next Fictional UX Engineer, or compare notes on design systems.">
   <PageHero
     title="Contact Joshua Briley"
     lede="Write about a project, a design system, or a UI Court verdict you’d like to appeal."
     art="contact"
     layout="split"
-  />
-  <section class="contact-section" aria-label="Contact form and details">
-    <Container width="wide">
-      <div class="contact-body">
-        <div class="contact-stage hero-in hero-in-4">
-          <ContactForm />
-        </div>
-        <div class="contact-card hero-in hero-in-4">
-          <span class="offset-frame contact-avatar-frame"><Portrait class="contact-avatar" /></span>
-          <div>
-            <p class="contact-name">Joshua Briley</p>
-            <p class="contact-role">Product Design Engineer</p>
-            <p class="contact-place">Barkhamsted, Connecticut</p>
-            <ul class="contact-direct">
-              <li><a class="editorial-link" href="mailto:josh@thebrileys.com">josh@thebrileys.com</a></li>
-              <li><a class="editorial-link" href="https://www.linkedin.com/in/joshuabriley/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </Container>
-  </section>
+    floor="band"
+  >
+    <div class="contact-direct hero-in hero-in-4">
+      <p class="contact-email">
+        <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+        <CopyButton text={CONTACT.email} label="Copy" ariaLabel="Copy email address" class="min-h-11" />
+      </p>
+      <a class="editorial-link" href={`https://www.${CONTACT.linkedin}/`} target="_blank" rel="noopener noreferrer">Message me on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+    </div>
+  </PageHero>
 </BaseLayout>
 
 <style>
-  .contact-section { padding-block: var(--space-block) var(--space-section); }
-  .contact-card {
-    display: flex;
-    gap: 1rem;
-    align-items: flex-start;
-    margin-top: 2rem;
+  .contact-direct { margin-top: 2.5rem; }
+  .contact-email { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-bottom: 1rem; }
+  .contact-email a {
+    font-size: var(--type-heading);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
   }
-  .contact-avatar-frame { --frame-size: 128px; --frame-offset: 8px; }
-  .contact-card :global(.contact-avatar) { overflow: hidden; background: var(--portfolio-tint); }
-  /* Crop in on the face: scale around it inside the clipped square. */
-  .contact-card :global(.contact-avatar img) { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; transform: scale(1.6); transform-origin: 50% 42%; }
-  .contact-card p { line-height: 1.4; }
-  .contact-name { font-weight: 600; color: var(--ink); }
-  .contact-role, .contact-place { font-size: var(--type-small); color: var(--ink-muted); }
-  .contact-direct { display: grid; justify-items: start; margin-top: -0.25rem; }
-  .contact-stage { border-radius: var(--radius-lg); max-width: 44rem; padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); background: var(--portfolio-tint); }
-  @media (min-width: 1024px) {
-    .contact-body { display: grid; grid-template-columns: minmax(0, 44rem) minmax(23rem, 1fr); gap: 4rem; align-items: start; }
-    .contact-card { position: sticky; top: 7rem; gap: 1.25rem; margin-top: 0; }
-    .contact-avatar-frame { --frame-size: 140px; }
-  }
+  .contact-email a:hover { color: var(--ink); }
+  .contact-direct .editorial-link { font-size: var(--type-body); }
 </style>

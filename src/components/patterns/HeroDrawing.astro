@@ -4,7 +4,7 @@ import '~/styles/illustration.css';
 /** Drawings made for page openings, in the shared illustration language. */
 interface Props { drawing: 'postcard' | 'type' | 'color' | 'controls' }
 const { drawing } = Astro.props;
-const swatches = ['denim', 'lavender', 'blush', 'apricot', 'butter', 'sage'];
+const swatches = ['denim', 'lavender', 'blush', 'peach', 'lemon', 'mint'];
 ---
 {/* Decorative: PageHero hides its artwork from assistive tech. */}
 <span class="illustration" data-surface="light">
@@ -18,14 +18,15 @@ const swatches = ['denim', 'lavender', 'blush', 'apricot', 'butter', 'sage'];
       <path class="ink-stroke" stroke-width="2" d="M32 146q10-8 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0M32 180q10-8 20 0t20 0 20 0 20 0 20 0 20 0 20 0M32 214q10-8 20 0t20 0 20 0 20 0 20 0" />
       <text x="32" y="290" class="result result--sm">Talk soon</text>
       <path class="accent-stroke" stroke-width="2.5" d="M32 304q52-10 108-3" />
-      {/* Stamp: an envelope, with a postmark across its corner. */}
-      <rect x="368" y="32" width="80" height="96" class="note accent-stroke" stroke-width="2" stroke-dasharray="1 6" />
-      <rect x="384" y="62" width="48" height="34" class="paper-fill ink-stroke" stroke-width="2" />
-      <path class="ink-stroke" stroke-width="2" d="M384 64l24 19 24-19" />
-      <circle cx="342" cy="98" r="32" class="ink-stroke" stroke-width="1.5" />
-      <circle cx="342" cy="98" r="25" class="ink-stroke" stroke-width="1" />
-      <path class="ink-stroke" stroke-width="1.5" d="M376 88q9-6 18 0t18 0 18 0M376 100q9-6 18 0t18 0 18 0" />
-      <text x="342" y="104" text-anchor="middle" class="code--sm">CT</text>
+      {/* Stamp: Josh's photo cropped to the face, with a postmark across its lower corner. */}
+      <rect x="352" y="28" width="96" height="118" class="note accent-stroke" stroke-width="2" stroke-dasharray="1 6" />
+      <svg x="359" y="35" width="82" height="104" viewBox="165 150 300 380" preserveAspectRatio="xMidYMid slice">
+        <image href="/images/about/josh-casual-light-portrait-640.webp" width="640" height="800" />
+      </svg>
+      <circle cx="318" cy="126" r="28" class="ink-stroke" stroke-width="1.5" />
+      <circle cx="318" cy="126" r="21" class="ink-stroke" stroke-width="1" />
+      <path class="ink-stroke" stroke-width="1.5" d="M348 124q7-5 14 0t14 0 14 0M348 133q7-5 14 0t14 0 14 0" />
+      <text x="318" y="131" text-anchor="middle" class="code--sm">CT</text>
       <text x="284" y="196" class="body--lg">Joshua Briley</text>
       <path class="connector" d="M284 210H448M284 250H448M284 290H448" />
       <text x="284" y="238" class="small">Barkhamsted</text>

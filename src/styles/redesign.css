@@ -232,7 +232,18 @@ body {
   padding-top: 0.8rem;
   color: var(--ink-muted);
 }
-/* An offset hairline outline behind the photo, with a dot on its top-right
+/* Photo frames: the page's accent hue at one pastel lightness. The dark theme's
+   accent is already a pastel (and a darker lemon turns mustard), so it's used as is. */
+.hero-portrait,
+.offset-frame {
+  --frame-tint: oklch(from var(--accent) 0.82 calc(c * 0.7) h);
+}
+@media screen {
+  :root[data-theme='dark'] :is(.hero-portrait, .offset-frame) {
+    --frame-tint: var(--accent);
+  }
+}
+/* An offset outline behind the photo, with a dot on its top-right
    corner like the period after the logo. The dot sits on the curve: a rounded
    corner's midpoint is 0.293 of its radius in from each edge. */
 .hero-portrait::before {
@@ -243,7 +254,7 @@ body {
   top: -1rem;
   width: 100%;
   height: calc(100% - 1.7rem);
-  border: 1px solid rgb(var(--accent-rgb) / 0.38);
+  border: 2px solid var(--frame-tint);
   border-radius: var(--radius-lg);
 }
 .hero-portrait::after {
@@ -252,11 +263,11 @@ body {
   z-index: -1;
   right: calc(0.293 * var(--radius-lg) - 1rem);
   top: calc(0.293 * var(--radius-lg) - 1rem);
-  width: 7px;
-  height: 7px;
-  margin: -3.5px -3.5px 0 0;
+  width: 16px;
+  height: 16px;
+  margin: -8px -8px 0 0;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--frame-tint);
 }
 /* Rounded headshot with the hero portrait's offset outline and corner dot,
    scaled to the avatar. Set --frame-size and --frame-offset per use. */
@@ -275,13 +286,12 @@ body {
   z-index: -1;
   inset: 0;
   transform: translate(var(--frame-offset, 5px), calc(var(--frame-offset, 5px) * -1));
-  /* A shade fainter than the hero portrait's outline; follows the surface accent. */
-  border: 1px solid rgb(var(--accent-rgb) / 0.28);
+  border: 1.5px solid var(--frame-tint);
   border-radius: var(--frame-radius);
 }
 /* The outline's top-right corner carries a dot, sized to the avatar. */
 .offset-frame::after {
-  --dot: clamp(4px, calc(var(--frame-size, 48px) * 0.08), 7px);
+  --dot: clamp(8px, calc(var(--frame-size, 48px) * 0.11), 16px);
   content: '';
   position: absolute;
   z-index: 1;
@@ -290,7 +300,7 @@ body {
   width: var(--dot);
   height: var(--dot);
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--frame-tint);
 }
 .offset-frame > * {
   display: block;
@@ -438,43 +448,20 @@ body {
   line-height: 1.4;
   color: var(--ink-muted);
 }
-/* Home: the work sits on an ink stage between two paper bands, so the page
-   goes light, dark, light, navy. The accent follows data-surface="dark". */
 /* Wide screens only: the route needs the staggered layout. */
 .work-route { display: none; }
+/* Home: the featured project sits on its own band, the colour its case study
+   opens with. The section sets data-project. */
 .work-section--stage {
   position: relative;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--hero-band);
+  color: var(--ink);
   overflow-x: clip;
 }
-.work-section--stage .section-heading > p,
-.work-section--stage .work-kind,
-.work-section--stage .work-summary,
-.work-section--stage .work-role > span,
-.work-section--stage .work-result > span {
-  color: color-mix(in srgb, var(--paper) 72%, transparent);
-}
-.work-section--stage .work-copy h3 a,
-.work-section--stage .work-title {
-  color: var(--paper);
-}
-.work-section--stage .work-result {
-  border-top-color: color-mix(in srgb, var(--paper) 22%, transparent);
-}
-.work-section--stage .work-result strong {
-  color: var(--accent);
-}
-.work-section--stage .editorial-link--light:hover,
-.work-section--stage .work-copy .editorial-link:hover {
-  color: var(--paper);
-  text-decoration-color: currentColor;
-}
-.work-section--stage :focus-visible {
-  outline-color: var(--paper);
-}
-/* On the stage, the mat in the project's colour narrows to a thin frame. */
+/* The band is already the project's colour, so the mat narrows to a thin paper
+   frame that keeps the picture's edge visible. */
 .work-section--stage .illustration {
+  --mat-fill: var(--paper);
   --mat: clamp(0.625rem, 1.2vw, 1rem);
 }
 .approach-layout {
@@ -511,11 +498,9 @@ body {
   color: var(--ink-muted);
   max-width: 54ch;
 }
-/* Light links only sit on ink, so they take the dark-surface accent. A work
-   entry's own link on the home stage is one of them. */
-.editorial-link--light,
-.work-section--stage .work-copy .editorial-link {
-  --accent-rgb: var(--hue-bright, 107 166 216);
+/* Light links only sit on ink, so they take the dark-surface accent. */
+.editorial-link--light {
+  --accent-rgb: var(--hue-bright, 146 195 245);
   --accent: rgb(var(--accent-rgb));
   color: var(--paper);
   text-decoration-color: #787f88;
@@ -549,13 +534,8 @@ body {
    pastel, or the project's own band on project pages. BaseLayout sets either on <body>.
    The home hero and legal pages stay on paper. */
 :is(.page-opener:not(.legal-page), .project-opening) {
-  background: var(--project-band, var(--hero-band));
+  background: var(--hero-band);
   color: var(--ink);
-}
-[data-project] .project-opening {
-  --ink: var(--project-band-ink);
-  --ink-muted: var(--project-band-muted);
-  --accent: var(--project-band-accent);
 }
 /* Paper-surface hairlines and drawing mats vanish on the band; step them down. */
 :is(.page-opener:not(.legal-page), .project-opening) :is(.editorial-link, .breadcrumbs) {
@@ -575,6 +555,11 @@ body {
 }
 .page-opener.page-hero[data-floor='tint'] {
   --hero-floor: var(--portfolio-tint);
+}
+/* The hero is the whole page: nothing to bridge, so the band runs to the footer. */
+.page-opener.page-hero[data-floor='band'] {
+  --hero-floor: var(--hero-band);
+  padding-bottom: var(--space-section);
 }
 /* A jump strip follows directly: keep the artwork off it. */
 .page-opener.page-hero:has(+ .case-review) {
@@ -611,7 +596,8 @@ body {
 .page-hero-art :is(.illustration-frame, .hero-fan-photo, .hero-sheet img) {
   box-shadow: 0 1.5rem 3.75rem -1.25rem color-mix(in srgb, var(--device-body) 40%, transparent);
 }
-.hero-fan > :not(:nth-child(2)) {
+.hero-fan > :not(:nth-child(2)),
+.hero-devices > :nth-child(2) {
   display: none;
 }
 .hero-fan-photo {
@@ -684,20 +670,15 @@ body {
   .hero-fan--portrait {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr);
   }
-  /* Same staging as the case-study heroes: upright screens, stepped heights. */
-  .hero-fan--devices {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr) minmax(0, 1fr);
+  /* Same staging as the case-study heroes: one browser, one phone, one baseline. */
+  .hero-devices {
+    display: grid;
+    grid-template-columns: minmax(0, 3.8fr) minmax(0, 1fr);
     align-items: end;
     gap: 1.75rem;
-    max-width: none;
   }
-  .hero-fan--devices > :nth-child(1) {
-    rotate: none;
-    translate: 0 -1.5rem;
-  }
-  .hero-fan--devices > :nth-child(3) {
-    rotate: none;
-    translate: 0 -3.5rem;
+  .hero-devices > :nth-child(2) {
+    display: block;
   }
   .hero-faces {
     grid-template-columns: repeat(11, minmax(0, 1fr));
@@ -717,6 +698,12 @@ body {
   }
   .page-hero[data-layout='split'] .page-hero-copy {
     padding-bottom: calc(var(--hero-overlap) + var(--space-block));
+  }
+  .page-hero[data-layout='split'][data-floor='band'] .page-hero-layout {
+    align-items: center;
+  }
+  .page-hero[data-layout='split'][data-floor='band'] .page-hero-copy {
+    padding-bottom: 0;
   }
 }
 /* Legal pages are one document: opener spacing on top, a full section below. */
@@ -869,7 +856,7 @@ body {
   .work-list--compact .work-title {
     max-width: 30ch;
   }
-  /* The portrait hangs out of the hero and into the dark work band. */
+  /* The portrait hangs out of the hero and into the work band. */
   .home-hero {
     position: relative;
     z-index: 1;
@@ -879,9 +866,6 @@ body {
   }
   .home-hero .hero-portrait {
     translate: 0 7rem;
-  }
-  .home-hero .hero-portrait figcaption {
-    color: color-mix(in srgb, var(--paper) 72%, transparent);
   }
   /* One lead project, bleeding off the right edge, then two smaller ones on a
      stagger. The 12-column grid sets the uneven sizes. */

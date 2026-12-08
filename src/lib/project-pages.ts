@@ -4,6 +4,8 @@ import type { IllustratedProject } from '~/lib/project-illustrations';
 export interface ProjectPage {
   name: string;
   kind: string;
+  /** Shown in the browser frames' address field: the product's real domain, or its name if it's no longer live. */
+  address: string;
   /** ProjectIllustration drawing shown in the page hero and the work lists. */
   illustration: IllustratedProject;
   /** A real image to show in the hero instead of the drawing. */
@@ -20,6 +22,7 @@ export interface ProjectPage {
 export const projectPages = {
   ivfcryo: {
     illustration: 'ivfcryo',
+    address: 'ivfcryo.com',
     name: 'IVFCRYO', kind: 'Client project · Fertility logistics',
     headline: 'Five parties working from', emphasis: 'one shipment record.',
     intro: 'Shipping fertility specimens means coordinating a patient, two clinics, a courier, and IVFCRYO. I designed and built the shared interface where everyone confirms readiness before a shipment moves, along with its public site.',
@@ -37,6 +40,7 @@ export const projectPages = {
   },
   logatot: { // Next links follow the portfolio order and loop: Berxi, IVFCRYO, Logatot, Rudiment UI.
     illustration: 'logatot',
+    address: 'Logatot', // The company closed, so no domain.
     name: 'Logatot', kind: 'Product work · Home child care',
     headline: 'Helping child care providers', emphasis: 'log their day by voice.',
     intro: 'Providers can record meals, naps, and attendance while caring for children. I led front-end work on a three-developer team, covering voice interaction, error recovery, and shared components in a paid product.',
@@ -54,8 +58,9 @@ export const projectPages = {
   },
   'rudiment-ui': {
     illustration: 'rudiment-ui',
+    address: 'rudiment-ui.netlify.app',
     name: 'Rudiment UI', kind: 'Open-source project · Design systems',
-    headline: 'An accessible component library', emphasis: 'that any team can brand.',
+    headline: 'Accessible components', emphasis: 'any team can brand.',
     intro: 'Rudiment UI is an accessible React component library built on React Aria and design tokens. I designed its components, tokens, and brand, and wrote its docs and tests. To test it on designs I didn’t make, a coding agent builds Frontend Mentor challenges with it from the library’s docs and each challenge’s Figma file, and writes down each place a build has to work around the library.',
     facts: [
       { label: 'My role', value: 'Design and front-end engineering' },
@@ -75,6 +80,7 @@ export const projectPages = {
   },
   berxi: {
     illustration: 'berxi',
+    address: 'quote.berxi.com',
     name: 'Berxi', kind: 'Company work · Business insurance',
     headline: 'Moving online insurance quotes', emphasis: 'off a no-code platform.',
     intro: 'Berxi is Berkshire Hathaway Specialty Insurance’s direct-to-consumer brand for professionals and small businesses. Its product ran on Mendix, a no-code platform chosen before there was a development team. I prototyped the alternative, then led the front end that replaced it, starting with the questionnaire and quoting engine.',

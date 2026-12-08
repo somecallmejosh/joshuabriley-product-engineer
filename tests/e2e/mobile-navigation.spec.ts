@@ -18,13 +18,17 @@ test('mobile navigation is a named modal with usable destinations and contained 
   await expect(dialog).toBeVisible();
   const close = dialog.getByRole('button', { name: 'Close', exact: true });
   await expect(close).toBeFocused();
-  // The links mirror the desktop header, and the section holding this page is current.
+  // The large links mirror the desktop header, and the section holding this page is current.
   const desktopLinks = await page.locator('.desktop-nav-top').allTextContents();
-  const links = dialog.locator('.mobile-section-link');
+  const links = dialog.locator('.mobile-section-name');
   expect((await links.allTextContents()).map(t => t.trim())).toEqual(desktopLinks.map(t => t.trim()));
   await expect(dialog.getByRole('link', { name: 'About', exact: true })).toHaveAttribute('aria-current', 'page');
-  await expect(dialog.getByRole('link', { name: 'Work', exact: true })).not.toHaveAttribute('aria-current');
+  await expect(dialog.getByRole('link', { name: 'Case studies', exact: true })).not.toHaveAttribute('aria-current');
   await expect(dialog.getByRole('link', { name: 'Contact me', exact: true })).toBeVisible();
+  // Case studies, then the sections the desktop header leaves to the footer.
+  const hrefs = (selector: string) => dialog.locator(selector).evaluateAll(els => els.map(el => el.getAttribute('href')));
+  expect(await hrefs('.mobile-project')).toEqual(['/projects/berxi/', '/projects/ivfcryo/', '/projects/logatot/', '/projects/rudiment-ui/']);
+  expect(await hrefs('.mobile-more-link')).toEqual(['/testimonials/', '/blog/', '/learn/']);
   await expect(page.locator('html')).toHaveClass(/nav-open/);
   expect(await page.locator('html').evaluate(el => getComputedStyle(el).overflowY)).toBe('hidden');
   // Attempts to focus the background remain inside the native modal.
@@ -70,7 +74,7 @@ test('links navigate and switching to desktop clears the modal and scroll lock',
   const toggle = page.locator('#mobile-menu-toggle');
   const dialog = page.getByRole('dialog', { name: 'Menu' });
   await toggle.click();
-  await dialog.getByRole('link', { name: 'Work', exact: true }).click();
+  await dialog.getByRole('link', { name: 'Case studies', exact: true }).click();
   await expect(page).toHaveURL(/\/projects\/$/);
   await expect(page.locator('html')).not.toHaveClass(/nav-open/);
   // The URL changes before the new page's scripts run; wait so the toggle is wired.
@@ -108,9 +112,29 @@ test('menu remains operable on narrow and short screens, with reduced motion', a
     await expect(contact).toBeInViewport();
     const targets = await dialog.locator('a, button').evaluateAll(els => els.map(el => el.getBoundingClientRect().height));
     expect(targets.every(height => height >= 44)).toBe(true);
-    expect(await dialog.locator('.mobile-section-link').evaluateAll(els => els.every(el => el.scrollWidth <= el.clientWidth + 1))).toBe(true);
+    expect(await dialog.locator('.mobile-section-link, .mobile-project, .mobile-more-link').evaluateAll(els => els.every(el => el.scrollWidth <= el.clientWidth + 1))).toBe(true);
   }
   expect(await dialog.evaluate(el => getComputedStyle(el).animationName)).toBe('none');
   await page.keyboard.press('Escape');
   await expect(page.locator('#mobile-menu-toggle')).toBeFocused();
+});
+
+test('the menu marks the current page, not a neighbouring section', async ({ page }) => {
+  for (const [path, current] of [
+    ['/testimonials/', ['Testimonials']],
+    ['/projects/ivfcryo/deep-dive/', ['Case studies', 'IVFCRYO Fertility logistics']],
+    ['/learn/', ['Games and tools']],
+  ] as const) {
+    await page.goto(path);
+    await page.locator('#mobile-menu-toggle').click();
+    const marked = page.getByRole('dialog', { name: 'Menu' }).locator('a[aria-current]');
+    await expect(marked).toHaveCount(current.length);
+    for (const [i, name] of current.entries()) await expect(marked.nth(i)).toHaveAccessibleName(name);
+  }
+});
+
+test('a short screen fades the list where more links follow', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.locator('#mobile-menu-toggle').click();
+  await expect(page.locator('.mobile-menu-scroll')).toHaveAttribute('data-overflow-bottom', /.*/);
 });

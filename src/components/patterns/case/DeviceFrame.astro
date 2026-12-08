@@ -12,11 +12,16 @@ import '~/styles/device.css';
  * A phone gets a static iOS status bar (time, signal, Wi-Fi, battery) above
  * the screen. Its background is sampled from the top rows of the screenshot at
  * build time, so it reads as part of the app in light and dark captures alike.
+ *
+ * A browser gets a static Safari toolbar (window controls, navigation, address,
+ * actions) that scales with the window; a small window drops the outer icons.
  */
 interface Props {
   kind?: 'browser' | 'phone';
   src: ImageMetadata;
   alt: string;
+  /** Text in a browser's address field: the real domain, or the product's name if it's no longer live. */
+  address?: string;
   /** Rendered widths for the srcset. */
   widths?: number[];
   sizes?: string;
@@ -27,6 +32,7 @@ const {
   kind = 'browser',
   src,
   alt,
+  address,
   widths = kind === 'phone' ? [240, 390, 560] : [480, 800, 1200, 1600],
   sizes = kind === 'phone' ? '(min-width: 64em) 16rem, 40vw' : '(min-width: 64em) 48rem, 100vw',
   loading = 'lazy',
@@ -38,7 +44,9 @@ async function topEdge(img: ImageMetadata) {
   const path = (img as ImageMetadata & { fsPath?: string }).fsPath;
   if (!path) return null;
   try {
-    const { channels } = await sharp(path).extract({ left: 0, top: 0, width: img.width, height: Math.min(6, img.height) }).stats();
+    // stats() reads the original input, ignoring extract(), so crop to a buffer first.
+    const strip = await sharp(path).extract({ left: 0, top: 0, width: img.width, height: Math.min(6, img.height) }).png().toBuffer();
+    const { channels } = await sharp(strip).stats();
     const [r, g, b] = channels.map((c) => Math.round(c.mean));
     const luminance = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
     return { color: `rgb(${r} ${g} ${b})`, dark: luminance < 0.5 };
@@ -63,6 +71,26 @@ const edge = kind === 'phone' ? await topEdge(src) : null;
       <Image src={src} alt={alt} widths={widths} sizes={sizes} loading={loading} decoding="async" />
     </div>
   ) : (
-    <Image src={src} alt={alt} widths={widths} sizes={sizes} loading={loading} decoding="async" />
+    <>
+      <div class="device-toolbar" aria-hidden="true">
+        <span class="device-toolbar-group">
+          <span class="device-lights"><i></i><i></i><i></i></span>
+          <svg viewBox="0 0 20 20" class="device-toolbar-extra"><rect x="2" y="4" width="16" height="12.5" rx="2.5" /><path d="M7.5 4v12.5M4.3 7h1M4.3 9.5h1" /></svg>
+          <svg viewBox="0 0 20 20"><path d="m12.5 4-6 6 6 6" /></svg>
+          <svg viewBox="0 0 20 20" class="device-toolbar-off"><path d="m7.5 4 6 6-6 6" /></svg>
+        </span>
+        <span class="device-address">
+          <svg viewBox="0 0 20 20"><rect x="4" y="9" width="12" height="8.5" rx="2" fill="currentColor" /><path d="M6.5 9V6.5a3.5 3.5 0 0 1 7 0V9" /></svg>
+          {address && <span>{address}</span>}
+          <svg viewBox="0 0 20 20" class="device-address-reload"><path d="M16 10.5a6 6 0 1 1-2-4.5l1.8 1.6M16 3.8v4h-4" /></svg>
+        </span>
+        <span class="device-toolbar-group device-toolbar-group--end">
+          <svg viewBox="0 0 20 20" class="device-toolbar-extra"><path d="M7 8H4.5v9.5h11V8H13M10 12.5V2.5M7 5.2l3-2.9 3 2.9" /></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 3.5v13M3.5 10h13" /></svg>
+          <svg viewBox="0 0 20 20" class="device-toolbar-extra"><rect x="6.5" y="6.5" width="11" height="11" rx="2" /><path d="M13.5 6.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" /></svg>
+        </span>
+      </div>
+      <Image src={src} alt={alt} widths={widths} sizes={sizes} loading={loading} decoding="async" />
+    </>
   )}
 </div>

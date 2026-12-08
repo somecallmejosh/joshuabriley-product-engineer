@@ -11,8 +11,8 @@
  *   headline - Hanken display line in one run (the card sets its end punctuation,
  *              or an appended period, in the accent)
  *   art      - optional visual for the right half of the card:
- *              'portrait' (Josh), 'blog' (a fan of post drawings) or 'work'
- *              (a fan of project close-ups). Project pages pick up their
+ *              'portrait' (Josh), 'blog' (a fan of post drawings), 'learn'
+ *              (a fan of game and tool drawings) or 'work' (a fan of project close-ups). Project pages pick up their
  *              teaser close-up and posts their drawing automatically, so they
  *              need no `art`. No art at all → a text-only card.
  *   artFrom  - optional path whose teaser close-up this card borrows (a
@@ -31,6 +31,7 @@ export const OG_PAGES = [
   { slug: 'projects', path: '/projects/', eyebrow: 'Selected Work', headline: 'Case studies', art: 'work' },
   { slug: 'testimonials', path: '/testimonials/', eyebrow: 'Testimonials', headline: 'Client & colleague recommendations', art: 'portrait' },
   { slug: 'blog', path: '/blog/', eyebrow: 'Writing', headline: 'Writing about interfaces', art: 'blog' },
+  { slug: 'learn', path: '/learn/', eyebrow: 'Learn', headline: 'Games and tools for learning about interfaces', art: 'learn' },
   { slug: 'style-guide', path: '/style-guide/', eyebrow: 'Design System · Reference', headline: 'The Editorial-Technical system' },
   { slug: 'privacy', path: '/privacy/', eyebrow: 'Legal', headline: 'Privacy policy' },
   { slug: 'terms', path: '/terms/', eyebrow: 'Legal', headline: 'Terms of use' },

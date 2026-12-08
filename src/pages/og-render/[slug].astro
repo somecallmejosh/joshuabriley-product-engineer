@@ -13,11 +13,13 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import Logo from '~/components/primitives/Logo.astro';
 import ArticleIllustration from '~/components/patterns/ArticleIllustration.astro';
+import GameIllustration from '~/components/patterns/GameIllustration.astro';
+import ToolIllustration from '~/components/patterns/ToolIllustration.astro';
 import ProjectScreenshot from '~/components/patterns/ProjectScreenshot.astro';
 import { OG_PAGES, postToOgEntry } from '~/lib/og-pages.mjs';
 import { hasIllustration, type IllustratedPost } from '~/lib/article-illustrations';
 import { projectTeasers } from '~/lib/project-teasers';
-import portrait from '~/assets/og/portrait-cutout.png';
+import portrait from '~/assets/og/portrait-cutout-light.png';
 
 export async function getStaticPaths() {
   // Only emit these render pages during `astro dev` (where the generator
@@ -77,6 +79,13 @@ const size = art
         {art === 'shot' && <ProjectScreenshot {...shot!} sizes="1400px" class="og-plate" />}
         {art === 'portrait' && <Image src={portrait} alt="" widths={[1800]} sizes="1800px" class="og-portrait" />}
         {art === 'blog' && BLOG_FAN.map((id) => <ArticleIllustration post={id} class="og-plate og-fan" />)}
+        {art === 'learn' && (
+          <>
+            <GameIllustration game="spot-the-drift" class="og-plate og-fan" />
+            <ToolIllustration tool="TokenPlayground" class="og-plate og-fan" />
+            <GameIllustration game="use-the-platform" class="og-plate og-fan" />
+          </>
+        )}
         {art === 'work' && WORK_FAN.map((href) => <ProjectScreenshot {...projectTeasers[href]} sizes="1000px" class="og-plate og-fan" />)}
       </div>
     )}

@@ -16,13 +16,21 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
 });
 
-test('the /play/ index lists every game and scans clean', async ({ page }) => {
-  await page.goto('/play/');
+test('the Learn page lists every game and scans clean', async ({ page }) => {
+  await page.goto('/learn/');
   for (const game of GAMES) {
     // The featured game's link reads "Play all 10 rounds of Pass or fail?", so match on the title.
     await expect(page.getByRole('link', { name: game.title })).toHaveAttribute('href', `/play/${game.slug}/`);
   }
   expect(await scan(page)).toEqual([]);
+});
+
+test('the old tools and games indexes redirect to their sections of the Learn page', async ({ page }) => {
+  for (const [from, id] of [['/tools/', 'tools'], ['/play/', 'games']]) {
+    await page.goto(from);
+    await expect(page).toHaveURL(new RegExp(`/learn/#${id}$`));
+    await expect(page.locator(`#${id}`)).toBeInViewport();
+  }
 });
 
 test('the contrast game runs on its own page without the 404 heading', async ({ page }) => {

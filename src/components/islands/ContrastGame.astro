@@ -236,7 +236,7 @@ const ROUNDS = 10;
       ink: swatch('--ink', 'ink'),
       muted: swatch('--ink-muted', 'muted ink'),
       accent: swatch('--accent', 'accent blue'),
-      denim: swatch('--portfolio-blue', 'denim blue'),
+      band: swatch('--hero-band', 'pale blue'),
       paper: swatch('--paper', 'paper'),
       white: swatch('--raised', 'white'),
     };
@@ -245,10 +245,10 @@ const ROUNDS = 10;
         [s.ink, s.paper],
         [s.muted, s.paper],
         [s.accent, s.paper],
-        [s.denim, s.white],
+        [s.accent, s.band],
         [s.muted, s.white],
         [s.paper, s.accent],
-        [s.paper, s.denim],
+        [s.ink, s.band],
         [s.paper, s.ink],
       ] as const
     ).flatMap(([fg, bg]) => (fg && bg ? [{ fg, bg } as Pairing] : []));

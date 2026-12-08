@@ -29,8 +29,8 @@ export const MARK_SHIFT = -3;
 
 export const INK = '#1C2536';
 /** The on-ink accent from site.css, since the badge is ink. */
-export const ACCENT_ON_INK = '#6BA6D8';
-export const PAPER = '#FDFCFA';
+export const ACCENT_ON_INK = '#92C3F5';
+export const PAPER = '#FFFFFF';
 
 /**
  * Badge viewBox. `scale` is the share of the badge the J fills, so lower

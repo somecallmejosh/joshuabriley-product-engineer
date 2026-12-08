@@ -37,8 +37,9 @@ const repo = {
 };
 
 // Hero: figma-cover is the Cover frame of the Rudiment UI Figma library, exported
-// 2026-12-05 at 2x (3840×1920); figma-button and figma-charts are the
-// Figma editor on the library file, same day, 1485×812.
+// 2026-12-05 at 2x (3840×1920).
+// hero-desktop: that cover on a 16:10 canvas. hero-phone: the cover's logo, copy,
+// themes and light card restacked for a 390×844 @2x phone, 2026-12-08.
 // Kanban screens: captured 2026-12-05 from a local run of rudi-kanban (the live
 // app is rudi-kanban.netlify.app) with the sample boards every new account gets.
 // Desktop 1440×900 @2x, phone 390×844 @2x. money- and moodi-phone: the live apps,
@@ -55,13 +56,10 @@ const shot = (slug: string) => shots[`../../assets/projects/rudiment-ui/case/${s
   <CaseHero
     project="rudiment-ui"
     screen={{
-      src: shot('figma-cover'),
+      src: shot('hero-desktop'),
       alt: 'The cover of the Rudiment UI Figma library: the rudiment/ui logo, “Design system · v0.14.0”, the title rudiment-ui, the line “React Aria components styled by --rudi-* tokens. Three token tiers, eight themes, one Figma library that mirrors the code.”, chips for the eight themes, and the component groups. Beside it, a light card with a weekly downloads stat, a Project name field, a Follow system theme switch, and Save changes and Cancel buttons, overlapped by a dark card with a Tokens rebuilt alert, a Storybook build progress bar, and Stable, v0.14.0, and Beta badges.',
     }}
-    phones={[
-      { kind: 'browser', src: shot('figma-button'), alt: 'The Rudiment UI Figma file open to the Button page: the component set laid out as a grid of primary, secondary, destructive, and ghost buttons in three sizes and their states, above a row of examples such as Save changes, Export, Delete, and Saving…, with the page list and layers on the left.' },
-      { kind: 'browser', src: shot('figma-charts'), alt: 'The Rudiment UI Figma file open to the Charts page: bar, line, and donut chart components and a set of sparklines in blue, magenta, orange, and green, each component set outlined in purple.' },
-    ]}
+    phone={{ src: shot('hero-phone'), alt: 'The same cover on a phone: the logo, the title rudiment-ui, the description, chips for the eight themes, and the light card with the weekly downloads stat, Project name field, Follow system theme switch, and buttons.' }}
   />
 
   <CaseOverview project="rudiment-ui" />
@@ -89,11 +87,13 @@ const shot = (slug: string) => shots[`../../assets/projects/rudiment-ui/case/${s
   />
 
   <CaseStrip
+    project="rudiment-ui"
     label="Frontend Mentor builds"
     intro={`A coding agent built each of these apps. It worked from Rudiment’s documentation (the Next.js install guide, the MCP server, and the llms.txt files) and the challenge’s Figma file. It used Rudiment components wherever it could, and wrote down each place it had to fall back to Tailwind or plain HTML, and why. The designs come from <a href="${fm}">Frontend Mentor</a>, who share real Figma files for their challenges. Thanks to them, the library gets tested on designs I didn’t make.`}
     items={[
       {
         src: shot('notes-desktop'),
+        address: 'rudi-ui-notes.netlify.app',
         title: 'Rudi UI Notes',
         caption: 'A note-taking app. Live, with tags, an archive, and search.',
         alt: 'The note-taking app built with Rudiment UI: a sidebar with All Notes, Archived Notes, and the tags Dev and React; a Create New Note button above the note React Performance Optimization; the open note with its tags, last-edited date, and text, Save Note and Cancel buttons; a search field; and Archive Note and Delete Note buttons.',
@@ -101,6 +101,7 @@ const shot = (slug: string) => shots[`../../assets/projects/rudiment-ui/case/${s
       },
       {
         src: shot('exchange-desktop'),
+        address: 'rudi-ui-exchange.netlify.app',
         title: 'Rudi Exchange',
         caption: 'A foreign exchange checker. Live, with daily central bank rates.',
         alt: 'The foreign exchange checker built with Rudiment UI, in its dark theme: a ticker of currency pairs with daily changes, a converter sending 1,000 USD and receiving 923.99 EUR with Favorite and Log conversion buttons, History, Compare, Favorites, and Log tabs, open, last, and change figures, and a one-month USD/EUR area chart.',
@@ -108,6 +109,7 @@ const shot = (slug: string) => shots[`../../assets/projects/rudiment-ui/case/${s
       },
       {
         src: shot('kanban-desktop-board-dark'),
+        address: 'rudi-kanban.netlify.app',
         title: 'Rudi Kanban',
         caption: 'A kanban task manager. Live, in light and dark themes.',
         alt: 'The kanban app in its dark theme: the Platform Launch board with Todo, Doing, and Done columns of dark task cards, the sidebar board list, and the light and dark switch turned on.',
@@ -115,6 +117,7 @@ const shot = (slug: string) => shots[`../../assets/projects/rudiment-ui/case/${s
       },
       {
         src: shot('money-desktop'),
+        address: 'rudi-ui-money.netlify.app',
         title: 'Rudi Money',
         caption: 'A personal finance app. Live, with budgets, savings pots, and recurring bills.',
         alt: 'The personal finance app built with Rudiment UI: a dark sidebar with Overview, Transactions, Budgets, Pots, and Recurring bills; current balance, income, and expenses cards; a Pots summary with $850 saved; a budgets donut chart showing $338 of a $975 limit; a list of recent transactions; and recurring bills totals.',
@@ -122,6 +125,7 @@ const shot = (slug: string) => shots[`../../assets/projects/rudiment-ui/case/${s
       },
       {
         src: shot('moodi-desktop'),
+        address: 'rudi-ui-moodi.netlify.app',
         title: 'Rudi Moodi',
         caption: 'A mood and sleep tracker. Live, with a daily check-in and trends.',
         alt: 'The mood tracker built with Rudiment UI: the greeting “How are you feeling today?” above today’s check-in, Very Happy with a large smiling face and a quote; a Sleep card reading 7-8 hours; a Reflection of the day card with the tags Excited, Motivated, and Hopeful; and the start of the Average Mood and Mood and sleep trends cards.',

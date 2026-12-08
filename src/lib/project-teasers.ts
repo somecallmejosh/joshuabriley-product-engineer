@@ -21,7 +21,7 @@ export const projectTeasers: Record<string, { src: ImageMetadata; alt: string }>
   },
   '/projects/rudiment-ui/': {
     src: rudiment,
-    alt: 'The Rudi Kanban board, built with Rudiment UI: the Doing column, with task cards such as “Add account management endpoints, 2 of 3 subtasks,” between the Todo and Done columns.',
+    alt: 'An “Invite a teammate” card built with Rudiment UI in its Soft theme, with rounded fields and a purple switch and button, between the same card in the Default and Roomy themes.',
   },
   '/projects/berxi/': {
     src: berxi,

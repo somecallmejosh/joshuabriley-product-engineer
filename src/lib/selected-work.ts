@@ -23,9 +23,9 @@ export const selectedWork = [
   },
   {
     name: 'Rudiment UI', href: '/projects/rudiment-ui/', kind: 'Open-source project · Design systems',
-    title: 'An accessible component library that any team can brand.',
+    title: 'Accessible components any team can brand.',
     summary: 'An accessible React component library built on React Aria and design tokens, with themes that change only token values. A coding agent builds Frontend Mentor challenges with it from its docs and the challenges’ Figma files.',
     ownership: 'Design and front-end engineering',
-    illustration: 'rudiment-ui' as const, caption: 'A kanban board a coding agent built with Rudiment UI', result: '24', resultNote: 'kinds of Rudiment component in the agent-built kanban app', action: 'Read the case study',
+    illustration: 'rudiment-ui' as const, caption: 'One set of components, eight themes', result: '741', resultNote: 'automatic checks on every change, including accessibility', action: 'Read the case study',
   },
 ];

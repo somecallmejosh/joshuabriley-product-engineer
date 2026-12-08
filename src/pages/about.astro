@@ -25,18 +25,15 @@ const personal = [
   { title: 'Family travel', body: 'We travel with our kids whenever we can. Iceland is still our favorite. Closer to home we look for less-visited places.' },
 ];
 ---
-<BaseLayout band="apricot" title="About | Joshua Briley | Product Design Engineer" description="Joshua Briley is a product design engineer with 20+ years of designing and building accessible products, from insurance platforms to consumer apps.">
+<BaseLayout band="peach" title="About | Joshua Briley | Product Design Engineer" description="Joshua Briley is a product design engineer with 20+ years of designing and building accessible products, from insurance platforms to consumer apps.">
   <PageHero
     title="About Joshua Briley"
     lede="I’m a product design engineer. For more than twenty years I’ve designed interfaces with product teams and built them in front-end code, from insurance platforms to consumer products."
     art="about"
-    floor="tint"
   >
-      <p class="quiet-aside hero-in hero-in-3">I live in Connecticut. My roots are in Louisiana.</p>
-      <div class="hero-actions hero-in hero-in-4"><a href="/resume/" class="action-link">View résumé</a><a href="/projects/" class="editorial-link">See the case studies</a></div>
   </PageHero>
-  {/* The page's shape: paper opener, a tinted statement, two paper sections,
-      then a denim close. */}
+  {/* The page's shape: the peach opener, three paper sections, then a close on the
+      page tint, which the picture mats share in the light theme. */}
   <section class="editorial-section about-statement">
     <Container width="wide">
       <div class="about-statement-grid">
@@ -82,7 +79,6 @@ const personal = [
 <style>
   /* Statement: the standard section heading, its first sentence at lede size. */
   .about-statement .section-heading { margin-bottom: 0; }
-  .about-statement { background: var(--portfolio-tint); }
   .about-statement .section-heading > p { color: var(--ink-muted); }
   .about-statement .section-heading > .about-statement-lede { margin-top: 2.5rem; font-size: var(--type-lede); line-height: 1.6; max-width: 55ch; color: var(--ink); }
   /* The stack drawing balances the copy on large screens only; below that the

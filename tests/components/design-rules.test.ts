@@ -101,7 +101,7 @@ describe('checkTokenSync', () => {
     const css = siteCss.replace('--ink: #1c2536;', '--ink: #1b1a17;');
     const drifted = {
       ...theme,
-      colors: { ...theme.colors, paper: '#FFFFFF', brand: '#FF0000' },
+      colors: { ...theme.colors, paper: '#FDFCFA', brand: '#FF0000' },
     };
     const problems = checkTokenSync(tokens, css, drifted).map((p) => p.value);
     expect(problems).toEqual(expect.arrayContaining(['--ink', 'colors.paper', 'colors.brand']));

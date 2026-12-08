@@ -41,7 +41,11 @@ Fix baselined violations in small, reviewable passes, then lock the gains in:
 npm run audit:design -- --update-baseline
 ```
 
-Some fixes change pixels: `#244c71` (the old `--portfolio-blue`) vs the accent `#2E5C8A`, and the warm near-black `rgb(27,26,23)` vs ink `#1C2536`. Check those visually rather than swapping them blind.
+Some fixes change pixels: the warm near-black `rgb(27,26,23)` vs ink `#1C2536`. Check those visually rather than swapping them blind.
+
+## Page colors
+
+`tokens.json` → `color.hero` is the pastel palette: seven light bands and five accents, matched in lightness and strength so only the hue changes. A button uses its band's own hue, except that lemon borrows lavender's violet and peach borrows blush's raspberry (their own deep shades turn mustard and brown). Case studies map to the same hues in `color.project`; don't give a project private colors. To add or change a hue, keep each shade at the OKLCH lightness and chroma given in the `color.hero` description.
 
 ## Dark theme
 

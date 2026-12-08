@@ -4,7 +4,7 @@ import { SECTIONS, TOTAL_ITEMS } from '~/lib/scorecard';
 import { DEFAULTS, WEEKS_PER_YEAR, formatCurrency } from '~/lib/roi';
 
 /**
- * The tools page's list: a small working piece of each tool, on tiles that all
+ * The Learn page's list of tools: a small working piece of each tool, on tiles that all
  * read the same radius and spacing values, so the token tile restyles the bench.
  * Prompts, the rework formula, and the findings come from the full tools.
  * Without script the live parts are hidden and each tile is a title and a link.
@@ -27,7 +27,7 @@ const hours = DEFAULTS.team * DEFAULTS.reworkHours * WEEKS_PER_YEAR;
 <div class="bench" data-bench data-weeks={WEEKS_PER_YEAR} data-rate={DEFAULTS.rate}>
   <article class="tile tile--scorecard surface-tint">
     <div class="tile-copy">
-      <h2>Design system scorecard</h2>
+      <h3>Design system scorecard</h3>
       <p class="tile-note">Try three of the {TOTAL_ITEMS} prompts here. The full assessment takes about ten minutes and suggests priorities for your team.</p>
       <a class="action-link" href="/tools/scorecard/">{action('scorecard')}</a>
     </div>
@@ -51,10 +51,10 @@ const hours = DEFAULTS.team * DEFAULTS.reworkHours * WEEKS_PER_YEAR;
 
   <article class="tile tile--token">
     <div class="tile-copy">
-      <h2>Design token playground</h2>
+      <h3>Design token playground</h3>
     </div>
     <div class="tile-live" data-bench-live>
-      <p class="tile-note">Every tile on this page uses these two values. Changing one updates all four tiles.</p>
+      <p class="tile-note">All four tool tiles use these two values. Changing one updates every tile.</p>
       <div class="sample" aria-hidden="true">
         <span class="sample-button">Save</span>
         <span class="sample-tab">Overview</span>
@@ -79,7 +79,7 @@ const hours = DEFAULTS.team * DEFAULTS.reworkHours * WEEKS_PER_YEAR;
 
   <article class="tile tile--calculator">
     <div class="tile-copy">
-      <h2>Inconsistency cost calculator</h2>
+      <h3>Inconsistency cost calculator</h3>
     </div>
     <div class="tile-live" data-bench-live>
       <p class="result"><output data-hours>{hours.toLocaleString('en-US')}</output> <em>hours</em></p>
@@ -102,7 +102,7 @@ const hours = DEFAULTS.team * DEFAULTS.reworkHours * WEEKS_PER_YEAR;
 
   <article class="tile tile--audit" data-audit>
     <div class="tile-copy">
-      <h2>Sample audit findings</h2>
+      <h3>Sample audit findings</h3>
     </div>
     <div class="tile-live" data-bench-live>
       <div class="audit">
@@ -145,7 +145,7 @@ const hours = DEFAULTS.team * DEFAULTS.reworkHours * WEEKS_PER_YEAR;
   .tile--calculator, .tile--audit { background: var(--portfolio-tint); border-color: transparent; }
   .tile--scorecard { border-color: transparent; }
 
-  .tile h2 { font-size: var(--type-subsection); font-weight: 800; line-height: 1.08; letter-spacing: -.05em; }
+  .tile h3 { font-size: var(--type-subsection); font-weight: 800; line-height: 1.08; letter-spacing: -.05em; }
   .readout-area em { color: var(--portfolio-blue); }
   .tile-note { max-width: 46ch; font-size: var(--type-small); line-height: 1.6; color: var(--ink-muted); }
   .tile-copy .tile-note { margin-top: 1.25rem; }

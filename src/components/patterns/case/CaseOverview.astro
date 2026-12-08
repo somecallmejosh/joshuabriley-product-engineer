@@ -5,16 +5,15 @@ import { projectPages, type ProjectKey } from '~/lib/project-pages';
 /**
  * What the project is and what I did: the intro as a lede, then the facts
  * in a row (label above value) and any outside links. Reads project-pages.ts.
- * Pass `intro={false}` when the hero already shows the intro (split hero).
  */
-interface Props { project: ProjectKey; intro?: boolean; }
-const { project, intro = true } = Astro.props;
+interface Props { project: ProjectKey; }
+const { project } = Astro.props;
 const data = projectPages[project];
 ---
 <section class="case-overview" aria-labelledby="case-overview-title">
   <Container width="wide">
     <h2 id="case-overview-title" class="case-eyebrow">The project</h2>
-    {intro && <p class="case-overview-lead">{data.intro}</p>}
+    <p class="case-overview-lead">{data.intro}</p>
     <dl class="case-overview-facts">
       {data.facts.map((fact) => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
     </dl>

@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import PageHero from '~/components/patterns/PageHero.astro';
+import Container from '~/components/layout/Container.astro';
+import GameArcade from '~/components/islands/GameArcade.astro';
+import ToolBench from '~/components/islands/ToolBench.astro';
+import { GAMES } from '~/lib/games';
+
+const tools = (await getCollection('tools', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+<BaseLayout band="lemon" title="Learn: interface games and design system tools | Joshua Briley" description="Play short games about accessibility, front-end code, and design systems, or use free tools to assess and plan your own design system. No signup.">
+  <PageHero
+    title="Games and tools for learning about interfaces"
+    lede="Play short games about accessibility, front-end code, and design systems, or use the free tools to plan work on your own system. Everything runs in your browser without a signup."
+    art="learn"
+  >
+    <div class="hero-actions hero-in hero-in-4">
+      <a class="action-link" href="#games">Play the games</a>
+      <a class="editorial-link" href="#tools">Use the tools</a>
+    </div>
+  </PageHero>
+
+  <section id="games" class="editorial-section" aria-labelledby="games-title">
+    <Container width="wide">
+      <div class="learn-heading">
+        <h2 id="games-title" class="section-type">Games</h2>
+        <p class="section-intro">Each of the {GAMES.length} games takes a minute or two and teaches one thing. Nothing you do in them is sent to a server.</p>
+      </div>
+      <GameArcade />
+      <div class="learn-note">
+        <p>Token Adventure is a longer game. You write design tokens in a code editor across 20 levels.</p>
+        <a class="editorial-link" href="https://token-galaga.netlify.app/">Play Token Adventure</a>
+      </div>
+    </Container>
+  </section>
+
+  {/* The tool pages are aqua, so their section is too. */}
+  <section id="tools" class="editorial-section learn-tools" data-band="aqua" aria-labelledby="tools-title">
+    <Container width="wide">
+      <div class="learn-heading">
+        <h2 id="tools-title" class="section-type">Tools for your design system</h2>
+        <p class="section-intro">Assess your system, estimate the cost of UI rework, try design tokens, and read sample audit findings. Each tool has a working sample here.</p>
+      </div>
+      <ToolBench tools={tools} />
+      <p class="learn-note">Your inputs stay in your browser. A shared scorecard or calculator link stores its results or settings in the URL.</p>
+    </Container>
+  </section>
+</BaseLayout>
+
+<style>
+  .learn-heading { margin-bottom: var(--space-block); }
+  .learn-heading .section-intro { max-width: 58ch; }
+  .learn-tools { padding-top: 0; }
+  .learn-note { max-width: 58ch; margin-top: 2rem; font-size: var(--type-small); line-height: 1.65; color: var(--ink-muted); }
+</style>

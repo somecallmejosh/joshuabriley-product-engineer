@@ -30,14 +30,11 @@ const shot = (slug: string) => shots[`../../assets/projects/logatot/redesign/${s
 
   <CaseHero
     project="logatot"
-    layout="tilted"
     screen={{
       src: shot('provider-voiceboard'),
       alt: 'The Voiceboard for Friday, October 30, signed in as the provider: a sidebar with Voiceboard, Children, Activity log, and Meals, a Ready to listen panel with a microphone and the example “Logatot, Ava woke up,” count pills for 0 here, 12 expected, 11 picked up, and 1 absent, and a three-column grid of child tiles, each with a photo, the pickup time, and colored moment chips.',
     }}
-    phones={[
-      { src: shot('phone-provider-voiceboard'), alt: 'The same Voiceboard on a phone: the Ready to listen panel, a date control for Friday, October 30, the four count pills, then the Children heading with an Add event button and Ava Johnson’s tile.' },
-    ]}
+    phone={{ src: shot('phone-provider-voiceboard'), alt: 'The same Voiceboard on a phone: the Ready to listen panel, a date control for Friday, October 30, the four count pills, then the Children heading with an Add event button and Ava Johnson’s tile.' }}
   />
 
   <CaseOverview project="logatot" />
@@ -74,6 +71,7 @@ const shot = (slug: string) => shots[`../../assets/projects/logatot/redesign/${s
   />
 
   <CaseStrip
+    project="logatot"
     items={[
       { src: shot('provider-repair'), title: 'Needs review', caption: 'Misheard entries wait here with their words.', alt: 'The Activity log with the Needs review tab selected: two failed entries, each with Name not heard and Event not recognized tags, a large quote such as “Log a diaper change for, um, the little one in the blue shirt,” a hint to tap the word that was the child’s name, and Child and What happened selects with a Save event button.' },
       { src: shot('kiosk-children'), title: 'Kiosk', caption: 'A parent holding the tablet reaches only their own child.', alt: 'The kiosk after the PIN 0317 is entered: Liam Carter with a Check In checkbox, a signature pad labeled Signature for Megan Carter, and Clear Signature and Continue buttons.' },

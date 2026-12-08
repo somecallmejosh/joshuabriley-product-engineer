@@ -29,17 +29,14 @@ const shot = (slug: string) => appShots[`../../assets/projects/ivfcryo/app/${slu
 
   <CaseHero
     project="ivfcryo"
-    layout="split"
     screen={{
       src: shot('app-detail'),
       alt: 'The shipment detail page: the title Hudson Valley Reproductive to IVFCRYO Lab, a four-step custody timeline with In transit current, a key-facts strip for pickup, delivery, service, and quoted price, then sensor data with a large −192.9 °C probe readout, a temperature chart below a dashed set-point line marked “All 12 below set-point”, ambient readings, and a live map. A side panel lists shipment details and staff comments.',
     }}
-    phones={[
-      { src: shot('phone-detail'), alt: 'The same shipment on a phone: the title, invoice and Edit buttons, a vertical custody timeline with In transit in progress and a requested delivery time, then pickup, delivery, service, and quoted price.' },
-    ]}
+    phone={{ src: shot('phone-detail'), alt: 'The same shipment on a phone: the title, invoice and Edit buttons, a vertical custody timeline with In transit in progress and a requested delivery time, then pickup, delivery, service, and quoted price.' }}
   />
 
-  <CaseOverview project="ivfcryo" intro={false} />
+  <CaseOverview project="ivfcryo" />
 
   <CaseStats
     project="ivfcryo"
@@ -68,6 +65,7 @@ const shot = (slug: string) => appShots[`../../assets/projects/ivfcryo/app/${slu
   />
 
   <CaseStrip
+    project="ivfcryo"
     items={[
       { src: shot('app-new-shipment'), title: 'New shipment', caption: 'A booking summary follows the form.', alt: 'The new-shipment page: Ships from and Ships to company pickers with search, the selected companies marked with an orange bar, prefilled pickup and delivery instructions, three package cards with line drawings and dimensions, and a sticky Summary panel showing the route, pickup date, unselected package and service, an empty quote, a terms checkbox, and a disabled Book shipment button with the hint “To submit, choose a package and a service, then agree to the terms.”' },
       { src: shot('app-public-tracking'), title: 'Public tracking', caption: 'A custody timeline, then the two clinics.', alt: 'The public tracking page: Hudson Valley Reproductive to IVFCRYO Lab with an In transit chip, a four-step custody timeline, From and To cities with the requested delivery time, latest sensor readings for probe and ambient temperature, humidity, and pressure, a probe temperature chart marked “All 12 below set-point”, and a line with the support email and phone number.' },

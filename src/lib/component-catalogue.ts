@@ -54,42 +54,35 @@ export const componentCatalogue = [
     "path": "src/components/form/Field.astro",
     "group": "form",
     "note": "A visible label with optional hint, required marker, and a speech-bubble error.",
-    "href": "/contact/"
+    "href": "/style-guide/#field"
   },
   {
     "name": "FormAlert",
     "path": "src/components/form/FormAlert.astro",
     "group": "form",
     "note": "Polite success status or assertive error feedback.",
-    "href": "/contact/"
+    "href": "/style-guide/#form-alert"
   },
   {
     "name": "Input",
     "path": "src/components/form/Input.astro",
     "group": "form",
-    "note": "Text, email, and phone inputs used by the contact form.",
-    "href": "/contact/"
+    "note": "Text, email, and phone inputs.",
+    "href": "/style-guide/#input"
   },
   {
     "name": "SubmitButton",
     "path": "src/components/form/SubmitButton.astro",
     "group": "form",
     "note": "Primary action with ready, busy, and disabled states.",
-    "href": "/contact/"
+    "href": "/style-guide/#submit-button"
   },
   {
     "name": "Textarea",
     "path": "src/components/form/Textarea.astro",
     "group": "form",
     "note": "Multiline input with explicit label and description references.",
-    "href": "/contact/"
-  },
-  {
-    "name": "ContactForm",
-    "path": "src/components/islands/ContactForm.astro",
-    "group": "islands",
-    "note": "Client-side validation, submission, and status handling for contact messages.",
-    "href": "/contact/"
+    "href": "/style-guide/#textarea"
   },
   {
     "name": "ContrastGame",
@@ -176,11 +169,18 @@ export const componentCatalogue = [
     "href": "/play/tab-order/"
   },
   {
+    "name": "GameArcade",
+    "path": "src/components/islands/GameArcade.astro",
+    "group": "islands",
+    "note": "The Learn page's list of games: one playable round of the contrast game, then an illustrated tile for each of the others.",
+    "href": "/learn/#games"
+  },
+  {
     "name": "ToolBench",
     "path": "src/components/islands/ToolBench.astro",
     "group": "islands",
-    "note": "The tools page's list: a small working piece of each tool on tiles that share radius and spacing values.",
-    "href": "/tools/"
+    "note": "The Learn page's list of tools: a small working piece of each tool on tiles that share radius and spacing values.",
+    "href": "/learn/#tools"
   },
   {
     "name": "TokenPlayground",
@@ -291,7 +291,7 @@ export const componentCatalogue = [
     "name": "CaseHero",
     "path": "src/components/patterns/case/CaseHero.astro",
     "group": "patterns",
-    "note": "Case-study opening on the project's own band: kind, title, and the main screen; browser between two phones, split with the browser bleeding right, or tilted beside one phone.",
+    "note": "Case-study opening on the project's own band: kind, title, and the main screen; a browser with a phone beside it on one baseline. Every project uses this layout.",
     "href": "/projects/ivfcryo/"
   },
   {
@@ -423,7 +423,7 @@ export const componentCatalogue = [
     "name": "Portrait",
     "path": "src/components/patterns/Portrait.astro",
     "group": "patterns",
-    "note": "The responsive photograph used on the home and about pages.",
+    "note": "The responsive photograph on the home, about and contact pages.",
     "href": "/about/"
   },
   {
@@ -480,14 +480,14 @@ export const componentCatalogue = [
     "path": "src/components/patterns/ToolIllustration.astro",
     "group": "patterns",
     "note": "An explanatory SVG for each of the four tools.",
-    "href": "/tools/"
+    "href": "/learn/#tools"
   },
   {
     "name": "GameIllustration",
     "path": "src/components/patterns/GameIllustration.astro",
     "group": "patterns",
     "note": "A playful explanatory SVG for each /play/ game.",
-    "href": "/play/"
+    "href": "/learn/#games"
   },
   {
     "name": "RoleIllustration",

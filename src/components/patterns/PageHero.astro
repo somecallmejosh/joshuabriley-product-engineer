@@ -18,8 +18,8 @@ interface Props {
   lede: string;
   art: HeroArtName;
   layout?: 'centered' | 'split';
-  /** Surface of the next section, which the artwork's lower edge sits on. */
-  floor?: 'paper' | 'tint';
+  /** Surface of the next section, which the artwork's lower edge sits on. `band` when the hero is the whole page. */
+  floor?: 'paper' | 'tint' | 'band';
 }
 const { title, lede, art, layout = 'centered', floor = 'paper' } = Astro.props;
 ---

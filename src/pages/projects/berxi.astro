@@ -33,10 +33,7 @@ const shot = (slug: string) => shots[`../../assets/projects/berxi/${slug}.png`].
       src: shot('selector-desktop'),
       alt: 'Berxi’s insurance picker, headed “What type of insurance are you looking for?”, with a card each for Medical Malpractice, Dental Malpractice, Errors & Omissions, and General Liability. Each card has “Who’s it for?” and “What’s covered?” links and a “get a quote” button.',
     }}
-    phones={[
-      { src: shot('selector-phone'), alt: 'The insurance picker on a phone, with the cards stacked in one column and each “get a quote” button beside its links.' },
-      { src: shot('eo-page1-phone'), alt: 'The first questions of an errors and omissions quote on a phone: when coverage should start, where you work, what you do, and whether the coverage is for you or your company.' },
-    ]}
+    phone={{ src: shot('selector-phone'), alt: 'The insurance picker on a phone, with the cards stacked in one column and each “get a quote” button beside its links.' }}
   />
 
   <CaseOverview project="berxi" />
@@ -67,6 +64,7 @@ const shot = (slug: string) => shots[`../../assets/projects/berxi/${slug}.png`].
   />
 
   <CaseStrip
+    project="berxi"
     intro={'These are the first steps of <a href="https://quote.berxi.com/d/product-selector/">Berxi’s live quote flow</a>. It may have changed since I worked on it.'}
     items={[
       { src: shot('who-medical-desktop'), title: 'Individual or group', caption: 'One question on the page, with a way back and a link to a saved quote.', alt: 'A page asking “Are you buying insurance for an individual or a group?” with Individual and Group buttons, a “Go back” link, and a “View your saved quote” link.' },

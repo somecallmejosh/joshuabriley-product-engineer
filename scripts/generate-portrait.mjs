@@ -7,6 +7,10 @@
  *          the 2 MB original is never deployed).
  * Output:  public/images/about/josh-casual-*.{avif,webp,jpg}
  *
+ * `npm run images:portrait -- light` uses josh-casual-light.png instead: the same
+ * photo with the shirt and blanket lightened to suit the pastel pages. The site
+ * uses these, named josh-casual-light-*; the originals are kept unchanged.
+ *
  * Three art-directed crops, because the photo is used at three very different
  * sizes and a single square would waste bytes or lose the face:
  *
@@ -30,7 +34,8 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const MASTER = resolve(ROOT, 'src/assets/about/josh-casual.png');
+const BASE = process.argv[2] === 'light' ? 'josh-casual-light' : 'josh-casual';
+const MASTER = resolve(ROOT, `src/assets/about/${BASE}.png`);
 const OUT_DIR = resolve(ROOT, 'public/images/about');
 
 /** Encoder settings, tuned once against this photograph — a bright, low-noise
@@ -74,7 +79,7 @@ for (const { name, crop, widths, formats } of RENDITIONS) {
 
   for (const width of widths) {
     for (const format of formats) {
-      const file = resolve(OUT_DIR, `josh-casual-${name}-${width}.${format}`);
+      const file = resolve(OUT_DIR, `${BASE}-${name}-${width}.${format}`);
       const pipeline = sharp(MASTER)
         .extract(crop)
         .resize(width, Math.round(width * aspect), { fit: 'cover', kernel: 'lanczos3' });
@@ -85,7 +90,7 @@ for (const { name, crop, widths, formats } of RENDITIONS) {
 
       const { size } = await pipeline.toFile(file);
       total += size;
-      console.log(`  ${`josh-casual-${name}-${width}.${format}`.padEnd(32)} ${kb(size).padStart(9)}`);
+      console.log(`  ${`${BASE}-${name}-${width}.${format}`.padEnd(38)} ${kb(size).padStart(9)}`);
     }
   }
 }

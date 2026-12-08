@@ -218,7 +218,6 @@
   body[data-print-layout='site'] #main :is(.verdict-grade .g, .radar-data, .mini-bar-fill, .bd-row, .dx-issues li, .rc-foot-note) { opacity: 1 !important; }
   body[data-print-layout='site'] #main :is(.verdict-meter i, .mini-bar-fill) { width: var(--w, 0%) !important; }
   body[data-print-layout='site'] #main a.tool-control-button { display: none !important; }
-  body[data-print-layout='site'] #main .contact-stage { display: none !important; }
   body[data-print-layout='site'] #main a[href='/resume.pdf'] { display: none !important; }
   body[data-print-layout='site'] #main.resume-page :is(p, li, dd) { font-size: 9.2pt !important; line-height: 1.5 !important; max-width: none !important; }
   body[data-print-layout='site'] #main.resume-page p { margin-block: 2mm !important; }

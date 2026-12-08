@@ -9,17 +9,18 @@ import RoleIllustration from '~/components/patterns/RoleIllustration.astro';
 import ToolIllustration from '~/components/patterns/ToolIllustration.astro';
 import DeviceFrame from '~/components/patterns/case/DeviceFrame.astro';
 import berxi from '~/assets/projects/berxi/selector-desktop.png';
-import ivfcryo from '~/assets/projects/ivfcryo/app/phone-detail.png';
 import logatot from '~/assets/projects/logatot/redesign/phone-provider-voiceboard.png';
+import { projectPages } from '~/lib/project-pages';
 import { bandForCategory } from '~/lib/writing-topics';
 import resumePage from '~/assets/resume/page-1.png';
 
 /**
  * The artwork for each PageHero: the site's own drawings, screens and photos.
- * A fan is left, centre, right; phones show the centre piece only.
+ * A fan is left, centre, right; phones show the centre piece only. The projects
+ * list is staged like a case-study hero: one browser, one phone, one baseline.
  * resume/page-1.png is written by `npm run resume:pdf`.
  */
-export type HeroArtName = 'about' | 'projects' | 'testimonials' | 'resume' | 'contact' | 'blog' | 'tools' | 'play' | 'style-guide';
+export type HeroArtName = 'about' | 'projects' | 'testimonials' | 'resume' | 'contact' | 'blog' | 'learn' | 'style-guide';
 interface Props { name: HeroArtName }
 const { name } = Astro.props;
 
@@ -35,10 +36,9 @@ const faces = name === 'testimonials'
   </div>
 )}
 {name === 'projects' && (
-  <div class="hero-fan hero-fan--devices">
+  <div class="hero-devices">
+    <DeviceFrame src={berxi} alt="" address={projectPages.berxi.address} loading="eager" sizes="(min-width: 64em) 60rem, 100vw" />
     <DeviceFrame kind="phone" src={logatot} alt="" loading="eager" />
-    <DeviceFrame src={berxi} alt="" loading="eager" sizes="(min-width: 64em) 50rem, 100vw" />
-    <DeviceFrame kind="phone" src={ivfcryo} alt="" loading="eager" />
   </div>
 )}
 {name === 'testimonials' && (
@@ -55,18 +55,11 @@ const faces = name === 'testimonials'
     <ArticleIllustration post="the-people-v-the-carousel" band={bandForCategory('UI Court')} />
   </div>
 )}
-{name === 'tools' && (
+{name === 'learn' && (
   <div class="hero-fan">
-    <ToolIllustration tool="RoiCalculator" />
-    <ToolIllustration tool="TokenPlayground" />
-    <ToolIllustration tool="Diagnostic" />
-  </div>
-)}
-{name === 'play' && (
-  <div class="hero-fan">
-    <GameIllustration game="use-the-platform" />
-    <GameIllustration game="name-that-token" />
     <GameIllustration game="spot-the-drift" />
+    <GameIllustration game="use-the-platform" />
+    <ToolIllustration tool="TokenPlayground" />
   </div>
 )}
 {name === 'style-guide' && (
