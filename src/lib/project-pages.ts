@@ -55,7 +55,7 @@ export const projectPages = {
     ],
     next: { name: 'Logatot', href: '/projects/logatot/', description: 'Voice input, repair flows, and reusable UI for home child care.' },
   },
-  logatot: { // Next links follow the portfolio order and loop: VMSpark, Berxi, IVFCRYO, Logatot, Rudiment UI.
+  logatot: { // Next links follow the portfolio order and loop: VMSpark, Berxi, Rudiment UI, IVFCRYO, Logatot.
     illustration: 'logatot',
     address: 'Logatot', // The company closed, so no domain.
     name: 'Logatot', kind: 'Product work · Home child care',
@@ -71,7 +71,7 @@ export const projectPages = {
       { value: '2+ hrs', label: 'saved on daily data entry', note: 'Reported by providers' },
       { value: '21', label: 'reusable ViewComponents', note: 'Across nine namespaces' },
     ],
-    next: { name: 'Rudiment UI', href: '/projects/rudiment-ui/', description: 'A React component library, tested by building a working app with it.' },
+    next: { name: 'VMSpark', href: '/projects/vmspark/', description: 'An admin app rebuilt on a design system for the people who use it all day.' },
   },
   'rudiment-ui': {
     illustration: 'rudiment-ui',
@@ -93,7 +93,7 @@ export const projectPages = {
       { href: 'https://rudiment-ui.netlify.app/', label: 'Explore Storybook' },
       { href: 'https://github.com/Rudiment-UI/rudiment-ui', label: 'View on GitHub' },
     ],
-    next: { name: 'VMSpark', href: '/projects/vmspark/', description: 'An admin app rebuilt on a design system for the people who use it all day.' },
+    next: { name: 'IVFCRYO', href: '/projects/ivfcryo/', description: 'A shared workflow for patients and staff shipping fertility specimens between clinics.' },
   },
   berxi: {
     illustration: 'berxi',
@@ -111,7 +111,7 @@ export const projectPages = {
       { value: '4', label: 'insurance lines on one front end' },
       { value: 'Days → hours', label: 'to change a layout', note: 'Days or weeks on the old platform' },
     ],
-    next: { name: 'IVFCRYO', href: '/projects/ivfcryo/', description: 'A shared workflow for patients and staff shipping fertility specimens between clinics.' },
+    next: { name: 'Rudiment UI', href: '/projects/rudiment-ui/', description: 'A React component library, tested by building a working app with it.' },
   },
 } satisfies Record<string, ProjectPage>;
 export type ProjectKey = keyof typeof projectPages;

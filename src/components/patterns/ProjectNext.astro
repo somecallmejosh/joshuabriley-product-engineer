@@ -21,7 +21,7 @@ const nextData = projectPages[nextKey];
         <h2>{nextData ? `${nextData.headline} ${nextData.emphasis.replace(/\.$/, '')}` : next.name}</h2>
         <p>{next.description}</p>
       </a>
-      <p class="project-next-nav"><a href="/contact/">Get in touch</a></p>
+      <p class="project-next-nav"><a href="/contact/">Contact me</a></p>
     </Container>
   </section>
 ) : (
@@ -29,7 +29,7 @@ const nextData = projectPages[nextKey];
     <Container width="wide">
       <p class="project-next-label">Next project</p>
       <a class="project-next-link" href={next.href}><span><h2><span class="title-text">{next.name}</span></h2><p>{next.description}</p></span></a>
-      <p class="project-next-nav"><a href="/contact/">Get in touch</a></p>
+      <p class="project-next-nav"><a href="/contact/">Contact me</a></p>
     </Container>
   </section>
 )}

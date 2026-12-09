@@ -966,6 +966,11 @@ body {
     order: 1;
     margin-top: 2.5rem;
   }
+  /* Home: the lede and links stay above the portrait so the next step is in
+     the first screen. */
+  #main .home-hero .hero-split-copy {
+    display: block;
+  }
   .hero-portrait {
     max-width: 100%;
   }

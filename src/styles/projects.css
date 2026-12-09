@@ -311,14 +311,19 @@
 .case-hero-band .breadcrumbs a:hover { color: var(--ink); }
 .case-hero-head { text-align: center; padding-top: clamp(2.5rem, 1.5rem + 4vw, 5rem); }
 .case-hero-kind { font-family: var(--font-geist-mono); font-size: var(--type-label); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 1.5rem; }
+.case-hero-client { display: block; font-size: var(--type-heading); letter-spacing: -.02em; line-height: 1.2; margin-bottom: .75rem; }
 .case-hero-title { font-size: var(--type-title); font-weight: 800; line-height: 1.01; letter-spacing: -.055em; max-width: 15ch; margin-inline: auto; text-wrap: balance; }
 .case-hero-stage { position: relative; padding-top: clamp(2.5rem, 1.5rem + 4vw, 4.5rem); background: linear-gradient(to bottom, var(--hero-band) 66%, var(--paper) 66%); }
 .case-hero-devices { display: grid; align-items: end; gap: 1.75rem; }
 /* One shape for every project's screen; a taller capture shows its top. */
 .case-hero-devices .device--browser img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
-.case-hero-phone { display: none; }
+/* Narrow screens show the phone screen alone: the desktop capture scaled to
+   phone width is too small to read. */
+.case-hero-devices > .device--browser { display: none; }
+.case-hero-phone { justify-self: center; width: min(16rem, 72vw); }
 @media (min-width: 860px) {
-  .case-hero-phone { display: block; }
+  .case-hero-devices > .device--browser { display: block; }
+  .case-hero-phone { justify-self: stretch; width: auto; }
   /* The phone stands beside the browser on the same baseline. */
   .case-hero-devices { grid-template-columns: minmax(0, 3.8fr) minmax(0, 1fr); }
 }

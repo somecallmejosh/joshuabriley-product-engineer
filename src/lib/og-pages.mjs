@@ -29,7 +29,7 @@ export const OG_PAGES = [
   { slug: 'contact', path: '/contact/', eyebrow: 'Contact', headline: 'Contact Joshua Briley', art: 'portrait' },
   { slug: 'resume', path: '/resume/', eyebrow: 'Résumé', headline: 'Joshua Briley, Product Design Engineer', art: 'portrait' },
   { slug: 'projects', path: '/projects/', eyebrow: 'Selected Work', headline: 'Case studies', art: 'work' },
-  { slug: 'testimonials', path: '/testimonials/', eyebrow: 'Testimonials', headline: 'Client & colleague recommendations', art: 'portrait' },
+  { slug: 'testimonials', path: '/testimonials/', eyebrow: 'Clients & colleagues', headline: 'Testimonials', art: 'portrait' },
   { slug: 'blog', path: '/blog/', eyebrow: 'Writing', headline: 'Writing about interfaces', art: 'blog' },
   { slug: 'learn', path: '/learn/', eyebrow: 'Learn', headline: 'Games and tools for learning about interfaces', art: 'learn' },
   { slug: 'style-guide', path: '/style-guide/', eyebrow: 'Design System · Reference', headline: 'The Editorial-Technical system' },

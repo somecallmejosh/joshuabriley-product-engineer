@@ -39,11 +39,17 @@ const description =
       <Breadcrumbs items={[{ href: '/learn/', label: 'Learn' }, { href: '/tools/scorecard/', label: 'Design system scorecard' }]} current="Results" />
 
       <h1 class="page-type">Your scorecard results</h1>
-      <p class="page-lede">Review your scores across five subjects and suggested priorities based on your answers. Use this snapshot to guide a closer look at your system.</p>
-      <p class="mt-5 text-sm text-ink-muted max-w-xl">Your answers are included in this page’s URL. Anyone with the link can read the results. Save it to revisit this snapshot or compare it with a later assessment.</p>
+      {/* Shown instead of the report when the link has no answers or they can't be read. */}
+      <div data-report-missing hidden>
+        <p class="page-lede">This results link is incomplete, so there are no answers to show. It may have been cut short when it was copied.</p>
+        <p class="mt-8"><a class="action-link" href="/tools/scorecard/">Take the assessment</a></p>
+      </div>
+      <p class="page-lede" data-report>Review your scores across five subjects and suggested priorities based on your answers. Use this snapshot to guide a closer look at your system.</p>
+      <p class="mt-5 text-sm text-ink-muted max-w-xl" data-report>Your answers are included in this page’s URL. Anyone with the link can read the results. Save it to revisit this snapshot or compare it with a later assessment.</p>
     </Container>
   </section>
 
+  <div data-report>
   <Section tone="paper" padding="default" class="verdict-section">
     <Container width="wide">
       <div id="verdictBand"></div>
@@ -71,6 +77,7 @@ const description =
       <div id="recommendationContainer"></div>
     </Container>
   </Section>
+  </div>
 
 </BaseLayout>
 
@@ -471,7 +478,9 @@ const description =
   const raw = params.get('r');
 
   if (!raw || !VALID_PARAM_RE.test(raw)) {
-    window.location.replace('/tools/scorecard/');
+    // Say why there's no report instead of silently sending people back to the start.
+    document.querySelectorAll<HTMLElement>('[data-report]').forEach((el) => { el.hidden = true; });
+    document.querySelector<HTMLElement>('[data-report-missing]')!.hidden = false;
   } else {
     const ratings = decodeRatings(raw);
     const score = getTotalScore(ratings);
@@ -667,8 +676,8 @@ const description =
           </p>
           <div class="flex flex-col sm:flex-row gap-3">
             <a href="/contact/" class="${BTN_BASE} ${BTN_PRIMARY}">
-              <iconify-icon icon="ph:envelope-duotone" width="18"></iconify-icon>
-              Talk through your results
+              <iconify-icon icon="ph:chat-circle-duotone" width="18"></iconify-icon>
+              Contact me
             </a>
           </div>
         `;
@@ -736,8 +745,8 @@ const description =
         html += `
           <div class="flex flex-col sm:flex-row gap-3 mb-2">
             <a href="/contact/" class="${BTN_BASE} ${BTN_PRIMARY}">
-              <iconify-icon icon="ph:envelope-duotone" width="18"></iconify-icon>
-              Talk through your results
+              <iconify-icon icon="ph:chat-circle-duotone" width="18"></iconify-icon>
+              Contact me
             </a>
           </div>
         `;

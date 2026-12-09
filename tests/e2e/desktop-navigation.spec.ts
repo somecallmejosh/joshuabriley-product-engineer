@@ -33,7 +33,7 @@ test('the header is Work, About, and Résumé, marking the current section', asy
 test('the footer index lists the case studies and only blog topic sections that exist', async ({ page }) => {
   await page.goto('/');
   const work = page.getByRole('navigation', { name: 'Footer: Case studies' });
-  for (const name of [/^VMSpark/, /^Berxi/, /^IVFCRYO/, /^Logatot/, /^Rudiment UI/]) await expect(work.getByRole('link', { name })).toBeVisible();
+  for (const name of [/^VMSpark/, /^Berxi/, /^Rudiment UI/, /^IVFCRYO/, /^Logatot/]) await expect(work.getByRole('link', { name })).toBeVisible();
   await expect(work.getByRole('link', { name: 'All case studies' })).toHaveAttribute('href', '/projects/');
   const learn = page.getByRole('navigation', { name: 'Footer: Learn' });
   await expect(learn.getByRole('link', { name: 'Games' })).toHaveAttribute('href', '/learn/#games');

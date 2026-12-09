@@ -36,7 +36,7 @@ export const HEADER_LINKS: HeaderLink[] = [
 export const SECONDARY_LINKS: HeaderLink[] = [
   { label: 'Testimonials', href: '/testimonials/', match: ['/testimonials/'] },
   { label: 'Writing', href: '/blog/', match: ['/blog/'] },
-  { label: 'Games and tools', href: '/learn/', match: ['/learn/', '/play/', '/tools/'] },
+  { label: 'Learn', href: '/learn/', match: ['/learn/', '/play/', '/tools/'] },
 ]
 
 /** Footer index groups, in order. */

@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import PageHero from '~/components/patterns/PageHero.astro';
-import CopyButton from '~/components/islands/CopyButton.astro';
 import { CONTACT } from '~/lib/resume-data.mjs';
 ---
 <BaseLayout band="lemon" title="Contact | Joshua Briley" description="Write to Joshua Briley about a project, appeal a UI Court verdict, suggest the next Fictional UX Engineer, or compare notes on design systems.">
@@ -14,22 +13,13 @@ import { CONTACT } from '~/lib/resume-data.mjs';
   >
     <div class="contact-direct hero-in hero-in-4">
       <a class="editorial-link" href={`https://www.${CONTACT.linkedin}/`} target="_blank" rel="noopener noreferrer">Message me on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+      <p class="contact-email">Or email <a class="editorial-link" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
     </div>
   </PageHero>
 </BaseLayout>
 
 <style>
   .contact-direct { margin-top: 2.5rem; }
-  .contact-email { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-bottom: 1rem; }
-  .contact-email a {
-    font-size: var(--type-heading);
-    font-weight: 600;
-    line-height: 1.4;
-    color: var(--accent);
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.2em;
-  }
-  .contact-email a:hover { color: var(--ink); }
   .contact-direct .editorial-link { font-size: var(--type-body); }
+  .contact-email { margin-top: 1rem; font-size: var(--type-body); color: var(--ink-muted); }
 </style>

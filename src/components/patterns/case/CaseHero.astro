@@ -29,7 +29,7 @@ const data = projectPages[project];
       <Breadcrumbs class="hero-in hero-in-1" items={[{ href: '/projects/', label: 'Case studies' }]} current={data.name} />
       <div class="case-hero-head">
         <p class="case-hero-kind hero-in hero-in-1">{data.kind}</p>
-        <h1 class="case-hero-title hero-in hero-in-2">{data.headline} {data.emphasis.replace(/\.$/, '')}</h1>
+        <h1 class="case-hero-title hero-in hero-in-2"><span class="case-hero-client">{data.name}<span class="sr-only">:</span></span> {data.headline} {data.emphasis.replace(/\.$/, '')}</h1>
       </div>
     </Container>
   </div>

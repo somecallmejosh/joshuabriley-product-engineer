@@ -2634,7 +2634,7 @@
           "name": "src",
           "type": "string",
           "required": true,
-          "description": "Root-relative screenshot path, e.g. /images/projects/americas-test-kitchen/atk-live.webp"
+          "description": "Root-relative screenshot path, e.g. /images/projects/ivfcryo/public-home.webp"
         },
         {
           "name": "alt",
