@@ -88,7 +88,8 @@ a:is(:hover, :focus-visible) .illustration-shot { transform: rotateX(14deg) rota
 }
 
 /* Work close-ups come into focus as they scroll in: the frame starts blurred
-   and faint, the shot tilted further back, and both settle at the resting tilt.
+   and faint, the shot tilted further back, and both settle at the resting tilt
+   by the time the whole image is on screen, before the copy beside it is read.
    Individual rotate/scale properties compose with the hover transform, so hover
    still works after the animation ends. Browsers without scroll timelines and
    visitors with reduced motion see the resting state. */
@@ -97,12 +98,12 @@ a:is(:hover, :focus-visible) .illustration-shot { transform: rotateX(14deg) rota
     .work-image .illustration-frame--shot {
       animation: shot-focus-frame linear both;
       animation-timeline: view();
-      animation-range: entry 10% cover 40%;
+      animation-range: entry 10% entry 100%;
     }
     .work-image .illustration-shot {
       animation: shot-focus-plane linear both;
       animation-timeline: view();
-      animation-range: entry 10% cover 40%;
+      animation-range: entry 10% entry 100%;
     }
   }
 }
@@ -115,13 +116,6 @@ a:is(:hover, :focus-visible) .illustration-shot { transform: rotateX(14deg) rota
   to { rotate: x 0deg; scale: 1; }
 }
 
-/* Dark theme. The mat takes the accent tint over the dark page (it carries
-   data-surface="light", so --paper/--ink would swap back to light). Screen
-   captures stay a light stage: they're light rasters, so their frame and the
-   caption fade keep the light paper and ink (the light-stage rule in site.css).
-   Drawn illustrations use the theme. */
-@media screen {
-}
 /* HeroDrawing: the style guide's type specimen and color chips. */
 .illustration .specimen { font-size: 150px; font-weight: 800; letter-spacing: -9px; }
 .illustration .specimen--serif { font-family: var(--font-fraunces), serif; font-style: italic; font-weight: 400; letter-spacing: -4px; }

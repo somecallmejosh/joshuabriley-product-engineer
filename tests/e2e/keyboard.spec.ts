@@ -15,6 +15,8 @@ const PAGES = [
   '/projects/logatot/',
   '/projects/logatot/deep-dive/',
   '/projects/berxi/',
+  '/projects/vmspark/',
+  '/projects/vmspark/deep-dive/',
   '/projects/logatot/gallery/',
   '/projects/logatot/feedback/',
   '/projects/rudiment-ui/',

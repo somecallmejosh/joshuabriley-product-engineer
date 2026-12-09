@@ -27,7 +27,7 @@ test('mobile navigation is a named modal with usable destinations and contained 
   await expect(dialog.getByRole('link', { name: 'Contact me', exact: true })).toBeVisible();
   // Case studies, then the sections the desktop header leaves to the footer.
   const hrefs = (selector: string) => dialog.locator(selector).evaluateAll(els => els.map(el => el.getAttribute('href')));
-  expect(await hrefs('.mobile-project')).toEqual(['/projects/berxi/', '/projects/ivfcryo/', '/projects/logatot/', '/projects/rudiment-ui/']);
+  expect(await hrefs('.mobile-project')).toEqual(['/projects/vmspark/', '/projects/berxi/', '/projects/ivfcryo/', '/projects/logatot/', '/projects/rudiment-ui/']);
   expect(await hrefs('.mobile-more-link')).toEqual(['/testimonials/', '/blog/', '/learn/']);
   await expect(page.locator('html')).toHaveClass(/nav-open/);
   expect(await page.locator('html').evaluate(el => getComputedStyle(el).overflowY)).toBe('hidden');

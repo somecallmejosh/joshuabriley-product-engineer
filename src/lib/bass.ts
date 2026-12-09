@@ -1,5 +1,5 @@
-/** The footer's four strings in standard bass tuning, top to bottom: E1, A1, D2, G2. */
-export const BASS_STRINGS = [41.2, 55, 73.42, 98] as const
+/** The footer's five strings in standard five-string bass tuning, left to right: B0, E1, A1, D2, G2. */
+export const BASS_STRINGS = [30.87, 41.2, 55, 73.42, 98] as const
 
 /**
  * Where along the string the finger pulls, as a fraction of its length. Pulling

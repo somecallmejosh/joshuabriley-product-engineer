@@ -11,7 +11,7 @@ export const CONTACT = {
 
 /** Kept deliberately short. The bullets carry the proof; this just places me. */
 export const SUMMARY =
-  'Product design engineer with 20+ years of designing and building accessible production interfaces with product, design, and engineering teams. Works across design systems, reusable components, Web Components, and interaction design, in Vue, Stencil, React, Ruby on Rails, TypeScript, HTML, and CSS. Currently builds and maintains Stencil components for a design system used by about 3,500 designers and engineers.'
+  'Product design engineer with 20+ years of designing and building accessible production interfaces with product, design, and engineering teams. Works across design systems, reusable components, Web Components, and interaction design, in Vue, Stencil, React, TypeScript, HTML, and CSS, and in server-rendered Rails apps with htmx. Currently builds and maintains Stencil components for a design system used by about 3,500 designers and engineers.'
 
 /** Short version of SUMMARY for the /resume/ hero. The PDF keeps the full one. */
 export const HERO_INTRO =
@@ -28,7 +28,7 @@ export const EXPERIENCE = [
     role: 'UX Engineer, Design System',
     officialRole: 'Software Engineer II',
     bullets: [
-      'Build and maintain accessible Stencil Web Components for a design system used by about 3,500 designers and engineers, so teams on different frameworks share one component set instead of rebuilding it.',
+      'Build and maintain accessible Stencil Web Components for a design system used by about 3,500 designers and engineers, published with semantic versioning for HTML and CSS, React, and native Web Components.',
       'Document component APIs, accessibility expectations, and cross-framework usage, so consuming teams ship correct patterns without asking.',
       'Cut more than 10 hours of setup per component story by automating Storybook story generation, returning that time to feature work.',
       'Automate Figma Code Connect mapping, so designers and engineers no longer translate the same components by hand.',
@@ -39,7 +39,8 @@ export const EXPERIENCE = [
     company: 'Independent',
     role: 'Product Designer & Front-End Developer',
     bullets: [
-      "Rebuilt the front end of VMSpark's Rails admin app on a design system made for its operators after a heuristic audit scored it 3.5 out of 10. The production release re-scored 7.5 on the same rubric, and every delete now asks for confirmation.",
+      "Rebuilt the front end of VMSpark's Rails admin app on a design system made for its operators, after VMSpark hired me to audit it and I scored it 3.5 out of 10 against Nielsen's heuristics. The production release re-scored 7.5 on the same rubric, and every delete now asks for confirmation.",
+      "Moved VMSpark's widgets into thirteen native custom elements that Rails renders and HTMX can swap, so every screen gets the same keyboard, focus, and screen reader behavior without per-view wiring.",
       "Gave five parties one shipment record at IVFCRYO after interviews showed the hard part was getting everyone ready before a shipment could start, cutting support calls 75% and shipping errors 55%.",
       "Built IVFCRYO's interface in Rails with HTML, Tailwind CSS, JavaScript, and shared view partials and helpers tested in RSpec, working with the back-end team that owned the shipment-tracking integration.",
     ],
@@ -79,7 +80,7 @@ export const EXPERIENCE = [
       'Gave Berxi a design system with two-tier tokens, so marketing could launch landing pages without waiting on engineering.',
       'Used Segment and Heap data to focus the roadmap on the screens underwriters used most, improve quote questions, and send underwriters data with referred quotes, which saved them time.',
       'Made underwriting, administration, and customer service work usable at scale with data-heavy tables, forms, and dashboards.',
-      'Gave internal and customer portals one shared UI library, so teams stopped rebuilding the same patterns.',
+      'Gave internal and customer portals one documented, WCAG AA Vue component library, used by 14 developers.',
     ],
   },
   {

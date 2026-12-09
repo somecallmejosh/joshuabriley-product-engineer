@@ -51,6 +51,8 @@
 </div>
 
 <script>
+  // Only the code listener loads with the page; the rest of inspector mode
+  // loads the first time someone enters the code.
   const SEQUENCE = [
     'ArrowUp', 'ArrowUp',
     'ArrowDown', 'ArrowDown',
@@ -58,59 +60,24 @@
     'ArrowLeft', 'ArrowRight',
     'b', 'a',
   ];
-
-  const html = document.documentElement;
-  const toast = document.getElementById('inspector-toast');
-  const closeBtn = toast?.querySelector<HTMLButtonElement>('[data-ix-close]');
-
   let buffer: string[] = [];
 
   function isTypingTarget(el: EventTarget | null): boolean {
     if (!(el instanceof HTMLElement)) return false;
-    const tag = el.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
-    if (el.isContentEditable) return true;
-    return false;
-  }
-
-  function setActive(active: boolean) {
-    if (active) {
-      html.setAttribute('data-inspector', '');
-      toast?.removeAttribute('hidden');
-      toast?.setAttribute('aria-hidden', 'false');
-      // small delay to let CSS transition kick in
-      requestAnimationFrame(() => toast?.classList.add('is-on'));
-    } else {
-      toast?.classList.remove('is-on');
-      toast?.setAttribute('aria-hidden', 'true');
-      // hide after transition
-      window.setTimeout(() => toast?.setAttribute('hidden', ''), 240);
-      html.removeAttribute('data-inspector');
-    }
-  }
-
-  function toggle() {
-    setActive(!html.hasAttribute('data-inspector'));
+    return el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable;
   }
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && html.hasAttribute('data-inspector')) {
-      setActive(false);
-      return;
-    }
     if (isTypingTarget(e.target)) return;
-
     const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     buffer.push(key);
-    // keep only the most recent SEQUENCE.length keys
+    // Keep only the most recent SEQUENCE.length keys.
     if (buffer.length > SEQUENCE.length) buffer = buffer.slice(-SEQUENCE.length);
     if (buffer.length === SEQUENCE.length && buffer.every((k, i) => k === SEQUENCE[i])) {
       buffer = [];
-      toggle();
+      void import('~/scripts/inspector-mode').then(({ toggleInspector }) => toggleInspector());
     }
   });
-
-  closeBtn?.addEventListener('click', () => setActive(false));
 </script>
 
 <style is:global>

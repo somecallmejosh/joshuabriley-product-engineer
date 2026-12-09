@@ -169,18 +169,11 @@ export const componentCatalogue = [
     "href": "/play/tab-order/"
   },
   {
-    "name": "GameArcade",
-    "path": "src/components/islands/GameArcade.astro",
+    "name": "SortableTable",
+    "path": "src/components/islands/SortableTable.astro",
     "group": "islands",
-    "note": "The Learn page's list of games: one playable round of the contrast game, then an illustrated tile for each of the others.",
-    "href": "/learn/#games"
-  },
-  {
-    "name": "ToolBench",
-    "path": "src/components/islands/ToolBench.astro",
-    "group": "islands",
-    "note": "The Learn page's list of tools: a small working piece of each tool on tiles that share radius and spacing values.",
-    "href": "/learn/#tools"
+    "note": "The <sortable-table> custom element in two instances: server-rendered HTML it enhances, and rows set from JavaScript, with loading, empty, and error states.",
+    "href": "/tools/data-table/"
   },
   {
     "name": "TokenPlayground",

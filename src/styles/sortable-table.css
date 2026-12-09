@@ -1,0 +1,95 @@
+/* Styles for the <sortable-table> element (src/lib/sortable-table-element.ts),
+   imported by every component that renders one. Global, because the element builds its sort
+   buttons, rows, and toggles at runtime, where scoped styles can't reach.
+   Every value comes from a site token, exposed as a custom property a
+   consuming page can override. */
+sortable-table {
+  --st-surface: var(--paper);
+  --st-line: var(--line);
+  --st-hover: color-mix(in srgb, var(--accent) 7%, var(--paper));
+  --st-accent: var(--accent);
+  --st-radius: var(--radius-lg);
+  display: block;
+  position: relative;
+  min-width: 0;
+  border: 1px solid var(--st-line);
+  border-radius: var(--st-radius);
+  background: var(--st-surface);
+  overflow: hidden;
+}
+sortable-table table { width: 100%; border-collapse: collapse; font-size: var(--type-caption); line-height: 1.45; color: var(--ink); }
+sortable-table table:focus { outline: none; }
+sortable-table table:focus-visible { outline: 3px solid var(--st-accent); outline-offset: -3px; }
+sortable-table caption { padding: 1rem 1rem .75rem; text-align: left; font-size: var(--type-caption); color: var(--ink-muted); }
+sortable-table th, sortable-table td { padding: .75rem 1rem; text-align: left; vertical-align: middle; }
+sortable-table thead th { border-bottom: 1px solid var(--line-strong); font-weight: 650; white-space: nowrap; }
+sortable-table tbody th { font-weight: 600; }
+sortable-table tbody tr + tr > * { border-top: 1px solid var(--st-line); }
+sortable-table tbody tr:hover > * { background: var(--st-hover); }
+/* Numbers line up on the right, headings included. */
+sortable-table :is(.st-num, th[data-type='number'], th[data-type='currency']) { text-align: right; font-variant-numeric: tabular-nums; }
+sortable-table td[data-value] { font-variant-numeric: tabular-nums; }
+sortable-table .st-missing { color: var(--ink-muted); font-style: italic; }
+
+/* Sort buttons fill the heading so the whole cell is the target. */
+sortable-table .st-sort {
+  display: inline-flex; align-items: center; gap: .45rem; margin: -.5rem -.6rem; padding: .5rem .6rem; vertical-align: middle;
+  border-radius: var(--radius-md); font: inherit; color: inherit; cursor: pointer;
+}
+sortable-table .st-sort:hover:not(:disabled) { background: var(--st-hover); }
+sortable-table .st-sort:focus-visible { outline: 3px solid var(--st-accent); outline-offset: 0; }
+sortable-table .st-sort:disabled { cursor: default; color: var(--ink-muted); }
+/* Two small triangles; the active one fills in the accent. */
+sortable-table .st-sort-mark { display: inline-grid; gap: 2px; }
+sortable-table .st-sort-mark::before, sortable-table .st-sort-mark::after {
+  content: ''; width: 0; height: 0; border-inline: 4px solid transparent; opacity: .35;
+}
+sortable-table .st-sort-mark::before { border-bottom: 5px solid currentColor; }
+sortable-table .st-sort-mark::after { border-top: 5px solid currentColor; }
+sortable-table th[aria-sort='ascending'] .st-sort-mark::before,
+sortable-table th[aria-sort='descending'] .st-sort-mark::after { opacity: 1; border-bottom-color: var(--st-accent); border-top-color: var(--st-accent); }
+sortable-table th[aria-sort] .st-sort { color: var(--ink); }
+
+/* Toggle buttons: outlined at rest, filled when pressed, dashed when unavailable. */
+sortable-table .st-toggle {
+  min-height: 2.25rem; padding: .35rem .9rem; border: 1px solid var(--line-strong); border-radius: var(--radius-pill);
+  font: inherit; font-weight: 600; color: var(--ink); white-space: nowrap; cursor: pointer;
+}
+sortable-table .st-toggle:hover:not(:disabled) { border-color: var(--ink); }
+sortable-table .st-toggle[aria-pressed='true'] { background: var(--st-accent); border-color: var(--st-accent); color: var(--paper); }
+sortable-table .st-toggle:focus-visible { outline: 3px solid var(--st-accent); outline-offset: 2px; }
+sortable-table .st-toggle:disabled { border-style: dashed; color: var(--ink-muted); cursor: not-allowed; }
+
+/* States. Plain attribute selectors, so server markup shows the right one
+   before any script runs. */
+sortable-table > [slot] { display: none; padding: 1.75rem 1rem 2rem; font-size: var(--type-small); color: var(--ink-muted); }
+sortable-table:is([state='loading'], [state='empty'], [state='error']) tbody { display: none; }
+sortable-table[state='loading'] > [slot='loading'],
+sortable-table[state='empty'] > [slot='empty'],
+sortable-table[state='error'] > [slot='error'] { display: block; }
+sortable-table .st-slot-title { color: var(--ink); font-weight: 650; }
+sortable-table [slot] p + p { margin-top: .35rem; }
+sortable-table [slot='error'] { border-left: 4px solid var(--status-crit); }
+sortable-table .st-retry {
+  margin-top: 1rem; min-height: 2.75rem; padding: .5rem 1.25rem; border-radius: var(--radius-pill);
+  background: var(--st-accent); color: var(--paper); font: inherit; font-weight: 600; cursor: pointer;
+}
+sortable-table .st-retry:focus-visible { outline: 3px solid var(--st-accent); outline-offset: 3px; }
+sortable-table .st-skeleton { display: grid; gap: .6rem; margin-bottom: 1rem; }
+sortable-table .st-skeleton i { display: block; height: .75rem; border-radius: var(--radius-pill); background: var(--line); animation: st-pulse 1.2s var(--ease-inout) infinite alternate; }
+sortable-table .st-skeleton i:nth-child(2) { width: 82%; }
+sortable-table .st-skeleton i:nth-child(3) { width: 64%; }
+@keyframes st-pulse { to { opacity: .45; } }
+
+sortable-table [data-st-status] {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 639px) {
+  sortable-table th, sortable-table td { padding: .65rem .5rem; }
+  sortable-table caption { padding-inline: .5rem; }
+  sortable-table thead th { white-space: normal; }
+  sortable-table .st-toggle { padding-inline: .65rem; }
+}
+@media (prefers-reduced-motion: reduce) { sortable-table .st-skeleton i { animation: none; } }

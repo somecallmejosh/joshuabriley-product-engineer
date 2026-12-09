@@ -68,8 +68,8 @@ const shot = (slug: string) => shots[`../../assets/projects/rudiment-ui/case/${s
     project="rudiment-ui"
     items={[
       { value: '741', label: 'automatic checks on every change', note: 'Including accessibility, so problems are caught before release' },
-      { value: '5', label: 'live apps built from other people’s designs', note: 'Each one a real-world test of the library' },
-      { value: '7', label: 'gaps found in the library by the kanban app', note: 'Each written down, so it can be filled' },
+      { value: '476 → 0', label: 'one-off style fixes, from the first demo pages to a full app', note: '26 early demo pages needed 476. A later 14-screen app needed none' },
+      { value: '53', label: 'gaps found in the library across the five apps', note: 'Each written down with the reason. Several came up again and again, like a bottom tab bar and an icon slot for inputs' },
     ]}
   />
 
@@ -137,7 +137,7 @@ const shot = (slug: string) => shots[`../../assets/projects/rudiment-ui/case/${s
   <CaseApproach
     project="rudiment-ui"
     title="What it gives a team"
-    intro="React Aria handles keyboard, focus, and screen reader behavior. Every color, size, and font is a token, so a theme is a set of token values. Each component ships with its stories and a test file with render, keyboard, state, and axe checks."
+    intro="React Aria handles keyboard, focus, and screen reader behavior. Every color, size, and font is a token, so a theme is a set of token values. Each component ships with its stories and a test file with render, keyboard, state, and axe checks. Releases follow semantic versioning, with a changelog in the Keep a Changelog format."
     stack={['React 19', 'TypeScript', 'React Aria', 'Style Dictionary', 'Storybook', 'Vitest', 'axe-core', 'MCP']}
     features={[
       { title: 'Docs a coding agent can follow', body: 'The full API ships as llms.txt files and an MCP server. Each Frontend Mentor build started from those, the install guide, and the challenge’s Figma file.' },

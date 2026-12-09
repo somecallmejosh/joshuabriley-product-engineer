@@ -24,7 +24,7 @@ interface Props { gallery: ProjectGallery; }
 const { gallery } = Astro.props;
 const name = projectPages[gallery.project].name;
 const caseStudy = `/${gallery.section}/${gallery.slug}/`;
-const sectionCrumb = { href: '/projects/', label: 'Projects' };
+const sectionCrumb = { href: '/projects/', label: 'Case studies' };
 ---
 
 <ProjectLayout project={gallery.project} title={`${name} gallery | Joshua Briley`} description={`${name}: ${gallery.intro}`}>

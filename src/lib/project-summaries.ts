@@ -1,3 +1,10 @@
+/** The VMSpark decision record, from Josh's write-up and the redesign's audit. */
+export const vmsparkSummary = {
+  problem: `Staffing operators spend their day in VMSpark fixing feeds that won't map. My heuristic audit scored the app 3.5 out of 10: failure reasons hid in hover popovers, 33 of 43 delete buttons ran without a confirmation, and nothing told an operator what to do next.`,
+  decision: `I chose <strong class="text-ink font-semibold">a design system built from scratch</strong> over theming Bootstrap again, so every page could say its one job, show its state in words, and work the same in light, dark, and on a phone.`,
+  evidence: `A re-score with the same rubric went from 3.5 to 7.5. Every delete now confirms, operators get one inbox for unmapped values, and lint and contrast checks keep all 318 views and 178 color pairings on the system.`,
+};
+
 /** The Berxi decision record, from Josh's own account of the migration. */
 export const berxiSummary = {
   problem: `Changes to core features were difficult on Mendix, and pages were slow. The back button didn’t work, and customers couldn’t link directly to the page they needed.`,

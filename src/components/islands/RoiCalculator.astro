@@ -11,6 +11,8 @@ import {
   INCONSISTENCY_LEVELS,
   computeRoi,
   formatCurrency,
+  formatRoughCurrency,
+  formatRoughHours,
 } from '~/lib/roi';
 
 /**
@@ -147,17 +149,17 @@ const initial = computeRoi(DEFAULTS);
           <span class="rc-result-live"><i aria-hidden="true"></i>live</span>
         </div>
 
-        <p class="rc-headline-label pb-4">Potential recovery per year</p>
-        <p class="rc-headline" data-rc-headline aria-live="polite">{formatCurrency(initial.debtCostPerYear)}</p>
+        <p class="rc-headline-label pb-4">Rough potential recovery per year</p>
+        <p class="rc-headline" data-rc-headline aria-live="polite">{formatRoughCurrency(initial.debtCostPerYear)}</p>
         <p class="rc-headline-sub">
-          <span data-rc-hours>{initial.hoursSavedPerYear.toLocaleString('en-US')}</span> engineer/designer
+          About <span data-rc-hours>{formatRoughHours(initial.hoursSavedPerYear)}</span> engineer/designer
           hours/year of modelled recovery.
         </p>
 
         <div class="rc-bars">
           <div class="rc-bar-row">
             <span class="rc-bar-label">Today's rework cost</span>
-            <span class="rc-bar-val" data-rc-without>{formatCurrency(initial.withoutSystem)}</span>
+            <span class="rc-bar-val" data-rc-without>{formatRoughCurrency(initial.withoutSystem)}</span>
           </div>
           <div class="rc-track">
             <div class="rc-track-fill rc-track-fill--today" style="width:100%"></div>
@@ -165,7 +167,7 @@ const initial = computeRoi(DEFAULTS);
 
           <div class="rc-bar-row mt-3">
             <span class="rc-bar-label">With a structured system</span>
-            <span class="rc-bar-val" data-rc-with>{formatCurrency(initial.withSystem)}</span>
+            <span class="rc-bar-val" data-rc-with>{formatRoughCurrency(initial.withSystem)}</span>
           </div>
           <div class="rc-track">
             <div
@@ -193,7 +195,7 @@ const initial = computeRoi(DEFAULTS);
     <div>
       <p>Annual rework cost = people × weekly rework hours per person × {WEEKS_PER_YEAR} working weeks × hourly cost.</p>
       <p>The model starts with a recovery rate of {RECLAIM_BY_LEVEL.low * 100}% for mostly consistent UI, {RECLAIM_BY_LEVEL.medium * 100}% for noticeable drift, or {RECLAIM_BY_LEVEL.high * 100}% for inconsistent UI. Each additional product surface increases that rate by {SURFACE_DRAG * 100}% of the base rate, up to a {SURFACE_DRAG_CAP * 100}% increase. The overall recovery rate is capped at {RECOVERY_CAP * 100}%.</p>
-      <p>Recovered hours are rounded to whole hours, then multiplied by hourly cost. Displayed costs are rounded to whole dollars. These assumptions illustrate a scenario; they are not measured savings. Building, migrating, and maintaining the system would add costs.</p>
+      <p>Recovered hours are rounded to whole hours, then multiplied by hourly cost. Displayed hours and costs are rounded to two significant figures, since the inputs are estimates. These assumptions illustrate a scenario; they are not measured savings. Building, migrating, and maintaining the system would add costs.</p>
     </div>
   </details>
 </section>
@@ -206,6 +208,8 @@ const initial = computeRoi(DEFAULTS);
     encodeInputs,
     decodeInputs,
     formatCurrency,
+    formatRoughCurrency,
+    formatRoughHours,
     type RoiInputs,
     type InconsistencyLevel,
   } from '~/lib/roi';
@@ -325,9 +329,9 @@ const initial = computeRoi(DEFAULTS);
       els.levelHint.textContent =
         INCONSISTENCY_LEVELS.find((l) => l.id === inputs.inconsistency)?.hint ?? '';
 
-      const money = (v: number) => formatCurrency(Math.round(v));
+      const money = formatRoughCurrency;
       animateNumber(els.headline, r.debtCostPerYear, money);
-      animateNumber(els.hours, r.hoursSavedPerYear, (v) => Math.round(v).toLocaleString('en-US'));
+      animateNumber(els.hours, r.hoursSavedPerYear, formatRoughHours);
       animateNumber(els.without, r.withoutSystem, money);
       animateNumber(els.with, r.withSystem, money);
       els.withBar.style.width = `${Math.round((r.withSystem / Math.max(1, r.withoutSystem)) * 100)}%`;

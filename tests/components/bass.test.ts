@@ -8,7 +8,7 @@ const energy = (samples: Float32Array) => samples.reduce((sum, v) => sum + v * v
 function pitch(note: Float32Array) {
   const part = note.subarray(RATE / 10, RATE / 10 + 8000);
   let best = { lag: 0, score: -Infinity };
-  for (let lag = Math.floor(RATE / 150); lag <= RATE / 35; lag++) {
+  for (let lag = Math.floor(RATE / 150); lag <= RATE / 25; lag++) {
     let score = 0;
     for (let i = 0; i + lag < part.length; i++) score += part[i]! * part[i + lag]!;
     score /= part.length - lag;
@@ -18,9 +18,9 @@ function pitch(note: Float32Array) {
 }
 
 describe('pluckSamples', () => {
-  it('tunes the strings E A D G from top to bottom', () => {
+  it('tunes the strings B E A D G from left to right', () => {
     const heard = BASS_STRINGS.map((frequency) => pitch(pluckSamples(frequency, RATE)));
-    [41.2, 55, 73.42, 98].forEach((note, i) => expect(Math.abs(heard[i]! / note - 1)).toBeLessThan(0.015));
+    [30.87, 41.2, 55, 73.42, 98].forEach((note, i) => expect(Math.abs(heard[i]! / note - 1)).toBeLessThan(0.015));
   });
 
   it.each([...BASS_STRINGS])('at %d Hz stays in range, decays, and ends silent', (frequency) => {

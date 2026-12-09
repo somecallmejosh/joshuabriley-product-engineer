@@ -1,0 +1,196 @@
+---
+/**
+ * Demo of the <sortable-table> custom element (src/lib/sortable-table-element.ts).
+ * One element, two ways in: the first table is server-rendered HTML that the
+ * element enhances, and the second gets its rows from a JS property, the way a
+ * framework would bind them. The second also shows every state on request.
+ * All prices are invented sample data.
+ */
+const serverRows = [
+  { procedure: 'Basic metabolic panel', settings: 6, low: 28, high: 190 },
+  { procedure: 'Chest X-ray, two views', settings: 4, low: 85, high: 410 },
+  { procedure: 'Colonoscopy, screening', settings: 3, low: 1240, high: 3100 },
+  { procedure: 'Knee arthroscopy', settings: 2, low: 4350, high: 7920 },
+  { procedure: 'MRI, lower back, without contrast', settings: 5, low: 640, high: 1980 },
+];
+import '~/styles/sortable-table.css';
+
+const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+const states = [
+  { value: 'ready', label: 'Ready' },
+  { value: 'loading', label: 'Loading' },
+  { value: 'empty', label: 'Empty' },
+  { value: 'error', label: 'Error' },
+];
+---
+
+<div class="st-demo" data-st-demo>
+  <section class="st-part" aria-labelledby="st-server-title">
+    <div class="st-part-copy">
+      <h3 id="st-server-title">Rendered on the server</h3>
+      <p>This table arrives as plain HTML, the way a Django, Rails, or htmx page would send it, and it reads fine without JavaScript. When the script loads, each column heading becomes a sort button.</p>
+    </div>
+    <sortable-table id="st-server" state="ready">
+      <table>
+        <caption>Price range for five procedures across care settings. Sample data, not real prices.</caption>
+        <thead>
+          <tr>
+            <th scope="col" data-key="procedure" data-type="text" aria-sort="ascending">Procedure</th>
+            <th scope="col" data-key="settings" data-type="number">Settings</th>
+            <th scope="col" data-key="low" data-type="currency">Lowest</th>
+            <th scope="col" data-key="high" data-type="currency">Highest</th>
+          </tr>
+        </thead>
+        <tbody>
+          {serverRows.map((row) => (
+            <tr>
+              <th scope="row">{row.procedure}</th>
+              <td class="st-num" data-value={row.settings}>{row.settings}</td>
+              <td class="st-num" data-value={row.low}>{usd(row.low)}</td>
+              <td class="st-num" data-value={row.high}>{usd(row.high)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p data-st-status role="status"></p>
+    </sortable-table>
+  </section>
+
+  <section class="st-part st-part--client" aria-labelledby="st-client-title">
+    <div class="st-part-copy">
+      <h3 id="st-client-title">Driven from JavaScript</h3>
+      <p>This table has no rows in its HTML. A script sets its <code>rows</code> property, the way a Vue or React app would bind data. Switch its state to see the loading, empty, and error versions.</p>
+    </div>
+    <div class="st-controls">
+      <fieldset class="st-states">
+        <legend>Table state</legend>
+        <div class="st-choices">
+          {states.map((s, i) => (
+            <label><input type="radio" name="st-state" value={s.value} checked={i === 0} data-st-state /><span>{s.label}</span></label>
+          ))}
+        </div>
+      </fieldset>
+      <p class="st-log">Last event: <code data-st-log>none yet</code></p>
+    </div>
+    <sortable-table id="st-client" state="loading">
+      <table>
+        <caption>Prices for eight procedures by care setting. Sample data, not real prices.</caption>
+        <thead>
+          <tr>
+            <th scope="col" data-key="procedure" data-type="text">Procedure</th>
+            <th scope="col" data-key="setting" data-type="text">Setting</th>
+            <th scope="col" data-key="price" data-type="currency" data-null="Not listed">Price</th>
+            <th scope="col" data-key="compare" data-type="toggle" data-label="Compare"><span class="sr-only">Compare</span></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div slot="loading" data-announce="Loading prices.">
+        <span class="st-skeleton" aria-hidden="true"><i></i><i></i><i></i></span>
+        <p>Loading prices…</p>
+      </div>
+      <div slot="empty">
+        <p class="st-slot-title">No procedures match.</p>
+        <p>Try a wider area or a different care setting.</p>
+      </div>
+      <div slot="error">
+        <p class="st-slot-title">Prices didn’t load.</p>
+        <p>Your filters are saved. Try again, and if it keeps failing, check back in a few minutes.</p>
+        <button type="button" class="st-retry" data-st-retry>Try again</button>
+      </div>
+      <p data-st-status role="status"></p>
+    </sortable-table>
+    <noscript><p class="st-noscript">This table needs JavaScript to load its rows. The table above works without it.</p></noscript>
+  </section>
+</div>
+
+<script>
+  import '~/lib/sortable-table-element';
+  import type { TableRow } from '~/lib/sortable-table-element';
+  import { isTableState } from '~/lib/sortable-table';
+
+  // Sample data, not real prices. A null price means the setting didn't list one,
+  // so it can't be compared: the element disables that row's button.
+  const SAMPLE: TableRow[] = [
+    { procedure: 'MRI, lower back, without contrast', setting: 'Imaging center', price: 640, compare: false },
+    { procedure: 'MRI, lower back, without contrast', setting: 'Hospital outpatient', price: 1980, compare: false },
+    { procedure: 'Knee arthroscopy', setting: 'Surgery center', price: 4350, compare: false },
+    { procedure: 'Knee arthroscopy', setting: 'Hospital outpatient', price: 7920, compare: false },
+    { procedure: 'Colonoscopy, screening', setting: 'Surgery center', price: 1240, compare: false },
+    { procedure: 'Colonoscopy, screening', setting: 'Hospital outpatient', price: null, compare: null },
+    { procedure: 'Chest X-ray, two views', setting: 'Physician office', price: 85, compare: false },
+    { procedure: 'Basic metabolic panel', setting: 'Lab', price: 28, compare: false },
+  ];
+  const fresh = () => SAMPLE.map((row) => ({ ...row }));
+
+  const table = document.getElementById('st-client');
+  const radios = Array.from(document.querySelectorAll<HTMLInputElement>('[data-st-state]'));
+  const log = document.querySelector<HTMLElement>('[data-st-log]');
+
+  if (table && table.localName === 'sortable-table') {
+    const el = table as HTMLElementTagNameMap['sortable-table'];
+    const check = (value: string) => radios.forEach((r) => { r.checked = r.value === value; });
+    let pending: number | undefined;
+
+    const show = (value: string) => {
+      window.clearTimeout(pending);
+      if (value === 'ready') el.rows = fresh();
+      else if (value === 'empty') el.rows = [];
+      else if (isTableState(value)) el.state = value;
+    };
+
+    el.rows = fresh();
+
+    radios.forEach((radio) => radio.addEventListener('change', () => show(radio.value)));
+
+    // A real app would refetch here; the demo waits a moment, then succeeds.
+    el.addEventListener('retry', () => {
+      show('loading');
+      check('loading');
+      pending = window.setTimeout(() => {
+        el.rows = fresh();
+        check('ready');
+      }, 900);
+    });
+
+    document.querySelector('[data-st-demo]')?.addEventListener('sort-change', (event) => {
+      const { key, direction } = (event as CustomEvent<{ key: string; direction: string }>).detail;
+      const source = (event.target as HTMLElement).id === 'st-server' ? 'first table' : 'second table';
+      if (log) log.textContent = `sort-change on the ${source} (${key}, ${direction})`;
+    });
+    el.addEventListener('row-toggle', (event) => {
+      const { row, pressed } = (event as CustomEvent<{ row: TableRow; pressed: boolean }>).detail;
+      if (log) log.textContent = `row-toggle (${row.procedure}, ${row.setting}, ${pressed ? 'added' : 'removed'})`;
+    });
+  }
+</script>
+
+<style>
+  .st-demo { display: grid; gap: 4rem; }
+  .st-part { display: grid; gap: 1.5rem; min-width: 0; }
+  .st-part > * { min-width: 0; }
+  .st-part-copy h3 { font-size: var(--type-heading); font-weight: 750; letter-spacing: -.035em; line-height: 1.15; }
+  .st-part-copy p { max-width: 60ch; margin-top: .75rem; font-size: var(--type-small); line-height: 1.65; color: var(--ink-muted); }
+  .st-part-copy code { font-family: var(--font-geist-mono); font-size: .9em; }
+
+  .st-controls { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; }
+  .st-states { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .st-states legend { padding: 0; margin-bottom: .6rem; font-size: var(--type-caption); font-weight: 600; color: var(--ink); }
+  .st-choices { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .st-choices label { position: relative; cursor: pointer; }
+  .st-choices input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .st-choices span {
+    display: grid; place-items: center; min-width: 5rem; min-height: 2.75rem; padding: 0 1rem;
+    border: 1px solid var(--line-strong); border-radius: var(--radius-pill); background: var(--paper);
+    font-size: var(--type-caption); font-weight: 600; color: var(--ink); transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out);
+  }
+  .st-choices label:hover span { border-color: var(--ink); }
+  .st-choices input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+  .st-choices input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .st-log { font-size: var(--type-caption); color: var(--ink-muted); }
+  .st-log code { font-family: var(--font-geist-mono); color: var(--ink); overflow-wrap: anywhere; }
+  .st-noscript { font-size: var(--type-small); color: var(--ink-muted); }
+
+  @media (scripting: none) { .st-part--client :is(.st-controls, sortable-table) { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .st-choices span { transition: none; } }
+</style>

@@ -1,6 +1,7 @@
 import type { ImageMetadata } from 'astro';
 import ivfcryo from '~/assets/projects/ivfcryo/teaser.png';
 import logatot from '~/assets/projects/logatot/teaser.png';
+import vmspark from '~/assets/projects/vmspark/teaser.png';
 import berxi from '~/assets/projects/berxi/teaser.png';
 import rudiment from '~/assets/projects/rudiment-ui/teaser.png';
 
@@ -11,6 +12,10 @@ import rudiment from '~/assets/projects/rudiment-ui/teaser.png';
  * their ProjectIllustration drawing.
  */
 export const projectTeasers: Record<string, { src: ImageMetadata; alt: string }> = {
+  '/projects/vmspark/': {
+    src: vmspark,
+    alt: 'VMSpark custom rules: a table of numbered rules with drag handles, up and down buttons, Active switches, and conditions such as “Job: Profession contains RN” and “Job: Status is Open.”',
+  },
   '/projects/ivfcryo/': {
     src: ivfcryo,
     alt: 'IVFCRYO shipment tracking: a probe temperature of −192.9 °C, the coldest and warmest readings, “All 12 below set-point,” and the start of the temperature chart under its −150 °C set-point line.',

@@ -25,18 +25,15 @@ const appShots = import.meta.glob<{ default: ImageMetadata }>('../../assets/proj
 const shot = (slug: string) => appShots[`../../assets/projects/vmspark/app/${slug}.png`].default;
 ---
 
-<ProjectLayout title={title} description={description}>
+<ProjectLayout project="vmspark" title={title} description={description}>
 
   <CaseHero
     project="vmspark"
     screen={{
-      src: shot('desktop-inspector-light'),
-      alt: 'The job details drawer open over the job listings table: a Processed status, the title CNA Certified Nursing Assistant, facility, schedule, hours, bill rate of $37.60 an hour, dates and job ID, then Overview, All fields, and Raw data tabs above the job description, with Close and Reprocess buttons at the bottom.',
+      src: shot('desktop-job-listings-light'),
+      alt: 'The Job listings page: the sentence “Every job from your VMS feeds and manual jobs after mapping and rules run, so you can check each one mapped correctly and synced to your ATS.”, 1,976 listings and the last import time, All, Processed and Skipped tabs, and the listings table with a filter row.',
     }}
-    phones={[
-      { src: shot('phone-nav-dark'), alt: 'The navigation drawer on a phone in dark mode: Jobs, Candidates, Mapping, and Automation groups, with Needs mapping selected and an unmapped count beside each mapping list, 2,614 in all.' },
-      { src: shot('phone-custom-rules-light'), alt: 'The Custom rules page on a phone in light mode: a New custom rule button, filter fields for name, status, and changed field, the drag-or-arrows note, and the first two rules with up and down buttons and Active switches.' },
-    ]}
+    phone={{ src: shot('phone-job-listings-light'), alt: 'The same Job listings page on a phone: the purpose sentence, listing count, export and reprocess buttons, and the start of the table.' }}
   />
 
   <CaseOverview project="vmspark" />
@@ -55,7 +52,7 @@ const shot = (slug: string) => appShots[`../../assets/projects/vmspark/app/${slu
     name="Jon Sturm"
     role="Director of Product & Customer Success, VMSpark"
     photo="/images/testimonials/jon-sturm.jpeg"
-    quote="Josh inventoried 350 ERB templates before writing a line of new CSS, then turned that audit into a phased rollout we could ship behind no flags. The shell finally reads like the enterprise product the pipeline always was, and operators didn't lose a single piece of muscle memory in the move."
+    quote="Josh inventoried 350 files before writing a line of new CSS, then turned that audit into a phased rollout we could ship behind no flags. The shell finally reads like the enterprise product the pipeline always was, and operators didn't lose a single piece of muscle memory in the move."
   />
 
   <CaseSummary
@@ -68,8 +65,9 @@ const shot = (slug: string) => appShots[`../../assets/projects/vmspark/app/${slu
   />
 
   <CaseStrip
+    project="vmspark"
     items={[
-      { src: shot('desktop-job-listings-light'), title: 'Job listings', caption: 'Each page opens with one sentence on what it’s for.', alt: 'The Job listings page: the sentence “Every job from your VMS feeds and manual jobs after mapping and rules run, so you can check each one mapped correctly and synced to your ATS.”, 1,976 listings and the last import time, All, Processed and Skipped tabs, and the listings table with a filter row.' },
+      { src: shot('desktop-inspector-light'), title: 'Job details', caption: 'One job opens in a drawer, so the filtered list stays behind it.', alt: 'The job details drawer open over the job listings table: a Processed status, the title CNA Certified Nursing Assistant, facility, schedule, hours, bill rate of $37.60 an hour, dates and job ID, then Overview, All fields, and Raw data tabs above the job description, with Close and Reprocess buttons at the bottom.' },
       { src: shot('desktop-command-palette-light'), title: 'Search or jump to a page', caption: 'Arrow keys move through results and Enter opens one.', alt: 'The search palette open over Job listings with the query “rehab”, listing matching facilities with their city and state, and a footer naming the Move, Open, and Close keys.' },
       { src: shot('desktop-custom-rules-dark'), title: 'Custom rules, dark', caption: 'Up and down buttons reorder rules without dragging.', alt: 'The Custom rules page in dark mode: a New custom rule button, name, status, and changed-field filters, the note on dragging or using the arrow buttons, and numbered rules with up and down buttons, Active switches, conditions, and changes.' },
     ]}

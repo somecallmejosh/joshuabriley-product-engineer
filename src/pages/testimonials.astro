@@ -7,17 +7,20 @@ import Recommendation from '~/components/patterns/Recommendation.astro';
 
 const sorted = (await getCollection('testimonials')).sort((a, b) => a.data.order - b.data.order);
 const featured = sorted.find(entry => entry.data.featured) ?? sorted[0];
+// The strongest quotes, the ones that name what Josh did, show by default, three to
+// a theme. The rest stay on the page behind "More recommendations": short
+// general praise reads stronger a few at a time than all at once.
 const themes = [
-  { id: 'design', title: 'Design & accessibility', orders: [1, 8, 15, 16, 17, 20, 21] },
-  { id: 'delivery', title: 'Ownership & delivery', orders: [2, 3, 4, 5, 7, 9, 13, 19, 22] },
-  { id: 'collaboration', title: 'Collaboration', orders: [] as number[] },
+  { id: 'design', title: 'Design & accessibility', orders: [1, 20, 21] },
+  { id: 'delivery', title: 'Ownership & delivery', orders: [2, 19, 22] },
+  { id: 'collaboration', title: 'Collaboration', orders: [6, 12, 14] },
 ];
-// Editorial grouping leaves every recommendation intact and displayed once.
+const shown = themes.flatMap(theme => theme.orders);
 const groups = themes.map(theme => ({
   ...theme,
-  entries: sorted.filter(entry => entry.id !== featured?.id &&
-    (themes.find(group => group.orders.includes(entry.data.order))?.id ?? 'collaboration') === theme.id),
+  entries: sorted.filter(entry => entry.id !== featured?.id && theme.orders.includes(entry.data.order)),
 })).filter(group => group.entries.length > 0);
+const more = sorted.filter(entry => entry.id !== featured?.id && !shown.includes(entry.data.order));
 const description = `Recommendations from ${sorted.length} clients and colleagues on Joshua Briley’s design systems work, accessibility, delivery, and collaboration.`;
 ---
 <BaseLayout band="lavender" title="Testimonials | Joshua Briley" description={description}>
@@ -43,12 +46,23 @@ const description = `Recommendations from ${sorted.length} clients and colleague
     </Container>
   </section>)}
 
+  {more.length > 0 && <section class="testimonial-section testimonial-more" aria-label="More recommendations">
+    <Container width="wide">
+      <details>
+        <summary class="action-link">More recommendations<span class="sr-only"> ({more.length})</span></summary>
+        <div class="testimonial-collection testimonial-collection--more">
+          {more.map(entry => <Recommendation testimonial={entry} />)}
+        </div>
+      </details>
+    </Container>
+  </section>}
+
   <section class="editorial-section" aria-labelledby="testimonials-work-title">
     <Container width="wide">
       <div class="approach-layout">
         <h2 id="testimonials-work-title" class="section-type">Case studies</h2>
         <div>
-          <p class="section-intro">Four projects, each with the problem, the decisions I made, the work I owned, and the outcome.</p>
+          <p class="section-intro">Each case study covers the problem, the decisions I made, the work I owned, and the outcome.</p>
           <div class="testimonials-close-action"><a class="action-link" href="/projects/">View the case studies</a></div>
         </div>
       </div>
@@ -59,14 +73,18 @@ const description = `Recommendations from ${sorted.length} clients and colleague
   .testimonials-feature { background: var(--portfolio-tint); padding: 5rem 0; }
   .testimonial-section { padding: 5rem 0; scroll-margin-top: 1.5rem; }
   .testimonials-close-action { margin-top: 2rem; }
+  .testimonial-more { padding-top: 0; }
+  .testimonial-more summary { list-style: none; cursor: pointer; }
+  .testimonial-more summary::-webkit-details-marker { display: none; }
+  .testimonial-collection--more { margin-top: 3rem; }
   .testimonial-theme { display: grid; gap: 2rem; }
   .testimonial-theme > h2 { font-size: var(--type-subsection); font-weight: 800; line-height: 1.05; letter-spacing: -.05em; max-width: 15ch; }
   .testimonial-collection { display: grid; gap: 3rem 2.5rem; min-width: 0; }
-  /* Each group opens on one quote across the full row at lede size, so 21 quotes don't read as one even grid. */
-  .testimonial-collection > :global(.recommendation:first-child blockquote p) { max-width: 40ch; font-size: var(--type-lede); line-height: 1.45; letter-spacing: -.015em; }
+  /* Each group opens on one quote across the full row at lede size, so the quotes don't read as one even grid. */
+  .testimonial-theme .testimonial-collection > :global(.recommendation:first-child blockquote p) { max-width: 40ch; font-size: var(--type-lede); line-height: 1.45; letter-spacing: -.015em; }
   @media (min-width: 640px) {
     .testimonial-collection { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .testimonial-collection > :global(.recommendation:first-child) { grid-column: 1 / -1; }
+    .testimonial-theme .testimonial-collection > :global(.recommendation:first-child) { grid-column: 1 / -1; }
   }
   @media (min-width: 1024px) {
     .testimonial-theme { grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr); gap: 5rem; align-items: start; }

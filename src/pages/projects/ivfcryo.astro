@@ -8,6 +8,10 @@ import CaseQuote from '~/components/patterns/case/CaseQuote.astro';
 import CaseSummary from '~/components/patterns/case/CaseSummary.astro';
 import CaseStrip from '~/components/patterns/case/CaseStrip.astro';
 import CaseApproach from '~/components/patterns/case/CaseApproach.astro';
+import CaseSection from '~/components/patterns/case/CaseSection.astro';
+import CaseProse from '~/components/patterns/case/CaseProse.astro';
+import CaseFindings from '~/components/patterns/case/CaseFindings.astro';
+import CaseCards from '~/components/patterns/case/CaseCards.astro';
 import { ivfcryoSummary as tldr } from '~/lib/project-summaries';
 import type { ImageMetadata } from 'astro';
 
@@ -73,10 +77,40 @@ const shot = (slug: string) => appShots[`../../assets/projects/ivfcryo/app/${slu
     ]}
   />
 
+  <CaseSection id="system" title="The component system">
+    <CaseProse lede>
+      <p>
+        The app had grown to 226 views with no shared rules for buttons, inputs, or status. I
+        audited the front end, then rebuilt it on design tokens and shared components. Every
+        route and form field name stayed the same.
+      </p>
+    </CaseProse>
+    <CaseFindings
+      title="Before: what the audit found"
+      items={[
+        { value: '30', label: 'button class combinations', note: 'Including white on orange at 2.6:1, which fails WCAG AA.' },
+        { value: '4', label: 'ways to style an input', note: 'Plus 14 one-off input class strings.' },
+        { value: '115', label: 'inline style attributes', note: 'Plus 7 style blocks in views and 19 hand-drawn SVG icons.' },
+        { value: 'Red', label: 'meant “pending”', note: 'A normal state looked like an error.' },
+      ]}
+    />
+    <CaseCards
+      label="After: one set of components"
+      items={[
+        { icon: 'ph:stack', title: 'Shared components', body: 'Buttons, fields, cards, headers, badges, alerts, tables, and empty states are Rails helpers and partials built on the tokens. Buttons come in four variants and four sizes, and 10 partials are shared across 65 views.' },
+        { icon: 'ph:eye', title: 'Accessibility built in', body: 'Navy marks every action at 11:1 contrast, and each status chip has a glyph as well as a color. Components manage focus when they open or close and announce updates in a live region. A legally blind customer tested the forms with a screen reader before and after launch.' },
+        { icon: 'ph:spinner-gap', title: 'Loading, empty, and error states', body: 'Labels and quotes show when they are working, done, or failed. Empty states explain how shipments reach each stage. A failed booking keeps what was typed and shows errors next to their fields, and forms block double-submits.' },
+        { icon: 'ph:keyboard', title: 'Keyboard support', body: 'Press / to search any list. Filters are a real form, so Enter works. The account menu closes on Escape or an outside click, keeps <code>aria-expanded</code> in step, and returns focus to its button.' },
+        { icon: 'ph:book-open', title: 'Documented and tested', body: 'A development-only style guide shows every component in every state, so a token change shows everything it affects. The custody timeline’s rules live in one helper with a spec, used on seven pages.' },
+        { icon: 'ph:users-three', title: 'Easy for the team to change', body: 'Four other developers worked on the app. Interactive parts are Alpine attributes in the ERB view that draws them, so they could change one without learning a separate JavaScript layer.' },
+      ]}
+    />
+  </CaseSection>
+
   <CaseApproach
     project="ivfcryo"
-    intro="I started with design tokens, then built shared Rails components for buttons, fields, cards, headers, badges, alerts, tables, and empty states."
-    stack={['Rails', 'ShipEngine', 'SendGrid', 'Twilio', 'Devise with two-factor sign-in']}
+    intro="Rails renders the pages, Tailwind styles them, and Alpine adds the interactive parts inside the markup that draws them. Engineering built the backend to the shipment stages and readiness check I specified, and I built the front end."
+    stack={['Rails', 'Tailwind CSS', 'Alpine.js', 'ShipEngine', 'SendGrid', 'Twilio', 'Devise with two-factor sign-in']}
     shots={[
       { src: shot('app-trackers'), alt: 'The SenseAware trackers page: tiles for 4 travelling trackers (4 not reporting), 6 available (lowest battery 65%), and 10 in all, a device search, then each travelling tracker with its route, clinics, probe temperature trace, battery level, and time since its last reading.' },
       { src: shot('app-edit-complete'), alt: 'A completed shipment, titled Shipment complete: a “Delivered and locked” panel explaining that the record can no longer be edited and stays as it was at delivery, the delivery time and door-to-door duration, a View shipment button, and a four-step custody timeline from Created to Delivered.' },

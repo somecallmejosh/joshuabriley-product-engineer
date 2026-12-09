@@ -115,7 +115,7 @@ const markup = {
   heading: `<Heading level={2} visual="h2">Subsection heading</Heading>\n<Text size="lg" tone="muted">Explain the situation and the reason.</Text>`,
   field: `<Field label="Email" name="email" required hint="Only used to reply.">\n  <Input name="email" type="email" required\n    describedBy="field-email-hint" />\n</Field>\n<SubmitButton label="Send message" loadingLabel="Sending…" />`,
   breadcrumbs: `<Breadcrumbs
-  items={[{ href: '/projects/', label: 'Projects' }, { href: '/projects/logatot/', label: 'Logatot' }]}
+  items={[{ href: '/projects/', label: 'Case studies' }, { href: '/projects/logatot/', label: 'Logatot' }]}
   current="Gallery"
 />`,
   caseReview: `<CaseReview\n  label="Style guide sections"\n  intro="Jump to a section"\n  links={[{ href: '#color', label: 'Color' }]}\n/>`,
@@ -355,7 +355,7 @@ const markup = {
         dos={['Use it on every page below a section index, as the first line of the opener.', 'Name parents with the header menu labels: Projects, Tools, Play, Writing.']}
         donts={['Add a separate “Back to” or “All work” link at the top of the page.']}
         a11y={['A nav landmark labeled “Breadcrumb” holds an ordered list. The current page is marked with aria-current and is not a link.', 'Separators are drawn in CSS with empty alt text, so screen readers skip them.']}>
-        <Breadcrumbs items={[{ href: '/projects/', label: 'Projects' }, { href: '/projects/logatot/', label: 'Logatot' }]} current="Gallery" />
+        <Breadcrumbs items={[{ href: '/projects/', label: 'Case studies' }, { href: '/projects/logatot/', label: 'Logatot' }]} current="Gallery" />
       </ComponentDoc>
       <ComponentDoc id="case-review" name="<CaseReview>" path="src/components/patterns/CaseReview.astro" purpose="A sticky strip of section shortcuts under the site header. The strip at the top of this page is a live example." code={markup.caseReview} filename="Section shortcuts"
         dos={['Link to the sections a reviewer is most likely to want, in page order.']}

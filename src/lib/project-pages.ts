@@ -20,6 +20,23 @@ export interface ProjectPage {
 }
 
 export const projectPages = {
+  vmspark: {
+    illustration: 'vmspark',
+    address: 'VMSpark', // The admin app is behind a login, so no domain.
+    name: 'VMSpark', kind: 'Client project · Healthcare staffing operations',
+    headline: 'A new interface for', emphasis: 'a reliable data pipeline.',
+    intro: 'VMSpark moves hospital job feeds into staffing agencies’ applicant tracking systems. The pipeline was reliable, but the admin app looked unfinished just as the company began showing it to investors. I audited it, then rebuilt its interface on a design system made for the people who use it all day.',
+    facts: [
+      { label: 'My role', value: 'Product design and front-end engineering' },
+      { label: 'Owned', value: 'Usability audit, navigation, design system, style guide, every view' },
+      { label: 'Built with', value: 'Rails 7, Stimulus, HTMX, plain CSS on three-tier tokens, PostgreSQL' },
+    ],
+    figures: [
+      { value: '3.5 → 7.5', label: 'heuristic score, same rubric, re-scored from the code' },
+      { value: '178', label: 'color pairings passing WCAG AA, light and dark' },
+    ],
+    next: { name: 'Berxi', href: '/projects/berxi/', description: 'Moving an online insurance product off a no-code platform, starting with quotes.' },
+  },
   ivfcryo: {
     illustration: 'ivfcryo',
     address: 'ivfcryo.com',
@@ -38,7 +55,7 @@ export const projectPages = {
     ],
     next: { name: 'Logatot', href: '/projects/logatot/', description: 'Voice input, repair flows, and reusable UI for home child care.' },
   },
-  logatot: { // Next links follow the portfolio order and loop: Berxi, IVFCRYO, Logatot, Rudiment UI.
+  logatot: { // Next links follow the portfolio order and loop: VMSpark, Berxi, IVFCRYO, Logatot, Rudiment UI.
     illustration: 'logatot',
     address: 'Logatot', // The company closed, so no domain.
     name: 'Logatot', kind: 'Product work · Home child care',
@@ -61,7 +78,7 @@ export const projectPages = {
     address: 'rudiment-ui.netlify.app',
     name: 'Rudiment UI', kind: 'Open-source project · Design systems',
     headline: 'Accessible components', emphasis: 'any team can brand.',
-    intro: 'Rudiment UI is an accessible React component library built on React Aria and design tokens. I designed its components, tokens, and brand, and wrote its docs and tests. To test it on designs I didn’t make, a coding agent builds Frontend Mentor challenges with it from the library’s docs and each challenge’s Figma file, and writes down each place a build has to work around the library.',
+    intro: 'Rudiment UI is an accessible React component library built on React Aria and design tokens. I designed its components, tokens, and brand in a Figma library that mirrors the code, and wrote its docs and tests. To test it on designs I didn’t make, I have a coding agent build Frontend Mentor challenges with it, working from the library’s docs and each challenge’s Figma file. The agent notes every place a build has to work around the library.',
     facts: [
       { label: 'My role', value: 'Design and front-end engineering' },
       { label: 'Owned', value: 'Component APIs, tokens and themes, brand, docs, tests, the demo apps' },
@@ -76,7 +93,7 @@ export const projectPages = {
       { href: 'https://rudiment-ui.netlify.app/', label: 'Explore Storybook' },
       { href: 'https://github.com/Rudiment-UI/rudiment-ui', label: 'View on GitHub' },
     ],
-    next: { name: 'Berxi', href: '/projects/berxi/', description: 'Moving an online insurance product off a no-code platform, starting with quotes.' },
+    next: { name: 'VMSpark', href: '/projects/vmspark/', description: 'An admin app rebuilt on a design system for the people who use it all day.' },
   },
   berxi: {
     illustration: 'berxi',
@@ -87,12 +104,12 @@ export const projectPages = {
     facts: [
       { label: 'My role', value: 'Principal Design Engineer' },
       { label: 'Owned', value: 'Front-end architecture, user flows, design system' },
-      { label: 'Partnered with', value: 'Product, marketing, and legal' },
+      { label: 'Partnered with', value: 'Product, design, marketing, and legal' },
       { label: 'Built with', value: 'Vue, Nuxt, TypeScript, Tailwind CSS' },
     ],
     figures: [
       { value: '4', label: 'insurance lines on one front end' },
-      { value: 'Hours', label: 'to change a layout', note: 'Days or weeks on the old platform' },
+      { value: 'Days → hours', label: 'to change a layout', note: 'Days or weeks on the old platform' },
     ],
     next: { name: 'IVFCRYO', href: '/projects/ivfcryo/', description: 'A shared workflow for patients and staff shipping fertility specimens between clinics.' },
   },

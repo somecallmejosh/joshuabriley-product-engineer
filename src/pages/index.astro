@@ -17,17 +17,17 @@ const [featured] = selectedWork;
 // but its copy carries no project facts or metrics.
 const needs = [
   { title: 'Workflow research', body: 'I map the workflow before designing screens, weigh the alternatives, and measure the result after launch.', href: '/projects/ivfcryo/', link: 'See it in the IVFCRYO case study', illustration: 'ivfcryo' as const, project: 'ivfcryo' },
-  { title: 'Complete interface states', body: 'I build the interfaces I design, including the loading, error, and recovery states that mockups often leave out.', href: '/projects/logatot/', link: 'See it in the Logatot case study', illustration: 'logatot-review' as const, project: 'logatot' },
-  { title: 'Design systems', body: 'I build accessible components and design tokens, test them in real screens, and fix the gaps in the library instead of in each app.', href: '/projects/rudiment-ui/', link: 'See it in the Rudiment UI case study', illustration: 'rudiment-ui' as const, project: 'rudiment-ui' },
+  { title: 'Complete interface states', body: 'I build the interfaces I design, including the loading, empty, error, and keyboard states that mockups often leave out.', href: '/projects/logatot/', link: 'See it in the Logatot case study', illustration: 'logatot-review' as const, project: 'logatot' },
+  { title: 'Design systems', body: 'I build accessible component libraries, test them by building real apps with them, and fix gaps in the library instead of in each app.', href: '/projects/rudiment-ui/', link: 'See it in the Rudiment UI case study', illustration: 'rudiment-ui' as const, project: 'rudiment-ui' },
 ];
 ---
-<BaseLayout title="Joshua Briley | Product Design Engineer" description="Product design engineer with 20+ years of experience. I work with product teams to decide what to build, design the workflow, and ship accessible interfaces. Each case study states what I owned.">
+<BaseLayout title="Joshua Briley | Product Design Engineer" description="Product design engineer with 20+ years of experience. I build design systems and accessible product interfaces with product, design, and engineering teams. Each case study states what I owned.">
   <section class="home-hero">
     <Container width="wide">
       <div class="home-hero-grid hero-split">
         <div class="home-hero-copy hero-split-copy">
           <h1 class="hero-type hero-in hero-in-2">Product design engineer</h1>
-          <p class="hero-lede hero-in hero-in-3">I work with product managers, designers, and engineers. I design the workflow, build the interface in code, and test it for accessibility before release.</p>
+          <p class="hero-lede hero-in hero-in-3">I work with product managers, designers, and engineers. I build design systems and the product interfaces that use them, and test both for accessibility before release.</p>
           <div class="hero-actions hero-in hero-in-4">
             <a href="#selected-work" class="action-link">Explore my work</a>
             <a href="/resume/" class="editorial-link">View résumé</a>
@@ -42,10 +42,9 @@ const needs = [
   </section>
   <section id="selected-work" class="editorial-section work-section work-section--stage" data-project={featured.illustration}>
     <Container width="wide">
-      <div class="section-heading">
-        <h2 class="section-type">Selected work</h2>
-        <p>What I owned on the project and what changed for the people using it.</p>
-      </div>
+      {/* One project, so no visible heading: the project name leads. The hidden
+           heading keeps the page outline from skipping a level. */}
+      <h2 class="sr-only">Featured case study</h2>
       {/* The first case study in portfolio order; its copy comes from selected-work.ts. */}
       <WorkList feature items={[featured]} />
     </Container>

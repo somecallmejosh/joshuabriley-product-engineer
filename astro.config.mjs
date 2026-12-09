@@ -28,10 +28,6 @@ export default defineConfig({
     '/play': '/learn/#games',
     // Rudiment UI was promoted from a personal project to a case study.
     '/personal-projects/rudiment-ui': '/projects/rudiment-ui',
-    // VMSpark was replaced by Berxi (archived in notes/vmspark/).
-    '/projects/vmspark': '/projects',
-    '/projects/vmspark/deep-dive': '/projects',
-    '/projects/vmspark/gallery': '/projects',
     '/projects/berxi-insurance': '/projects/berxi',
     // Personal projects were taken off the site on 2026-11-22 (archived in notes/personal-projects/).
     '/personal-projects': '/projects',

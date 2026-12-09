@@ -1,7 +1,6 @@
 ---
 import Container from '~/components/layout/Container.astro';
 import Logo from '~/components/primitives/Logo.astro';
-import CopyButton from '~/components/islands/CopyButton.astro';
 import { NAV_SECTIONS } from '~/lib/nav';
 import { currentMatcher, getLiveLinkFilter } from '~/lib/nav-features';
 import { cx } from '~/lib/cx';
@@ -15,185 +14,195 @@ const linkExists = await getLiveLinkFilter();
 const current = (href: string) => (pathname === (href.replace(/\/$/, '') || '/') ? 'page' : undefined);
 ---
 
-<footer class={cx('site-footer', className)}>
+<footer class={cx('site-footer bg-ink text-paper', className)} data-surface="dark">
   <Container width="wide">
-    <div class="footer-body">
-      {/* The page closes like a letter, in the words of the contact page's postcard. */}
-      <div class="footer-signoff">
-        <div class="footer-signature">
-          <p class="footer-closing">Talk soon,</p>
-          <Logo href="/" size="lg" />
-          <p class="footer-role">Product design engineer in Connecticut</p>
-        </div>
-        <nav class="footer-reach" aria-label="Footer: Get in touch">
-          <div>
-            <h2>Write to me</h2>
-            <div class="footer-email"><a href="mailto:josh@thebrileys.com">josh@thebrileys.com</a><CopyButton text="josh@thebrileys.com" label="Copy" ariaLabel="Copy email address" class="min-h-11" /></div>
-          </div>
-          <div>
-            <h2>Find me on</h2>
-            <div class="footer-profiles">
-              <a href="https://www.linkedin.com/in/joshuabriley/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
-              <a href="https://github.com/somecallmejosh" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
-            </div>
-          </div>
-        </nav>
+    <div class="footer-top">
+      <div class="footer-signature">
+        <Logo href="/" size="md" tone="inverse" />
+        <p class="footer-role">Product design engineer in Connecticut</p>
       </div>
+      <nav class="footer-profiles" aria-label="Footer: Profiles">
+        <h2>Find me on</h2>
+        <div>
+          <a href="https://www.linkedin.com/in/joshuabriley/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+          <a href="https://github.com/somecallmejosh" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </nav>
+    </div>
 
-      {/* An easter egg, so nothing announces it: Josh plays bass, and the rule
-           under each of the four groups is a string. Plucking one sounds it and
-           turns the rule into a bass string. With focus in here, the E, A, D and
-           G keys do the same. */}
-      <div class="footer-bass" data-bass>
-        {NAV_SECTIONS.map((section) => (
-          <nav class="footer-group" aria-label={`Footer: ${section.label}`} data-course>
-            <div class="footer-label">
-              <h2>{section.label}</h2>
-              {section.overview && <a class="footer-all" href={section.overview.href} aria-current={current(section.overview.href)}>{section.overview.label}</a>}
-            </div>
-            <ul role="list">
-              {section.links.filter((link) => linkExists(link.href)).map((link) => (
-                <li><a class="footer-link" href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>{link.label}</a></li>
-              ))}
-            </ul>
-            <div class="footer-string" data-string aria-hidden="true">
-              <svg class="string-line" viewBox="0 0 1000 24" preserveAspectRatio="none">
+    {/* An easter egg, so nothing announces it: Josh plays bass, and the four
+         link columns hang off the five strings of a five-string bass, low B
+         on the left to G down the right of the last column, like a bass on a wall stand. Plucking one sounds it and turns
+         the hairline into a wound string with its tuner and ball end. With
+         focus in here, the B, E, A, D and G keys do the same. */}
+    <div class="footer-bass" data-bass>
+      {NAV_SECTIONS.map((section, index) => (
+        <nav class="footer-group" aria-label={`Footer: ${section.label}`} data-course>
+          {/* The last group carries a second string, the G of a five-string: on its
+               right in columns, under it when the groups stack. */}
+          {(index === NAV_SECTIONS.length - 1 ? ['bass', 'treble'] : ['bass']).map((side) => (
+            <div class:list={['footer-string', { 'footer-string--treble': side === 'treble' }]} data-string aria-hidden="true">
+              {/* Strings lie across stacked groups and hang down beside columns; CSS shows one. */}
+              <svg class="string-line string-line--across" viewBox="0 0 1000 24" preserveAspectRatio="none">
                 <path class="string-core" data-string-path d="M0 12Q500 12 1000 12" />
                 <path class="string-winding" data-string-path d="M0 12Q500 12 1000 12" />
               </svg>
-              {/* Hidden until the string is found: the ball at one end and the tuning peg at the other. */}
-              <span class="string-ball"></span>
-              <svg class="string-peg" viewBox="0 0 48 72">
-                <path class="peg-key" d="M21 26V15h6v11Z" />
-                <path class="peg-key" d="M24 15.5C20 19 6 20 4 12 2 4 11-1 17 2.5c3 1.7 4.500 3 7 3s4-1.3 7-3C37-1 46 4 44 12c-2 8-16 7-20 3.5Z" />
-                <circle class="peg-plate" cx="24" cy="42" r="19" />
-                <circle class="peg-post" cx="24" cy="42" r="9" />
+              <svg class="string-line string-line--down" viewBox="0 0 24 1000" preserveAspectRatio="none">
+                <path class="string-core" data-string-path d="M12 0Q12 500 12 1000" />
+                <path class="string-winding" data-string-path d="M12 0Q12 500 12 1000" />
               </svg>
+              {/* Hidden until the string is found: the tuner at the head end, the ball at the other. */}
+              <svg class="string-peg" viewBox="0 0 24 24">
+                <circle class="peg-plate" cx="12" cy="12" r="10.75" />
+                <circle class="peg-post" cx="12" cy="12" r="5" />
+                <path class="peg-slot" d="M8.5 12h7" />
+              </svg>
+              <span class="string-ball"></span>
             </div>
-          </nav>
-        ))}
-      </div>
+          ))}
+          <h2>{section.label}</h2>
+          <ul role="list">
+            {section.links.filter((link) => linkExists(link.href)).map((link) => (
+              <li><a class="footer-link" href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>{link.label}</a></li>
+            ))}
+            {section.overview && <li><a class="footer-all" href={section.overview.href} aria-current={current(section.overview.href)}>{section.overview.label}</a></li>}
+          </ul>
+        </nav>
+      ))}
     </div>
 
-    <div class="footer-print">
-      <p>© {year} Joshua Briley</p>
-      <nav aria-label="Footer: Site information">
+    {/* The last line of the page: the copyright, then the fine print and the way back up. */}
+    <div class="footer-base">
+      <p class="footer-copyright">© {year} Joshua Briley</p>
+      <nav class="footer-print" aria-label="Footer: Site information">
         <a href="/style-guide/" aria-current={current('/style-guide/')}>How this site is designed</a>
         <a href="/privacy/" aria-current={current('/privacy/')}>Privacy</a>
         <a href="/terms/" aria-current={current('/terms/')}>Terms</a>
+        <a href="#main">Back to top</a>
       </nav>
-      <a href="#main">Back to top</a>
     </div>
   </Container>
+  {/* Shown once, the first time anyone plucks a string. The wrapper is the live
+       region and is always present, so revealing the card inside is announced. */}
+  <div class="bass-note-region" role="status">
+    <div class="ix-toast bass-note" data-bass-note hidden>
+      <div class="ix-toast-head">
+        <span class="ix-toast-tag"><span class="ix-dot" aria-hidden="true"></span>You found the bass</span>
+        <button type="button" class="ix-close" data-bass-note-close aria-label="Close note">
+          <iconify-icon icon="ph:x-bold" aria-hidden="true"></iconify-icon>
+        </button>
+      </div>
+      <p class="ix-toast-lead">I take the work very seriously. Footers, clearly&nbsp;not.</p>
+      <p class="ix-toast-foot">B, E, A, D and G play too. Taking&nbsp;requests.</p>
+    </div>
+  </div>
 </footer>
 
 <style>
-  /* Three parts: a letter's closing with how to reply, the site's pages on four
-     rules, and the fine print. Wide screens set the first two side by side. The
-     surface is the page's light tint, so the hero keeps the strongest colour; the
-     hairline separates it from pages that end on a tinted section. */
+  /* A dark band that ends every page: the logo and profiles across the top,
+     the site's pages strung like a five-string bass, then one line of fine
+     print. Muted text and hairlines are mixed from the surface's own ink and
+     paper, so they follow the theme. */
   .site-footer {
-    background: var(--portfolio-tint);
-    border-top: 1px solid var(--line);
-    color: var(--ink);
-    padding-top: var(--space-block);
+    --muted: color-mix(in srgb, var(--paper) 68%, var(--ink));
+    --hairline: color-mix(in srgb, var(--paper) 16%, var(--ink));
+    padding-top: clamp(3rem, 2rem + 3vw, 5rem);
   }
-  .footer-body { display: grid; gap: var(--space-block); }
-  .footer-signoff { display: grid; gap: 2.5rem; }
-  .footer-closing { margin-bottom: 1rem; font-family: var(--font-fraunces); font-style: italic; font-size: var(--type-heading); line-height: 1.25; }
-  .footer-signature > :global(a) { white-space: nowrap; font-size: 3rem; }
-  .footer-role { margin-top: 1rem; font-size: var(--type-small); color: var(--ink-muted); }
-
-  /* Ways to reply and groups of pages share one pattern: a small label over large links. */
-  .footer-body h2 { font-size: var(--type-caption); font-weight: 500; line-height: 2rem; color: var(--ink-muted); }
-  .footer-body { --link-size: var(--type-body); --link-gap: 1.25rem; }
-  .footer-reach { display: grid; gap: 1rem; }
-  .footer-reach a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--link-size); font-weight: 600; letter-spacing: -.02em; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .25em; transition: color var(--dur-ui) var(--ease-out), text-decoration-color var(--dur-ui) var(--ease-out); }
-  .footer-reach a:is(:hover, :focus-visible) { color: var(--accent); text-decoration-color: currentColor; }
-  .footer-email { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
-  .footer-email a { color: var(--accent); text-decoration-color: currentColor; }
-  .footer-email a:hover { color: var(--ink); }
-  .footer-profiles { display: flex; gap: var(--link-gap); }
-
-  .footer-label { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-  .footer-group ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--link-gap); margin: 0; padding: 0; list-style: none; }
-  .footer-group ul a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .25em; transition: color var(--dur-ui) var(--ease-out), text-decoration-color var(--dur-ui) var(--ease-out); }
-  .footer-group .footer-link { font-size: var(--link-size); font-weight: 600; letter-spacing: -.02em; }
-  .footer-all { display: inline-flex; align-items: center; min-height: 2rem; font-size: var(--type-caption); color: var(--ink-muted); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: .3em; transition: color var(--dur-ui) var(--ease-out), text-decoration-color var(--dur-ui) var(--ease-out); }
-  .footer-all:is(:hover, :focus-visible, [aria-current='page']) { color: var(--accent); text-decoration-color: currentColor; }
-  .footer-group ul li a:is(:hover, :focus-visible, [aria-current='page']) { color: var(--accent); text-decoration-color: currentColor; }
-
-  /* Each group's rule is a plain hairline until it's plucked ([data-found]).
-     Lowest string first, so each is thinner than the one above it. */
-  .footer-group { --gauge: 7px; }
-  .footer-group:nth-of-type(2) { --gauge: 5px; }
-  .footer-group:nth-of-type(3) { --gauge: 3.5px; }
-  .footer-group:nth-of-type(4) { --gauge: 2px; }
-  .footer-string { --peg: 2.25rem; position: relative; height: 1.5rem; margin: .75rem 0 1rem; color: var(--accent); -webkit-tap-highlight-color: transparent; }
-  .string-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .string-line path { fill: none; vector-effect: non-scaling-stroke; transition: stroke var(--dur-enter) var(--ease-out), stroke-width var(--dur-enter) var(--ease-out), opacity var(--dur-enter) var(--ease-out); }
-  .string-core { stroke: var(--line-strong); stroke-width: 1px; }
-  /* The wound wire shows as fine ridges along the string. */
-  .string-winding { stroke: var(--portfolio-tint); stroke-width: var(--gauge); stroke-dasharray: 1 2; opacity: 0; }
-  .string-ball { position: absolute; left: -1px; top: 50%; width: .875rem; height: .875rem; margin-top: -.4375rem; border-radius: var(--radius-pill); background: currentColor; scale: 0; transition: scale var(--dur-enter) var(--ease-out); pointer-events: none; }
-  /* The plate's edge, not the key's, lines up with the page margin. */
-  .string-peg { position: absolute; right: calc(var(--peg) * -4 / 48); top: calc(.75rem - var(--peg) * 42 / 48); width: var(--peg); height: calc(var(--peg) * 1.5); overflow: visible; pointer-events: none; opacity: 0; scale: .6; rotate: -90deg; transform-origin: 50% 58.333%; transition: opacity var(--dur-enter) var(--ease-out), scale var(--dur-enter) var(--ease-out), rotate 600ms var(--ease-out); }
-  .string-peg > * { stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
-  .peg-key, .peg-plate { fill: var(--raised); }
-  .string-peg .peg-post { fill: currentColor; stroke: none; }
-
-  [data-found] .footer-string { cursor: pointer; }
-  [data-found] .string-core { stroke: currentColor; stroke-width: var(--gauge); }
-  [data-found] .string-winding { opacity: .3; }
-  [data-found] .string-ball { scale: 1; }
-  [data-found] .string-peg { opacity: 1; scale: 1; rotate: 0deg; }
-
-  .footer-print { display: grid; grid-template-columns: 1fr auto; align-items: center; margin-top: 2rem; padding-bottom: 1.5rem; font-size: var(--type-caption); color: var(--ink-muted); }
-  .footer-print nav { display: flex; grid-column: 1 / -1; grid-row: 1; gap: 1rem; }
-  .footer-print nav a:first-child { margin-right: auto; }
-  .footer-print a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .3em; transition: color var(--dur-ui) var(--ease-out), text-decoration-color var(--dur-ui) var(--ease-out); }
-  .footer-print a:is(:hover, :focus-visible, [aria-current='page']) { color: var(--accent); text-decoration-color: currentColor; }
-
+  .site-footer h2 { font-size: var(--type-caption); font-weight: 500; line-height: 1.5rem; color: var(--muted); }
+  .site-footer a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .25em; transition: color var(--dur-ui) var(--ease-out), text-decoration-color var(--dur-ui) var(--ease-out); }
+  .site-footer a:is(:hover, :focus-visible, [aria-current='page']) { color: var(--accent); text-decoration-color: currentColor; }
   .site-footer :is(a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 
+  /* Top: the logo, at the header's size, with the profiles beside it. */
+  .footer-top { display: grid; gap: 2rem; }
+  .footer-profiles { display: grid; gap: .5rem; align-content: start; }
+  .footer-profiles div { display: flex; gap: 1.5rem; }
+  .footer-profiles a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--type-body); font-weight: 500; }
+
+  /* The index. Stacked, each group lies under a string across its top, and
+     its links flow in a grid; in four columns (1024px and up), each column
+     hangs from a string on its left. The last group has a second string, on
+     its bottom or its right: five strings, B E A D G. */
+  .footer-bass { display: grid; padding-block: clamp(2rem, 1.5rem + 3vw, 5rem); }
+  .footer-group { --gauge: 8px; position: relative; display: grid; gap: .75rem; align-content: start; padding-block: 1.75rem; }
+  .footer-group:nth-of-type(2) { --gauge: 6.5px; }
+  .footer-group:nth-of-type(3) { --gauge: 5px; }
+  .footer-group:nth-of-type(4) { --gauge: 3.5px; }
+  .footer-group:nth-of-type(4) .footer-string--treble { --gauge: 2px; }
+  .footer-group ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
+  .footer-group ul a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--type-body); font-weight: 500; }
+  .footer-group ul .footer-all { font-size: var(--type-caption); font-weight: 400; color: var(--muted); text-decoration-color: var(--hairline); }
+
+  /* Each string is a plain hairline until it's plucked ([data-found]). Lowest
+     string first, so each is thinner than the one before it. Across: the
+     tuner on the left, the ball on the right. */
+  .footer-string { --peg: 1.25rem; position: absolute; inset: -.75rem 0 auto; height: 1.5rem; color: var(--paper); -webkit-tap-highlight-color: transparent; }
+  .footer-string.footer-string--treble { inset: auto 0 -.75rem; }
+  .string-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .string-line--down { display: none; }
+  .string-line path { fill: none; vector-effect: non-scaling-stroke; transition: stroke var(--dur-enter) var(--ease-out), stroke-width var(--dur-enter) var(--ease-out), opacity var(--dur-enter) var(--ease-out); }
+  .string-core { stroke: var(--hairline); stroke-width: 1px; }
+  /* The wound wire shows as fine ridges along the string. */
+  .string-winding { stroke: var(--ink); stroke-width: var(--gauge); stroke-dasharray: 1 2; opacity: 0; }
+  .string-ball { position: absolute; right: -.4375rem; top: 50%; width: .875rem; height: .875rem; margin-top: -.4375rem; border-radius: var(--radius-pill); background: var(--accent); scale: 0; transition: scale var(--dur-enter) var(--ease-out); pointer-events: none; }
+  /* No bigger than the ball at the other end; it gives a quarter turn as it appears. */
+  .string-peg { position: absolute; left: 0; top: 50%; width: var(--peg); height: var(--peg); margin-top: calc(var(--peg) / -2); overflow: visible; pointer-events: none; opacity: 0; scale: .6; rotate: -90deg; transition: opacity var(--dur-enter) var(--ease-out), scale var(--dur-enter) var(--ease-out), rotate 600ms var(--ease-out); }
+  .peg-plate { fill: var(--ink); stroke: var(--accent); stroke-width: 1.5; }
+  .peg-post { fill: var(--accent); }
+  .peg-slot { stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; }
+  [data-found].footer-string { cursor: pointer; }
+  [data-found] .string-core { stroke: var(--paper); stroke-width: var(--gauge); }
+  [data-found] .string-winding { opacity: .35; }
+  [data-found] .string-ball { scale: 1; }
+  [data-found] .string-peg { opacity: 1; scale: 1; rotate: 0deg; }
+  /* A found string starts at the post's centre, not past the tuner. */
+  [data-found] .string-line { left: calc(var(--peg) / 2); width: calc(100% - var(--peg) / 2); }
+
+  /* The base: the copyright on the left, the fine print and Back to top on the right. */
+  .footer-base { display: grid; gap: .25rem 1.5rem; padding-bottom: 1.5rem; font-size: var(--type-caption); color: var(--muted); }
+  .footer-copyright { display: flex; align-items: center; min-height: 44px; }
+  .footer-signature > :global(a) { white-space: nowrap; }
+  .footer-role { margin-top: .5rem; font-size: var(--type-caption); color: var(--muted); }
+  .footer-print { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+  .footer-print a { display: inline-flex; align-items: center; min-height: 44px; }
   /* With script and motion allowed, the signature writes itself in from the
      left once it scrolls into view, and the dot lands after the last stroke. */
   .footer-signature[data-signing] > :global(a) { clip-path: inset(-25% 100% -25% -5%); transition: clip-path 1.5s cubic-bezier(.65, 0, .35, 1); }
   .footer-signature[data-signing='done'] > :global(a) { clip-path: inset(-25% -10% -25% -5%); }
   .footer-signature[data-signing] :global(.brand-dot) { animation: none; opacity: 0; }
   .footer-signature[data-signing='done'] :global(.brand-dot) { position: relative; animation: brand-dot-draw var(--dur-enter) var(--ease-out) 1.35s both; }
-
+  /* The one-time note from the bass: the site's toast, set bottom right near the strings. */
+  .bass-note { top: auto; bottom: 1.25rem; width: min(22rem, calc(100vw - 2rem)); }
+  .bass-note .ix-toast-lead { font-weight: 500; line-height: 1.45; }
   @media (min-width: 640px) {
-    .footer-body { --link-size: var(--type-subhead); }
-    .footer-signature > :global(a) { font-size: 4.5rem; }
-    .footer-string { --peg: 2.75rem; }
-    .footer-signoff { grid-template-columns: 1fr auto; align-items: end; }
-    .footer-print { grid-template-columns: auto 1fr auto; gap: 2rem; }
-    .footer-print nav { grid-column: 2; gap: 2rem; }
-    .footer-print nav a:first-child { margin-right: 0; }
+    .footer-group ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .footer-base { grid-template-columns: auto 1fr; align-items: center; }
+    .footer-print { justify-content: end; }
   }
   @media (min-width: 1024px) {
-    .footer-body { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(4rem, 8vw, 7rem); }
-    /* Four rows on both sides: the signature takes two, and each way to reply
-       sits on the same line as the pages beside it. */
-    .footer-signoff { grid-template: repeat(2, minmax(0, 1fr)) / minmax(0, 1fr); align-items: start; gap: 0; }
-    .footer-signature > :global(a) { font-size: clamp(4rem, 6.5vw, 5rem); }
-    .footer-reach { grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 0; height: 100%; }
-    .footer-email { justify-content: start; }
-    .footer-print { margin-top: 3rem; }
-  }
-  @media (min-width: 1280px) {
-    .footer-body { --link-gap: 2.25rem; }
-    .footer-string { --peg: 3.5rem; }
+    .footer-top { grid-template-columns: 1fr auto; align-items: end; }
+    .footer-bass { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+    .footer-group { padding: 0 0 0 1.75rem; }
+    .footer-group ul { grid-template-columns: none; }
+    /* Down: the tuner at the top, the ball at the bottom. */
+    .footer-string { inset: 0 auto 0 -.75rem; width: 1.5rem; height: auto; }
+    .footer-string.footer-string--treble { inset: 0 -.75rem 0 auto; }
+    .string-line--across { display: none; }
+    .string-line--down { display: block; }
+    .string-ball { right: auto; left: 50%; top: auto; bottom: -.4375rem; margin: 0 0 0 -.4375rem; }
+    .string-peg { left: 50%; top: 0; margin: 0 0 0 calc(var(--peg) / -2); }
+    [data-found] .string-line { left: 0; width: 100%; top: calc(var(--peg) / 2); height: calc(100% - var(--peg) / 2); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .site-footer :is(a, button, .string-line path, .string-ball, .string-peg) { transition: none; }
+    .site-footer :is(a, button, .string-line path, .string-ball, .string-peg, .bass-note) { transition: none; }
   }
 </style>
 
 <script>
-  import { BASS_STRINGS, pluckSamples } from '~/lib/bass';
+  // The synth (~/lib/bass) loads on the first pluck, so the page doesn't
+  // download it for readers who never touch the strings.
 
+  type Point = { x: number; y: number };
   const bass = document.querySelector<HTMLElement>('[data-bass]');
   if (bass) {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -201,70 +210,114 @@ const current = (href: string) => (pathname === (href.replace(/\/$/, '') || '/')
     const notes = new Map<number, AudioBuffer>();
 
     /** Only ever called from a click or a key: the page makes no sound by itself. */
-    const sound = (index: number) => {
+    const sound = async (index: number) => {
+      if (!('AudioContext' in window)) return;
+      // Create and resume the context inside the click, before awaiting, so the browser allows it to play.
+      const ctx = (audio ??= new AudioContext());
+      void ctx.resume();
+      const { BASS_STRINGS, pluckSamples } = await import('~/lib/bass');
       const frequency = BASS_STRINGS[index];
-      if (!frequency || !('AudioContext' in window)) return;
-      audio ??= new AudioContext();
-      void audio.resume();
+      if (!frequency) return;
       let note = notes.get(index);
       if (!note) {
-        const samples = pluckSamples(frequency, audio.sampleRate);
-        note = audio.createBuffer(1, samples.length, audio.sampleRate);
+        const samples = pluckSamples(frequency, ctx.sampleRate);
+        note = ctx.createBuffer(1, samples.length, ctx.sampleRate);
         note.copyToChannel(samples, 0);
         notes.set(index, note);
       }
-      const source = audio.createBufferSource();
-      const gain = audio.createGain();
+      const source = ctx.createBufferSource();
+      const gain = ctx.createGain();
       gain.gain.value = .5;
       source.buffer = note;
-      source.connect(gain).connect(audio.destination);
+      source.connect(gain).connect(ctx.destination);
       source.start();
     };
 
-    const strings = [...bass.querySelectorAll<HTMLElement>('[data-course]')].map((course, index) => {
-      const line = course.querySelector<HTMLElement>('[data-string]')!;
-      const paths = course.querySelectorAll<SVGPathElement>('[data-string-path]');
+    /** The first pluck ever on this browser shows a short note; it never comes back. */
+    const NOTE_KEY = 'bass-note-seen';
+    const note = document.querySelector<HTMLElement>('[data-bass-note]');
+    let noteTimer = 0;
+    const hideNote = () => {
+      if (!note || note.hidden) return;
+      window.clearTimeout(noteTimer);
+      note.classList.remove('is-on');
+      window.setTimeout(() => { note.hidden = true; }, 240);
+      document.removeEventListener('keydown', onEscape);
+    };
+    const onEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') hideNote(); };
+    // Ten seconds to read it, held open while the pointer or focus is on it.
+    const startTimer = () => { window.clearTimeout(noteTimer); noteTimer = window.setTimeout(hideNote, 10000); };
+    const showNote = () => {
+      if (!note) return;
+      try {
+        if (localStorage.getItem(NOTE_KEY)) return;
+        localStorage.setItem(NOTE_KEY, '1');
+      } catch {
+        if (note.dataset.shown) return; // storage blocked: once per page view instead
+      }
+      note.dataset.shown = '';
+      note.hidden = false;
+      requestAnimationFrame(() => note.classList.add('is-on'));
+      document.addEventListener('keydown', onEscape);
+      startTimer();
+    };
+    note?.querySelector('[data-bass-note-close]')?.addEventListener('click', hideNote);
+    note?.addEventListener('pointerenter', () => window.clearTimeout(noteTimer));
+    note?.addEventListener('pointerleave', startTimer);
+    note?.addEventListener('focusin', () => window.clearTimeout(noteTimer));
+    note?.addEventListener('focusout', startTimer);
+
+    // Five strings over four columns, in pitch order: the last column has two.
+    const strings = [...bass.querySelectorAll<HTMLElement>('[data-string]')].map((line, index) => {
+      const course = line.closest<HTMLElement>('[data-course]')!;
+      /** Whether the string lies across (groups stacked) or hangs down (columns). */
+      const across = () => line.clientWidth > line.clientHeight;
       let frame = 0;
 
       /** Swing the string from where it was touched; thinner strings move faster and settle sooner. */
-      const swing = (clientX: number, height: number) => {
+      const swing = ({ x: clientX, y: clientY }: Point, height: number) => {
         if (still.matches) return;
         cancelAnimationFrame(frame);
         const box = line.getBoundingClientRect();
-        const x = Math.min(950, Math.max(50, ((clientX - box.left) / box.width) * 1000));
+        const flat = across();
+        const paths = line.querySelectorAll<SVGPathElement>(`.string-line--${flat ? 'across' : 'down'} [data-string-path]`);
+        const at = Math.min(950, Math.max(50, (flat ? (clientX - box.left) / box.width : (clientY - box.top) / box.height) * 1000));
         const start = performance.now();
         const draw = (now: number) => {
           const t = Math.max(0, now - start) / 1000;
           const reach = height * Math.exp(-t * (2.6 + index * .5));
           const bend = reach < .4 ? 0 : reach * Math.cos(t * (50 + index * 12));
           // A quadratic curve reaches half way to its control point.
-          paths.forEach((path) => path.setAttribute('d', `M0 12Q${x} ${12 + bend * 2} 1000 12`));
+          const d = flat ? `M0 12Q${at} ${12 + bend * 2} 1000 12` : `M12 0Q${12 + bend * 2} ${at} 12 1000`;
+          paths.forEach((path) => path.setAttribute('d', d));
           if (bend !== 0 || reach >= .4) frame = requestAnimationFrame(draw);
         };
         frame = requestAnimationFrame(draw);
       };
 
-      const pluck = (clientX: number) => {
-        course.dataset.found = '';
-        swing(clientX, 16);
-        sound(index);
+      const pluck = (point: Point) => {
+        line.dataset.found = '';
+        swing(point, 16);
+        void sound(index);
+        showNote();
       };
 
-      line.addEventListener('click', (event) => pluck(event.clientX));
-      line.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') swing(event.clientX, 6); });
-      course.querySelectorAll('a').forEach((link) => {
-        const nudge = () => { const box = link.getBoundingClientRect(); swing(box.left + box.width / 2, 6); };
+      line.addEventListener('click', (event) => pluck({ x: event.clientX, y: event.clientY }));
+      line.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') swing({ x: event.clientX, y: event.clientY }, 6); });
+      // A column's links nudge the string it hangs from, not the treble G beside it.
+      if (course.querySelector('[data-string]') === line) course.querySelectorAll('a').forEach((link) => {
+        const nudge = () => { const box = link.getBoundingClientRect(); swing({ x: box.left + box.width / 2, y: box.top + box.height / 2 }, 6); };
         link.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') nudge(); });
         link.addEventListener('focus', () => { if (link.matches(':focus-visible')) nudge(); });
       });
       return { line, swing, pluck };
     });
 
-    const middle = (line: HTMLElement) => { const box = line.getBoundingClientRect(); return box.left + box.width * .6; };
+    const middle = (line: HTMLElement): Point => { const box = line.getBoundingClientRect(); return { x: box.left + box.width * .6, y: box.top + box.height * .6 }; };
 
     bass.addEventListener('keydown', (event) => {
       if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
-      const string = strings['eadg'.indexOf(event.key.toLowerCase())];
+      const string = strings['beadg'.indexOf(event.key.toLowerCase())];
       if (string) string.pluck(middle(string.line));
     });
 

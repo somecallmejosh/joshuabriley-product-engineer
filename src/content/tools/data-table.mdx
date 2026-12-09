@@ -1,0 +1,109 @@
+---
+title: A sortable table for any stack
+description: "One native Web Component that sorts, loads, and reports errors the same way on a server-rendered page and inside a JavaScript framework. Try it with a mouse, a keyboard, or a screen reader."
+date: 2026-12-09
+tool: SortableTable
+kind: Component
+order: 5
+takeaway: A native Web Component with its loading, empty, error, and disabled states built in, used from plain HTML and from JavaScript.
+action: Try the tables
+props:
+  - Works without JavaScript
+  - Loading, empty, and error states
+  - Announces changes to screen readers
+instructions: "Sort either table with its column headings, using a mouse or the keyboard. Then switch the second table's state to see how it handles loading, no results, and a failed request."
+tags:
+  - Design Systems
+  - Web Components
+  - Accessibility
+---
+
+## Why one element for two kinds of page
+
+Many products mix a JavaScript framework with pages a server renders from templates. If each side builds its own table, the two drift: one sorts nulls to the top, one forgets to tell a screen reader what changed, and only one has an error state. A native custom element is one place to put that behavior, and every page gets it whether a framework rendered the page or not.
+
+In my current job I build Stencil Web Components for a design system that about 3,500 designers and engineers use across frameworks. On VMSpark's Rails and htmx admin app I moved the widgets into thirteen small custom elements that Rails renders and the element only enhances, which you can read about in the [VMSpark case study](/projects/vmspark/deep-dive/#process-widgets). This table follows the same approach.
+
+## What the element owns
+
+The table stays ordinary HTML in the page, with no shadow DOM, so it renders before any script runs, the page's styles reach it, and htmx can swap it. When the element connects, it adds the behavior a team would otherwise rebuild on every screen:
+
+- Each sortable heading becomes a real button, and its heading cell carries `aria-sort`, so screen readers say which column is sorted and in which direction.
+- Sorting moves the existing rows instead of redrawing them, so server markup, row links, and listeners survive. Missing values always sort last, in either direction.
+- A polite live region says what happened, for example "Sorted by Price, ascending, lowest first." Focus stays on the heading you pressed.
+- While loading, the table sets `aria-busy` and the sort buttons rest. Empty and error states show the page's own message, and the error message's retry button moves focus to the table before it disappears, so keyboard users aren't dropped at the top of the page.
+- A row that can't be compared has its button disabled, and the reason ("Not listed") is visible in the same row, not hidden in a tooltip.
+
+## Using it from a server template
+
+Wrap the table the server already renders. Put the sortable value in `data-value` when the display text has formatting, such as a currency sign.
+
+<CodeBlock filename="prices.html" lang="html" code={`<sortable-table state="ready">
+  <table>
+    <caption>Price range by procedure</caption>
+    <thead>
+      <tr>
+        <th scope="col" data-key="procedure" data-type="text">Procedure</th>
+        <th scope="col" data-key="low" data-type="currency">Lowest</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Knee arthroscopy</th>
+        <td data-value="4350">$4,350</td>
+      </tr>
+    </tbody>
+  </table>
+</sortable-table>`} />
+
+## Using it from a framework
+
+A framework sets properties instead of attributes. This Vue example is illustrative: it shows how a component would bind the same element, not code from a shipped product.
+
+<CodeBlock filename="PriceTable.vue (illustrative)" lang="vue" code={`<script setup lang="ts">
+// Register the element before the app mounts, so Vue sees the
+// rows property and binds it instead of writing an attribute.
+import './elements/sortable-table';
+import { usePrices } from './use-prices'; // your data source
+
+const { rows, status, refetch } = usePrices();
+</script>
+
+<template>
+  <sortable-table :rows="rows" :state="status" @retry="refetch">
+    <table>
+      <caption>Prices by care setting</caption>
+      <thead>
+        <tr>
+          <th scope="col" data-key="procedure">Procedure</th>
+          <th scope="col" data-key="price" data-type="currency" data-null="Not listed">Price</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <div slot="error">
+      <p>Prices didn’t load.</p>
+      <button type="button" data-st-retry>Try again</button>
+    </div>
+  </sortable-table>
+</template>`} />
+
+Vue also needs to know the tag isn't a Vue component. In the Vite config, set `compilerOptions.isCustomElement` to return true for `sortable-table`.
+
+## API
+
+**Attributes.** `state` is `ready`, `loading`, `empty`, or `error`, and is reflected from the property. On each column heading, `data-key` names the field, `data-type` is `text`, `number`, `currency`, or `toggle`, `data-null` labels a missing value, and `data-label` names a toggle column's button.
+
+**Properties.** `rows` takes an array of objects keyed by `data-key`. Setting it renders the body, keeps the current sort, and sets `state` to `ready`, or to `empty` for an empty array. `state` mirrors the attribute.
+
+**Methods.** `sort(key, direction)` sorts by a column. Leave out the direction to flip the current one.
+
+**Events.** All bubble. `sort-change` carries the key and direction. `row-toggle` carries the key, the row object, and whether it's now pressed. `retry` fires from the error state's retry button.
+
+**Slots.** Children marked `slot="loading"`, `slot="empty"`, and `slot="error"` show for their state. Because the element uses light DOM, these are plain children that CSS shows and hides, and server markup can send the right one already visible. An element marked `data-st-status` is the live region; the element adds one if it's missing.
+
+**CSS custom properties.** `--st-surface`, `--st-line`, `--st-hover`, `--st-accent`, and `--st-radius` default to the site's design tokens, so a consuming page can retheme the table without overriding its selectors.
+
+## What I'd add before a team relied on it
+
+This is a demo, not a published package. Before shipping it to other teams I'd add a Storybook story for each state, publish it with a changelog, and test it in each framework a consuming team uses, including what happens when a framework sets `rows` before the element is defined. The element already handles that case, but a test should prove it.

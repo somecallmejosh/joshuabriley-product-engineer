@@ -1,11 +1,18 @@
-/** Case studies. This order is deliberate and used everywhere: Berxi, IVFCRYO, Logatot, Rudiment UI. The home page features the first one. */
+/** Case studies. This order is deliberate and used everywhere: VMSpark, Berxi, IVFCRYO, Logatot, Rudiment UI. The home page features the first one. */
 export const selectedWork = [
+  {
+    name: 'VMSpark', href: '/projects/vmspark/', kind: 'Client project · Healthcare staffing operations',
+    title: 'A new interface for a reliable data pipeline.',
+    summary: 'VMSpark’s pipeline was reliable, but the admin app around it looked unfinished. VMSpark hired me to audit it, and I scored it 3.5 out of 10 against Nielsen’s heuristics. I then rebuilt its interface on a new design system. The interface supports light mode, dark mode, and phones. The pipeline itself did not change.',
+    ownership: 'Product design and front-end engineering',
+    illustration: 'vmspark' as const, caption: 'Rules reorder by drag or arrows', result: '3.5 → 7.5', resultNote: 'average heuristic score out of 10, before and after', action: 'Read the case study',
+  },
   {
     name: 'Berxi', href: '/projects/berxi/', kind: 'Company work · Business insurance',
     title: 'Moving online insurance quotes off a no-code platform.',
     summary: 'Berxi’s product ran on a no-code platform that was slow to change and slow to use. I won approval to replace it by prototyping the alternative in Vue. I then led the new front end for four lines of insurance, starting with quotes.',
     ownership: 'Front-end architecture, user flows, and design system',
-    illustration: 'berxi' as const, caption: 'Quotes for four kinds of insurance', result: 'Hours', resultNote: 'to change a layout, down from days or weeks', action: 'Read the case study',
+    illustration: 'berxi' as const, caption: 'Quotes for four kinds of insurance', result: 'Days → hours', resultNote: 'to change a layout', action: 'Read the case study',
   },
   {
     name: 'IVFCRYO', href: '/projects/ivfcryo/', kind: 'Client project · Fertility logistics',

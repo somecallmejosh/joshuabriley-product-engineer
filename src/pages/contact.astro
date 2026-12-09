@@ -13,10 +13,6 @@ import { CONTACT } from '~/lib/resume-data.mjs';
     floor="band"
   >
     <div class="contact-direct hero-in hero-in-4">
-      <p class="contact-email">
-        <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-        <CopyButton text={CONTACT.email} label="Copy" ariaLabel="Copy email address" class="min-h-11" />
-      </p>
       <a class="editorial-link" href={`https://www.${CONTACT.linkedin}/`} target="_blank" rel="noopener noreferrer">Message me on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
     </div>
   </PageHero>

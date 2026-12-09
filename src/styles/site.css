@@ -272,7 +272,7 @@ body {
 [data-band='denim'], [data-project='ivfcryo'] { --hue-band: #edf4fd; --hue-night: #12202f; --hue-deep: 46 92 138; --hue-bright: 146 195 245; }
 [data-band='aqua'], [data-project='berxi'] { --hue-band: #e9f6f8; --hue-night: #082428; --hue-deep: 0 101 113; --hue-bright: 116 206 219; }
 [data-band='mint'] { --hue-band: #ecf6f0; --hue-night: #102419; --hue-deep: 21 106 67; --hue-bright: 140 207 168; }
-[data-band='lavender'] { --hue-band: #f4f2fc; --hue-night: #211c2e; --hue-deep: 95 76 139; --hue-bright: 194 179 241; }
+[data-band='lavender'], [data-project='vmspark'] { --hue-band: #f4f2fc; --hue-night: #211c2e; --hue-deep: 95 76 139; --hue-bright: 194 179 241; }
 [data-band='blush'], [data-project='rudiment-ui'] { --hue-band: #fcf0f3; --hue-night: #291927; --hue-deep: 133 63 89; --hue-bright: 237 166 189; }
 [data-band='lemon'] { --hue-band: #fefbe5; --hue-night: #211c2e; --hue-deep: 95 76 139; --hue-bright: 194 179 241; }
 [data-band='peach'], [data-project='logatot'] { --hue-band: #fff2ec; --hue-night: #291927; --hue-deep: 133 63 89; --hue-bright: 237 166 189; }

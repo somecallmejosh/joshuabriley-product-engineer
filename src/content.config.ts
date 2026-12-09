@@ -47,7 +47,7 @@ const tools = defineCollection({
     description: z.string(),
     date: z.coerce.date(),
     /** Which island renders above the essay. Must be a key of ISLANDS in ToolPage.astro. */
-    tool: z.enum(['ScorecardEngine', 'RoiCalculator', 'TokenPlayground', 'Diagnostic']),
+    tool: z.enum(['ScorecardEngine', 'RoiCalculator', 'TokenPlayground', 'Diagnostic', 'SortableTable']),
     /** Shown in the hero mono-label ("Tools / Self-assessment") and on index rows. */
     kind: z.string(),
     /** Ordering on the /tools/ index. Lower runs first. */

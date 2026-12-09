@@ -10,20 +10,21 @@ import ScorecardEngine from '~/components/islands/ScorecardEngine.astro';
 import RoiCalculator from '~/components/islands/RoiCalculator.astro';
 import TokenPlayground from '~/components/islands/TokenPlayground.astro';
 import Diagnostic from '~/components/islands/Diagnostic.astro';
+import SortableTable from '~/components/islands/SortableTable.astro';
 
 interface RelatedTool {
   href: string;
   kind: string;
   title: string;
   takeaway: string;
-  tool: 'ScorecardEngine' | 'RoiCalculator' | 'TokenPlayground' | 'Diagnostic';
+  tool: 'ScorecardEngine' | 'RoiCalculator' | 'TokenPlayground' | 'Diagnostic' | 'SortableTable';
 }
 
 interface Props {
   title: string;
   description: string;
   kind: string;
-  tool: 'ScorecardEngine' | 'RoiCalculator' | 'TokenPlayground' | 'Diagnostic';
+  tool: 'ScorecardEngine' | 'RoiCalculator' | 'TokenPlayground' | 'Diagnostic' | 'SortableTable';
   props?: string[];
   instructions: string;
   pathname: string;
@@ -44,18 +45,19 @@ const {
 
 // Astro resolves component imports at build time, so the island is selected
 // from a static map rather than a dynamic import.
-const ISLANDS = { ScorecardEngine, RoiCalculator, TokenPlayground, Diagnostic };
+const ISLANDS = { ScorecardEngine, RoiCalculator, TokenPlayground, Diagnostic, SortableTable };
 const Island = ISLANDS[tool];
 
 const titleWords = title.split(' ');
 const titleEnd = titleWords.pop();
-const startLabels = { ScorecardEngine: 'Start the assessment', RoiCalculator: 'Use the calculator', TokenPlayground: 'Try the playground', Diagnostic: 'Inspect the examples' };
+const startLabels = { ScorecardEngine: 'Start the assessment', RoiCalculator: 'Use the calculator', TokenPlayground: 'Try the playground', Diagnostic: 'Inspect the examples', SortableTable: 'Try the tables' };
 
 const workspaceHeadings = {
   ScorecardEngine: ['Assess your', 'shared UI.'],
   RoiCalculator: ['Put a number', 'on rework.'],
   TokenPlayground: ['See how tokens', 'shape the interface.'],
   Diagnostic: ['Inspect the UI', 'and plan a fix.'],
+  SortableTable: ['Sort a table', 'in any stack.'],
 };
 const [workspaceLead, workspaceEmphasis] = workspaceHeadings[tool];
 

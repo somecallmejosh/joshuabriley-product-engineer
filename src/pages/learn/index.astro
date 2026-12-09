@@ -3,10 +3,13 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import PageHero from '~/components/patterns/PageHero.astro';
 import Container from '~/components/layout/Container.astro';
-import GameArcade from '~/components/islands/GameArcade.astro';
-import ToolBench from '~/components/islands/ToolBench.astro';
 import { GAMES } from '~/lib/games';
 
+// An index, not a demo floor: every game and tool runs on its own page, one click away.
+const games = [
+  ...GAMES.map((game) => ({ title: game.title, teaches: game.teaches, href: `/play/${game.slug}/` })),
+  { title: 'Token Adventure', teaches: 'A longer game: write design tokens in a code editor across 20 levels.', href: 'https://token-galaga.netlify.app/' },
+];
 const tools = (await getCollection('tools', ({ data }) => !data.draft)).sort(
   (a, b) => a.data.order - b.data.order,
 );
@@ -27,13 +30,17 @@ const tools = (await getCollection('tools', ({ data }) => !data.draft)).sort(
     <Container width="wide">
       <div class="learn-heading">
         <h2 id="games-title" class="section-type">Games</h2>
-        <p class="section-intro">Each of the {GAMES.length} games takes a minute or two and teaches one thing. Nothing you do in them is sent to a server.</p>
+        <p class="section-intro">Each game takes a minute or two and teaches one thing. Nothing you do in them is sent to a server.</p>
       </div>
-      <GameArcade />
-      <div class="learn-note">
-        <p>Token Adventure is a longer game. You write design tokens in a code editor across 20 levels.</p>
-        <a class="editorial-link" href="https://token-galaga.netlify.app/">Play Token Adventure</a>
-      </div>
+      <ul class="learn-cards" role="list">
+        {games.map((game) => (
+          <li class="learn-card">
+            <h3>{game.title}</h3>
+            <p>{game.teaches}</p>
+            <a class="editorial-link" href={game.href}>Play<span class="sr-only"> {game.title}</span></a>
+          </li>
+        ))}
+      </ul>
     </Container>
   </section>
 
@@ -42,10 +49,17 @@ const tools = (await getCollection('tools', ({ data }) => !data.draft)).sort(
     <Container width="wide">
       <div class="learn-heading">
         <h2 id="tools-title" class="section-type">Tools for your design system</h2>
-        <p class="section-intro">Assess your system, estimate the cost of UI rework, try design tokens, and read sample audit findings. Each tool has a working sample here.</p>
+        <p class="section-intro">Assess your system, estimate the cost of UI rework, try design tokens, read sample audit findings, and sort a table built for any stack. Your inputs stay in your browser.</p>
       </div>
-      <ToolBench tools={tools} />
-      <p class="learn-note">Your inputs stay in your browser. A shared scorecard or calculator link stores its results or settings in the URL.</p>
+      <ul class="learn-cards learn-cards--tools" role="list">
+        {tools.map((tool) => (
+          <li class="learn-card">
+            <h3>{tool.data.title}</h3>
+            <p>{tool.data.takeaway}</p>
+            <a class="editorial-link" href={`/tools/${tool.id}/`}>{tool.data.action}</a>
+          </li>
+        ))}
+      </ul>
     </Container>
   </section>
 </BaseLayout>
@@ -54,5 +68,9 @@ const tools = (await getCollection('tools', ({ data }) => !data.draft)).sort(
   .learn-heading { margin-bottom: var(--space-block); }
   .learn-heading .section-intro { max-width: 58ch; }
   .learn-tools { padding-top: 0; }
-  .learn-note { max-width: 58ch; margin-top: 2rem; font-size: var(--type-small); line-height: 1.65; color: var(--ink-muted); }
+  .learn-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .learn-cards--tools { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+  .learn-card { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; padding: 1.25rem; border-radius: var(--radius-lg); background: var(--portfolio-tint); }
+  .learn-card h3 { font-size: var(--type-subhead); font-weight: 800; line-height: 1.15; letter-spacing: -.04em; }
+  .learn-card p { flex: 1; font-size: var(--type-small); line-height: 1.55; color: var(--ink-muted); }
 </style>

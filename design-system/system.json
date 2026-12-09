@@ -507,6 +507,28 @@
       },
       "project": {
         "$description": "Which page hue each case study uses. site.css scopes [data-project='<key>'] to the same values as that hue's [data-band]. A project has no private palette: its screenshots carry its branding. The hue colours its opening, tinted sections, picture mats, buttons, stat figures and next-project card, and its deep-dive, feedback, gallery and interview pages.",
+        "vmspark": {
+          "band": {
+            "$type": "color",
+            "$value": "{color.hero.lavender}",
+            "$description": "Opening band: lavender."
+          },
+          "accent": {
+            "$type": "color",
+            "$value": "{color.hero.lavender-deep}",
+            "$description": "Accent on light surfaces."
+          },
+          "accent-on-dark": {
+            "$type": "color",
+            "$value": "{color.hero.lavender-bright}",
+            "$description": "Accent on ink and in the dark theme."
+          },
+          "dark-band": {
+            "$type": "color",
+            "$value": "{color.hero.lavender-dark}",
+            "$description": "Opening band in the dark theme."
+          }
+        },
         "berxi": {
           "band": {
             "$type": "color",
@@ -1463,26 +1485,12 @@
       "props": []
     },
     {
-      "name": "GameArcade",
-      "path": "src/components/islands/GameArcade.astro",
+      "name": "SortableTable",
+      "path": "src/components/islands/SortableTable.astro",
       "group": "islands",
-      "note": "The Learn page's list of games: one playable round of the contrast game, then an illustrated tile for each of the others.",
-      "href": "/learn/#games",
+      "note": "The <sortable-table> custom element in two instances: server-rendered HTML it enhances, and rows set from JavaScript, with loading, empty, and error states.",
+      "href": "/tools/data-table/",
       "props": []
-    },
-    {
-      "name": "ToolBench",
-      "path": "src/components/islands/ToolBench.astro",
-      "group": "islands",
-      "note": "The Learn page's list of tools: a small working piece of each tool on tiles that share radius and spacing values.",
-      "href": "/learn/#tools",
-      "props": [
-        {
-          "name": "tools",
-          "type": "CollectionEntry<'tools'>[]",
-          "required": true
-        }
-      ]
     },
     {
       "name": "TokenPlayground",
@@ -2708,7 +2716,7 @@
       "props": [
         {
           "name": "tool",
-          "type": "'ScorecardEngine' | 'RoiCalculator' | 'TokenPlayground' | 'Diagnostic'",
+          "type": "'ScorecardEngine' | 'RoiCalculator' | 'TokenPlayground' | 'Diagnostic' | 'SortableTable'",
           "required": true
         },
         {

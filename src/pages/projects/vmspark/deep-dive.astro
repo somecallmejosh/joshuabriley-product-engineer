@@ -119,6 +119,40 @@ const phones = [
   { slug: 'phone-custom-rules-dark', title: 'Custom rules', note: 'Filters stack above the rules on a phone.', alt: 'The Custom rules page on a phone in dark mode: a New custom rule button, filter fields for name, status, and changed field, the drag-or-arrows note, and the first two rules with up and down buttons and Active switches.' },
 ];
 
+// The table work. Sources: app/javascript/elements/vm_table.js, ui/components.css,
+// shared/_empty_state, shared/_pagination and job_listings/index in the vm_admin repo,
+// compared with the same views at the last pre-redesign commit.
+const tableBefore = [
+  { icon: 'ph:hand-pointing', title: 'Answers hidden on hover', body: 'Failure reasons sat in hover titles, and about 30 popovers, many repeating what the cell already said, held the rest. Keyboard and touch users couldn’t open them.' },
+  { icon: 'ph:arrows-out-line-horizontal', title: 'Columns that couldn’t be resized', body: 'The resize CSS loaded on one page, but no script switched it on. Later, the handle was 24 pixels wide and the next header covered half of it.' },
+  { icon: 'ph:textbox', title: 'Unlabeled filters and sort icons', body: 'Filter inputs had no labels and shared a cell with the column name. Sort arrows were icon-only links with no name.' },
+  { icon: 'ph:file-dashed', title: 'Empty pages that said nothing', body: '35 index pages had no empty state. Job listings showed one plain row of text whether the account was new or a filter matched nothing.' },
+];
+
+const tableFeatures = [
+  { icon: 'ph:table', title: 'One table for every page', body: 'Every table in the app renders through one helper and one element. A lint rule fails on hand-written table markup, so the pages can’t drift apart again.' },
+  { icon: 'ph:arrows-out-line-horizontal', title: 'Resizable columns, by mouse or keyboard', body: 'The resize handle is a real button with a name. Arrow keys resize, Shift makes bigger steps, and Home resets. The new width is announced, and widths are remembered for each table.' },
+  { icon: 'ph:push-pin', title: 'Pinned header and filter row', body: 'Column names stay in view while operators scroll, and the filter row stays pinned right under them.' },
+  { icon: 'ph:sort-ascending', title: 'Sorting that keeps your filters', body: 'Sorting job listings keeps the current filters. The sorted column carries <code>aria-sort</code>, and a hidden caption explains how to sort and filter.' },
+  { icon: 'ph:gradient', title: 'Fades where there’s more to see', body: 'A soft fade appears only on an edge where the table continues, so a wide table shows it scrolls.' },
+  { icon: 'ph:bookmark-simple', title: 'Your place, kept', body: 'Wide tables remember their sideways scroll, so returning from a job doesn’t throw an operator back to the first column.' },
+  { icon: 'ph:warning', title: 'Failures stated on the row', body: 'A failing cell is tinted and carries a short note with an icon and text. Long values are cut short, and the full value is in the details drawer.' },
+  { icon: 'ph:sidebar-simple', title: 'Details in a drawer', body: 'One job opens in a drawer over the list, so filters and scroll stay put. Focus returns to the row’s button when it closes.' },
+  { icon: 'ph:check-square', title: 'Bulk selection with limits', body: 'Actions turn on once enough rows are ticked, and boxes switch off at the maximum. The count is shown and announced.' },
+  { icon: 'ph:arrows-down-up', title: 'Reordering without a mouse', body: 'Rows can be dragged, or moved with buttons. Every move is announced, and if a save fails the old order comes back with a message.' },
+  { icon: 'ph:columns', title: 'Columns each account chooses', body: 'An account picks which job listing columns show and in what order.' },
+  { icon: 'ph:empty', title: 'Empty states that say why', body: 'Job listings tells a new account apart from a filter with no matches, and offers Clear filters. When nothing has failed, it says so as good news.' },
+  { icon: 'ph:list-numbers', title: 'Pagination that reads well', body: 'A “Showing X–Y of N” summary, the current page marked for screen readers, and labeled page links. On phones, Previous and Next hide their text but keep their names.' },
+  { icon: 'ph:download-simple', title: 'Saved views and export', body: 'Operators save a filtered view and reopen it from a palette, and can email themselves a CSV of the list.' },
+];
+
+const agGrid = [
+  { icon: 'ph:student', title: 'Too much to learn', body: 'AG Grid, a data grid library, has its own API, configuration, and conventions. The VMSpark team would have had to learn all of it to change one table.' },
+  { icon: 'ph:package', title: 'Far bigger than the job', body: 'The app needed resizing, pinning, sorting, and selection on server-rendered tables, not a spreadsheet engine.' },
+  { icon: 'ph:paint-brush', title: 'Another layer to style', body: 'A grid library brings its own markup and themes, which every design-system change would have had to override.' },
+  { icon: 'ph:wrench', title: 'Another tool to maintain', body: 'VMSpark already had JavaScript framework fatigue. A third-party grid is one more dependency to upgrade and debug.' },
+];
+
 // Mistakes that cost both sides. Each one protects an operator and the business at once.
 const safety = [
   { icon: 'ph:warning-circle', title: 'Confirmations that say what happens', body: 'Turbo and rails-ujs were off, so every confirm in the codebase silently did nothing. One shared dialog now handles them. Each message asks a specific question, which becomes the dialog’s title. The body says what happens next. The written rules ban “Are you sure?”' },
@@ -939,11 +973,11 @@ const edges = [
 ];
 ---
 
-<ProjectLayout title={title} description={description}>
+<ProjectLayout project="vmspark" title={title} description={description}>
 
   <section class="project-opening">
     <Container width="wide">
-      <Breadcrumbs class="hero-in hero-in-1" items={[{ href: '/projects/', label: 'Projects' }, { href: '/projects/vmspark/', label: 'VMSpark' }]} current="Deep dive" />
+      <Breadcrumbs class="hero-in hero-in-1" items={[{ href: '/projects/', label: 'Case studies' }, { href: '/projects/vmspark/', label: 'VMSpark' }]} current="Deep dive" />
       <div class="project-identity hero-in hero-in-1"><p>VMSpark</p><span>Deep dive · Research, decisions, and engineering</span></div>
       <h1 class="project-title hero-in hero-in-2">The VMSpark redesign in detail</h1>
       <div class="project-introduction hero-in hero-in-3">
@@ -986,12 +1020,12 @@ const edges = [
       <Heading level={3} visual="h2">Requirements gathering</Heading>
       <p>
         The app had started as a Bootstrap project and collected mixed styles over time. The team knew it.
-        They paid for a design and usability audit first, agreed with its findings, and hired me
-        to do the work. At their request, we managed the project in Monday.com.
+        They hired me to do a design and usability audit first. They agreed with my findings,
+        then hired me to do the work. At their request, we managed the project in Monday.com.
       </p>
       <p>
         We had no opportunity to research VMSpark’s customers, so the evidence had to come from
-        the app and from established best practices. I audited about 350 templates, then scored
+        the app and from established best practices. I audited about 350 files, then scored
         the whole app against Nielsen’s ten heuristics, with a file and line for every finding.
       </p>
       <p>
@@ -1125,6 +1159,51 @@ const edges = [
 
       <Container width="wide" class="mt-16">
         <Plate title="Job details drawer" caption={pairs[1].note} src={shot('desktop-inspector-light')} alt={pairs[1].alt} />
+      </Container>
+    </Fragment>
+  </CaseSection>
+
+  <CaseSection id="decision-tables" title="Tables built for a full day of checking jobs">
+    <CaseProse>
+      <p>
+        Operators spend most of their day in tables: job listings, facilities, manual jobs, rules,
+        and rate plans. Before the redesign, each page’s table worked a little differently, and
+        the important details hid behind hover.
+      </p>
+    </CaseProse>
+    <CaseCards label="What the tables did before" items={tableBefore} />
+
+    <Fragment slot="media">
+      <Container width="wide" class="mt-16">
+        <Plate
+          title="Before: Manual jobs"
+          caption="Gray headers, unlabeled filters above the column names, an icon-only info button, and a table cut off at the right edge with no sign it scrolls."
+          src={shot('before-manual-jobs-table')}
+          alt="The old Manual Jobs page: a gray header row with unlabeled filter boxes above column names Job ID, Status, Facility Name, Street Address, City, State, Zip and a cut-off Profession column, a red icon button inside the address filter, a black info icon by Zip, and three rows with checkboxes."
+        />
+      </Container>
+      <Container width="wide" class="mt-16">
+        <Plate
+          title="After: Job listings"
+          caption="Labeled sort controls, a pinned filter row under the column names, row actions with names, and a fade at the right edge where the table continues."
+          src={shot('desktop-job-listings-light')}
+          alt="The redesigned Job listings page: the purpose sentence, 1,976 listings, All, Processed and Skipped tabs, and a table with Actions, Notes, Job: Status, sortable Start Date, Facility Name, Location City and Location State columns, a filter row with a Search button under the headings, and a fade on the right edge."
+        />
+      </Container>
+
+      <CaseProse continued>
+        <p>
+          I rebuilt every table on one shared element, <code>&lt;vm-table&gt;</code>, so each
+          feature below works the same on every page that has it. The code is in
+          <a class="editorial-link" href="#process-widgets">Engineering</a>.
+        </p>
+      </CaseProse>
+      <Container width="wide" class="mt-12">
+        <CaseCards label="What I added" items={tableFeatures} />
+      </Container>
+
+      <Container width="wide" class="mt-16">
+        <CaseCards label="Why plain tables instead of AG Grid" items={agGrid} />
       </Container>
     </Fragment>
   </CaseSection>

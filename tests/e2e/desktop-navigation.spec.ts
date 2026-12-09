@@ -33,7 +33,7 @@ test('the header is Work, About, and Résumé, marking the current section', asy
 test('the footer index lists the case studies and only blog topic sections that exist', async ({ page }) => {
   await page.goto('/');
   const work = page.getByRole('navigation', { name: 'Footer: Case studies' });
-  for (const name of [/^IVFCRYO/, /^Logatot/, /^Rudiment UI/, /^Berxi/]) await expect(work.getByRole('link', { name })).toBeVisible();
+  for (const name of [/^VMSpark/, /^Berxi/, /^IVFCRYO/, /^Logatot/, /^Rudiment UI/]) await expect(work.getByRole('link', { name })).toBeVisible();
   await expect(work.getByRole('link', { name: 'All case studies' })).toHaveAttribute('href', '/projects/');
   const learn = page.getByRole('navigation', { name: 'Footer: Learn' });
   await expect(learn.getByRole('link', { name: 'Games' })).toHaveAttribute('href', '/learn/#games');
@@ -59,10 +59,12 @@ test('the footer rules become bass strings only when plucked, by pointer or by k
   expect(await notes()).toBe(0);
   await expect(footer.locator('[data-found]')).toHaveCount(0);
   await footer.locator('[data-string]').first().click();
-  expect(await notes()).toBe(1);
+  // The synth loads on the first pluck, so the note plays a moment later.
+  await expect.poll(notes).toBe(1);
   await expect(footer.locator('[data-found]')).toHaveCount(1);
   await link.focus();
-  for (const key of ['a', 'd', 'g']) await page.keyboard.press(key);
-  expect(await notes()).toBe(4);
-  await expect(footer.locator('[data-found]')).toHaveCount(4);
+  await expect(footer.locator('[data-string]')).toHaveCount(5);
+  for (const key of ['e', 'a', 'd', 'g']) await page.keyboard.press(key);
+  await expect.poll(notes).toBe(5);
+  await expect(footer.locator('[data-found]')).toHaveCount(5);
 });

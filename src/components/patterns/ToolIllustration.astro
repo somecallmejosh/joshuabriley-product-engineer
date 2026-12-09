@@ -5,7 +5,7 @@ import { DEFAULTS, WEEKS_PER_YEAR, computeRoi, formatCurrency } from '~/lib/roi'
 import '~/styles/illustration.css';
 
 interface Props {
-  tool: 'ScorecardEngine' | 'RoiCalculator' | 'TokenPlayground' | 'Diagnostic';
+  tool: 'ScorecardEngine' | 'RoiCalculator' | 'TokenPlayground' | 'Diagnostic' | 'SortableTable';
   class?: string;
 }
 const { tool, class: className } = Astro.props;
@@ -14,6 +14,7 @@ const descriptions = {
   RoiCalculator: 'An annual rework estimate multiplies team size, weekly rework per person, and working weeks, then prices the hours. The illustration shows a worked example.',
   TokenPlayground: 'A shared action-color token connects to a button, a selected tab, and a checkbox, so changing that one color updates all three components.',
   Diagnostic: 'An interface review flags low-contrast help text under a sign-up button and ranks it as a high-priority issue.',
+  SortableTable: 'A sortable-table element wraps a price table sorted by price, lowest first, and the same element runs in server-rendered HTML and in a JavaScript framework.',
 };
 const example = computeRoi(DEFAULTS);
 const annualHours = DEFAULTS.team * DEFAULTS.reworkHours * WEEKS_PER_YEAR;
@@ -96,6 +97,24 @@ const annualHours = DEFAULTS.team * DEFAULTS.reworkHours * WEEKS_PER_YEAR;
       <text x="296" y="214" class="label accent-text">HIGH PRIORITY</text>
       <text x="296" y="242" class="result result--sm">Text contrast</text>
       <text x="296" y="266" class="small">Help text is faint.</text>
+    </g>
+  )}
+
+  {tool === 'SortableTable' && (
+    <g>
+      <text x="40" y="56" class="label">ONE ELEMENT · TWO STACKS</text>
+      <text x="40" y="104" class="code">&lt;sortable-table&gt;</text>
+      <text x="64" y="146" class="small">Procedure</text>
+      <text x="416" y="146" text-anchor="end" class="small accent-text">Price</text>
+      <path d="m428 136 5-6 5 6z" class="accent" />
+      <path class="rule" d="M64 160H440M64 204H440M64 248H440" />
+      <text x="64" y="190" class="body">Lab panel</text>
+      <text x="416" y="190" text-anchor="end" class="body">$28</text>
+      <text x="64" y="234" class="body">Chest X-ray</text>
+      <text x="416" y="234" text-anchor="end" class="body">$85</text>
+      <text x="64" y="278" class="body">MRI</text>
+      <text x="416" y="278" text-anchor="end" class="body">$640</text>
+      <text x="40" y="320" class="code">&lt;/sortable-table&gt;</text>
     </g>
   )}
 </svg>

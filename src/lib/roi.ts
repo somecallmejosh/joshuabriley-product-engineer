@@ -157,3 +157,16 @@ export function decodeInputs(param: string): RoiInputs | null {
 export function formatCurrency(n: number): string {
   return '$' + Math.round(n).toLocaleString('en-US');
 }
+
+/**
+ * Round to two significant figures (1,472 → 1,500; 139,840 → 140,000). The
+ * results come from rough guesses, so they shouldn't look more precise than that.
+ */
+export function roughly(n: number): number {
+  if (!Number.isFinite(n) || n === 0) return 0;
+  const step = 10 ** Math.max(0, Math.floor(Math.log10(Math.abs(n))) - 1);
+  return Math.round(n / step) * step;
+}
+
+export const formatRoughCurrency = (n: number): string => formatCurrency(roughly(n));
+export const formatRoughHours = (n: number): string => roughly(Math.round(n)).toLocaleString('en-US');
