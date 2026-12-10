@@ -1,0 +1,207 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import type { HeroBand } from '~/lib/hero-bands';
+import '~/styles/presentations.css';
+
+/**
+ * A slide deck at /presentations/<slug>/, presented from the site.
+ *
+ * Never indexed: BaseLayout's noindex meta, an X-Robots-Tag header for
+ * /presentations/* (public/_headers), and the sitemap filter in
+ * astro.config.mjs. Nothing on the site links to a deck, and /presentations/
+ * has no index page. robots.txt deliberately doesn't Disallow the path: a
+ * crawler that can't fetch the page can't read its noindex.
+ *
+ * Keys: → / Space / PageDown next, ← / PageUp back, Home / End, F fullscreen,
+ * P opens the presenter window (notes, next slide, timer). The slide number is
+ * in the URL hash, and both windows stay in sync over a BroadcastChannel.
+ */
+interface Props {
+  title: string;
+  description?: string;
+  /** The deck's page hue, as a case study's palette key. */
+  project?: string;
+  band?: HeroBand;
+}
+
+const { title, description, project, band } = Astro.props;
+const slug = Astro.url.pathname.split('/').filter(Boolean).at(-1) ?? 'deck';
+---
+
+<BaseLayout title={title} description={description} project={project} band={band} bare noindex>
+  <div class="deck" data-deck={slug} role="region" aria-roledescription="presentation" aria-label={title}>
+    <div class="deck-presenter-bar" hidden>
+      <span data-deck-position></span>
+      <span data-deck-timer>0:00</span>
+    </div>
+
+    <div class="deck-stage" data-stage="current">
+      <div class="deck-canvas">
+        <slot />
+      </div>
+    </div>
+
+    <div class="deck-side" hidden>
+      <p class="deck-side-label">Next</p>
+      <div class="deck-stage" data-stage="next" aria-hidden="true" inert>
+        <div class="deck-canvas"></div>
+      </div>
+      <p class="deck-side-label">Notes</p>
+      <div class="deck-presenter-notes" data-deck-notes></div>
+    </div>
+
+    <nav class="deck-controls" aria-label="Slide controls">
+      <button type="button" data-deck-action="prev" aria-label="Previous slide">←</button>
+      <span class="deck-count" data-deck-count></span>
+      <button type="button" data-deck-action="next" aria-label="Next slide">→</button>
+      <button type="button" data-deck-action="fullscreen" aria-label="Full screen (F)">Full screen</button>
+      <button type="button" data-deck-action="presenter" aria-label="Open the presenter window (P)">Presenter</button>
+    </nav>
+
+    <p class="sr-only" aria-live="polite" data-deck-live></p>
+  </div>
+</BaseLayout>
+
+<script>
+  const deck = document.querySelector<HTMLElement>('.deck');
+  if (deck) {
+    const slug = deck.dataset.deck ?? 'deck';
+    const current = deck.querySelector<HTMLElement>('[data-stage="current"]')!;
+    const next = deck.querySelector<HTMLElement>('[data-stage="next"]')!;
+    const slides = [...current.querySelectorAll<HTMLElement>('.deck-slide')];
+    const total = slides.length;
+    const presenter = new URLSearchParams(location.search).has('presenter');
+    const count = deck.querySelector<HTMLElement>('[data-deck-count]')!;
+    const live = deck.querySelector<HTMLElement>('[data-deck-live]')!;
+    const notes = deck.querySelector<HTMLElement>('[data-deck-notes]')!;
+    const position = deck.querySelector<HTMLElement>('[data-deck-position]')!;
+    const timer = deck.querySelector<HTMLElement>('[data-deck-timer]')!;
+    const channel = 'BroadcastChannel' in window ? new BroadcastChannel(`deck:${slug}`) : null;
+    let index = -1;
+
+    slides.forEach((slide, n) => slide.setAttribute('aria-label', `${n + 1} of ${total}`));
+
+    const clamp = (n: number) => Math.min(Math.max(n, 0), total - 1);
+    const fromHash = () => {
+      const n = Number.parseInt(location.hash.slice(1), 10);
+      return Number.isFinite(n) ? clamp(n - 1) : 0;
+    };
+
+    function fit() {
+      if (presenter) {
+        for (const stage of [current, next]) stage.style.setProperty('--deck-scale', String(stage.clientWidth / 1920));
+      } else {
+        current.style.setProperty('--deck-scale', String(Math.min(innerWidth / 1920, innerHeight / 1080)));
+      }
+    }
+
+    function go(target: number, broadcast = true) {
+      target = clamp(target);
+      if (target === index) return;
+      index = target;
+      slides.forEach((slide, n) => { slide.hidden = n !== index; });
+      const label = `${index + 1} / ${total}`;
+      count.textContent = label;
+      live.textContent = `Slide ${index + 1} of ${total}`;
+      history.replaceState(null, '', `${location.pathname}${location.search}#${index + 1}`);
+      if (presenter) {
+        position.textContent = `Slide ${label}`;
+        notes.innerHTML = slides[index].querySelector('.deck-notes')?.innerHTML ?? '';
+        const canvas = next.querySelector('.deck-canvas')!;
+        const upcoming = slides[index + 1];
+        if (upcoming) {
+          const copy = upcoming.cloneNode(true) as HTMLElement;
+          copy.hidden = false;
+          copy.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+          canvas.replaceChildren(copy);
+        } else {
+          canvas.replaceChildren();
+        }
+      }
+      if (broadcast) channel?.postMessage({ index });
+    }
+
+    function toggleFullscreen() {
+      if (document.fullscreenElement) void document.exitFullscreen();
+      else void document.documentElement.requestFullscreen?.();
+    }
+
+    function openPresenter() {
+      window.open(`${location.pathname}?presenter#${index + 1}`, `deck-presenter-${slug}`, 'popup,width=1280,height=800');
+    }
+
+    const actions: Record<string, () => void> = {
+      prev: () => go(index - 1),
+      next: () => go(index + 1),
+      fullscreen: toggleFullscreen,
+      presenter: openPresenter,
+    };
+
+    deck.querySelector('.deck-controls')!.addEventListener('click', (e) => {
+      const action = (e.target as HTMLElement).closest<HTMLElement>('[data-deck-action]')?.dataset.deckAction;
+      if (action) actions[action]?.();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const onButton = (e.target as HTMLElement).closest?.('button');
+      switch (e.key) {
+        case 'ArrowRight': case 'ArrowDown': case 'PageDown': go(index + 1); break;
+        case ' ': if (onButton) return; go(e.shiftKey ? index - 1 : index + 1); break;
+        case 'ArrowLeft': case 'ArrowUp': case 'PageUp': go(index - 1); break;
+        case 'Home': go(0); break;
+        case 'End': go(total - 1); break;
+        case 'f': case 'F': toggleFullscreen(); break;
+        case 'p': case 'P': if (presenter) return; openPresenter(); break;
+        default: return;
+      }
+      e.preventDefault();
+    });
+
+    // Click the left third to go back, anywhere else to go on.
+    current.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a, button')) return;
+      const box = current.getBoundingClientRect();
+      go(e.clientX < box.left + box.width / 3 ? index - 1 : index + 1);
+    });
+
+    let touchX: number | null = null;
+    current.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+    current.addEventListener('touchend', (e) => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 60) { e.preventDefault(); go(dx < 0 ? index + 1 : index - 1); }
+    });
+
+    channel?.addEventListener('message', (e: MessageEvent<{ index: number }>) => go(e.data.index, false));
+    addEventListener('hashchange', () => go(fromHash()));
+    addEventListener('resize', fit);
+
+    if (presenter) {
+      deck.dataset.presenter = '';
+      deck.querySelector<HTMLElement>('.deck-presenter-bar')!.hidden = false;
+      deck.querySelector<HTMLElement>('.deck-side')!.hidden = false;
+      deck.querySelector<HTMLElement>('[data-deck-action="presenter"]')!.hidden = true;
+      document.title = `Presenter · ${document.title}`;
+      const start = Date.now();
+      setInterval(() => {
+        const s = Math.floor((Date.now() - start) / 1000);
+        timer.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+      }, 1000);
+    } else {
+      // Hide the controls after a moment without the mouse.
+      let idle = 0;
+      const wake = () => {
+        delete deck.dataset.idle;
+        clearTimeout(idle);
+        idle = window.setTimeout(() => { deck.dataset.idle = ''; }, 2500);
+      };
+      addEventListener('mousemove', wake);
+      wake();
+    }
+
+    fit();
+    go(fromHash(), false);
+  }
+</script>

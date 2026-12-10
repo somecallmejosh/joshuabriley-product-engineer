@@ -1,0 +1,378 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import PresentationLayout from '~/layouts/PresentationLayout.astro';
+import Slide from '~/layouts/PresentationSlide.astro';
+import Logo from '~/components/primitives/Logo.astro';
+import exampleSource from '~/assets/projects/rudiment-ui/example-source.png';
+
+// Interview deck: the Rudiment UI case study, mapped to the same Senior Design
+// Engineer posting as the Berxi and VMSpark decks (Vue design system distributed
+// as Web Components into Django and HTMX pages). Facts come from the case study
+// and deep dive: src/pages/projects/rudiment-ui.astro and rudiment-ui/deep-dive.astro.
+// Never name the client Vitrea began as a rebuild of (see memory: rudiment-vitrea-no-client-link).
+const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/projects/rudiment-ui/{app,case}/*.png', { eager: true });
+const shot = (path: string) => shots[`../../assets/projects/rudiment-ui/${path}.png`].default;
+const footer = 'Rudiment UI case study';
+
+const themes = [
+  { slug: 'app/vitrea-detail-light', title: 'Light', alt: 'The Vitrea shipment page in the Light theme: white cards on a pale canvas, a spruce-green chain-of-custody stepper, and a red temperature alert.' },
+  { slug: 'app/vitrea-detail-dark', title: 'Dark', alt: 'The same shipment page in the Dark theme: near-black canvas, dark cards, a mint-green stepper, and a dark red alert with light text.' },
+  { slug: 'app/vitrea-detail-compact', title: 'Compact', alt: 'The same shipment page in the Compact theme: tight spacing, square corners, and more of the details list visible.' },
+  { slug: 'app/vitrea-detail-soft-dark', title: 'Soft dark', alt: 'The same shipment page in the Soft dark theme: rounder, borderless cards on a dark canvas with the same mint-green stepper.' },
+];
+---
+
+<PresentationLayout
+  title="Rudiment UI: a component library tested on real screens | Joshua Briley"
+  description="An interview presentation on Rudiment UI, an accessible React component library on React Aria and design tokens."
+  project="rudiment-ui"
+>
+
+  <Slide tone="ink" wordmark={false} footer="Joshua Briley · Designer and engineer, Rudiment UI" footerEnd="joshuabriley.com/projects/rudiment-ui">
+    <Logo tone="inverse" class="deck-wordmark deck-in" />
+    <div class="deck-spacer"></div>
+    <div class="deck-head">
+      <p class="deck-eyebrow deck-in" style="--d:1">Interview · Senior Design Engineer</p>
+      <h1 class="deck-in" style="--d:2">Rudiment UI: a component library tested on real screens</h1>
+    </div>
+    <p class="deck-lede deck-muted deck-in" style="--d:3">Three tiers of tokens, eight themes, React Aria underneath, and working apps built to find what the tests missed.</p>
+    <Fragment slot="notes">
+      <p>This is Rudiment UI, an accessible React component library I designed and built. React Aria handles keyboard, focus, and screen reader behavior. Every color, size, and font is a token, so a theme is just a set of token values.</p>
+      <p>I picked it for this role because it's the clearest look at how I build a design system end to end: the tokens, the component APIs, Storybook, the Figma library, releases, and accessibility testing. It's my own project, so where it doesn't cover something, like Vue, Web Components, or a large team, I'll say so and point to where I've done it.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">The role, mapped to this project</p>
+      <h2>The posting, and where Rudiment shows it</h2>
+    </div>
+    <table class="deck-table">
+      <thead><tr><th scope="col">The posting asks for</th><th scope="col">Evidence from Rudiment UI</th><th scope="col">Slide</th></tr></thead>
+      <tbody>
+        <tr><td class="deck-key">Built a design system, not just used one</td><td>Three token tiers, eight themes, components, docs, and releases</td><td class="deck-ref">8–9, 11</td></tr>
+        <tr><td class="deck-key">A one-off pattern becomes a component</td><td>App shells and data tables, rebuilt by hand, moved into the library</td><td class="deck-ref">4–5</td></tr>
+        <tr><td class="deck-key">Before and after in code</td><td>Theme overrides removed from eleven stylesheets</td><td class="deck-ref">8</td></tr>
+        <tr><td class="deck-key">Last-mile states</td><td>Bugs only a working app found, fixed in the library</td><td class="deck-ref">7</td></tr>
+        <tr><td class="deck-key">WCAG in shipped components</td><td>React Aria behavior and axe checks in every component’s tests</td><td class="deck-ref">10</td></tr>
+        <tr><td class="deck-key">Data-dense product screens</td><td>A 14-screen shipping app with tables, forms, and dashboards</td><td class="deck-ref">6</td></tr>
+        <tr><td class="deck-key">Vue, Web Components, 10+ engineers</td><td>Not in Rudiment. Covered at Berxi, Travelers, and VMSpark</td><td class="deck-ref">16</td></tr>
+      </tbody>
+    </table>
+    <Fragment slot="notes">
+      <p>This is the map for the talk. Each row is a line from the posting, the evidence from Rudiment, and the slide where I cover it.</p>
+      <p>The last row is honest about the gaps. Rudiment is React, it isn't distributed as Web Components, and I'm the only person who has built with it so far. I'll cover where I've done those on slide 16.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="band" footer="An old CRM demo page above its source. The demo pages were later removed.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">The problem</p>
+      <h2>A component can pass every test and still fail on a real screen</h2>
+    </div>
+    <div style="display:flex;gap:72px;align-items:flex-start">
+      <div class="deck-stack" style="width:760px">
+        <p><b>No client, so I wrote the brief.</b> Make it simple for developers to build a wide range of production front ends.</p>
+        <p><b>Demo pages looked fine.</b> They showed how each component looks, not how it behaves when someone types, scrolls, or uses a screen reader.</p>
+        <p><b>The code told a different story.</b> This page wraps itself in a shell and page header written by hand for one product.</p>
+      </div>
+      <Image class="deck-shot" src={exampleSource} width={760} height={545} alt="A Storybook docs page for the old CRM demo: a Top customers card listing five accounts with revenue and Healthy or At risk tags, above its source code, which wraps the page in a local CrmShell and PageHeader around RudiStack, RudiButton, and RudiGrid." />
+    </div>
+    <Fragment slot="notes">
+      <p>Rudiment has no client, so I wrote the brief myself: make it simple for developers to build a wide variety of production-grade front ends. With no one to sign off, every change had to meet a written definition of done.</p>
+      <p>The library passed its tests in Storybook. But this screenshot is one of the early demo pages, and its source wraps the page in a CrmShell and PageHeader written by hand for this one product. That's a gap in the library, hiding in plain sight.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Research</p>
+      <h2>I logged every place the code had to leave the library</h2>
+    </div>
+    <div class="deck-stats">
+      <div class="deck-in"><div class="deck-stat-value">476</div><p class="deck-stat-label">inline styles across 26 demo pages</p><p class="deck-stat-note">And no class overrides, so components needed more props</p></div>
+      <div class="deck-in" style="--d:1"><div class="deck-stat-value">4 of 4</div><p class="deck-stat-label">demo products built their own app shell</p><p class="deck-stat-note">Header, sidebar, and page header, each by hand</p></div>
+      <div class="deck-in" style="--d:2"><div class="deck-stat-value">0 of 4</div><p class="deck-stat-label">had a data table from the library</p><p class="deck-stat-note">So each one built its own</p></div>
+    </div>
+    <div class="deck-spacer"></div>
+    <p class="deck-lede deck-in" style="--d:3"><b>What I checked on each page:</b> raw HTML where a component should exist, inline styles, class overrides, hardcoded colors, local helper components, and imports from the libraries Rudiment wraps.</p>
+    <Fragment slot="notes">
+      <p>The posting asks for someone who can see why an interface feels unfinished and turn that into a concrete fix. Here's how I found the gaps. The first round was 26 demo pages across four made-up products: a biotech marketing site, a CRM, a storefront, and a project tracker. I audited every page for the ways code steps outside a library.</p>
+      <p>476 inline styles and zero class overrides told me the components needed more props. Every product added a margin reset to almost every heading. All four built their own app shell, and none had a data table, so each built its own. All of it went into a gap log in the repo.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="ink" footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">One-off pattern to component</p>
+      <h2>What every product rebuilt by hand moved into the library</h2>
+    </div>
+    <div class="deck-panels" data-columns="4">
+      <div class="deck-panel deck-in"><p class="deck-tag">App chrome</p><h3>Shell, top bar, page header</h3><p class="deck-panel-body deck-muted">Exported once a real app needed them, so no product writes its own.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">Data table</p><h3>RudiTable</h3><p class="deck-panel-body deck-muted">Sorting, linked rows, and an empty state that keeps the column headers in place.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">Forms</p><h3>RudiForm</h3><p class="deck-panel-body deck-muted">An error summary, plus a combo box, date pickers, a number field, and radios.</p></div>
+      <div class="deck-panel deck-in" style="--d:3"><p class="deck-tag">Status</p><h3>Toasts and detail</h3><p class="deck-panel-body deck-muted">Alert actions, a sparkline, and a description list.</p></div>
+    </div>
+    <div class="deck-spacer"></div>
+    <p class="deck-lede deck-in" style="--d:4">Each one shipped with its stories, tests, tokens with dark values, docs, and a changelog entry.</p>
+    <Fragment slot="notes">
+      <p>This is the outcome in the posting about a one-off pattern becoming a documented component. All four demo products rebuilt the app shell, so the shell, top bar, page header, and section header became library components. Every product built its own table, so the library got RudiTable, with sorting, linked rows, and an empty state drawn inside the table.</p>
+      <p>Nothing counted as done until it had a folder with the component, its stylesheet on component tokens, stories, and tests; new tokens with dark values; updated guidelines and a changelog entry; and the gap log row marked done.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="band" footer="Vitrea is a demo. All clinics, people, and shipments are made up.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Data-dense product screens</p>
+      <h2>A working app built only from the library</h2>
+    </div>
+    <div style="display:flex;gap:64px;align-items:flex-start">
+      <div class="deck-stack" style="width:688px">
+        <p><b>Vitrea.</b> A demo shipping app for fertility clinics: booking frozen-specimen transport and following each shipment’s temperature.</p>
+        <p><b>14 screens.</b> Shipments, booking, a dashboard, an ops board, an address book, and admin.</p>
+        <p><b>The rule.</b> If the library can’t do something, the fix goes into the library, not into the app.</p>
+      </div>
+      <Image class="deck-shot" src={shot('app/vitrea-detail-soft')} width={912} height={570} alt="A Vitrea shipment page in the Soft theme: a breadcrumb, the reference REF-24109 with status badges, a red alert saying the shipment is reading too warm with a See the temperature log button, From and To cards, a probe temperature card with a sparkline crossing a dashed threshold, tabs, a four-step chain-of-custody stepper, and a details list." />
+    </div>
+    <Fragment slot="notes">
+      <p>More demo pages would only have shown more components looking right. So I built Vitrea: a demo shipping app for fertility clinics. It's healthcare-adjacent and data-dense: shipments, booking, a shipment page with a live temperature trace, a dashboard, an ops board, and admin screens.</p>
+      <p>The rule is that every element is a library component. A stand-in in the app hides the gap, so the fix goes into the library. Vitrea installs the published npm package, so every fix had to ship in a release before the app could use it, the same way a product team would consume it.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="From the gap log, after the list of bugs Vitrea found.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Last-mile delivery</p>
+      <h2>Bugs that passed every unit, axe, and story test</h2>
+    </div>
+    <div class="deck-panels" data-columns="4">
+      <div class="deck-panel deck-in"><p class="deck-tag">Keyboard</p><h3>Arrow keys in tables</h3><p class="deck-panel-body">Text fields in table cells keep their arrow keys, and forms stop taking focus while someone types.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">Contrast</p><h3>1.3:1 to about 4.7:1</h3><p class="deck-panel-body">Form-control borders, and chart legends no longer set text in series colors.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">Screen readers</p><h3>Announced once</h3><p class="deck-panel-body">A kanban move is read once, by the card’s label, not twice by an id.</p></div>
+      <div class="deck-panel deck-in" style="--d:3"><p class="deck-tag">Narrow screens</p><h3>Fits at 375px</h3><p class="deck-panel-body">Tab lists, hidden labels, and kanban columns no longer push the page wider.</p></div>
+    </div>
+    <div class="deck-spacer"></div>
+    <p class="deck-lede deck-in" style="--d:4">Demo pages test how a component looks. Only a working app tests how it behaves.</p>
+    <Fragment slot="notes">
+      <p>The posting calls this last-mile delivery: the details that get lost between a design file and production. Vitrea found a different kind of bug than the demo pages did. A checkbox group that never passed its value down. Text fields in tables that lost their arrow keys to the grid. Field borders at 1.3 to 1 contrast. A kanban board that announced every move twice, by an internal id.</p>
+      <p>Every one of those passed the existing unit, axe, and story tests. Each fix went into the library, with a test that would have caught it.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="ink" footer="Code in the deep dive: joshuabriley.com/projects/rudiment-ui/deep-dive">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Before and after in code</p>
+      <h2>A theme used to mean editing components. Now it’s token values.</h2>
+    </div>
+    <div class="deck-cols">
+      <div class="deck-stack">
+        <h3>Before</h3>
+        <p class="deck-muted">Two brand themes kept their focus rings inside the component stylesheets, under a selector for each theme.</p>
+        <p class="deck-muted">Eleven stylesheets carried those overrides, so every new brand meant editing components.</p>
+      </div>
+      <div class="deck-stack">
+        <h3>After</h3>
+        <p class="deck-muted">I deleted every override. A checkbox border traces one value through three tiers, and the stylesheet reads only the last one.</p>
+      </div>
+    </div>
+    <div class="deck-flow">
+      <div class="deck-panel deck-in"><p class="deck-tag">Primitive</p><h3>neutral.500</h3><p class="deck-panel-body deck-muted">A raw gray.</p></div>
+      <span class="deck-arrow" aria-hidden="true">→</span>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">Semantic</p><h3>border.control</h3><p class="deck-panel-body deck-muted">What it’s for.</p></div>
+      <span class="deck-arrow" aria-hidden="true">→</span>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">Component</p><h3>checkbox.control-border</h3><p class="deck-panel-body deck-muted">One component’s value.</p></div>
+    </div>
+    <Fragment slot="notes">
+      <p>The posting asks for before and after work in code. Earlier versions shipped two brand themes that depended on overrides written into the component stylesheets. Eleven stylesheets had them, so a new brand meant editing components.</p>
+      <p>I removed those themes and deleted every override. Now every visual value is a --rudi custom property in one of three tiers. A checkbox border starts as a primitive gray, the semantic tier names it the control border, and the component tier hands it to the checkbox. The stylesheet reads only the component token. Most rebrands change only the semantic tier. The full before and after code is in the deep dive.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="band" footer="The same Vitrea shipment page in four of the library’s themes.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Stronger defaults</p>
+      <h2>A whole brand in one file of token overrides</h2>
+    </div>
+    <div class="deck-panels" data-columns="4" style="gap:24px">
+      {themes.map((t, i) => (
+        <div class="deck-stack deck-in" style={`--d:${i};gap:16px`}>
+          <Image class="deck-shot" src={shot(t.slug)} width={398} height={249} alt={t.alt} />
+          <h3>{t.title}</h3>
+        </div>
+      ))}
+    </div>
+    <p class="deck-lede">Vitrea changes no library source. Where tokens couldn’t reach, the library gained one, like a shared control height so every field and button lines up at 38px.</p>
+    <Fragment slot="notes">
+      <p>Vitrea was the test of the token claim. It doesn't change any library source. Its whole brand is one stylesheet of token overrides: a green-gray neutral ramp, a spruce brand color, Instrument Sans, and shadows tinted with the brand ink.</p>
+      <p>The library ships eight themes, including dark, Roomy, Soft, and Compressed, and the components follow. Compact changes only spacing and radius. Where a token was missing, the library gained one, such as a display font token and a shared control height. That's what stronger defaults means for product engineers: fields and buttons line up without anyone thinking about it.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="ink" footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Accessibility</p>
+      <h2>Behavior from React Aria, checked on every change</h2>
+    </div>
+    <div class="deck-panels">
+      <div class="deck-panel deck-in"><p class="deck-tag">01 · Behavior</p><h3>React Aria underneath</h3><p class="deck-panel-body deck-muted">Keyboard, focus, and screen reader behavior. Buttons take onPress, which covers mouse, touch, and keyboard.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">02 · Tests</p><h3>741 automatic checks</h3><p class="deck-panel-body deck-muted">Every component ships with render, keyboard, state, and axe checks.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">03 · Like a user</p><h3>Found by role and name</h3><p class="deck-panel-body deck-muted">Behavior tests find elements the way a screen reader user would.</p></div>
+    </div>
+    <div class="deck-spacer"></div>
+    <p class="deck-lede deck-muted">Vitrea passed axe on 13 pages in light and dark. No screen reader user has tested it yet.</p>
+    <Fragment slot="notes">
+      <p>The posting asks for WCAG in shipped components and issues caught before release. Rudiment wraps React Aria's hooks for keyboard, focus, and screen reader behavior, and exposes its own props on top. Buttons take onPress instead of onClick because React Aria's press events cover mouse, touch, and keyboard.</p>
+      <p>Every component ships with a test file covering render, keyboard, state, and axe, 741 checks in all, run on every change. Tests find elements by role and name. The limit, which I'll come back to: these are tools. No one who relies on a screen reader has used it yet.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="Storybook and the Figma library show the same RudiButton.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Docs, design, and releases</p>
+      <h2>Storybook and Figma describe the same component</h2>
+    </div>
+    <div style="display:flex;gap:40px;align-items:flex-start">
+      <Image class="deck-shot" src={shot('case/storybook-button')} width={736} height={460} alt="The Rudiment Storybook docs page for Button: a sidebar of components, a description saying when to use a button, a link, or RudiIconButton, a live Save changes button with Hide code and Copy code, and the start of an API reference table with the variant prop." />
+      <Image class="deck-shot" src={shot('case/figma-button')} width={600} height={460} alt="The Button page in the Rudiment UI Figma library: a description of when to use each variant, the import and RudiButton code with a Storybook path, a grid of button variants, sizes, and states, and examples including Save changes, Cancel, Export, Delete, Continue, Saving, and Focused." />
+    </div>
+    <div class="deck-cols" style="gap:40px">
+      <p><b>Same names, same API.</b> The Figma page shows the import, the props, and its Storybook path.</p>
+      <p><b>Releases.</b> Semantic versioning to npm, with a Keep a Changelog entry for every change.</p>
+    </div>
+    <Fragment slot="notes">
+      <p>On the left is the Storybook docs page for Button: when to use it, a live example with its code, and the API reference with every prop and its default. On the right is the same button in the Figma library, which mirrors the code. Variant, size, and state are Figma variants, and the page shows the import and the Storybook path, so a designer and an engineer are looking at the same thing.</p>
+      <p>Releases follow semantic versioning, with a changelog in the Keep a Changelog format, so a team can tell a breaking change from a fix.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="band" footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Docs a coding agent can read</p>
+      <h2>An API reference generated from the source, so it can’t drift</h2>
+    </div>
+    <div class="deck-panels" data-columns="4">
+      <div class="deck-panel deck-in"><p class="deck-tag">Text</p><h3>llms.txt files</h3><p class="deck-panel-body">Conventions, an index, and the full prop reference, rebuilt on every build.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">Data</p><h3>components.json</h3><p class="deck-panel-body">Every component, part, prop, and default.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">Server</p><h3>MCP, in the package</h3><p class="deck-panel-body">Answers from the installed version. No network, no account.</p></div>
+      <div class="deck-panel deck-in" style="--d:3"><p class="deck-tag">Test</p><h3>Docs fail the build</h3><p class="deck-panel-body">An undocumented export or a wrong @default fails a unit test.</p></div>
+    </div>
+    <div class="deck-spacer"></div>
+    <p class="deck-lede deck-in" style="--d:4">An agent that can’t look up the API guesses, and brings back the inline styles the gap log removed.</p>
+    <Fragment slot="notes">
+      <p>Teams increasingly ask a coding agent for the first draft of a screen. An agent that can't look up a library's API guesses at props or falls back to raw markup and inline styles, which brings back exactly the workarounds the gap log was removing.</p>
+      <p>So instead of writing separate docs for agents, which would drift, every build turns the JSDoc on each component and prop into files in the package, and a small MCP server answers from them. A unit test fails if an export is undocumented. The same reference helps human engineers ship faster.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="Designs by Frontend Mentor. The kanban app is live at rudi-kanban.netlify.app.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Tested on designs I didn’t make</p>
+      <h2>Five apps built from someone else’s Figma files</h2>
+    </div>
+    <div style="display:flex;gap:64px;align-items:flex-start">
+      <div class="deck-stack" style="width:688px">
+        <p><b>How.</b> A coding agent built each Frontend Mentor challenge from the install guide, the MCP server, and the challenge’s Figma file.</p>
+        <p><b>Kanban.</b> 24 kinds of Rudiment component, the design applied through token overrides, and 7 custom pieces, each logged with the reason.</p>
+        <p><b>Across all five.</b> 53 gaps written down. Some kept coming back, like a bottom tab bar.</p>
+      </div>
+      <Image class="deck-shot" src={shot('case/kanban-desktop-board-dark')} width={912} height={570} alt="The kanban app in its dark theme: the Platform Launch board with Todo, Doing, and Done columns of dark task cards, the sidebar board list, and the light and dark switch turned on." />
+    </div>
+    <Fragment slot="notes">
+      <p>Vitrea was my own design, so the next test was designs I didn't make. Frontend Mentor shares real Figma files for their challenges. A coding agent built five of them, a note-taking app, a foreign exchange checker, a kanban board, a personal finance app, and a mood tracker, working only from Rudiment's docs and the Figma file.</p>
+      <p>It used library components wherever it could and logged each place it had to fall back to Tailwind or plain HTML. The kanban app used 24 kinds of Rudiment component and needed custom UI in seven places. Across the five apps that's 53 gaps, and the ones that repeat, like a bottom tab bar and an icon slot for inputs, tell me what to build next.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="ink" footer="Measured against my own builds and review, not outside teams.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Results</p>
+      <h2>From 476 one-off styles to none</h2>
+    </div>
+    <div class="deck-stats">
+      <div class="deck-in"><div class="deck-stat-value">0</div><p class="deck-stat-label">one-off style fixes in Vitrea’s 14 screens</p><p class="deck-stat-note">The older demo pages needed 476</p></div>
+      <div class="deck-in" style="--d:1"><div class="deck-stat-value">905</div><p class="deck-stat-label">pieces of Vitrea’s screens</p><p class="deck-stat-note">All from the library, except the logo</p></div>
+      <div class="deck-in" style="--d:2"><div class="deck-stat-value">741</div><p class="deck-stat-label">automatic checks on every change</p><p class="deck-stat-note">Including axe, before release</p></div>
+    </div>
+    <div class="deck-cols">
+      <div class="deck-stack"><h3>For engineers</h3><p class="deck-muted">Tables, forms, date pickers, notifications, and app layout ready to use.</p></div>
+      <div class="deck-stack"><h3>For designers</h3><p class="deck-muted">A whole brand from one file, and eight themes without touching components.</p></div>
+    </div>
+    <Fragment slot="notes">
+      <p>The early demo pages needed 476 inline styles. Vitrea's 14 screens needed none, and all 905 pieces of those screens come from the library, except the logo. 741 automatic checks run on every change.</p>
+      <p>For engineers, that means the common product patterns are ready to use. For people using the apps, arrow keys work in tables, screen readers announce a move once, and field borders are visible. For designers, a brand is one file. These numbers come from my own builds and review, not an outside team.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="accent" footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">The edges</p>
+      <h2>What I can’t claim yet</h2>
+    </div>
+    <div class="deck-cols">
+      <div class="deck-stack">
+        <p><b>No outside team yet.</b> I wrote the library and the apps, so the gaps are the ones I hit. It’s still marked beta.</p>
+        <p><b>Tools, not people.</b> Axe runs in the tests, but no screen reader user has tested it.</p>
+      </div>
+      <div class="deck-stack">
+        <p><b>Section themes stop at overlays.</b> Dialogs and menus drawn at the page root don’t pick up a section’s theme.</p>
+        <p><b>One large bundle.</b> 336 KB gzipped. Per-component entry points would let apps load less.</p>
+      </div>
+    </div>
+    <Fragment slot="notes">
+      <p>Where it falls short. The biggest one: no team other than me has built a real screen with it, so the gaps found are the ones I ran into. That's the next test.</p>
+      <p>Axe runs in the library's tests, but no one who relies on a screen reader has used it. A theme set on one section doesn't reach dialogs and menus drawn at the page root, so Vitrea sets its theme on the whole page. And Vitrea's build was a single chunk, 1.16 MB or 336 KB gzipped; per-component entry points would fix that.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="band" footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Where Rudiment stops</p>
+      <h2>Vue, Web Components, and larger teams come from other work</h2>
+    </div>
+    <div class="deck-panels">
+      <div class="deck-panel deck-in"><p class="deck-tag">Berxi · Vue and Nuxt</p><h3>A Vue library 14 developers built on</h3><p class="deck-panel-body">Props, variants, and slots, a Nuxt docs site, Cypress tests, and semver.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">Travelers · Design system</p><h3>Web Components, published</h3><p class="deck-panel-body">Accessible Stencil components for about 3,500 designers and engineers, as HTML and CSS, React, and Web Components.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">VMSpark · Rails and HTMX</p><h3>Custom elements, server-rendered</h3><p class="deck-panel-body">Thirteen native custom elements that Rails renders and HTMX can swap.</p></div>
+    </div>
+    <p class="deck-lede">The approach carries over: tokens for brand, components for behavior, and a real app to find the gaps.</p>
+    <Fragment slot="notes">
+      <p>Rudiment is React, used only by me, and not distributed as Web Components. Here's where I've done the rest. At Berxi I built a Vue and Nuxt component library that fourteen developers built on, with documented props, variants, and slots, Cypress tests, and semantic versioning.</p>
+      <p>At Travelers I build and maintain accessible Stencil Web Components for a design system used by about 3,500 designers and engineers, published for HTML and CSS, React, and native Web Components. I automated Storybook story generation and Figma Code Connect mapping. At VMSpark, thirteen custom elements are rendered by Rails and swapped by HTMX, which is the same problem as a Vue library serving Django and HTMX pages.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">How it maps to the role</p>
+      <h2>The outcomes in the posting, and where I’ve already done them</h2>
+    </div>
+    <table class="deck-table">
+      <thead><tr><th scope="col">Success outcome</th><th scope="col">What I’ve done</th></tr></thead>
+      <tbody>
+        <tr><td class="deck-key">A one-off pattern becomes a documented component</td><td>App shells and tables every product rebuilt, now in the library with stories and docs</td></tr>
+        <tr><td class="deck-key">A critical workflow is easier to understand</td><td>Vitrea’s shipment page: alert, temperature trace, and custody steps from library parts</td></tr>
+        <tr><td class="deck-key">Vue and HTMX surfaces share components</td><td>Web Components at Travelers, custom elements with HTMX at VMSpark</td></tr>
+        <tr><td class="deck-key">Accessibility caught before release</td><td>React Aria, and axe and keyboard checks in every component’s tests</td></tr>
+        <tr><td class="deck-key">Engineers ship faster with stronger defaults</td><td>Token themes, a shared control height, and an API reference agents can read</td></tr>
+      </tbody>
+    </table>
+    <Fragment slot="notes">
+      <p>To close the loop, here are the five success outcomes from the posting, with where I've already done each. Most of it is Rudiment. The Vue and HTMX row is Travelers and VMSpark.</p>
+      <p>If I joined, I'd start the way I did here: build real screens with the system, log every place they have to leave it, and fix the most common gaps in the library first, because that's where product engineers lose the most time.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="ink" footer="joshuabriley.com/projects/rudiment-ui">
+    <p class="deck-eyebrow">Rudiment UI</p>
+    <div class="deck-spacer"></div>
+    <p class="deck-lede deck-in">Build real screens with the system, write down every place they leave it, and fix the library, not the screen.</p>
+    <div class="deck-spacer"></div>
+    <h2 class="deck-in" style="--d:2">Questions?</h2>
+    <Fragment slot="notes">
+      <p>The case study, the deep dive with the before and after code, the five Frontend Mentor apps, and the repo with the gap log and changelog are all linked from joshuabriley.com/projects/rudiment-ui.</p>
+      <p>Happy to go deeper on any part: the token tiers, the React Aria API choices, the MCP server, or how I'd apply the same approach to a Vue library that also ships Web Components.</p>
+    </Fragment>
+  </Slide>
+
+</PresentationLayout>

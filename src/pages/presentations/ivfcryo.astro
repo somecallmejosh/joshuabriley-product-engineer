@@ -1,0 +1,388 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import PresentationLayout from '~/layouts/PresentationLayout.astro';
+import Slide from '~/layouts/PresentationSlide.astro';
+import Logo from '~/components/primitives/Logo.astro';
+
+// Interview deck: the IVFCRYO case study, mapped to the same Senior Design
+// Engineer posting as the Berxi, VMSpark and Rudiment UI decks (Vue design
+// system distributed as Web Components into Django and HTMX pages). Facts come
+// from the case study and deep dive: src/pages/projects/ivfcryo.astro and
+// ivfcryo/deep-dive.astro. Don't add numbers or quotes that aren't there.
+const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/projects/ivfcryo/app/*.png', { eager: true });
+const shot = (slug: string) => shots[`../../assets/projects/ivfcryo/app/${slug}.png`].default;
+const footer = 'IVFCRYO case study';
+
+const phones = [
+  { slug: 'phone-detail', title: 'Shipment', alt: 'A shipment on a phone: the title, invoice and Edit buttons, a vertical custody timeline with In transit in progress and a requested delivery time, then pickup, delivery, service, and quoted price.' },
+  { slug: 'phone-list-active', title: 'Shipments', alt: 'The shipments list on a phone: Export and New Shipment buttons, four stage tiles in a two-by-two grid with In transit selected, and stacked search and company filters.' },
+  { slug: 'phone-new-shipment', title: 'New shipment', alt: 'The new-shipment form on a phone, with the company pickers stacked in one column.' },
+  { slug: 'phone-public-tracking', title: 'Public tracking', alt: 'The public tracking page on a phone: shipment title, an In transit chip and reference number, then a vertical custody timeline from Created to Delivered, followed by From and To clinic names and cities.' },
+];
+---
+
+<PresentationLayout
+  title="IVFCRYO: getting five parties ready before frozen embryos ship | Joshua Briley"
+  description="An interview presentation on IVFCRYO, a shipping app for fertility clinics, and the component system under it."
+  project="ivfcryo"
+>
+
+  <Slide tone="ink" wordmark={false} footer="Joshua Briley · Product designer and front-end lead, IVFCRYO" footerEnd="joshuabriley.com/projects/ivfcryo">
+    <Logo tone="inverse" class="deck-wordmark deck-in" />
+    <div class="deck-spacer"></div>
+    <div class="deck-head">
+      <p class="deck-eyebrow deck-in" style="--d:1">Interview · Senior Design Engineer</p>
+      <h1 class="deck-in" style="--d:2">IVFCRYO: getting five parties ready before frozen embryos ship</h1>
+    </div>
+    <p class="deck-lede deck-muted deck-in" style="--d:3">A shipping app for fertility clinics, the audit that rebuilt its front end on shared components, and the prototype that talked us out of one-click shipping.</p>
+    <Fragment slot="notes">
+      <p>IVFCRYO ships frozen embryos and other fertility specimens between clinics. A missed temperature drop can cost someone their only remaining embryo. I designed the product and owned the front end, and I worked with their engineers on the data model and the integrations.</p>
+      <p>I picked this one because it's a healthcare product with dense, high-stakes screens, and because it's where I fixed problems at the right level: in a feature, in shared code, or in the component system. It's Rails and Alpine, not Vue, so where it doesn't cover something in the posting, I'll say so and point to where I've done it.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">The role, mapped to this project</p>
+      <h2>The posting, and where IVFCRYO shows it</h2>
+    </div>
+    <table class="deck-table">
+      <thead><tr><th scope="col">The posting asks for</th><th scope="col">Evidence from IVFCRYO</th><th scope="col">Slide</th></tr></thead>
+      <tbody>
+        <tr><td class="deck-key">Deciding what the right interaction is</td><td>Interviews, and a timed prototype that dropped one-click shipping</td><td class="deck-ref">4</td></tr>
+        <tr><td class="deck-key">Before and after, in code</td><td>An audit of 226 views, rebuilt on tokens and shared components</td><td class="deck-ref">5–6</td></tr>
+        <tr><td class="deck-key">A critical workflow made easier</td><td>Booking a shipment, with a readiness check and a live summary</td><td class="deck-ref">7</td></tr>
+        <tr><td class="deck-key">Last-mile states</td><td>Loading, empty, error, disabled, locked, and keyboard</td><td class="deck-ref">8</td></tr>
+        <tr><td class="deck-key">WCAG in shipped components</td><td>Contrast, focus, live regions, and a screen reader user’s testing</td><td class="deck-ref">10</td></tr>
+        <tr><td class="deck-key">Server-rendered, data-dense healthcare</td><td>Rails pages with Alpine, telemetry, and custody records</td><td class="deck-ref">13</td></tr>
+        <tr><td class="deck-key">Vue, Web Components, 10+ engineers</td><td>Not at IVFCRYO. Covered at Berxi, Travelers, and VMSpark</td><td class="deck-ref">16</td></tr>
+      </tbody>
+    </table>
+    <Fragment slot="notes">
+      <p>This is the map for the talk. Each row is a line from the posting, the evidence from IVFCRYO, and the slide where I cover it.</p>
+      <p>The last row is the honest gap. IVFCRYO is server-rendered Rails with Alpine, the components are Rails partials and helpers rather than Vue or Web Components, and four other developers worked on it, not ten. Slide 16 covers where I've done those.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="band" footer="Shipment detail. Clinics and readings are sample data.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">The problem</p>
+      <h2>The hard part wasn’t tracking the courier</h2>
+    </div>
+    <div style="display:flex;gap:64px;align-items:flex-start">
+      <div class="deck-stack" style="width:688px">
+        <p><b>Five parties, one shipment.</b> The patient, two clinics, a courier, and IVFCRYO each have to be ready before pickup.</p>
+        <p><b>Scheduled first, ready later.</b> Couriers were booked before every party had signed off, and the gaps showed up as support calls.</p>
+        <p><b>An app that had grown unevenly.</b> 226 views with no shared rules for buttons, inputs, or status.</p>
+      </div>
+      <Image class="deck-shot" src={shot('app-detail')} width={800} height={640} alt="The shipment detail page: a four-step custody timeline with In transit current, a key-facts strip for pickup, delivery, service, and quoted price, then sensor data with a large −192.9 °C probe readout, a temperature chart below a dashed set-point line marked “All 12 below set-point”, ambient readings, and a live map. A side panel lists shipment details and staff comments." />
+    </div>
+    <Fragment slot="notes">
+      <p>As Don, the owner, put it, a shipment looks like one transaction to the patient, but it's actually a chain of separate responsibilities. The patient authorizes and pays, the sending clinic releases the specimens, the receiving clinic confirms intake, a courier hand-carries the unit, and IVFCRYO provides the monitored shipping unit and coordinates.</p>
+      <p>Daryl, the COO, called scheduling first and hoping everything else is done before pickup one of the worst patterns in the business. On top of that, the app had grown to 226 views with no shared rules. This screen is the after: custody status first, then the key facts, the temperature trace, and the map.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="Josh’s timings with customers on the prototype, before launch.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Deciding the right interaction</p>
+      <h2>A timed prototype talked us out of one-click shipping</h2>
+    </div>
+    <div class="deck-cols">
+      <table class="deck-table">
+        <thead><tr><th scope="col">Task in the prototype</th><th scope="col">Time</th></tr></thead>
+        <tbody>
+          <tr><td class="deck-key">Setting up all the defaults</td><td>About 10 minutes</td></tr>
+          <tr><td class="deck-key">A shipment with no defaults set</td><td>About 30 seconds</td></tr>
+          <tr><td class="deck-key">A shipment where the defaults matched</td><td>About 10 seconds</td></tr>
+          <tr><td class="deck-key">A shipment where a default had to change</td><td>Over 2 minutes</td></tr>
+        </tbody>
+      </table>
+      <div class="deck-stack">
+        <p><b>About 30 matching shipments</b> to recover the setup time. Most customers shipped far fewer in a year.</p>
+        <p><b>What shipped instead.</b> Four or five clicks per shipment, choosing each facility and container, with instructions saved per facility.</p>
+        <p><b>Fewer mistakes.</b> Customers made each choice themselves, so there was no wrong default to miss.</p>
+      </div>
+    </div>
+    <Fragment slot="notes">
+      <p>The posting asks for someone who helps decide what the right interaction is, not just builds it. Stakeholders pushed hard for one-click shipping: set defaults once, then every shipment is one click. Customers liked the idea too.</p>
+      <p>So I prototyped it and timed several customers. A matching shipment saved about 20 seconds, the setup took about 10 minutes, and a default that didn't fit took over two minutes to undo. They'd need about 30 matching shipments to break even. After a lot of persuading, stakeholders agreed to drop it. After launch we reviewed the flow in Hotjar every week.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="ink" footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Before: the front-end audit</p>
+      <h2>226 views, and no shared rules for buttons, inputs, or status</h2>
+    </div>
+    <div class="deck-panels" data-columns="4">
+      <div class="deck-panel deck-in"><p class="deck-tag">Buttons</p><h3>30 class combinations</h3><p class="deck-panel-body deck-muted">Including white on orange at 2.6:1, which fails WCAG AA.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">Inputs</p><h3>4 ways to style one</h3><p class="deck-panel-body deck-muted">Plus 14 one-off input class strings.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">One-offs</p><h3>115 inline styles</h3><p class="deck-panel-body deck-muted">Plus 7 style blocks in views and 19 hand-drawn SVG icons.</p></div>
+      <div class="deck-panel deck-in" style="--d:3"><p class="deck-tag">Status</p><h3>Red meant pending</h3><p class="deck-panel-body deck-muted">A normal state looked like an error.</p></div>
+    </div>
+    <div class="deck-spacer"></div>
+    <p class="deck-lede deck-in" style="--d:4">I kept the brand, every route, and every form field name, so nothing outside the front end had to change.</p>
+    <Fragment slot="notes">
+      <p>Before touching a screen, I audited the front end. Thirty button class combinations, four ways to style an input, 115 inline styles, and red used for pending, so a normal state looked like an error.</p>
+      <p>The audit also found security holes: leftover pages that let any signed-in clinic edit every company and user, and shipments you could open by guessing an ID. Those got fixed first, with request specs to keep them closed. Then I rebuilt the front end without changing the brand, a route, or a form field name, so the backend team wasn't blocked.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="Code for the custody helper and its spec is in the deep dive: joshuabriley.com/projects/ivfcryo/deep-dive">
+    <div class="deck-head">
+      <p class="deck-eyebrow">One-off pattern to component</p>
+      <h2>Repeated markup became shared partials and helpers</h2>
+    </div>
+    <div class="deck-panels">
+      <div class="deck-panel deck-in"><p class="deck-tag">Shared components</p><h3>10 partials across 65 views</h3><p class="deck-panel-body">Buttons, fields, cards, headers, badges, alerts, tables, and empty states, on design tokens. Buttons have four variants and four sizes.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">Rules in one place</p><h3>One custody helper, seven pages</h3><p class="deck-panel-body">One helper decides which stage is done, current, or upcoming. The partial only draws what it returns.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">Docs</p><h3>A style guide in the app</h3><p class="deck-panel-body">Every component in every state, so a token change shows everything it affects.</p></div>
+    </div>
+    <div class="deck-spacer"></div>
+    <p class="deck-lede deck-in" style="--d:3">The rule that a planned time is never shown as an actual one is one line of the helper and one assertion in its spec.</p>
+    <Fragment slot="notes">
+      <p>This is the outcome in the posting about a one-off pattern becoming a reusable component. Shared pieces are ERB partials and helpers, like status_badge, ui_button, and custody_stages. Ten partials are used across 65 views.</p>
+      <p>The custody timeline is the best example. It appears on seven pages, and they can't disagree about where a shipment is. One helper decides each stage's state, and its spec checks the rule that matters most: a scheduled or requested time is never shown as if it happened. A development-only style guide shows every component in every state.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="band" footer="New shipment, from the seeded demo account.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">A critical workflow</p>
+      <h2>Booking a shipment says what’s still missing</h2>
+    </div>
+    <div style="display:flex;gap:64px;align-items:flex-start">
+      <div class="deck-stack" style="width:688px">
+        <p><b>Readiness is a status.</b> A courier can only be scheduled once every party’s check is confirmed.</p>
+        <p><b>A summary that follows the form.</b> Route, package, service, and quote fill in as the customer chooses.</p>
+        <p><b>The disabled button explains itself.</b> “To submit, choose a package and a service, then agree to the terms.”</p>
+      </div>
+      <Image class="deck-shot" src={shot('app-new-shipment')} width={800} height={640} alt="The new-shipment page: Ships from and Ships to company pickers with search, three package cards with line drawings and dimensions, and a sticky Summary panel showing the route, pickup date, unselected package and service, an empty quote, a terms checkbox, and a disabled Book shipment button with the hint “To submit, choose a package and a service, then agree to the terms.”" />
+    </div>
+    <Fragment slot="notes">
+      <p>The posting describes a critical workflow made easier to understand through its interaction, hierarchy, and edge states. Here that's booking. Every interview named the same first fix: a readiness check before a courier is scheduled. A shipment moves from awaiting readiness to ready only after every party's check is confirmed, and requested, provisional, and confirmed are separate states.</p>
+      <p>Beside the form, six summary rows fill in as the customer chooses, and one sentence says what's still missing. A disabled button with no reason is one of the most common unfinished details, so this one tells you exactly what it's waiting for.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Last-mile delivery</p>
+      <h2>The states a design file usually leaves out</h2>
+    </div>
+    <div class="deck-panels" data-columns="4">
+      <div class="deck-panel deck-in"><p class="deck-tag">Loading and success</p><h3>Labels and quotes</h3><p class="deck-panel-body">Show when they’re working, done, or failed.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">Error</p><h3>Nothing typed is lost</h3><p class="deck-panel-body">A failed booking keeps its values and shows errors next to their fields. Forms block double-submits.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">Empty</p><h3>Explains the stage</h3><p class="deck-panel-body">Empty lists say how shipments reach that stage. Bad tracking links get a recovery page.</p></div>
+      <div class="deck-panel deck-in" style="--d:3"><p class="deck-tag">Keyboard</p><h3>/ to search</h3><p class="deck-panel-body">Filters are a real form, so Enter works. Menus close on Escape and return focus.</p></div>
+    </div>
+    <div class="deck-spacer"></div>
+    <p class="deck-lede deck-in" style="--d:4">A delivered shipment locks, and the page says why, so staff don’t wonder whether it’s broken.</p>
+    <Fragment slot="notes">
+      <p>This is the last-mile list in the posting: loading, empty, error, success, disabled, and keyboard states. Labels and quotes show working, done, or failed. A failed booking keeps everything typed and puts errors next to their fields. Empty states explain how shipments reach each stage, and a bad tracking link gets a recovery page instead of a dead end.</p>
+      <p>For keyboard users, slash searches any list, and filters are a real form, so Enter submits. Once a shipment is delivered, its record locks and the page explains why, which matters for the guarantee claims that depend on it.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="ink" footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Visual and interaction judgment</p>
+      <h2>Each visual rule traces back to a problem in the audit</h2>
+    </div>
+    <div class="deck-panels">
+      <div class="deck-panel deck-in"><p class="deck-tag">Color</p><h3>Navy means you can click it</h3><p class="deck-panel-body deck-muted">Navy is only for actions and links, at 11:1. Orange no longer carries button text.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">Status</p><h3>Every status has a shape</h3><p class="deck-panel-body deck-muted">Each chip has a glyph as well as a color. Pending moved from red to amber.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">Hierarchy</p><h3>One primary action per page</h3><p class="deck-panel-body deck-muted">Breadcrumbs on 27 nested pages replaced scattered Back buttons.</p></div>
+      <div class="deck-panel deck-in" style="--d:3"><p class="deck-tag">Numbers</p><h3>Readouts line up</h3><p class="deck-panel-body deck-muted">Tabular figures, so temperatures, times, and prices compare at a glance.</p></div>
+      <div class="deck-panel deck-in" style="--d:4"><p class="deck-tag">Time</p><h3>Planned times are labeled</h3><p class="deck-panel-body deck-muted">“Scheduled” or “Requested”, so they aren’t read as actual times.</p></div>
+      <div class="deck-panel deck-in" style="--d:5"><p class="deck-tag">Data</p><h3>Keep the warmest reading</h3><p class="deck-panel-body deck-muted">The chart keeps each interval’s warmest point, so a spike can’t be averaged away.</p></div>
+    </div>
+    <Fragment slot="notes">
+      <p>The posting asks for someone who can see why an interface feels unfinished and turn that into a concrete change. These are the rules that came out of the audit. Navy only marks things you can click, at 11 to 1 contrast. Every status chip has a glyph, and pending stopped being red.</p>
+      <p>The last one is my favorite because it's a data decision, not a styling one. A temperature chart that averages each interval can hide a short warm spike, and for frozen embryos that spike is the thing you need to see. So the chart keeps the warmest reading in each interval.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="band" footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Accessibility</p>
+      <h2>Built into the components, then tested by a person</h2>
+    </div>
+    <div class="deck-panels">
+      <div class="deck-panel deck-in"><p class="deck-tag">01 · Contrast</p><h3>2.6:1 to 11:1</h3><p class="deck-panel-body">White on orange buttons replaced by navy actions.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">02 · Focus and announcements</p><h3>In the components</h3><p class="deck-panel-body">Focus moves when a component opens or closes, and updates are announced in a live region. The account menu keeps aria-expanded in step.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">03 · People</p><h3>Tested before and after launch</h3><p class="deck-panel-body">A legally blind customer used the forms with a screen reader.</p></div>
+    </div>
+    <div class="deck-spacer"></div>
+    <p class="deck-lede deck-in" style="--d:3">Those sessions found errors not tied to their fields, keyboard problems, and missed announcements. Each fix went into the shared components.</p>
+    <Fragment slot="notes">
+      <p>The posting asks for WCAG in shipped components, not just design reviews. The fixes live in the components: contrast, focus that moves when something opens or closes, and status updates announced in a live region.</p>
+      <p>The part I'm proudest of is the testing. A legally blind customer had trouble with the old shipping form on IVFCRYO's website. They tested the new forms with a screen reader before and after launch, and found form errors that weren't tied to their fields, keyboard problems, and missed announcements. Because the fixes went into shared partials, they reached every form at once.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="Josh’s own scoring against Nielsen’s ten heuristics, with a file and line cited for each finding.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Caught before release</p>
+      <h2>Every flow scored before and after, with a bar of 8</h2>
+    </div>
+    <div class="deck-cols">
+      <table class="deck-table">
+        <thead><tr><th scope="col">Flow</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+        <tbody>
+          <tr><td class="deck-key">New shipment</td><td>4.9</td><td>8.9</td></tr>
+          <tr><td class="deck-key">Home, detail, public pages</td><td>4.8</td><td>8.9</td></tr>
+          <tr><td class="deck-key">Admin shipment edit</td><td>4.4</td><td>8.7</td></tr>
+          <tr><td class="deck-key">Address book, users, templates</td><td>4.8</td><td>8.9</td></tr>
+          <tr><td class="deck-key">Shipments list</td><td>6.0</td><td>8.8</td></tr>
+        </tbody>
+      </table>
+      <div class="deck-stack">
+        <p><b>Error prevention: 2 to 9.</b> Delete needs confirmation, package types in use can’t be deleted, and forms block double-submits.</p>
+        <p><b>Recovering from errors: 2 to 9.</b> Failed bookings keep what was typed, and errors appear inline.</p>
+        <p><b>Fixes went into shared components first,</b> so one change raised several flows.</p>
+      </div>
+    </div>
+    <Fragment slot="notes">
+      <p>To catch issues before release rather than after, I scored all eight flows against Nielsen's ten heuristics, with a file and line cited for every finding. The bar was 8 or above everywhere. This table shows five of the eight; the other three went from about 5 or 6 to 8.8.</p>
+      <p>The biggest jumps were error prevention and error recovery, both from 2 to 9. Fixes went into the shared components first, which is the same judgment the posting describes: fix it in the feature, in shared code, or in the system, depending on where the problem actually lives.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="ink" footer="Every main screen, at 390 pixels wide.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Responsive behavior</p>
+      <h2>People check shipments away from a desk</h2>
+    </div>
+    <div class="deck-panels" data-columns="4" style="gap:48px">
+      {phones.map((p, i) => (
+        <div class="deck-stack deck-in" style={`--d:${i};gap:16px;align-items:center`}>
+          <Image class="deck-shot" src={shot(p.slug)} width={240} height={519} alt={p.alt} />
+          <h3>{p.title}</h3>
+        </div>
+      ))}
+    </div>
+    <Fragment slot="notes">
+      <p>Patients, embryologists, and couriers check shipments on their phones, so every main screen was checked at 390 pixels wide with no sideways scrolling. Grids reflow into fewer columns: the stage tiles go two by two, the filters go full width, and the custody timeline turns vertical.</p>
+      <p>One gap I'll come back to: these were checked in automated captures, not on real devices with a screen reader.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="band" footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Server-rendered product code</p>
+      <h2>Rails draws the page, and Alpine adds the behavior</h2>
+    </div>
+    <div class="deck-cols">
+      <div class="deck-stack">
+        <p><b>Why Alpine.</b> Four other developers worked mostly on the data model and integrations. A widget is a few attributes in the ERB view that draws it, so they could change one without learning a separate JavaScript layer.</p>
+        <p><b>Small.</b> 9 files and about 1,400 lines of the app’s own JavaScript, most of it the booking form. No build step, and it kept working through the upgrade to Rails 7.2.</p>
+      </div>
+      <div class="deck-stack">
+        <p><b>The integrations.</b> Sensor telemetry, ShipEngine, SendGrid, Twilio, and Devise with two-factor sign-in, each behind its own service object.</p>
+        <p><b>Four alert levels.</b> Normal, early warning, required action, and emergency, each with an assigned responder, so staff keep trusting the alerts.</p>
+      </div>
+    </div>
+    <Fragment slot="notes">
+      <p>The posting mentions lighter-weight, server-driven parts of the product on Django templates. IVFCRYO is that kind of product on Rails. Pages are rendered by Rails and styled with Tailwind, and Alpine adds the interactive parts inside the markup that draws them. I chose Alpine so the front end stayed in files the whole team already edits.</p>
+      <p>I turned the interviews into the shipment stages and readiness check the backend enforces, and I set the alert requirements. Daryl warned that staff stop trusting a device that sends false or unhelpful notifications, so each of the four alert levels has an assigned responder.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="ink" footer="Support calls and shipping errors reported by IVFCRYO, 90 days after launch.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Results</p>
+      <h2>Fewer calls, fewer errors, and easier tasks</h2>
+    </div>
+    <div class="deck-stats">
+      <div class="deck-in"><div class="deck-stat-value">75%</div><p class="deck-stat-label">fewer support calls</p><p class="deck-stat-note">Reported by IVFCRYO, 90 days after launch</p></div>
+      <div class="deck-in" style="--d:1"><div class="deck-stat-value">55%</div><p class="deck-stat-label">fewer shipping errors</p><p class="deck-stat-note">Reported by IVFCRYO, 90 days after launch</p></div>
+      <div class="deck-in" style="--d:2"><div class="deck-stat-value">8.8/10</div><p class="deck-stat-label">ease-of-use score across 8 key tasks</p><p class="deck-stat-note">Up from 5.3 in the same review before the redesign</p></div>
+    </div>
+    <div class="deck-cols">
+      <div class="deck-stack"><h3>For patients and clinics</h3><p class="deck-muted">They can see when both clinics have signed off, and fix their own mistakes without calling support.</p></div>
+      <div class="deck-stack"><h3>For IVFCRYO staff</h3><p class="deck-muted">Every client’s shipments by readiness state, and a named person on every handoff.</p></div>
+    </div>
+    <Fragment slot="notes">
+      <p>IVFCRYO reported 75 percent fewer support calls and 55 percent fewer shipping errors 90 days after launch. The ease-of-use score across eight key tasks went from 5.3 to 8.8.</p>
+      <p>Most of the drop in calls came from one change: patients could see that both clinics had signed off, so they didn't have to call to ask. Staff see every client's shipments by readiness state, and a shipment isn't closed until the receiving staff accept it.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="accent" footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">The edges</p>
+      <h2>What still falls short</h2>
+    </div>
+    <div class="deck-cols">
+      <div class="deck-stack">
+        <p><b>Screen reader updates are too frequent.</b> The tracker updates every 60 seconds, so a new announcement starts before the last one ends. I’d change the default.</p>
+        <p><b>Two carriers, one label.</b> Both were announced the same way. I’d name each carrier.</p>
+      </div>
+      <div class="deck-stack">
+        <p><b>No bulk actions or saved views.</b> Staff still handle shipments one at a time.</p>
+        <p><b>No real-device pass.</b> Phone layouts were checked in automated captures, not with a screen reader on a phone.</p>
+      </div>
+    </div>
+    <Fragment slot="notes">
+      <p>Both screen reader issues come from the same root cause: live data from several sources, with no early rule for how often to announce it or how to word it. A setting slows the tracker updates down, but the default should change. With two carriers, a screen reader user couldn't tell which one had the shipment.</p>
+      <p>Still open: staff handle shipments one at a time, which needs a product decision about which queues get bulk actions, and the phone layouts still need a keyboard and screen reader pass on real devices.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="band" footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Where IVFCRYO stops</p>
+      <h2>Vue, Web Components, and larger teams come from other work</h2>
+    </div>
+    <div class="deck-panels">
+      <div class="deck-panel deck-in"><p class="deck-tag">Berxi · Vue and Nuxt</p><h3>A Vue library 14 developers built on</h3><p class="deck-panel-body">Props, variants, and slots, a Nuxt docs site, Cypress tests, and semver.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">Travelers · Design system</p><h3>Web Components, published</h3><p class="deck-panel-body">Accessible Stencil components for about 3,500 designers and engineers, as HTML and CSS, React, and Web Components.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">VMSpark · Rails and HTMX</p><h3>Custom elements, server-rendered</h3><p class="deck-panel-body">Thirteen native custom elements that Rails renders and HTMX can swap.</p></div>
+    </div>
+    <p class="deck-lede">The approach carries over: audit first, put the rules in shared components, and fix each problem at the level where it lives.</p>
+    <Fragment slot="notes">
+      <p>IVFCRYO's components are Rails partials and helpers, not Vue or Web Components, and the team was five developers. Here's where I've done the rest. At Berxi I built a Vue and Nuxt component library that fourteen developers built on, with documented props, variants, and slots, Cypress tests, and semantic versioning.</p>
+      <p>At Travelers I build and maintain accessible Stencil Web Components for a design system used by about 3,500 designers and engineers, published for HTML and CSS, React, and native Web Components, with Storybook. At VMSpark, thirteen custom elements are rendered by Rails and swapped by HTMX, which is the same problem as a Vue library serving Django and HTMX pages.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">How it maps to the role</p>
+      <h2>The outcomes in the posting, and where I’ve already done them</h2>
+    </div>
+    <table class="deck-table">
+      <thead><tr><th scope="col">Success outcome</th><th scope="col">What I’ve done</th></tr></thead>
+      <tbody>
+        <tr><td class="deck-key">A one-off pattern becomes a documented component</td><td>30 button styles and 4 input styles became shared partials, shown in a style guide</td></tr>
+        <tr><td class="deck-key">A critical workflow is easier to understand</td><td>Booking with a readiness check, a live summary, and a button that says what’s missing</td></tr>
+        <tr><td class="deck-key">Vue and HTMX surfaces share components</td><td>Web Components at Travelers, custom elements with HTMX at VMSpark</td></tr>
+        <tr><td class="deck-key">Accessibility caught before release</td><td>A heuristic bar of 8 on every flow, and a screen reader user testing before launch</td></tr>
+        <tr><td class="deck-key">Engineers ship faster with stronger defaults</td><td>Four developers changed behavior in the views they already edit, on shared components</td></tr>
+      </tbody>
+    </table>
+    <Fragment slot="notes">
+      <p>To close the loop, here are the five success outcomes from the posting, with where I've already done each. Most of it is IVFCRYO. The Vue and HTMX row is Travelers and VMSpark.</p>
+      <p>If I joined, I'd start the way I did here: talk to the people using the product, audit the surfaces for the patterns still built one-off, and fix each one at the level where it lives, in the feature, in shared code, or in Pit Viper.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="ink" footer="joshuabriley.com/projects/ivfcryo">
+    <p class="deck-eyebrow">From IVFCRYO</p>
+    <div class="deck-spacer"></div>
+    <blockquote class="deck-stack" style="margin:0">
+      <p class="deck-quote deck-in">“He designed the product and owned the front end, and worked shoulder-to-shoulder with our engineers on the data model and the integrations underneath. Our team runs on it, and our patients feel the difference.”</p>
+      <p class="deck-cite deck-in" style="--d:1"><b>Don Fish</b>, Owner, IVFCRYO</p>
+    </blockquote>
+    <div class="deck-spacer"></div>
+    <h2 class="deck-in" style="--d:2">Questions?</h2>
+    <Fragment slot="notes">
+      <p>I'll end with what Don Fish, IVFCRYO's owner, said about the project. The case study and the deep dive, with the custody helper, the account menu, and the booking summary code, are at joshuabriley.com/projects/ivfcryo.</p>
+      <p>Happy to go deeper on any part: the readiness check, the one-click prototype, the audit and heuristic scoring, the accessibility testing, or why I chose Alpine for a server-rendered app.</p>
+    </Fragment>
+  </Slide>
+
+</PresentationLayout>

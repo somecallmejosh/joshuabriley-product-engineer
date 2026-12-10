@@ -1,0 +1,47 @@
+---
+import Logo from '~/components/primitives/Logo.astro';
+import { cx } from '~/lib/cx';
+
+/**
+ * One 1920×1080 slide in a PresentationLayout deck.
+ *
+ * Lives in src/layouts/ rather than src/components/ on purpose: the style
+ * guide's component catalogue links every component to a live page, and decks
+ * must never be linked from the site.
+ *
+ * Speaker notes go in the `notes` slot. They're hidden on the stage and shown
+ * in the presenter window (press P).
+ */
+interface Props {
+  /** Surface: paper (white), band (the deck's pastel), ink (dark), accent (the deck's deep hue). */
+  tone?: 'paper' | 'band' | 'ink' | 'accent';
+  /** Text for the footer row beside the wordmark. Omit for no footer. */
+  footer?: string;
+  /** Right-hand footer text when the wordmark is left out (the cover). */
+  footerEnd?: string;
+  /** Hide the wordmark in the footer (the cover shows it large instead). */
+  wordmark?: boolean;
+  class?: string;
+}
+
+const { tone = 'paper', footer, footerEnd, wordmark = true, class: className } = Astro.props;
+const dark = tone === 'ink' || tone === 'accent';
+const hasNotes = Astro.slots.has('notes');
+---
+
+<section
+  class={cx('deck-slide', className)}
+  data-tone={tone}
+  data-surface={tone === 'ink' ? 'dark' : undefined}
+  aria-roledescription="slide"
+  hidden
+>
+  <slot />
+  {(footer || footerEnd) && (
+    <p class="deck-footer">
+      {wordmark ? <Logo tone={dark ? 'inverse' : 'default'} class="deck-footer-mark" /> : <span>{footer}</span>}
+      <span>{wordmark ? footer : footerEnd}</span>
+    </p>
+  )}
+  {hasNotes && <aside class="deck-notes"><slot name="notes" /></aside>}
+</section>

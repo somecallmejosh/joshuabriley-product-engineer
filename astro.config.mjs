@@ -122,7 +122,9 @@ export default defineConfig({
       filter: (page) =>
         !page.includes('/og-render') &&
         !page.includes('/resume-print') &&
-        !page.includes('/tools/scorecard/results'),
+        !page.includes('/tools/scorecard/results') &&
+        // Slide decks are shared by link only, never indexed (see PresentationLayout).
+        !page.includes('/presentations'),
     }),
   ],
   build: {

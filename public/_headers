@@ -1,0 +1,4 @@
+# Slide decks are shared by link only. noindex is also in each page's <head>;
+# robots.txt doesn't Disallow the path, so crawlers can read this.
+/presentations/*
+  X-Robots-Tag: noindex, nofollow

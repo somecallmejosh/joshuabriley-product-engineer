@@ -1,0 +1,405 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import PresentationLayout from '~/layouts/PresentationLayout.astro';
+import Slide from '~/layouts/PresentationSlide.astro';
+import Logo from '~/components/primitives/Logo.astro';
+
+// Interview deck: the Logatot case study, mapped to the same Senior Design
+// Engineer posting as the Berxi, VMSpark, Rudiment UI and IVFCRYO decks (Vue
+// design system distributed as Web Components into Django and HTMX pages).
+// Facts come from src/pages/projects/logatot.astro, logatot/deep-dive.astro,
+// logatot/feedback.astro and project-pages.ts. Don't add numbers or quotes
+// that aren't there. Logatot has closed: no domain, no ongoing-work copy.
+const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/projects/logatot/redesign/*.png', { eager: true });
+const shot = (slug: string) => shots[`../../assets/projects/logatot/redesign/${slug}.png`].default;
+const footer = 'Logatot case study';
+
+const phones = [
+  { slug: 'phone-provider-voiceboard', title: 'Voiceboard', alt: 'The Voiceboard on a phone: the Ready to listen panel, a date control for Friday, October 30, four count pills, then the Children heading with an Add event button and Ava Johnson’s tile.' },
+  { slug: 'phone-provider-repair', title: 'Needs review', alt: 'A failed voice entry on a phone: Name not heard and Event not recognized tags, the quote “Log a diaper change for, um, the little one in the blue shirt,” a hint to tap the word that was the child’s name, and Child and What happened selects.' },
+  { slug: 'phone-provider-menu-calendar', title: 'Menu calendar', alt: 'The menu calendar on a phone: Month and Week controls, a legend item for a missing required food component, then days listed by breakfast, morning snack, lunch, and dinner, with a warning icon on two breakfasts.' },
+  { slug: 'phone-provider-nav', title: 'Provider menu', alt: 'The provider’s navigation drawer on a phone: Voiceboard highlighted, Children, Activity log, Meals, a Modules group, and a Resources group.' },
+];
+---
+
+<PresentationLayout
+  title="Logatot: logging a child care day by voice | Joshua Briley"
+  description="An interview presentation on Logatot, a voice-controlled app for home child care providers, and the shared components under it."
+  project="logatot"
+>
+
+  <Slide tone="ink" wordmark={false} footer="Joshua Briley · Lead front end and interaction design, Logatot" footerEnd="joshuabriley.com/projects/logatot">
+    <Logo tone="inverse" class="deck-wordmark deck-in" />
+    <div class="deck-spacer"></div>
+    <div class="deck-head">
+      <p class="deck-eyebrow deck-in" style="--d:1">Interview · Senior Design Engineer</p>
+      <h1 class="deck-in" style="--d:2">Logatot: logging a child care day by voice, hands-free</h1>
+    </div>
+    <p class="deck-lede deck-muted deck-in" style="--d:3">A voice app for home child care providers, the review step for what it mishears, and the shared fixes that made every page behave the same way.</p>
+    <Fragment slot="notes">
+      <p>Logatot was a paid app for home child care providers. One person cares for the children, cooks, and keeps the records through a twelve-hour day, under food-program, licensing, and tax rules. Logatot let them say what happened, hands-free, in English or Spanish, and built the paperwork from it.</p>
+      <p>I led the front end and interaction design on a three-developer team. The company has since closed, so the product isn't live, but it's the closest match I have to a server-rendered app with HTMX. It's Rails, not Django or Vue, and where it doesn't cover something in the posting, I'll say so.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">The role, mapped to this project</p>
+      <h2>The posting, and where Logatot shows it</h2>
+    </div>
+    <table class="deck-table">
+      <thead><tr><th scope="col">The posting asks for</th><th scope="col">Evidence from Logatot</th><th scope="col">Slide</th></tr></thead>
+      <tbody>
+        <tr><td class="deck-key">Deciding what the right interaction is</td><td>Three provider interviews, and watching customers who said voice didn’t work</td><td class="deck-ref">4–5</td></tr>
+        <tr><td class="deck-key">Before and after, in code</td><td>An audit of every page, then one shared confirm and submit script</td><td class="deck-ref">6–7</td></tr>
+        <tr><td class="deck-key">A critical workflow made easier</td><td>Logging by voice, with a review step for misheard entries</td><td class="deck-ref">5</td></tr>
+        <tr><td class="deck-key">Last-mile states</td><td>Busy, empty, error, deleted, and keyboard</td><td class="deck-ref">8</td></tr>
+        <tr><td class="deck-key">WCAG in shipped components</td><td>Contrast in two themes, an accessible confirm dialog, never color alone</td><td class="deck-ref">11</td></tr>
+        <tr><td class="deck-key">Server-rendered pages with HTMX</td><td>Rails with htmx, Alpine, and ViewComponents</td><td class="deck-ref">14</td></tr>
+        <tr><td class="deck-key">Vue, Web Components, 10+ engineers</td><td>Not at Logatot. Covered at Berxi, Travelers, and VMSpark</td><td class="deck-ref">17</td></tr>
+      </tbody>
+    </table>
+    <Fragment slot="notes">
+      <p>This is the map for the talk. Each row is a line from the posting, the evidence from Logatot, and the slide where I cover it.</p>
+      <p>The server-rendered row is the strongest match: Logatot is Rails pages with htmx, which is the same shape as Django templates with HTMX. The last row is the honest gap. The components are ViewComponents, not Vue or Web Components, and the team was three developers. Slide 17 covers where I've done those.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="band" footer="Voiceboard, from the seeded demo account. Children and times are sample data.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">The problem</p>
+      <h2>The paperwork was being done at 8pm, from memory</h2>
+    </div>
+    <div style="display:flex;gap:64px;align-items:flex-start">
+      <div class="deck-stack" style="width:688px">
+        <p><b>Three sets of rules.</b> The food program, state licensing, and tax, each with its own records.</p>
+        <p><b>No time during the day.</b> Supervising six children and writing everything down can’t happen at once.</p>
+        <p><b>Memory isn’t reliable.</b> A nap logged at 8pm is a guess, and those are the records that matter most legally.</p>
+      </div>
+      <Image class="deck-shot" src={shot('provider-voiceboard')} width={800} height={500} alt="The Voiceboard for Friday, October 30: a sidebar with Voiceboard, Children, Activity log, and Meals, a Ready to listen panel with a microphone and the example “Logatot, Ava woke up,” count pills for 0 here, 12 expected, 11 picked up, and 1 absent, and a grid of child tiles, each with a photo, the pickup time, and colored moment chips." />
+    </div>
+    <Fragment slot="notes">
+      <p>The food program reimburses a meal only if it met the age group's food requirements, with proof. Licensing wants signed attendance, drill logs, and allergy and medication rosters. Tax needs business hours and square footage. Providers couldn't write any of it down during the day, so they did it at night from memory.</p>
+      <p>That's a product problem, not a habit problem. A lunch missing a vegetable was found at month end, when it couldn't be fixed, and many providers leave the work because of the paperwork. This is the Voiceboard, the screen providers used most: one tile per child, and a chip for each kind of moment logged today.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="Interviews with three providers, plus calls with food-program administrators and child care influencers. Names changed.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Deciding the right interaction</p>
+      <h2>Evidence replaced a prototype built on hunches</h2>
+    </div>
+    <div class="deck-cols">
+      <div class="deck-stack">
+        <p><b>Screens followed the database.</b> The prototype I joined was laid out the way the data was stored.</p>
+        <p><b>Three providers, interviewed separately,</b> asked for the same thing: capture by voice in the moment, and review it later.</p>
+        <p><b>Calls with food-program administrators</b> found gaps in the claim evidence, so the reports were reworked.</p>
+      </div>
+      <div class="deck-stack">
+        <p><b>No guessed entries.</b> Speech is matched against known phrases and the class roster, not a live AI model. It either matches or goes to review.</p>
+        <p><b>AI only ahead of time.</b> When a child is added, it lists likely mishearings of the name.</p>
+        <p><b>The wake word stays on the device,</b> so no audio leaves it while listening for “Logatot.”</p>
+      </div>
+    </div>
+    <Fragment slot="notes">
+      <p>I was hired to bring research and interaction design to what was still a prototype. Its decisions came from hunches or followed the database. I interviewed three providers separately, and spoke with food-program administrators and child care influencers. All three providers asked for the same fix without prompting: let me say it now and check it later.</p>
+      <p>The biggest interaction decision was not using a live AI model to interpret speech. It would be slower and could log a nap that never happened, and compliance records can't contain guesses. So speech is matched against a known list, and anything that doesn't match goes to review. AI runs only when a child is added, to list likely mishearings of the name. Providers asked about privacy first, so the wake word is detected on the device.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="band" footer="Activity log, from the seeded demo account.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">A critical workflow</p>
+      <h2>A misheard entry waits for review instead of being guessed</h2>
+    </div>
+    <div style="display:flex;gap:64px;align-items:flex-start">
+      <div class="deck-stack" style="width:688px">
+        <p><b>Nothing is lost.</b> A failed entry is saved with its words, translation, recording, and whatever was understood.</p>
+        <p><b>Fixing it teaches the app.</b> Tapping the word that was the child’s name adds that mishearing to the child’s name list.</p>
+        <p><b>Quiet in a room of children.</b> Out loud, it says “processing unknown event for unrecognized child,” not “failed.”</p>
+      </div>
+      <Image class="deck-shot" src={shot('provider-repair')} width={800} height={500} alt="The Activity log with the Needs review tab selected: two failed entries, each with Name not heard and Event not recognized tags, a large quote such as “Log a diaper change for, um, the little one in the blue shirt,” a hint to tap the word that was the child’s name, and Child and What happened selects with a Save event button." />
+    </div>
+    <Fragment slot="notes">
+      <p>The posting describes a critical workflow made easier through its interaction, hierarchy, and edge states. Here it's logging by voice, and the edge state is the important part. Lena, one of the providers, said a system may misunderstand a child's name or a Spanish word, and it should show her what it heard and let her approve or correct it. That's this screen.</p>
+      <p>What the app heard is on the left, the fields to fix it are on the right. The page used to be called Logged Events and opened on a tab named Failed. Now it's the Activity log and opens on Needs review. Every correction makes the next entry for that child more likely to match.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="ink" footer="Josh’s front-end audit of the app before any screen was rebuilt.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Before: the front-end audit</p>
+      <h2>Rails confirm prompts and submit guards that did nothing</h2>
+    </div>
+    <div class="deck-panels" data-columns="4">
+      <div class="deck-panel deck-in"><p class="deck-tag">Double submits</p><h3>0 of about 50</h3><p class="deck-panel-body deck-muted">No form blocked a second submit.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">Confirm prompts</p><h3>0 that worked</h3><p class="deck-panel-body deck-muted">“Cancel my account” deleted the account on the first click.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">Deletes</p><h3>4 ways to delete</h3><p class="deck-panel-body deck-muted">htmx, Rails buttons, Alpine fetch calls, and inline handlers.</p></div>
+      <div class="deck-panel deck-in" style="--d:3"><p class="deck-tag">Page headers</p><h3>14 built by hand</h3><p class="deck-panel-body deck-muted">Titles, actions, and spacing differed from page to page.</p></div>
+    </div>
+    <div class="deck-spacer"></div>
+    <p class="deck-lede deck-in" style="--d:4">One cause: the app loads htmx instead of Turbo, so every Rails confirm and submit guard was ignored.</p>
+    <Fragment slot="notes">
+      <p>The screens around the voice workflow had drifted: two icon sets, colors picked page by page, and controls that looked alike but did different things. Before touching a screen, I audited the front end, keeping the brand and every route.</p>
+      <p>The worst findings had one cause. Rails confirm prompts and double-submit guards depend on Turbo or rails-ujs, and the app loads htmx, so none of them ran. Cancel my account deleted the account on the first click. The audit also found leftover scaffold pages that could show data across accounts. I removed those first, and a test now checks every page for server errors.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="The before and after code for “Cancel my account” is in the deep dive: joshuabriley.com/projects/logatot/deep-dive">
+    <div class="deck-head">
+      <p class="deck-eyebrow">One-off pattern to component</p>
+      <h2>One shared script fixed every page at once</h2>
+    </div>
+    <div style="display:flex;gap:64px;align-items:flex-start">
+      <div class="deck-stack" style="width:688px">
+        <p><b>It reads the attributes views already had,</b> so existing markup started working and all 24 htmx deletes switched over at once.</p>
+        <p><b>The button names the action.</b> “Delete my account,” not OK, from the English and Spanish translations.</p>
+        <p><b>Shared ViewComponents.</b> 21 across nine namespaces, plus one page structure and one table system.</p>
+      </div>
+      <Image class="deck-shot" src={shot('confirm-cancel-account')} width={800} height={500} alt="The Edit User page dimmed behind a dialog titled Please confirm, with a red warning icon and the message “Delete your Logatot login and all of its settings? This can't be undone.” The Cancel button has a visible focus ring, next to a red Delete my account button." />
+    </div>
+    <Fragment slot="notes">
+      <p>This is the outcome in the posting about a one-off pattern becoming a reusable component. Instead of patching each page, I wrote one script for the confirm dialog and the double-submit guard. It reads the attributes the views already used, so existing markup started working without edits, and new pages get the same behavior by default. Scripts can also call it directly and get a promise back.</p>
+      <p>Then I rewrote the messages to name what gets deleted. Around it, the screens moved onto 21 shared ViewComponents, one page structure enforced by the shared layout, and one table system where typed columns format themselves and rows stack into cards on phones.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Last-mile delivery</p>
+      <h2>The states a design file usually leaves out</h2>
+    </div>
+    <div class="deck-panels" data-columns="4">
+      <div class="deck-panel deck-in"><p class="deck-tag">Busy</p><h3>Submits once</h3><p class="deck-panel-body">Only the submit button locks, with “Saving” for screen readers. Downloads unlock after 15 seconds.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">Error</p><h3>Inline and announced</h3><p class="deck-panel-body">Field errors are read out, and failed background saves show a message.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">Empty</p><h3>Teaches the commands</h3><p class="deck-panel-body">An empty Voiceboard shows what to say. Deleted events can be restored.</p></div>
+      <div class="deck-panel deck-in" style="--d:3"><p class="deck-tag">Keyboard</p><h3>Focus starts on Cancel</h3><p class="deck-panel-body">For a delete, the safe choice is the default. Escape closes, and focus returns. / searches any page.</p></div>
+    </div>
+    <div class="deck-spacer"></div>
+    <p class="deck-lede deck-in" style="--d:4">The logo’s toy blocks stack while loading, lose the top block when empty, and teeter on error pages.</p>
+    <Fragment slot="notes">
+      <p>This is the last-mile list in the posting. The submit guard disables only the submit buttons, never the inputs, so filters that update on change keep working. The pressed button shows a loading mark, focus returns to it when the request finishes, and if a download never navigates away, it unlocks itself after 15 seconds.</p>
+      <p>Errors show inline and are announced. An empty Voiceboard teaches the voice commands instead of showing nothing, and deleted events can be restored, because deleted records are hidden and kept. The confirm dialog opens with focus on Cancel and keeps Tab inside it. The loading blocks are a small touch, but they gave loading, empty, and error one shared look.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="ink" footer="Rules written into the project’s lessons file, so later screens keep to them.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Visual and interaction judgment</p>
+      <h2>Each rule is one a later screen can follow</h2>
+    </div>
+    <div class="deck-panels">
+      <div class="deck-panel deck-in"><p class="deck-tag">Controls</p><h3>Each job has its own look</h3><p class="deck-panel-body deck-muted">Actions are filled pills, navigation is a segmented control, and filters are checkbox chips.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">Hierarchy</p><h3>One raised surface per page</h3><p class="deck-panel-body deck-muted">The main content sits on a white card. Everything else sits in recessed panels.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">Color</p><h3>Never color alone</h3><p class="deck-panel-body deck-muted">Every color-coded category also has an icon or a label.</p></div>
+      <div class="deck-panel deck-in" style="--d:3"><p class="deck-tag">Status</p><h3>Only problems get a marker</h3><p class="deck-panel-body deck-muted">An “approved” badge on every meal meant nothing. Now only failing meals are marked.</p></div>
+      <div class="deck-panel deck-in" style="--d:4"><p class="deck-tag">Density</p><h3>A day on one screen</h3><p class="deck-panel-body deck-muted">The compact Voiceboard took a full day from 3,849 to 1,318 pixels tall.</p></div>
+      <div class="deck-panel deck-in" style="--d:5"><p class="deck-tag">Palette</p><h3>Pastels that pass contrast</h3><p class="deck-panel-body deck-muted">Each module’s hue is checked for WCAG AA in light and dark mode.</p></div>
+    </div>
+    <Fragment slot="notes">
+      <p>The posting asks for someone who can see why an interface feels unfinished and turn that into a concrete change. After launch, an open-ended questionnaire raised three problems: the menu calendar was hard to read, pages had no clear focus, and the interface was inconsistent. None of the questions named a screen, so people raised things we didn't know to ask about.</p>
+      <p>Each fix became a rule. "One white card per page" helps the next person; "make it stand out" doesn't. And the menu calendar taught me to show exceptions, not every status: removing the approved badge made the failing meal stand out.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="band" footer="The Needs review screen in Spanish, from the seeded demo account.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Watching, not asking</p>
+      <h2>Voice “didn’t work” because we assumed everyone spoke English</h2>
+    </div>
+    <div style="display:flex;gap:64px;align-items:flex-start">
+      <div class="deck-stack" style="width:688px">
+        <p><b>Troubleshooting missed it.</b> Emails, Hotjar, and browser and device checks didn’t find the cause.</p>
+        <p><b>Watching did.</b> Many of the people having trouble spoke very little English.</p>
+        <p><b>I prototyped Spanish</b> and convinced the team it was worth the work. A contractor made the wording read naturally.</p>
+      </div>
+      <Image class="deck-shot" src={shot('es-provider-repair')} width={800} height={500} alt="The Needs review screen in Spanish: tabs Por revisar 2, Registrados 819, Procesando, and Eliminados recientemente, entries tagged No se escuchó el nombre and Evento no reconocido, the hint “Toque la palabra que era el nombre del niño,” Niño and Tipo de evento selects, and Eliminar and Guardar evento buttons." />
+    </div>
+    <Fragment slot="notes">
+      <p>Some customers said voice logging didn't work, though it worked for many others. We went through the usual troubleshooting, and found the cause only by sitting down and watching them use it. Many were Spanish speakers with very little English, and the system couldn't understand their accents. What people say doesn't always match what they do.</p>
+      <p>Speech turned out to be simple: changing the language from en to es-us told the browser how to interpret it. The wording took more care. Machine translation wasn't culturally or contextually accurate, so we hired a contractor. Every new label, hint, and error was written in both languages and checked at phone width. Complaints fell significantly, though we didn't formally measure it.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Accessibility</p>
+      <h2>Built into the shared pieces, in both themes</h2>
+    </div>
+    <div class="deck-panels">
+      <div class="deck-panel deck-in"><p class="deck-tag">01 · Input</p><h3>Anything you can say, you can type</h3><p class="deck-panel-body">Voice is never the only way in. Focus outlines are visible, and status changes are announced.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">02 · Dialogs</p><h3>An alertdialog that’s read out</h3><p class="deck-panel-body">Labeled by its title, described by its message, and focus stays inside until it closes.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">03 · Contrast</p><h3>4.08:1 to 6.37:1</h3><p class="deck-panel-body">Text in recessed panels moved to a darker gray. Every token is checked in light and dark mode.</p></div>
+    </div>
+    <div class="deck-spacer"></div>
+    <p class="deck-lede deck-in" style="--d:3">Filters are real checkboxes with aria-pressed, and reports print in black on white.</p>
+    <Fragment slot="notes">
+      <p>The posting asks for WCAG in shipped components. For a voice app, the first rule is that voice is never the only way to do something: everything you can say can also be entered by hand. The confirm dialog is an alertdialog, with every string from the English and Spanish translations.</p>
+      <p>Providers log naps in darkened rooms, so dark mode mattered, and every token is contrast-checked in both themes. The post-launch pass moved recessed-panel text from 4.08 to 6.37 to 1, and filter chips get their state from real checkboxes. One honest note: field borders are about 1.5 to 1 on purpose, below WCAG's 3 to 1. Checkboxes keep 3 to 1 because their edge shows their state.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="ink" footer="Josh’s own scoring of 119 pages against Nielsen’s ten heuristics, with a file and line cited for each finding.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Caught before release</p>
+      <h2>Every page scored, and the lowest scores fixed first</h2>
+    </div>
+    <div class="deck-cols">
+      <table class="deck-table">
+        <thead><tr><th scope="col">Heuristic</th><th scope="col">Before</th><th scope="col">What changed</th></tr></thead>
+        <tbody>
+          <tr><td class="deck-key">Error prevention</td><td>3</td><td>Deletes ask first, forms submit once</td></tr>
+          <tr><td class="deck-key">Recovering from errors</td><td>3</td><td>Inline errors, announced</td></tr>
+          <tr><td class="deck-key">Flexibility and efficiency</td><td>4</td><td>/ to search, CSV export, bulk actions</td></tr>
+          <tr><td class="deck-key">Help and documentation</td><td>4</td><td>An empty Voiceboard teaches commands</td></tr>
+          <tr><td class="deck-key">Visibility of status</td><td>5</td><td>Busy states on every form</td></tr>
+        </tbody>
+      </table>
+      <div class="deck-stack">
+        <p><b>4.9 average before,</b> across ten heuristics and 119 page captures.</p>
+        <p><b>The two lowest had one cause,</b> the ignored Rails prompts, so one shared fix covered every page.</p>
+        <p><b>Not re-scored.</b> Every heuristic has fixes, but 4.9 is the only measured score.</p>
+      </div>
+    </div>
+    <Fragment slot="notes">
+      <p>To catch problems before users found them, I scored all 119 pages against Nielsen's ten heuristics, tying every finding to a file and line. The average was 4.9, and the lowest were error prevention and recovering from errors, both at 3.</p>
+      <p>Those two came from the same root cause as the audit: the confirm prompts and submit guards that never ran. So one shared fix raised both everywhere, which is the judgment the posting describes, fixing the problem at the level where it lives. I didn't re-score afterward, so I won't claim an after number.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="ink" footer="Every rebuilt screen, at 390 pixels wide.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Responsive behavior</p>
+      <h2>Providers log the day with a phone in one hand</h2>
+    </div>
+    <div class="deck-panels" data-columns="4" style="gap:48px">
+      {phones.map((p, i) => (
+        <div class="deck-stack deck-in" style={`--d:${i};gap:16px;align-items:center`}>
+          <Image class="deck-shot" src={shot(p.slug)} width={240} height={519} alt={p.alt} />
+          <h3>{p.title}</h3>
+        </div>
+      ))}
+    </div>
+    <Fragment slot="notes">
+      <p>Every rebuilt screen was checked at 390 pixels wide, in both themes and in Spanish. Layouts are rearranged, not shrunk: calendars become lists by day and meal, tables become cards, and the sidebar becomes a drawer with twelve destinations in three groups.</p>
+      <p>The gap is tablets. The layout has one breakpoint, so tablets, including the check-in kiosk, get a poor fit.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="band" footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Server-rendered product code</p>
+      <h2>htmx and Alpine instead of Hotwire</h2>
+    </div>
+    <div class="deck-cols">
+      <div class="deck-stack">
+        <p><b>Ordinary partials.</b> With htmx, markup asks the server for HTML and says where to put it. One helper tells a controller action whether to send the partial or the page.</p>
+        <p><b>State in the markup.</b> Alpine keeps a widget’s state where it’s drawn. The back-end developer found that easier than Stimulus.</p>
+      </div>
+      <div class="deck-stack">
+        <p><b>Small.</b> 77 views use htmx and about 75 hold an Alpine component. The app’s own JavaScript is 16 files and about 1,350 lines.</p>
+        <p><b>Live without coupling.</b> When another device logs a shift, Pusher fires an event and the panel reloads itself, so nothing else has to know it exists.</p>
+      </div>
+    </div>
+    <Fragment slot="notes">
+      <p>The posting mentions lighter-weight, server-driven parts of the product on Django templates and HTMX. Logatot is that on Rails. Rails 7 ships Hotwire, and I switched Turbo and Stimulus off two days into the front-end work. With htmx, an ordinary controller action answers with an ordinary partial.</p>
+      <p>Two examples of why it fit. Saving a shift in a modal answers with three event names: close the modal, show a snackbar, refresh the panel. With Turbo Streams, every form that changes the panel would have to render it. And expense filters are a real GET form, so the address keeps the filters and it works without JavaScript; the typing delay lives in the form tag.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="ink" footer="Reported by providers. The hour back is one provider’s report from their first 90 days.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Results</p>
+      <h2>Records logged in the moment, and evenings back</h2>
+    </div>
+    <div class="deck-stats">
+      <div class="deck-in"><div class="deck-stat-value">2+ hrs</div><p class="deck-stat-label">of paperwork saved each day</p><p class="deck-stat-note">Reported by providers</p></div>
+      <div class="deck-in" style="--d:1"><div class="deck-stat-value">150%</div><p class="deck-stat-label">average increase in food-program reimbursement</p><p class="deck-stat-note">Reported by providers, once meals were logged correctly</p></div>
+      <div class="deck-in" style="--d:2"><div class="deck-stat-value">Up to 1 hr</div><p class="deck-stat-label">saved each day on parent calls and texts</p><p class="deck-stat-note">One provider, first 90 days</p></div>
+    </div>
+    <div class="deck-cols">
+      <div class="deck-stack"><h3>For providers</h3><p class="deck-muted">Menus checked against food-program rules while they’re planned, in English or Spanish.</p></div>
+      <div class="deck-stack"><h3>For families and the business</h3><p class="deck-muted">Families see their child’s day as it happens. It shipped as a paid product, sold directly and through child care associations.</p></div>
+    </div>
+    <Fragment slot="notes">
+      <p>Providers reported saving over two hours a day on paperwork, and food-program reimbursement up 150 percent on average, because their meals were now logged correctly. One provider reported getting up to an hour a day back in their first 90 days, because parents checked on their child in the app instead of calling.</p>
+      <p>A union local president wrote that it was remarkable to be doing a physical task and recording it at the same time, and that they no longer did data entry outside business hours.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="accent" footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">The edges</p>
+      <h2>What still falls short</h2>
+    </div>
+    <div class="deck-cols">
+      <div class="deck-stack">
+        <p><b>Research missed a whole group.</b> I’d talk more to providers, and less about rules, and build in other languages from day one.</p>
+        <p><b>The busiest screen’s toggles are silent.</b> The Voiceboard’s expand and collapse controls don’t announce their state.</p>
+      </div>
+      <div class="deck-stack">
+        <p><b>No tablet layout or offline mode.</b> The kiosk gets a poor fit, and homes with weak WiFi had no fallback.</p>
+        <p><b>Not measured after.</b> The heuristics weren’t re-scored, and the feedback changes weren’t timed with users.</p>
+      </div>
+    </div>
+    <Fragment slot="notes">
+      <p>The biggest miss was in research. We knew some providers were bilingual, but not that some homes didn't speak English at all. Our conversations with agencies focused on what providers had to do and too little on the people doing it. Adding internationalization later is much harder than starting with it.</p>
+      <p>The Voiceboard toggles were the first thing I'd fix. Offline mode was the most valuable missing feature; the pieces existed but were never finished. And I planned to resend the questionnaire and time one task before and after, which didn't happen before the company closed.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="band" footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Where Logatot stops</p>
+      <h2>Vue, Web Components, and larger teams come from other work</h2>
+    </div>
+    <div class="deck-panels">
+      <div class="deck-panel deck-in"><p class="deck-tag">Berxi · Vue and Nuxt</p><h3>A Vue library 14 developers built on</h3><p class="deck-panel-body">Props, variants, and slots, a Nuxt docs site, Cypress tests, and semver.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">Travelers · Design system</p><h3>Web Components, published</h3><p class="deck-panel-body">Accessible Stencil components for about 3,500 designers and engineers, as HTML and CSS, React, and Web Components.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">VMSpark · Rails and HTMX</p><h3>Custom elements, server-rendered</h3><p class="deck-panel-body">Thirteen native custom elements that Rails renders and HTMX can swap.</p></div>
+    </div>
+    <p class="deck-lede">The approach carries over: watch people work, put the fix in shared code, and fix each problem at the level where it lives.</p>
+    <Fragment slot="notes">
+      <p>Logatot's components are ViewComponents and a shared script, not Vue or Web Components, and the team was three developers. At Berxi I built a Vue and Nuxt component library that fourteen developers built on, with documented props, variants, and slots, Cypress tests, and semantic versioning.</p>
+      <p>At Travelers I build and maintain accessible Stencil Web Components for a design system used by about 3,500 designers and engineers, published for HTML and CSS, React, and native Web Components. At VMSpark, thirteen custom elements are rendered by Rails and swapped by HTMX, which is the same problem as a Vue library serving Django and HTMX pages.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">How it maps to the role</p>
+      <h2>The outcomes in the posting, and where I’ve already done them</h2>
+    </div>
+    <table class="deck-table">
+      <thead><tr><th scope="col">Success outcome</th><th scope="col">What I’ve done</th></tr></thead>
+      <tbody>
+        <tr><td class="deck-key">A one-off pattern becomes a documented component</td><td>Four ways to delete became one confirm dialog, and hand-built headers became one shared layout</td></tr>
+        <tr><td class="deck-key">A critical workflow is easier to understand</td><td>Voice logging with a review step that shows what it heard</td></tr>
+        <tr><td class="deck-key">Vue and HTMX surfaces share components</td><td>htmx and Alpine at Logatot, Web Components at Travelers, custom elements at VMSpark</td></tr>
+        <tr><td class="deck-key">Accessibility caught before release</td><td>Every page scored, the lowest fixed in shared code, and every token checked in two themes</td></tr>
+        <tr><td class="deck-key">Engineers ship faster with stronger defaults</td><td>New pages get the confirm dialog and submit guard without writing anything</td></tr>
+      </tbody>
+    </table>
+    <Fragment slot="notes">
+      <p>To close the loop, here are the five success outcomes from the posting, with where I've already done each. Most of it is Logatot. The Vue row leans on Travelers and VMSpark.</p>
+      <p>If I joined, I'd start the way I did here: watch people use the product, not just ask them, audit the surfaces for the patterns still built one-off, and fix each one at the level where it lives, in the feature, in shared code, or in Pit Viper.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="ink" footer="joshuabriley.com/projects/logatot">
+    <p class="deck-eyebrow">From a Logatot provider</p>
+    <div class="deck-spacer"></div>
+    <blockquote class="deck-stack" style="margin:0">
+      <p class="deck-quote deck-in">“I never realized how much time I had to spend filling in paperwork until I didn’t have to. Logatot has given me my evenings back.”</p>
+      <p class="deck-cite deck-in" style="--d:1"><b>Margaret Balko</b>, Home-based provider</p>
+    </blockquote>
+    <div class="deck-spacer"></div>
+    <h2 class="deck-in" style="--d:2">Questions?</h2>
+    <Fragment slot="notes">
+      <p>I'll end with what Margaret Balko, a home-based provider, said about it. The case study, the deep dive with the confirm script and the htmx examples, and the post-launch feedback write-up are at joshuabriley.com/projects/logatot.</p>
+      <p>Happy to go deeper on any part: matching speech without a live model, the review step, the Spanish work, the shared confirm script, or why htmx and Alpine instead of Hotwire.</p>
+    </Fragment>
+  </Slide>
+
+</PresentationLayout>

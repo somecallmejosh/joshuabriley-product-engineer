@@ -1,0 +1,335 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import PresentationLayout from '~/layouts/PresentationLayout.astro';
+import Slide from '~/layouts/PresentationSlide.astro';
+import Logo from '~/components/primitives/Logo.astro';
+
+// Interview deck: the Berxi case study, mapped to a Senior Design Engineer
+// posting (Vue design system with Web Components and server-rendered pages).
+// Facts come from Josh's own account of Berxi; see src/pages/projects/berxi.astro.
+const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/projects/berxi/*.png', { eager: true });
+const shot = (slug: string) => shots[`../../assets/projects/berxi/${slug}.png`].default;
+const footer = 'Berxi case study';
+---
+
+<PresentationLayout
+  title="Berxi: moving online insurance quotes off a no-code platform | Joshua Briley"
+  description="An interview presentation on the Berxi migration and its Vue design system."
+  project="berxi"
+>
+
+  <Slide tone="ink" wordmark={false} footer="Joshua Briley · Principal Design Engineer, Berkshire Hathaway Specialty Insurance" footerEnd="joshuabriley.com/projects/berxi">
+    <Logo tone="inverse" class="deck-wordmark deck-in" />
+    <div class="deck-spacer"></div>
+    <div class="deck-head">
+      <p class="deck-eyebrow deck-in" style="--d:1">Interview · Senior Design Engineer</p>
+      <h1 class="deck-in" style="--d:2">Berxi: moving online insurance quotes off a no-code platform</h1>
+    </div>
+    <p class="deck-lede deck-muted deck-in" style="--d:3">How Vue prototypes won the migration, why it started with the quoting engine, and the component library 14 developers built on.</p>
+    <Fragment slot="notes">
+      <p>I'm going to walk through one project in depth: Berxi, Berkshire Hathaway Specialty Insurance's direct-to-consumer brand for professionals and small businesses. I led the front end that replaced a no-code platform, and I built the design system under it.</p>
+      <p>I picked this one because it covers most of what the role asks for: building a design system rather than consuming one, Vue in production, accessible shipped components, a library used by more than ten engineers, and data-dense enterprise work. Where Berxi doesn't cover something, like native Web Components or server-rendered templates, I'll say so and point to where I've done it.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">The role, mapped to this project</p>
+      <h2>What the posting asks for, and where Berxi shows it</h2>
+    </div>
+    <table class="deck-table">
+      <thead><tr><th scope="col">The posting asks for</th><th scope="col">Evidence from Berxi</th><th scope="col">Slide</th></tr></thead>
+      <tbody>
+        <tr><td class="deck-key">Built a design system, not just used one</td><td>A Vue component library and two tiers of tokens I designed and documented</td><td class="deck-ref">8, 11</td></tr>
+        <tr><td class="deck-key">Production Vue</td><td>Vue, Nuxt, and TypeScript across four lines of insurance</td><td class="deck-ref">3–5</td></tr>
+        <tr><td class="deck-key">WCAG in shipped components</td><td>AA target, Lighthouse in pre-commit, screen reader and keyboard testing</td><td class="deck-ref">10</td></tr>
+        <tr><td class="deck-key">Last-mile states</td><td>Loading, validation, disabled, focus, and saved quotes</td><td class="deck-ref">9</td></tr>
+        <tr><td class="deck-key">Before and after in code</td><td>Mendix to Vue: layout changes, routing, links, the quote flow</td><td class="deck-ref">6–7</td></tr>
+        <tr><td class="deck-key">A library used by 10+ engineers</td><td>14 developers built with it</td><td class="deck-ref">8</td></tr>
+        <tr><td class="deck-key">Data-dense enterprise work</td><td>Underwriting, admin, and service tables, forms, and dashboards</td><td class="deck-ref">12</td></tr>
+        <tr><td class="deck-key">Web Components and server-rendered UI</td><td>Not at Berxi. Covered at Travelers and VMSpark</td><td class="deck-ref">14</td></tr>
+      </tbody>
+    </table>
+    <Fragment slot="notes">
+      <p>This is the map for the next twenty minutes. Each row is a line from the posting, the evidence from Berxi, and the slide where I cover it.</p>
+      <p>The last row: Berxi was Vue and Nuxt only. Native Web Components and server-rendered templates with HTMX are work I've done at Travelers and VMSpark, and I'll cover those briefly on slide 14.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="band" footer="Berxi: Berkshire Hathaway Specialty Insurance’s direct-to-consumer brand">
+    <div class="deck-head">
+      <p class="deck-eyebrow">The problem</p>
+      <h2>Where Berxi started</h2>
+    </div>
+    <div style="display:flex;gap:72px;align-items:flex-start">
+      <div class="deck-stack" style="width:592px">
+        <p><b>A no-code platform.</b> Berxi ran on Mendix, chosen before there was a development team.</p>
+        <p><b>Hard to change.</b> A simple layout change could take days or weeks.</p>
+        <p><b>Slow pages.</b> The quote flow was slower than it needed to be.</p>
+        <p><b>Broken basics.</b> The back button didn't work, and customers couldn't link to the page they needed.</p>
+      </div>
+      <Image class="deck-shot" src={shot('selector-desktop')} width={984} height={615} alt="Berxi’s insurance picker, headed “What type of insurance are you looking for?”, with a card each for Medical Malpractice, Dental Malpractice, Errors & Omissions, and General Liability. Each card has “Who’s it for?” and “What’s covered?” links and a “get a quote” button." />
+    </div>
+    <Fragment slot="notes">
+      <p>Berxi sells professional and small-business insurance directly to customers: medical malpractice, dental malpractice, errors and omissions, and general liability.</p>
+      <p>When I started, the client-side product ran on Mendix. It was a reasonable choice when it was made, before Berxi had a development team. Nobody was fighting to keep it, but it had become the bottleneck: core features were hard to change, pages were slow, the back button didn't work and you couldn't deep link.</p>
+      <p>The screenshot is the rebuilt product selector, which is still live. I don't have Mendix screenshots, so the "before" in this talk is described, not shown.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Making the case</p>
+      <h2>Working Vue prototypes convinced the business to go ahead</h2>
+    </div>
+    <p class="deck-lede deck-muted">The business could try the alternative before committing to it.</p>
+    <div class="deck-panels" data-columns="4">
+      <div class="deck-panel deck-in"><p class="deck-tag">Change</p><h3>Easier to change</h3><p class="deck-panel-body">How quickly a screen could change once we owned the code.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">Speed</p><h3>Faster pages</h3><p class="deck-panel-body">How much faster pages could load for customers.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">Experience</p><h3>Web basics that work</h3><p class="deck-panel-body">Real routing, a working back button, and links customers could save and share.</p></div>
+      <div class="deck-panel deck-in" style="--d:3"><p class="deck-tag">Insight</p><h3>Simpler tracking</h3><p class="deck-panel-body">An easier way to see how people actually used the quote flow.</p></div>
+    </div>
+    <Fragment slot="notes">
+      <p>This is the part of the posting about deciding what the right interactions should be and implementing them in production. A working prototype ends debates that a mockup or a slide can't.</p>
+      <p>I built Vue prototypes that showed four things: how easy changes would be, how fast pages would be, what the experience would feel like with real routing and links, and how much simpler it would be to track how people used the product. Those prototypes are what convinced the business to fund the migration.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="ink" footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Sequencing the migration</p>
+      <h2>We migrated gradually, starting with the quoting engine</h2>
+    </div>
+    <div class="deck-panels">
+      <div class="deck-panel deck-in"><p class="deck-tag">Why there</p><h3>Most useful to customers</h3><p class="deck-panel-body deck-muted">I chose the online questionnaire and quoting engine first, because it was the part most useful to customers.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">The hard part</p><h3>Time to build it safely</h3><p class="deck-panel-body deck-muted">I pushed back on timelines so we could build a safe, secure tool that served customers as well as stakeholders.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">Who shaped it</p><h3>Product, design, marketing, legal</h3><p class="deck-panel-body deck-muted">I listened to support calls to hear where customers got stuck, then worked through the wording with each team.</p></div>
+    </div>
+    <Fragment slot="notes">
+      <p>Once we had approval, we didn't try to replace everything at once. I chose to start with the questionnaire and quoting engine because it was the part most useful to customers.</p>
+      <p>The hardest part of the project wasn't technical. It was pushing back on timelines so we had enough room to build something safe and secure.</p>
+      <p>On partnering from early exploration through production: I listened to support calls to hear where customers got stuck, and worked through question wording with product, marketing, and legal.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="No Mendix screenshots survive, so the “before” column is described, not shown.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Before and after</p>
+      <h2>What changed when we owned the front end</h2>
+    </div>
+    <table class="deck-table">
+      <thead><tr><th scope="col">Concern</th><th scope="col">On Mendix</th><th scope="col">On Vue and Nuxt</th></tr></thead>
+      <tbody>
+        <tr><td class="deck-key">Changing a layout</td><td>Days or weeks</td><td>Hours</td></tr>
+        <tr><td class="deck-key">Back button</td><td>Didn't work</td><td>Works like any website</td></tr>
+        <tr><td class="deck-key">Links</td><td>No way to link to a step</td><td>URLs customers can save and share</td></tr>
+        <tr><td class="deck-key">Page speed</td><td>Slow</td><td>Faster pages</td></tr>
+        <tr><td class="deck-key">Lines of insurance</td><td>One product to change at a time</td><td>Four lines on one front end and one component library</td></tr>
+        <tr><td class="deck-key">Usage data</td><td>Hard to track</td><td>Data that improved questions and feedback</td></tr>
+      </tbody>
+    </table>
+    <Fragment slot="notes">
+      <p>The posting asks for before and after work in code, not mockups. This is the before and after at the product level. The headline: a layout change went from days or weeks on Mendix to hours on Vue and Nuxt. Customers got basic web behavior back: a working back button and links they could save and share.</p>
+      <p>I don't have screenshots of the Mendix version, so this column is from my account of the project. The next slide shows the after: the live quote flow.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="band" footer="The first steps of Berxi’s live quote flow. It may have changed since I worked on it.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">The critical workflow</p>
+      <h2>A quote flow customers can understand</h2>
+    </div>
+    <div class="deck-panels" style="gap:40px">
+      <div class="deck-stack deck-in">
+        <Image class="deck-shot" src={shot('who-medical-desktop')} width={528} height={330} alt="A page asking “Are you buying insurance for an individual or a group?” with Individual and Group buttons, a “Go back” link, and a “View your saved quote” link." />
+        <h3>One question per page</h3><p class="deck-panel-body deck-muted">With a way back and a link to a saved quote.</p>
+      </div>
+      <div class="deck-stack deck-in" style="--d:1">
+        <Image class="deck-shot" src={shot('eo-page1-desktop')} width={528} height={330} alt="The “Start Your Quote” page for errors and omissions: a coverage start date, a state menu, a searchable occupation field, who the coverage is for, and whether the customer already has this insurance." />
+        <h3>Plain questions</h3><p class="deck-panel-body deck-muted">Help text where an answer needs explaining.</p>
+      </div>
+      <div class="deck-stack deck-in" style="--d:2">
+        <Image class="deck-shot" src={shot('gl-page1-desktop')} width={528} height={330} alt="The first General Liability page, with a “Where do you work?” menu, a start date already filled in above the note “Don’t worry, you can change the start date later”, and a continue button." />
+        <h3>Sensible defaults</h3><p class="deck-panel-body deck-muted">The start date is filled in, and customers can change it later.</p>
+      </div>
+    </div>
+    <Fragment slot="notes">
+      <p>This maps to the outcome about a critical workflow becoming materially easier to understand. These are the first steps of the live quote flow.</p>
+      <p>One question per page, with a clear way back and a link to a saved quote, so nobody loses their progress. Plain-language questions, with help text only where an answer needs explaining; that wording came from support calls and reviews with marketing and legal. And sensible defaults: the start date is filled in, with a note that it can be changed later.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">The design system</p>
+      <h2>One Vue component library for four lines of insurance</h2>
+    </div>
+    <div class="deck-stats">
+      <div class="deck-in"><div class="deck-stat-value">14</div><p class="deck-stat-label">developers built with it</p><p class="deck-stat-note">Across the internal and customer portals</p></div>
+      <div class="deck-in" style="--d:1"><div class="deck-stat-value">4</div><p class="deck-stat-label">lines of insurance, one product</p><p class="deck-stat-note">Each with its own rules, all feeling like Berxi</p></div>
+      <div class="deck-in" style="--d:2"><div class="deck-stat-value">AA</div><p class="deck-stat-label">WCAG target for every component</p><p class="deck-stat-note">More on slide 10</p></div>
+    </div>
+    <div class="deck-panels">
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">API</p><h3>Props, variants, slots</h3><p class="deck-panel-body">I designed each component’s API for the developers building with it.</p></div>
+      <div class="deck-panel deck-in" style="--d:3"><p class="deck-tag">Docs</p><h3>A separate Nuxt docs site</h3><p class="deck-panel-body">Every component documented with its props, variants, and slots.</p></div>
+      <div class="deck-panel deck-in" style="--d:4"><p class="deck-tag">Release</p><h3>Cypress and semver</h3><p class="deck-panel-body">Tests covered the components, and versions told a breaking change from a fix.</p></div>
+    </div>
+    <Fragment slot="notes">
+      <p>This is the core of the role: building and maintaining a design system, not consuming one, used by more than ten engineers. Fourteen developers built with this library across the internal and customer portals.</p>
+      <p>I designed each component's props, variants, and slots, and documented them in a separate Nuxt docs site. Cypress tests covered the components, and releases followed semantic versioning so developers could tell a breaking change from a fix.</p>
+      <p>Designers worked in Figma. We wrote the Vue by hand, because at the time we didn't trust the code Figma suggested, and it wasn't Vue anyway.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="band" footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Last-mile delivery</p>
+      <h2>Every state lives in the component</h2>
+    </div>
+    <div class="deck-panels">
+      <div class="deck-panel deck-in"><p class="deck-tag">Loading</p><h3>Built in</h3><p class="deck-panel-body">Part of the component, so no screen forgets it.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">Validation</p><h3>Checked as they go</h3><p class="deck-panel-body">The quote flow checks answers as customers fill them in.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">Errors</p><h3>Shipped with the component</h3><p class="deck-panel-body">Error states come with the component, not each feature.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">Disabled</p><h3>One behavior</h3><p class="deck-panel-body">The same disabled state across all four lines.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">Focus</p><h3>Tested by keyboard</h3><p class="deck-panel-body">Focus states we checked by hand, not only by tools.</p></div>
+      <div class="deck-panel deck-in" style="--d:3"><p class="deck-tag">Saved quotes</p><h3>Come back later</h3><p class="deck-panel-body">Customers can leave and return to a saved quote.</p></div>
+    </div>
+    <Fragment slot="notes">
+      <p>The posting calls this last-mile design delivery: the details that get lost between a design file and production. At Berxi those states lived in the components: loading, validation and errors, disabled, and focus. The quote flow checks answers as customers go and lets them come back to a saved quote.</p>
+      <p>The point is where the fix lives. If every feature team had to remember the loading and error states, some would forget. When the component owns them, product engineers get them by default.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="ink" footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Accessibility</p>
+      <h2>WCAG AA in shipped components, caught before release</h2>
+    </div>
+    <div class="deck-panels">
+      <div class="deck-panel deck-in"><p class="deck-tag">01 · The bar</p><h3>WCAG AA</h3><p class="deck-panel-body deck-muted">The target for every component in the library, not a review at the end.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">02 · Automated</p><h3>Lighthouse in pre-commit</h3><p class="deck-panel-body deck-muted">I set up the hook, so regressions are caught before code leaves a laptop.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">03 · By hand</p><h3>Screen reader and keyboard</h3><p class="deck-panel-body deck-muted">We still tested by hand, because automated checks miss things.</p></div>
+    </div>
+    <div class="deck-spacer"></div>
+    <p class="deck-lede deck-muted">Automated checks are the floor. A person with a screen reader is the test.</p>
+    <Fragment slot="notes">
+      <p>The posting asks for WCAG in shipped components, not just design reviews, and for issues caught before release rather than in post-launch cleanup. At Berxi the target was WCAG AA. I set up Lighthouse checks in a pre-commit hook, so problems showed up before code was even pushed. Automated tools catch only part of it, so we also tested by hand with screen readers and the keyboard.</p>
+      <p>Beyond Berxi: at America's Test Kitchen I helped formalize the company's first accessibility team, and at Travelers I document accessibility expectations for each component.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Stronger defaults</p>
+      <h2>Two tiers of tokens, so a brand change reaches every component</h2>
+    </div>
+    <div class="deck-flow">
+      <div class="deck-panel deck-in"><p class="deck-tag">Tier 1</p><h3>Primitive tokens</h3><p class="deck-panel-body">Raw values: colors, spacing steps, and type sizes.</p></div>
+      <span class="deck-arrow" aria-hidden="true">→</span>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">Tier 2</p><h3>Semantic tokens</h3><p class="deck-panel-body">A role, such as the color of an interactive element.</p></div>
+      <span class="deck-arrow" aria-hidden="true">→</span>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">Components</p><h3>Use only tier 2</h3><p class="deck-panel-body">No component reads a raw value directly.</p></div>
+    </div>
+    <div class="deck-spacer"></div>
+    <p class="deck-lede deck-in" style="--d:3"><b>The payoff:</b> marketing launched landing pages with the system, without waiting on engineering.</p>
+    <Fragment slot="notes">
+      <p>This connects to product engineers shipping faster because the system gives them stronger defaults. Primitive tokens hold the raw values. Semantic tokens name a role, like the color of an interactive element. Components only use the semantic tier, so a brand change reaches every component without touching them.</p>
+      <p>The practical result: marketing could launch landing pages with the system without waiting on engineering. At America's Test Kitchen we used the same split, keeping behavior in components and brand differences in tokens, so several editorial brands shared one library.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="band" footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Data-dense enterprise work</p>
+      <h2>Built for underwriters as well as customers</h2>
+    </div>
+    <div class="deck-cols">
+      <div class="deck-stack">
+        <h3>Internal tools at scale</h3>
+        <p>Underwriting, administration, and customer service ran on data-heavy tables, forms, and dashboards built with the same library.</p>
+        <p class="deck-muted">Medical and dental malpractice were two of the four lines, so the work sat close to healthcare.</p>
+      </div>
+      <div class="deck-stack">
+        <h3>Usage data shaped the product</h3>
+        <p>Segment and Heap data focused the roadmap on the screens underwriters used most.</p>
+        <p>It showed us which quote questions and feedback to improve.</p>
+        <p>Quotes referred for review arrived with useful data, which saved underwriters time.</p>
+      </div>
+    </div>
+    <Fragment slot="notes">
+      <p>Data-dense enterprise domains like healthcare and fintech: insurance sits right there, and two of Berxi's four lines were medical and dental malpractice. Underwriting, administration, and customer service worked in data-heavy tables, forms, and dashboards built with the same library.</p>
+      <p>We used Segment and Heap data to focus the roadmap on the screens underwriters used most and to improve how questions were asked and how feedback was presented. Quotes that needed an underwriter's review arrived with useful data attached, which saved underwriters time.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="accent" footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">The edges</p>
+      <h2>A call that didn’t go my way: two analytics tools</h2>
+    </div>
+    <div class="deck-cols">
+      <p class="deck-lede">Two parts of the business each wanted their own tool, Heap and Segment. I was concerned about page speed.</p>
+      <p class="deck-lede">I showed performance data for none, one, and both. Neither side gave up its tool, and we ran both.</p>
+    </div>
+    <div class="deck-spacer"></div>
+    <p style="font-size:32px">The data still helped us improve the questions and the referrals to underwriters.</p>
+    <Fragment slot="notes">
+      <p>Something that didn't go my way. Two parts of the business each wanted their own analytics tool. I was worried about what running both would cost in page speed, so I showed performance data for running none, one, and both. Neither side gave up its tool, and we ran both. I lost that one.</p>
+      <p>What I'd point to is how I handled it: I made the cost visible with real numbers rather than opinion, and once the decision was made, we got value from the data anyway.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="band" footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Where Berxi stops</p>
+      <h2>Web Components and server-rendered pages come from other work</h2>
+    </div>
+    <div class="deck-panels" data-columns="2">
+      <div class="deck-panel deck-in"><p class="deck-tag">Travelers · Design system</p><h3>Native Web Components, published</h3><p class="deck-panel-body">Accessible Stencil components for about 3,500 designers and engineers, released with semver as HTML and CSS, React, and Web Components.</p><p class="deck-panel-body">I automated Storybook story generation and Figma Code Connect mapping.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">VMSpark · Rails and HTMX</p><h3>Custom elements in server-rendered pages</h3><p class="deck-panel-body">Thirteen native custom elements that Rails renders and HTMX can swap.</p><p class="deck-panel-body">Every screen gets the same keyboard, focus, and screen reader behavior without wiring each view.</p></div>
+    </div>
+    <p class="deck-lede">A Vue plus Django and HTMX split is the same problem: one component, two kinds of page.</p>
+    <Fragment slot="notes">
+      <p>Berxi was a single-framework stack, so this is where I fill the gaps the posting lists as bonus points. At Travelers I build and maintain accessible Stencil Web Components for a design system used by about 3,500 designers and engineers, published with semantic versioning for HTML and CSS, React, and native Web Components. I automated Storybook story generation, which cut more than ten hours of setup per component story, and automated Figma Code Connect mapping.</p>
+      <p>At VMSpark I moved the widgets into thirteen native custom elements that Rails renders and HTMX can swap, so every screen gets the same keyboard, focus, and screen reader behavior. Swap Rails for Django and that's the same situation: Vue apps and server-rendered surfaces using the same components without the experience fragmenting.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">How it maps to the role</p>
+      <h2>The outcomes in the posting, and where I’ve already done them</h2>
+    </div>
+    <table class="deck-table">
+      <thead><tr><th scope="col">Success outcome</th><th scope="col">What I’ve done</th></tr></thead>
+      <tbody>
+        <tr><td class="deck-key">A one-off pattern becomes a documented component</td><td>Four lines’ rules in one Vue library, documented in its own Nuxt site</td></tr>
+        <tr><td class="deck-key">A critical workflow is easier to understand</td><td>Berxi’s quote flow: one question per page, plain wording, sensible defaults</td></tr>
+        <tr><td class="deck-key">Vue and HTMX surfaces share components</td><td>Web Components at Travelers, custom elements with HTMX at VMSpark</td></tr>
+        <tr><td class="deck-key">Accessibility caught before release</td><td>Lighthouse in pre-commit, plus screen reader and keyboard testing</td></tr>
+        <tr><td class="deck-key">Engineers ship faster with stronger defaults</td><td>States in components, two-tier tokens, layout changes in hours</td></tr>
+      </tbody>
+    </table>
+    <Fragment slot="notes">
+      <p>To close the loop, here are the five success outcomes from the posting, with where I've already done each. Most of it is Berxi. The Vue and HTMX row is Travelers and VMSpark.</p>
+      <p>If I joined, my first move would be to find the recurring product patterns that are still built one-off, because that's where the design system can save product engineers the most time.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="ink" footer="joshuabriley.com/projects/berxi">
+    <p class="deck-eyebrow">From Berxi</p>
+    <div class="deck-spacer"></div>
+    <blockquote class="deck-stack" style="margin:0">
+      <p class="deck-quote deck-in">“Josh led our move off Mendix onto a front end we finally owned… the product got faster to change and better to use.”</p>
+      <p class="deck-cite deck-in" style="--d:1"><b>Adam Yasan</b>, Managing Director, Berxi</p>
+    </blockquote>
+    <div class="deck-spacer"></div>
+    <h2 class="deck-in" style="--d:2">Questions?</h2>
+    <Fragment slot="notes">
+      <p>I'll end with what Adam Yasan, Berxi's Managing Director, said about the project. The full case study is at joshuabriley.com/projects/berxi.</p>
+      <p>Happy to go deeper on any part: the prototypes, the component APIs, accessibility testing, or how I'd approach Web Components alongside Vue.</p>
+    </Fragment>
+  </Slide>
+
+</PresentationLayout>
