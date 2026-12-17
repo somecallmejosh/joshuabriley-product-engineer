@@ -125,7 +125,7 @@
     },
     {
       "id": "soft-corners",
-      "rule": "Corners come from the radius scale (tokens.json radius): sm for inline code and pictures inside a mat, md for fields, code blocks and framed pictures, lg for cards, mats, panels and portraits, pill for every button, chip, tab and meter. A rounded box inside another uses a smaller step than its parent. Full-width bands stay square. Buttons are flat pills with no outline frame or dot; the offset outline belongs to photos."
+      "rule": "Corners come from the radius scale (tokens.json radius): sm for inline code and pictures inside a mat, md for fields, code blocks and framed pictures, lg for cards, mats, panels and portraits, pill for every button, chip, tab and meter. A rounded box inside another uses a smaller step than its parent. Full-width bands stay square. Buttons are flat pills with no outline frame or dot. Photos carry no frame: soft corners and the ink-tinted shadow the hero art uses."
     },
     {
       "id": "no-default-cards",

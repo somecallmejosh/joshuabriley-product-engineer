@@ -232,77 +232,23 @@ body {
   padding-top: 0.8rem;
   color: var(--ink-muted);
 }
-/* Photo frames: the page's accent hue at one pastel lightness. The dark theme's
-   accent is already a pastel (and a darker lemon turns mustard), so it's used as is. */
-.hero-portrait,
-.offset-frame {
-  --frame-tint: oklch(from var(--accent) 0.82 calc(c * 0.7) h);
+/* Photos lie on the page like the hero art: soft corners and a soft shadow
+   tinted to the ink, no frame. Smaller photos get a shorter shadow. */
+.hero-portrait picture {
+  box-shadow: 0 1.5rem 3.75rem -1.25rem color-mix(in srgb, var(--device-body) 40%, transparent);
 }
-@media screen {
-  :root[data-theme='dark'] :is(.hero-portrait, .offset-frame) {
-    --frame-tint: var(--accent);
-  }
-}
-/* An offset outline behind the photo, with a dot on its top-right
-   corner like the period after the logo. The dot sits on the curve: a rounded
-   corner's midpoint is 0.293 of its radius in from each edge. */
-.hero-portrait::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  left: 1rem;
-  top: -1rem;
-  width: 100%;
-  height: calc(100% - 1.7rem);
-  border: 2px solid var(--frame-tint);
-  border-radius: var(--radius-lg);
-}
-.hero-portrait::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  right: calc(0.293 * var(--radius-lg) - 1rem);
-  top: calc(0.293 * var(--radius-lg) - 1rem);
-  width: 16px;
-  height: 16px;
-  margin: -8px -8px 0 0;
-  border-radius: 50%;
-  background: var(--frame-tint);
-}
-/* Rounded headshot with the hero portrait's offset outline and corner dot,
-   scaled to the avatar. Set --frame-size and --frame-offset per use. */
-.offset-frame {
+/* Rounded headshot, the portrait treatment at avatar size. Set --frame-size per use. */
+.photo-frame {
   --frame-radius: calc(var(--frame-size, 48px) * 0.24);
-  position: relative;
-  isolation: isolate;
   display: block;
   flex-shrink: 0;
   width: var(--frame-size, 48px);
   height: var(--frame-size, 48px);
-}
-.offset-frame::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  transform: translate(var(--frame-offset, 5px), calc(var(--frame-offset, 5px) * -1));
-  border: 1.5px solid var(--frame-tint);
   border-radius: var(--frame-radius);
+  box-shadow: 0 calc(var(--frame-size, 48px) * 0.12) calc(var(--frame-size, 48px) * 0.3) calc(var(--frame-size, 48px) * -0.12)
+    color-mix(in srgb, var(--device-body) 45%, transparent);
 }
-/* The outline's top-right corner carries a dot, sized to the avatar. */
-.offset-frame::after {
-  --dot: clamp(8px, calc(var(--frame-size, 48px) * 0.11), 16px);
-  content: '';
-  position: absolute;
-  z-index: 1;
-  top: calc(0.293 * var(--frame-radius) - var(--frame-offset, 5px) - var(--dot) / 2);
-  right: calc(0.293 * var(--frame-radius) - var(--frame-offset, 5px) - var(--dot) / 2);
-  width: var(--dot);
-  height: var(--dot);
-  border-radius: 50%;
-  background: var(--frame-tint);
-}
-.offset-frame > * {
+.photo-frame > * {
   display: block;
   overflow: hidden;
   border-radius: var(--frame-radius);
@@ -1088,7 +1034,7 @@ body {
 @supports (animation-timeline: view()) {
   @media screen and (prefers-reduced-motion: no-preference) {
     body[data-print-layout='site'] main :is(
-      .illustration-frame, .plate__frame, .fband__frame, .device, .offset-frame,
+      .illustration-frame, .plate__frame, .fband__frame, .device, .photo-frame,
       .site-shot-mount, .scroll-shot-mount, .gallery-strip > img, .case-for__faces
     ):not(.hero-in *, .work-image *) {
       animation: var(--image-focus, image-focus) linear both;

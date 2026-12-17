@@ -28,7 +28,7 @@ const hasQuotes = items.some((p) => p.quote);
   {items.map((p) => (
     <li id={`persona-${p.id}`} class="persona scroll-mt-32">
       <div class="flex items-end gap-6">
-        <span class="offset-frame persona-avatar">
+        <span class="photo-frame persona-avatar">
           <img src={`/images/personas/${p.id}.jpg`} alt="" width="128" height="128" loading="lazy" decoding="async" />
         </span>
         <div class="pb-1">
@@ -86,8 +86,6 @@ const hasQuotes = items.some((p) => p.quote);
   }
   .persona-avatar {
     --frame-size: 104px;
-    --frame-offset: 10px;
-    margin-top: var(--frame-offset);
   }
   /* The needs band hangs its padding outside the column, so its text lines up
      with the quote and context above it. */
@@ -99,7 +97,7 @@ const hasQuotes = items.some((p) => p.quote);
   }
 
   @media (min-width: 768px) {
-    .persona-avatar { --frame-size: 128px; --frame-offset: 12px; }
+    .persona-avatar { --frame-size: 128px; }
 
     /* Rows line up across personas: portrait, quote (when any), context,
        needs, frustrations, basis. */

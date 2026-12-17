@@ -10,7 +10,7 @@ if (project && !work) throw new Error(`Recommendation: no case study at "${proje
 <figure class:list={['recommendation', { 'recommendation--featured': featured }]}>
   <blockquote>{featured && <span class="recommendation-quote-mark" aria-hidden="true">“</span>}<p>{quote}</p></blockquote>
   <figcaption>
-    <span class="offset-frame recommendation-avatar">{image ? <img src={image} alt="" width="80" height="80" loading="lazy" decoding="async" /> : <span class="recommendation-initials" aria-hidden="true">{initials}</span>}</span>
+    <span class="photo-frame recommendation-avatar">{image ? <img src={image} alt="" width="80" height="80" loading="lazy" decoding="async" /> : <span class="recommendation-initials" aria-hidden="true">{initials}</span>}</span>
     <div class="recommendation-person"><p class="recommendation-name">{name}</p><p class="recommendation-role">{role}</p><p class="recommendation-company">{company}</p>{work && <a class="editorial-link recommendation-work" href={work.href}>Read the {work.name} case study</a>}</div>
   </figcaption>
 </figure>
@@ -20,7 +20,7 @@ if (project && !work) throw new Error(`Recommendation: no case study at "${proje
      page of them stays light. The featured pull quote carries the emphasis. */
   blockquote p { font-size: var(--type-body); font-weight: 400; letter-spacing: -.005em; line-height: 1.6; text-wrap: pretty; }
   figcaption { display: flex; align-items: start; gap: 1rem; margin-top: 1.6rem; }
-  .recommendation-avatar { --frame-size: 48px; --frame-offset: 5px; }
+  .recommendation-avatar { --frame-size: 48px; }
   /* One treatment for 20 different photo setups, so the quotes lead. */
   .recommendation-avatar img { filter: grayscale(1); }
   .recommendation-initials { display: grid; place-items: center; background: var(--portfolio-tint); color: var(--portfolio-blue); font-size: var(--type-caption); font-weight: 600; }
@@ -36,7 +36,7 @@ if (project && !work) throw new Error(`Recommendation: no case study at "${proje
   .recommendation-quote-mark { display: block; color: var(--accent); font-family: var(--font-fraunces), Georgia, serif; font-size: 4rem; line-height: .7; height: 2rem; margin-bottom: .5rem; }
   .recommendation--featured blockquote p { font-family: var(--font-fraunces), Georgia, serif; font-size: var(--type-subsection); font-weight: 400; line-height: 1.12; letter-spacing: -.025em; color: var(--ink); max-width: 28ch; text-wrap: balance; }
   .recommendation--featured figcaption { margin-top: 0; }
-  .recommendation--featured .recommendation-avatar { --frame-size: 64px; --frame-offset: 6px; }
+  .recommendation--featured .recommendation-avatar { --frame-size: 64px; }
   .recommendation--featured .recommendation-name { color: var(--ink); font-size: var(--type-lede); }
   .recommendation--featured .recommendation-role, .recommendation--featured .recommendation-company { color: var(--ink-muted); font-size: var(--type-caption); }
   /* Wide screens hang the opening mark in the margin so the text edge stays straight. */

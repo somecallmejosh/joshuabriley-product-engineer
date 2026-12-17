@@ -28,7 +28,7 @@ const { quote, name, role, photo, label = 'Testimonial', variant = 'split' } = A
     <Container width="content">
       <figure>
         {photo && (
-          <span class="offset-frame case-quote-avatar case-quote-avatar--lg">
+          <span class="photo-frame case-quote-avatar case-quote-avatar--lg">
             <img src={photo} alt={name} loading="lazy" decoding="async" />
           </span>
         )}
@@ -45,7 +45,7 @@ const { quote, name, role, photo, label = 'Testimonial', variant = 'split' } = A
           {label && <Heading level={2} visual="h3" class="mb-6">{label}</Heading>}
           <div class="flex items-center gap-4 md:flex-col md:items-start md:gap-5">
             {photo && (
-              <span class="offset-frame case-quote-avatar">
+              <span class="photo-frame case-quote-avatar">
                 <img src={photo} alt={name} loading="lazy" decoding="async" />
               </span>
             )}
@@ -64,10 +64,10 @@ const { quote, name, role, photo, label = 'Testimonial', variant = 'split' } = A
   </Section>
 )}
 <style>
-  .case-quote-avatar { --frame-size: 56px; --frame-offset: 6px; }
+  .case-quote-avatar { --frame-size: 56px; }
   .case-quote-avatar img { filter: grayscale(1); }
   @media (min-width: 768px) {
-    .case-quote-avatar { --frame-size: 64px; --frame-offset: 7px; }
+    .case-quote-avatar { --frame-size: 64px; }
   }
-  .case-quote-avatar.case-quote-avatar--lg { --frame-size: 88px; --frame-offset: 8px; }
+  .case-quote-avatar.case-quote-avatar--lg { --frame-size: 88px; }
 </style>

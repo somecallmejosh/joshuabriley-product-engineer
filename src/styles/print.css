@@ -169,8 +169,8 @@
   body[data-print-layout='site'] #main :is(.experience-company, .experience-role, .experience-lead) { margin-top: 1mm !important; }
   body[data-print-layout='site'] #main :is(.experience-company, .experience-lead, .experience-details) { max-width: none !important; }
   body[data-print-layout='site'] #main .experience-entry::before,
-  body[data-print-layout='site'] #main .experience-entry::after,
-  body[data-print-layout='site'] #main :is(.hero-portrait, .offset-frame)::before, body[data-print-layout='site'] #main :is(.hero-portrait, .offset-frame)::after { display: none !important; }
+  body[data-print-layout='site'] #main .experience-entry::after { display: none !important; }
+  body[data-print-layout='site'] #main :is(.hero-portrait picture, .photo-frame) { box-shadow: none !important; }
   body[data-print-layout='site'] #main .experience-list { padding-left: 0 !important; border: 0 !important; }
   body[data-print-layout='site'] #main .experience-entry { padding: 4mm 0 !important; margin: 5mm 0 !important; }
   body[data-print-layout='site'] #main :is(.experience-details, .experience-links, .skill-tools) { margin-top: 3mm !important; gap: 3mm !important; }
