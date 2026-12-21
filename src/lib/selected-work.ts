@@ -1,4 +1,4 @@
-/** Case studies. This order is deliberate and used everywhere: VMSpark, Berxi, Rudiment UI, IVFCRYO, Logatot. The home page features the first one. */
+/** Case studies. This order is deliberate and used everywhere: VMSpark, Berxi, Rudiment UI, IVFCRYO, Logatot. The home page features IVFCRYO (picked by name in src/pages/index.astro). */
 export const selectedWork = [
   {
     name: 'VMSpark', href: '/projects/vmspark/', kind: 'Client project · Healthcare staffing operations',

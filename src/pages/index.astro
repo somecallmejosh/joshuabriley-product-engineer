@@ -12,7 +12,8 @@ import { selectedWork } from '~/lib/selected-work';
 // at random. Without script, the featured one shows (or the first).
 const testimonials = (await getCollection('testimonials', ({ data }) => data.menu)).sort((a, b) => a.data.order - b.data.order);
 const defaultTestimonial = testimonials.find((entry) => entry.data.featured) ?? testimonials[0];
-const [featured] = selectedWork;
+// The home page features IVFCRYO; the portfolio order elsewhere is unchanged.
+const featured = selectedWork.find((item) => item.name === 'IVFCRYO') ?? selectedWork[0];
 // Skills, not project summaries: each card links to where the skill shows,
 // but its copy carries no project facts or metrics.
 const needs = [
@@ -45,7 +46,7 @@ const needs = [
       {/* One project, so no visible heading: the project name leads. The hidden
            heading keeps the page outline from skipping a level. */}
       <h2 class="sr-only">Featured case study</h2>
-      {/* The first case study in portfolio order; its copy comes from selected-work.ts. */}
+      {/* The featured case study; its copy comes from selected-work.ts. */}
       <WorkList feature items={[featured]} />
     </Container>
   </section>
