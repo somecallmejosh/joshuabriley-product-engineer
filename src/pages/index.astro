@@ -12,7 +12,7 @@ import { selectedWork } from '~/lib/selected-work';
 // at random. Without script, the featured one shows (or the first).
 const testimonials = (await getCollection('testimonials', ({ data }) => data.menu)).sort((a, b) => a.data.order - b.data.order);
 const defaultTestimonial = testimonials.find((entry) => entry.data.featured) ?? testimonials[0];
-// The home page features IVFCRYO; the portfolio order elsewhere is unchanged.
+// The home page features IVFCRYO, the first project in the portfolio order.
 const featured = selectedWork.find((item) => item.name === 'IVFCRYO') ?? selectedWork[0];
 // Skills, not project summaries: each card links to where the skill shows,
 // but its copy carries no project facts or metrics.

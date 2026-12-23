@@ -35,7 +35,7 @@ export const projectPages = {
       { value: '3.5 → 7.5', label: 'heuristic score, same rubric, re-scored from the code' },
       { value: '178', label: 'color pairings passing WCAG AA, light and dark' },
     ],
-    next: { name: 'Berxi', href: '/projects/berxi/', description: 'Moving an online insurance product off a no-code platform, starting with quotes.' },
+    next: { name: 'IVFCRYO', href: '/projects/ivfcryo/', description: 'A shared workflow for patients and staff shipping fertility specimens between clinics.' },
   },
   ivfcryo: {
     illustration: 'ivfcryo',
@@ -53,9 +53,9 @@ export const projectPages = {
       { value: '75%', label: 'fewer support calls' },
       { value: '55%', label: 'fewer shipping errors' },
     ],
-    next: { name: 'Logatot', href: '/projects/logatot/', description: 'Voice input, repair flows, and reusable UI for home child care.' },
+    next: { name: 'Berxi', href: '/projects/berxi/', description: 'Moving an online insurance product off a no-code platform, starting with quotes.' },
   },
-  logatot: { // Next links follow the portfolio order and loop: VMSpark, Berxi, Rudiment UI, IVFCRYO, Logatot.
+  logatot: { // Next links follow the portfolio order and loop: IVFCRYO, Berxi, Rudiment UI, Logatot, VMSpark.
     illustration: 'logatot',
     address: 'Logatot', // The company closed, so no domain.
     name: 'Logatot', kind: 'Product work · Home child care',
@@ -94,7 +94,7 @@ export const projectPages = {
       { href: 'https://storybook.rudimentui.com/', label: 'Explore Storybook' },
       { href: 'https://github.com/Rudiment-UI/rudiment-ui-components', label: 'View on GitHub' },
     ],
-    next: { name: 'IVFCRYO', href: '/projects/ivfcryo/', description: 'A shared workflow for patients and staff shipping fertility specimens between clinics.' },
+    next: { name: 'Logatot', href: '/projects/logatot/', description: 'Voice input, repair flows, and reusable UI for home child care.' },
   },
   berxi: {
     illustration: 'berxi',

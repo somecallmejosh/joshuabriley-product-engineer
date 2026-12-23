@@ -1,12 +1,12 @@
-/** Case studies. This order is deliberate and used everywhere: VMSpark, Berxi, Rudiment UI, IVFCRYO, Logatot. The home page features IVFCRYO (picked by name in src/pages/index.astro). */
+/** Case studies. This order is deliberate and used everywhere: IVFCRYO, Berxi, Rudiment UI, Logatot, VMSpark. The home page features IVFCRYO (picked by name in src/pages/index.astro). */
 export const selectedWork = [
   {
-    name: 'VMSpark', href: '/projects/vmspark/', kind: 'Client project · Healthcare staffing operations',
-    title: 'A new interface for a reliable data pipeline.',
-    summary: 'Staffing operators spend their day in VMSpark fixing hospital job feeds that won’t import. I audited the admin app, then rebuilt its interface on a new design system. Problems are now explained in words, every delete asks for confirmation, and unmatched values wait in one inbox.',
-    bestFor: 'A design system built from scratch for an enterprise admin app',
-    ownership: 'Product design and front-end engineering',
-    illustration: 'vmspark' as const, caption: 'Rules reorder by drag or arrows', result: '3.5 → 7.5', resultNote: 'average heuristic score out of 10, before and after', action: 'Read the case study',
+    name: 'IVFCRYO', href: '/projects/ivfcryo/', kind: 'Client project · Fertility logistics',
+    title: 'Getting five parties ready before a shipment moves.',
+    summary: 'Before a fertility specimen can ship, a patient, two clinics, a courier, and IVFCRYO all have to be ready. I designed and built the front end for one shared shipment record, so patients and staff always see the same status. I partnered with engineers on the backend.',
+    bestFor: 'Research and workflow design',
+    ownership: 'Product design and front end',
+    illustration: 'ivfcryo' as const, caption: 'Probe readings on the tracking page', result: '75% fewer', resultNote: 'support calls over the 90 days after launch', action: 'Read the case study',
   },
   {
     name: 'Berxi', href: '/projects/berxi/', kind: 'Company work · Business insurance',
@@ -25,19 +25,19 @@ export const selectedWork = [
     illustration: 'rudiment-ui' as const, caption: 'One set of components, eight themes', result: '741', resultNote: 'automatic checks on every change, including accessibility', action: 'Read the case study',
   },
   {
-    name: 'IVFCRYO', href: '/projects/ivfcryo/', kind: 'Client project · Fertility logistics',
-    title: 'Getting five parties ready before a shipment moves.',
-    summary: 'Before a fertility specimen can ship, a patient, two clinics, a courier, and IVFCRYO all have to be ready. I designed and built the front end for one shared shipment record, so patients and staff always see the same status. I partnered with engineers on the backend.',
-    bestFor: 'Research and workflow design',
-    ownership: 'Product design and front end',
-    illustration: 'ivfcryo' as const, caption: 'Probe readings on the tracking page', result: '75% fewer', resultNote: 'support calls over the 90 days after launch', action: 'Read the case study',
-  },
-  {
     name: 'Logatot', href: '/projects/logatot/', kind: 'Product work · Home child care',
     title: 'Cutting paperwork for home child care providers.',
     summary: 'Home child care providers were filling in required paperwork from memory at night. I led front-end work on a three-developer team for a product that let them log meals, naps, and attendance by voice during the day.',
     bestFor: 'Interaction design and front-end leadership',
     ownership: 'Lead front end and interaction design',
     illustration: 'logatot' as const, caption: 'Logged by voice, hands free', result: '2+ hours', resultNote: 'a day that providers reported saving', action: 'Read the case study',
+  },
+  {
+    name: 'VMSpark', href: '/projects/vmspark/', kind: 'Client project · Healthcare staffing operations',
+    title: 'A new interface for a reliable data pipeline.',
+    summary: 'Staffing operators spend their day in VMSpark fixing hospital job feeds that won’t import. I audited the admin app, then rebuilt its interface on a new design system. Problems are now explained in words, every delete asks for confirmation, and unmatched values wait in one inbox.',
+    bestFor: 'A design system built from scratch for an enterprise admin app',
+    ownership: 'Product design and front-end engineering',
+    illustration: 'vmspark' as const, caption: 'Rules reorder by drag or arrows', result: '3.5 → 7.5', resultNote: 'average heuristic score out of 10, before and after', action: 'Read the case study',
   },
 ];
