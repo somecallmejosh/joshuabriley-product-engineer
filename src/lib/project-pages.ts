@@ -75,7 +75,7 @@ export const projectPages = {
   },
   'rudiment-ui': {
     illustration: 'rudiment-ui',
-    address: 'rudiment-ui.netlify.app',
+    address: 'rudimentui.com',
     name: 'Rudiment UI', kind: 'Open-source project · Design systems',
     headline: 'Accessible components', emphasis: 'any team can brand.',
     intro: 'Rudiment UI is an accessible React component library built on React Aria and design tokens. I designed its components, tokens, and brand in a Figma library that mirrors the code, and wrote its docs and tests. To test it on designs I didn’t make, I have a coding agent build Frontend Mentor challenges with it, working from the library’s docs and each challenge’s Figma file. The agent notes every place a build has to work around the library.',
@@ -90,8 +90,9 @@ export const projectPages = {
       { value: '741', label: 'unit tests, including axe accessibility checks', note: 'Across 63 test files' },
     ],
     actions: [
-      { href: 'https://rudiment-ui.netlify.app/', label: 'Explore Storybook' },
-      { href: 'https://github.com/Rudiment-UI/rudiment-ui', label: 'View on GitHub' },
+      { href: 'https://rudimentui.com/', label: 'Read the docs' },
+      { href: 'https://storybook.rudimentui.com/', label: 'Explore Storybook' },
+      { href: 'https://github.com/Rudiment-UI/rudiment-ui-components', label: 'View on GitHub' },
     ],
     next: { name: 'IVFCRYO', href: '/projects/ivfcryo/', description: 'A shared workflow for patients and staff shipping fertility specimens between clinics.' },
   },

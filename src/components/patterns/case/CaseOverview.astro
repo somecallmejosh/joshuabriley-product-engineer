@@ -1,6 +1,6 @@
 ---
 import Container from '~/components/layout/Container.astro';
-import { projectPages, type ProjectKey } from '~/lib/project-pages';
+import { projectPages, type ProjectKey, type ProjectPage } from '~/lib/project-pages';
 
 /**
  * What the project is and what I did: the intro as a lede, then the facts
@@ -8,7 +8,7 @@ import { projectPages, type ProjectKey } from '~/lib/project-pages';
  */
 interface Props { project: ProjectKey; }
 const { project } = Astro.props;
-const data = projectPages[project];
+const data: ProjectPage = projectPages[project];
 ---
 <section class="case-overview" aria-labelledby="case-overview-title">
   <Container width="wide">
