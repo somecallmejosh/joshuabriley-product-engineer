@@ -79,10 +79,6 @@
    sections and the dark theme without a literal colour. */
 /* IVFCRYO deep dive: readiness checks, icon column then text. */
 .readiness-row { grid-template-columns: 18px minmax(0, 1fr); }
-/* Alert levels: the border marks severity beside the written level name. */
-.alert-tier[data-tone='ok'] { border-left-color: var(--status-ok); }
-.alert-tier[data-tone='warn'] { border-left-color: var(--status-warn); }
-.alert-tier[data-tone='crit'] { border-left-color: var(--status-crit); }
 .project-page .case-band { padding-block: var(--space-block); background: color-mix(in srgb, var(--ink) 4%, var(--paper)); }
 .project-page .case-stage .case-band { background: color-mix(in srgb, var(--paper) 6%, var(--ink)); }
 /* Code samples share one gap on both axes: between the two columns of an A/B
@@ -139,7 +135,6 @@
 }
 .project-page figure.site-shot .site-shot-mount { border: 0; border-radius: var(--radius-lg); box-shadow: none; background: var(--project-stage); padding: var(--stage-mat); margin-inline: calc(-1 * var(--stage-mat)); }
 .project-page figure.site-shot .site-shot-stage { border-radius: var(--radius-sm); }
-.project-page figure.site-shot .site-shot-index { display: none; }
 .project-page figure.site-shot .site-shot-mount:hover { transform: none; }
 .project-page .metric__value { font-size: var(--type-section); font-weight: 800; letter-spacing: -.055em; color: var(--portfolio-blue); }
 .project-page .metric__label { font-size: var(--type-small); }
@@ -206,7 +201,6 @@
 .project-page figure.scroll-shot .scroll-shot-mount { border-radius: var(--radius-lg); background: var(--project-stage); box-shadow: none; border: 0; padding: var(--stage-mat); margin-inline: calc(-1 * var(--stage-mat)); }
 .project-page figure.scroll-shot .scroll-shot-fade { inset-inline: var(--stage-mat); bottom: var(--stage-mat); border-radius: 0 0 var(--radius-sm) var(--radius-sm); }
 .project-page figure.scroll-shot .scroll-shot-stage { border-radius: var(--radius-sm); }
-.project-page figure.scroll-shot .scroll-shot-index { display: none; }
 @media (max-width: 479px) {
   .project-page div.live-embed .live-embed-controls { flex-wrap: wrap; gap: .6rem; }
   .project-page div.live-embed .live-embed-rail { gap: .75rem; }

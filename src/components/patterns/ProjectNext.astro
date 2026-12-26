@@ -17,7 +17,7 @@ const nextData = projectPages[nextKey];
   <section class="project-next project-next--band">
     <Container width="wide">
       <a class="project-next-card" href={next.href} data-project={nextKey}>
-        <span class="case-eyebrow">Next case study · {next.name}</span>
+        <span class="case-eyebrow">Next case study: {next.name}</span>
         <h2>{nextData ? `${nextData.headline} ${nextData.emphasis.replace(/\.$/, '')}` : next.name}</h2>
         <p>{next.description}</p>
       </a>

@@ -20,21 +20,15 @@ interface Props {
   href: string;
   /** Display URL shown in the caption rail, e.g. americastestkitchen.com */
   label: string;
-  /** Optional plate index, e.g. "01" — renders a "Plate / 01" figure tag above. */
-  index?: string;
   /** Kind label shown at the caption rail's left, e.g. "Live site". */
   kind?: string;
   class?: string;
 }
 
-const { src, alt, href, label, index, kind = 'Live site', class: className } = Astro.props;
+const { src, alt, href, label, kind = 'Live site', class: className } = Astro.props;
 ---
 
 <figure class={cx('site-shot', className)}>
-  {index && (
-    <p class="site-shot-index">Plate <span aria-hidden="true">/</span> {index}</p>
-  )}
-
   <a
     href={href}
     target="_blank"
@@ -60,17 +54,6 @@ const { src, alt, href, label, index, kind = 'Live site', class: className } = A
 
 <style>
   .site-shot { margin: 0; }
-
-  /* Figure tag — a quiet plate index above the mount. */
-  .site-shot-index {
-    margin: 0 0 0.75rem;
-    font-family: var(--font-geist-mono), ui-monospace, monospace;
-    font-size: var(--type-label);
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: var(--ink-muted);
-  }
-  .site-shot-index span { margin: 0 0.35em; opacity: 0.6; }
 
   /* Mount — a mounted specimen: hairline paper frame with a small margin so the
      capture reads as a plated figure, not a raw image or a browser window. */

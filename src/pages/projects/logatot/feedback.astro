@@ -154,7 +154,7 @@ const edges = [
           <ol class="mt-10 space-y-4 measure">
             {questions.map((q, i) => (
               <li class="flex gap-4 text-lg leading-snug text-ink">
-                <span class="font-mono text-sm text-ink-muted pt-1" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span class="font-mono text-sm text-ink-muted pt-1" aria-hidden="true">{i + 1}</span>
                 <span>{q}</span>
               </li>
             ))}

@@ -47,7 +47,7 @@
 .article-prose :where(h3):not(:where(.not-prose, .not-prose *)) { font-size: var(--type-heading); font-weight: 700; letter-spacing: -.03em; line-height: 1.2; margin-top: 2.4rem; }
 .article-prose :where(h4):not(:where(.not-prose, .not-prose *)) { font-size: var(--type-body); }
 .article-prose .lede { font-size: var(--type-lede); line-height: 1.6; letter-spacing: -.02em; }
-.article-prose .pullquote { text-align: left; font-size: var(--type-subsection); color: var(--portfolio-blue); border-left: 3px solid var(--portfolio-blue); padding-left: 1.25rem; margin-block: 2.5rem; }
+.article-prose .pullquote { text-align: left; font-size: var(--type-subsection); color: var(--portfolio-blue); padding-left: 1.25rem; margin-block: 2.5rem; }
 .article-prose :where(pre):not(:where(.not-prose, .not-prose *)) { border-radius: var(--radius-md); max-width: 100%; padding: 1.25rem; font-size: var(--type-caption); overscroll-behavior-x: contain; }
 .article-prose :where(:not(pre) > code):not(:where(.not-prose, .not-prose *)) { border-radius: var(--radius-sm); }
 .article-prose .article-table-frame { position: relative; margin: 2.5rem 0; }

@@ -62,7 +62,7 @@ const sections = HEADER_LINKS.map((link) => ({
                     <li>
                       <a class="mobile-project" href={work.href} data-project={work.illustration} aria-current={sectionCurrent(Astro.url.pathname, { href: work.href, match: [work.href] })}>
                         <span class="mobile-project-name">{work.name}</span>
-                        <span class="mobile-project-field">{work.kind.split(' · ').at(-1)}</span>
+                        <span class="mobile-project-field">{work.kind.split(', ').at(-1)!.replace(/^./, (c) => c.toUpperCase())}</span>
                       </a>
                     </li>
                   ))}

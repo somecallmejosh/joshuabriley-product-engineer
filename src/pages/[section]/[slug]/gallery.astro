@@ -47,11 +47,11 @@ const sectionCrumb = { href: '/projects/', label: 'Case studies' };
             {group.items.map((item) => (
               <li>
                 {item.type === 'scroll' ? (
-                  <ScrollShot src={item.src} alt={item.alt} label={item.label} kind={item.kind} caption={item.caption} href={item.href} index={item.index} />
+                  <ScrollShot src={item.src} alt={item.alt} label={item.label} kind={item.kind} caption={item.caption} href={item.href} />
                 ) : item.type === 'site' ? (
-                  <SiteShot src={item.src} alt={item.alt} href={item.href} label={item.label} kind={item.kind} index={item.index} />
+                  <SiteShot src={item.src} alt={item.alt} href={item.href} label={item.label} kind={item.kind} />
                 ) : (
-                  <Plate size={item.size} index={item.index} title={item.title} caption={item.caption} src={item.src} alt={item.alt} />
+                  <Plate size={item.size} title={item.title} caption={item.caption} src={item.src} alt={item.alt} />
                 )}
               </li>
             ))}

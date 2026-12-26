@@ -146,10 +146,10 @@ const recovery = [
 // The tiered alert model — a design requirement I handed engineering, and the fix
 // for the alert fatigue Daryl and Sasha both named.
 const alertTiers = [
-  { level: 'Normal', tone: 'ok', body: 'The reading is within the expected range. It is logged and shown quietly, and no one is paged.' },
-  { level: 'Early warning', tone: 'warn', body: 'A reading is trending toward a threshold. Staff monitor it more closely and call the courier.' },
-  { level: 'Required action', tone: 'warn', body: 'A reading crosses a defined threshold. The owner is notified and must respond.' },
-  { level: 'Emergency', tone: 'crit', body: 'A reading shows a critical excursion. The pre-assigned escalation path starts.' },
+  { level: 'Normal', body: 'The reading is within the expected range. It is logged and shown quietly, and no one is paged.' },
+  { level: 'Early warning', body: 'A reading is trending toward a threshold. Staff monitor it more closely and call the courier.' },
+  { level: 'Required action', body: 'A reading crosses a defined threshold. The owner is notified and must respond.' },
+  { level: 'Emergency', body: 'A reading shows a critical excursion. The pre-assigned escalation path starts.' },
 ];
 
 // The integration boundaries we drew together, each isolated behind its own
@@ -706,7 +706,7 @@ const phones = [
       <Heading level={3} visual="h2" class="mb-6">Alert levels</Heading>
       <ul class="space-y-6">
         {alertTiers.map((t) => (
-          <li class="alert-tier border-l-2 py-1 pl-5" data-tone={t.tone}>
+          <li>
             <p class="font-display font-semibold text-ink">{t.level}</p>
             <p class="mt-1 measure text-sm text-ink-muted leading-relaxed">{t.body}</p>
           </li>

@@ -38,7 +38,7 @@ const { title, sketch, wire, annotated, annotatedAlt, caption, class: className 
   Astro.props;
 
 const zoomImg = await getImage({ src: annotated, width: 2000, format: 'webp' });
-const zoomLabel = `${title} · annotated`;
+const zoomLabel = `${title}, annotated`;
 ---
 
 <figure class={cx('fband', className)}>

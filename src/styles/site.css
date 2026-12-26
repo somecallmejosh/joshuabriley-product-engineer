@@ -583,11 +583,10 @@ body {
   font-weight: 500;
 }
 
-/* Blockquote — an accent rule pulls it out of the column. */
+/* Blockquote: indented italic sets it apart from the column. */
 .prose-whimsy :where(blockquote):not(:where(.not-prose, .not-prose *)) {
   margin: 2em 0;
   padding: 0.1em 0 0.1em 1.25em;
-  border-left: 2px solid var(--accent);
   font-size: var(--type-body);
   line-height: 1.5;
   color: var(--ink-muted);

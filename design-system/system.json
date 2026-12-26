@@ -2363,12 +2363,6 @@
           "description": "Screen name, e.g. \"Shipment detail\"."
         },
         {
-          "name": "index",
-          "type": "string",
-          "required": false,
-          "description": "Optional plate index, e.g. \"05\" — renders a \"Plate / 05\" tag above."
-        },
-        {
           "name": "caption",
           "type": "string",
           "required": false,
@@ -2597,12 +2591,6 @@
           "description": "Optional outbound link — turns the source label into a link to the live site."
         },
         {
-          "name": "index",
-          "type": "string",
-          "required": false,
-          "description": "Optional plate index, e.g. \"01\" — renders a \"Plate / 01\" figure tag above."
-        },
-        {
           "name": "kind",
           "type": "string",
           "required": false,
@@ -2652,12 +2640,6 @@
           "type": "string",
           "required": true,
           "description": "Display URL shown in the caption rail, e.g. americastestkitchen.com"
-        },
-        {
-          "name": "index",
-          "type": "string",
-          "required": false,
-          "description": "Optional plate index, e.g. \"01\" — renders a \"Plate / 01\" figure tag above."
         },
         {
           "name": "kind",

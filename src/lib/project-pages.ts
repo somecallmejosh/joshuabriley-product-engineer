@@ -23,7 +23,7 @@ export const projectPages = {
   vmspark: {
     illustration: 'vmspark',
     address: 'VMSpark', // The admin app is behind a login, so no domain.
-    name: 'VMSpark', kind: 'Client project · Healthcare staffing operations',
+    name: 'VMSpark', kind: 'Client project, healthcare staffing operations',
     headline: 'A new interface for', emphasis: 'a reliable data pipeline.',
     intro: 'VMSpark moves hospital job feeds into staffing agencies’ applicant tracking systems. The pipeline was reliable, but the admin app looked unfinished just as the company began showing it to investors. I audited it, then rebuilt its interface on a design system made for the people who use it all day.',
     facts: [
@@ -40,7 +40,7 @@ export const projectPages = {
   ivfcryo: {
     illustration: 'ivfcryo',
     address: 'ivfcryo.com',
-    name: 'IVFCRYO', kind: 'Client project · Fertility logistics',
+    name: 'IVFCRYO', kind: 'Client project, fertility logistics',
     headline: 'Five parties working from', emphasis: 'one shipment record.',
     intro: 'Shipping fertility specimens means coordinating a patient, two clinics, a courier, and IVFCRYO. I designed and built the shared interface where everyone confirms readiness before a shipment moves, along with its public site.',
     facts: [
@@ -58,7 +58,7 @@ export const projectPages = {
   logatot: { // Next links follow the portfolio order and loop: IVFCRYO, Berxi, Rudiment UI, Logatot, VMSpark.
     illustration: 'logatot',
     address: 'Logatot', // The company closed, so no domain.
-    name: 'Logatot', kind: 'Product work · Home child care',
+    name: 'Logatot', kind: 'Product work, home child care',
     headline: 'Helping child care providers', emphasis: 'log their day by voice.',
     intro: 'Providers can record meals, naps, and attendance while caring for children. I led front-end work on a three-developer team, covering voice interaction, error recovery, and shared components in a paid product.',
     facts: [
@@ -76,7 +76,7 @@ export const projectPages = {
   'rudiment-ui': {
     illustration: 'rudiment-ui',
     address: 'rudimentui.com',
-    name: 'Rudiment UI', kind: 'Open-source project · Design systems',
+    name: 'Rudiment UI', kind: 'Open-source project, design systems',
     headline: 'Accessible components', emphasis: 'any team can brand.',
     intro: 'Rudiment UI is an accessible React component library built on React Aria and design tokens. I designed its components, tokens, and brand in a Figma library that mirrors the code, and wrote its docs and tests. To test it on designs I didn’t make, I have a coding agent build Frontend Mentor challenges with it, working from the library’s docs and each challenge’s Figma file. The agent notes every place a build has to work around the library.',
     facts: [
@@ -99,7 +99,7 @@ export const projectPages = {
   berxi: {
     illustration: 'berxi',
     address: 'quote.berxi.com',
-    name: 'Berxi', kind: 'Company work · Business insurance',
+    name: 'Berxi', kind: 'Company work, business insurance',
     headline: 'Moving online insurance quotes', emphasis: 'off a no-code platform.',
     intro: 'Berxi is Berkshire Hathaway Specialty Insurance’s direct-to-consumer brand for professionals and small businesses. Its product ran on Mendix, a no-code platform chosen before there was a development team. I prototyped the alternative, then led the front end that replaced it, starting with the questionnaire and quoting engine.',
     facts: [

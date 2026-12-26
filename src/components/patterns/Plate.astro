@@ -37,8 +37,6 @@ interface Props {
   alt: string;
   /** Screen name, e.g. "Shipment detail". */
   title: string;
-  /** Optional plate index, e.g. "05" — renders a "Plate / 05" tag above. */
-  index?: string;
   /** Optional note under the caption rail. */
   caption?: string;
   /** `band` fills a wide container. `half` fills a two-up grid cell. */
@@ -52,7 +50,6 @@ const {
   src,
   alt,
   title,
-  index,
   caption,
   size = 'band',
   zoom = true,
@@ -75,7 +72,6 @@ const SIZING = {
 } as const;
 
 const track = SIZING[size];
-const label = index ? `${index} · ${title}` : title;
 
 // A large raster for the viewer. 2000px is plenty legible at actual-pixel zoom
 // without shipping the full 3200px original.
@@ -95,14 +91,14 @@ const zoomImg = zoom ? await getImage({ src, width: 2000, format: 'webp' }) : nu
       decoding="async"
       data-zoom-src={zoomImg?.src}
       data-zoom-alt={zoomImg ? alt : undefined}
-      data-zoom-label={zoomImg ? label : undefined}
+      data-zoom-label={zoomImg ? title : undefined}
     />
   </div>
 
   <figcaption class="plate__cap">
     <div class="plate__spec">
       <span class="plate__name">
-        {index && <><span class="plate__num">{index}</span><span class="plate__sep" aria-hidden="true">/</span></>}{title}
+        {title}
       </span>
       {zoomImg && (
         <button
@@ -110,7 +106,7 @@ const zoomImg = zoom ? await getImage({ src, width: 2000, format: 'webp' }) : nu
           class="plate__zoom"
           data-zoom-src={zoomImg.src}
           data-zoom-alt={alt}
-          data-zoom-label={label}
+          data-zoom-label={title}
         >
           <Icon name="ph:arrows-out" size={12} /> <span class="plate__zoom-label">Full size</span>
         </button>
@@ -165,8 +161,6 @@ const zoomImg = zoom ? await getImage({ src, width: 2000, format: 'webp' }) : nu
     letter-spacing: 0.14em;
     color: var(--ink);
   }
-  .plate__num { color: var(--ink-muted); }
-  .plate__sep { margin: 0 0.45em; opacity: 0.5; }
 
   .plate__zoom {
     display: inline-flex;

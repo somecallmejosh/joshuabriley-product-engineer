@@ -30,8 +30,6 @@ interface Props {
   caption?: string;
   /** Optional outbound link — turns the source label into a link to the live site. */
   href?: string;
-  /** Optional plate index, e.g. "01" — renders a "Plate / 01" figure tag above. */
-  index?: string;
   /** Kind label shown at the caption rail's left. */
   kind?: string;
   /** Visible height while collapsed. */
@@ -45,7 +43,6 @@ const {
   label,
   caption,
   href,
-  index,
   kind = 'Full page',
   maxH = '70vh',
   class: className,
@@ -55,10 +52,6 @@ const uid = `shot-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 ---
 
 <figure class={cx('scroll-shot', className)}>
-  {index && (
-    <p class="scroll-shot-index">Plate <span aria-hidden="true">/</span> {index}</p>
-  )}
-
   <div class="scroll-shot-mount">
     <div class="scroll-shot-stage" id={uid} style={`--shot-max:${maxH}`}>
       <img src={src} alt={alt} loading="lazy" decoding="async" />
@@ -97,16 +90,6 @@ const uid = `shot-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 
 <style>
   .scroll-shot { margin: 0; }
-
-  .scroll-shot-index {
-    margin: 0 0 0.75rem;
-    font-family: var(--font-geist-mono), ui-monospace, monospace;
-    font-size: var(--type-label);
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: var(--ink-muted);
-  }
-  .scroll-shot-index span { margin: 0 0.35em; opacity: 0.6; }
 
   /* Mount — the mounted specimen, holding a scroll stage. */
   .scroll-shot-mount {

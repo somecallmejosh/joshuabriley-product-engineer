@@ -23,8 +23,6 @@ export interface GalleryItem {
   title: string;
   alt: string;
   caption?: string;
-  /** Optional plate index, e.g. "01". */
-  index?: string;
   /** `band` spans the gallery width; `half` sits in a two-up grid. */
   size: 'band' | 'half';
 }
@@ -41,7 +39,6 @@ export interface GalleryScrollShot {
   kind?: string;
   caption?: string;
   href?: string;
-  index?: string;
   size: 'band';
 }
 
@@ -57,7 +54,6 @@ export interface GallerySiteShot {
   label: string;
   /** Kind label at the rail's left; SiteShot defaults to "Live site". */
   kind?: string;
-  index?: string;
   size: 'band';
 }
 
@@ -131,7 +127,6 @@ export const projectGalleries: ProjectGallery[] = [
         ].map(([slug, title, caption], i) => ({
           ...wireframe(vmsparkSheet(slug), title, caption),
           size: 'band' as const,
-          index: String(i + 1).padStart(2, '0'),
         })),
       },
       {
@@ -244,7 +239,6 @@ export const projectGalleries: ProjectGallery[] = [
         items: [
           {
             src: ivfcryoSheet('03-shipments-index'),
-            index: '03',
             title: 'Shipments index',
             size: 'band',
             caption: 'Staff’s main workspace, filtered by status.',
@@ -252,7 +246,6 @@ export const projectGalleries: ProjectGallery[] = [
           },
           {
             src: ivfcryoSheet('04-new-shipment'),
-            index: '04',
             title: 'New shipment',
             size: 'band',
             caption: 'About forty fields in numbered sections, with a live price and a way forward from every error.',

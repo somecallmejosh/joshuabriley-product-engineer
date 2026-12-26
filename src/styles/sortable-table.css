@@ -69,7 +69,6 @@ sortable-table[state='empty'] > [slot='empty'],
 sortable-table[state='error'] > [slot='error'] { display: block; }
 sortable-table .st-slot-title { color: var(--ink); font-weight: 650; }
 sortable-table [slot] p + p { margin-top: .35rem; }
-sortable-table [slot='error'] { border-left: 4px solid var(--status-crit); }
 sortable-table .st-retry {
   margin-top: 1rem; min-height: 2.75rem; padding: .5rem 1.25rem; border-radius: var(--radius-pill);
   background: var(--st-accent); color: var(--paper); font: inherit; font-weight: 600; cursor: pointer;

@@ -34,12 +34,12 @@ if (root) {
       root.setAttribute('data-zoomed', '');
       toggle.setAttribute('aria-pressed', 'true');
       toggleText.textContent = 'Fit';
-      hintEl.textContent = 'Drag to pan · click image to fit';
+      hintEl.textContent = 'Drag to pan, or click the image to fit';
     } else {
       root.removeAttribute('data-zoomed');
       toggle.setAttribute('aria-pressed', 'false');
       toggleText.textContent = 'Actual size';
-      hintEl.textContent = 'Click image to zoom · Esc to close';
+      hintEl.textContent = 'Click the image to zoom, or press Esc to close';
       stage.scrollTo(0, 0);
     }
   };
