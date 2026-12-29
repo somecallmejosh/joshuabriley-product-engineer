@@ -141,3 +141,34 @@ return (
   >`,
   },
 ];
+
+/** How the agent team is instructed. Trimmed from the private rudiment-team repo. */
+export const agentTeam: Snippet[] = [
+  {
+    file: 'team/PLAYBOOK.md',
+    lang: 'md',
+    code: `## Change: a fix or feature in the library
+
+1. rudi-designer … Produces a spec.
+2. rudi-developer. Produces the change with tests.
+   Gate: type check and affected tests pass,
+   with output pasted.
+3. rudi-a11y and rudi-designer in parallel.
+4. rudi-qa. Tests the built package as a consumer.
+5. rudi-writer. Updates docs … and the changelog entry.
+…
+- A failed gate sends the work back one step
+  with the failing report attached.
+- Two failed attempts at the same gate stop the pipeline.`,
+  },
+  {
+    file: 'agents/rudi-qa.md',
+    lang: 'md',
+    code: `---
+name: rudi-qa
+description: Quality assurance (QA) tester for Rudiment UI …
+model: sonnet
+effort: high
+memory: user`,
+  },
+];

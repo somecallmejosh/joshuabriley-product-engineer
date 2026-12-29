@@ -1,0 +1,652 @@
+---
+import { Image } from 'astro:assets';
+import { Code } from 'astro:components';
+import type { ImageMetadata } from 'astro';
+import PresentationLayout from '~/layouts/PresentationLayout.astro';
+import Slide from '~/layouts/PresentationSlide.astro';
+import { custody, menu, summary } from '~/lib/ivfcryo-code';
+import Portrait from '~/components/patterns/Portrait.astro';
+import RoleIllustration from '~/components/patterns/RoleIllustration.astro';
+import Logo from '~/components/primitives/Logo.astro';
+
+// Interview deck: product discovery, design decisions, delivery and outcomes.
+// Sources: case study, deep dive, and owner-supplied interview preparation.
+const shots = import.meta.glob<{ default: ImageMetadata }>('../../../assets/projects/ivfcryo/app/*.png', { eager: true });
+const shot = (slug: string) => shots[`../../../assets/projects/ivfcryo/app/${slug}.png`].default;
+const footer = 'IVFCRYO case study';
+
+// The summary-row markup, without the wrapper lines around it.
+const bookingRow = summary.real[0].code.split('\n').slice(2).join('\n');
+// The stage rules, without the four lines that build the stages.
+const stageRules = custody[0].code
+  .replace(/  stages = \[[\s\S]*?\n  \]\n/, '  stages = […] # created, picked up, in transit, delivered\n');
+const stageSpec = custody[1].code.split('\n\n')[0];
+---
+
+<PresentationLayout
+  title="IVFCRYO: shipping fertility specimens | Joshua Briley"
+  description="A product design engineering case study about label automation, shipment monitoring, collaboration and business outcomes at IVFCRYO."
+  project="ivfcryo"
+>
+
+  <Slide tone="band" class="cover">
+    <div class="cover-bar">
+      <Logo class="cover-mark" />
+      <div class="intro-logos">
+        <img src="/images/logos/ivfcryo.svg" alt="IVFCRYO" width="221" height="36" />
+        <img src="/images/logos/turquoise-health.svg" alt="Turquoise Health" width="172" height="42" />
+      </div>
+    </div>
+    <div class="cover-copy">
+      <h2>Hi, I’m Josh Briley</h2>
+      <p>Product design engineer</p>
+    </div>
+    <div class="page-hero-art hero-in cover-art" aria-hidden="true">
+      <div class="hero-fan hero-fan--portrait">
+        <RoleIllustration role="ux-designer" />
+        <Portrait eager class="hero-fan-photo" />
+        <RoleIllustration role="front-end-developer" />
+      </div>
+    </div>
+    <Fragment slot="notes">
+      <p>Hi, I'm Josh. I'm a product design engineer, which means I work out what a workflow needs, design it, and build it in front-end code. I've done that for more than twenty years.</p>
+      <p>Today I'm a UX engineer at Travelers, building components for a design system used by about 3,500 designers and engineers. Before that I led design engineering at Berxi, an insurance platform, and worked at America's Test Kitchen, Logatot and with my own clients.</p>
+      <p>Outside work I play bass and drums. The project I'll walk you through came from that client work, and it takes about fifteen minutes.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="band" wordmark={false} footer="Joshua Briley · Product design and front-end lead" footerEnd="joshuabriley.com/projects/ivfcryo">
+    <Logo class="deck-wordmark deck-in" />
+    <div class="deck-spacer"></div>
+    <div class="deck-head">
+      <p class="deck-eyebrow deck-in" style="--d:1">Product design and engineering</p>
+      <h1 class="deck-in" style="--d:2">IVFCRYO: shipping fertility specimens</h1>
+    </div>
+    <p class="deck-lede deck-muted deck-in" style="--d:3">I saved staff an estimated 10 hours a week on labels, and I gave families a direct view of their shipment’s conditions.</p>
+    <Fragment slot="notes">
+      <p>IVFCRYO is a company that ships frozen embryos and other fertility specimens between clinics. The stakes are high: a missed temperature drop can cost someone their only remaining embryo.</p>
+      <p>Don Fish owns the company. He first brought me in to maintain the public website. That grew into a redesign, and then into a separate shipping app.</p>
+      <p>I designed the product and led the front end, and I worked with backend engineers to build it.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">The original request</p>
+      <h2>Staff typed every shipment twice</h2>
+    </div>
+    <div class="deck-split">
+      <div class="deck-stack deck-points">
+        <p>Don asked me to automate shipping labels.</p>
+        <p>I used that work to learn what patients and clinics needed.</p>
+        <p>I led the design and the front end.</p>
+      </div>
+      <Image class="deck-shot deck-media" src={shot('app-detail')} width={992} height={620} alt="The finished shipment page with a four-step custody timeline, sensor readings, a temperature chart and a map. Sample data." />
+    </div>
+    <Fragment slot="notes">
+      <p>A shipment involves a patient, a sending clinic, a receiving clinic, a courier and IVFCRYO. To move one, staff need a shipping label from a carrier.</p>
+      <p>Staff were typing the same details twice: once into FedEx, and again for an intermediary carrier. Don asked me to fix that.</p>
+      <p>The intermediary had an API, which lets one piece of software talk to another, so I could create labels from details already in the app. On screen is where the product ended up. While I learned the workflow, I also started learning what patients, clinics and staff needed.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="Screen recording with sample data. The carrier call is simulated.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Shipping labels</p>
+      <h2>I made shipping labels one button</h2>
+    </div>
+    <div class="deck-split">
+      <div class="deck-stack deck-points">
+        <p>Staff press Generate labels.</p>
+        <p>They confirm once.</p>
+        <p>I give them every FedEx label, ready to print.</p>
+      </div>
+      <video class="deck-shot deck-media" width="992" height="620" poster="/videos/presentations/ivfcryo/labels.jpg" src="/videos/presentations/ivfcryo/labels.mp4" muted loop playsinline controls preload="metadata" aria-label="Screen recording of a staff member pressing Generate labels, confirming, and then seeing three FedEx labels with print links on the shipment page."></video>
+    </div>
+    <Fragment slot="notes">
+      <p>Here’s how simple I made it. Staff open a shipment and press Generate labels. I ask them to confirm once, because this books the courier and emails the clinics.</p>
+      <p>I take the addresses and dates already on the shipment, so nobody types anything again. For this service that’s three FedEx labels: the shipper going out to the first clinic, the trip between clinics, and the return to IVFCRYO.</p>
+      <p>When they’re ready, staff print them from the shipment page. In this recording I’ve simulated the carrier, so these are sample tracking numbers.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="Tracker list, sample data.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Discovery</p>
+      <h2>The data customers wanted already existed</h2>
+    </div>
+    <div class="deck-split">
+      <div class="deck-stack deck-points">
+        <p>I found that sensors were already reporting on every shipment.</p>
+        <p>I asked Don whether customers would want to see that data.</p>
+        <p>I tested the vendor’s beta API to prove it could work.</p>
+      </div>
+      <Image class="deck-shot deck-media" src={shot('app-trackers')} width={992} height={620} alt="The SenseAware trackers page listing travelling and available sensors with battery level and last reading time." />
+    </div>
+    <Fragment slot="notes">
+      <p>SenseAware is a monitoring service. A small sensor travels with the shipment and reports location, temperature, pressure, light exposure and battery life.</p>
+      <p>IVFCRYO was already collecting that data, but only staff could see it. I asked Don whether customers would want to see it. His answer was an immediate yes, and several key customers confirmed it.</p>
+      <p>I contacted the vendor and tested their beta API, with help from the backend engineers. I found I could ask for new readings every two minutes. So I turned a project to cut internal work into a way for customers to help themselves.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="Screen recording of the app with sample data.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Customer feedback</p>
+      <h2>Where is it, and is it still cold?</h2>
+    </div>
+    <div class="deck-split">
+      <div class="deck-stack deck-points">
+        <p>I show who has the shipment right now.</p>
+        <p>I show the temperature for the whole journey.</p>
+        <p>I show when the last reading arrived.</p>
+      </div>
+      <video class="deck-shot deck-media" width="992" height="620" poster="/videos/presentations/ivfcryo/tracking.jpg" src="/videos/presentations/ivfcryo/tracking.mp4" muted loop playsinline controls preload="metadata" aria-label="Screen recording scrolling a shipment in transit: custody timeline, temperature history, latest readings and map."></video>
+    </div>
+    <Fragment slot="notes">
+      <p>Customers told me their two biggest concerns were where the shipment was and whether it was still cold enough. This recording shows what I built to answer them.</p>
+      <p>At the top is custody, meaning who has the shipment: created, picked up, in transit, delivered. Below it is temperature. I first showed only the current reading. Customers asked about the whole journey, so I added a history chart against the limit Don set.</p>
+      <p>I also show when the last reading arrived, because sensors depend on cellular signal. Then I added a map and optional text updates, so people can check for themselves.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="Josh’s timings with customers on the prototype, before launch.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">A product decision I challenged</p>
+      <h2>I showed that one-click booking meant more work</h2>
+    </div>
+    <div class="deck-cols">
+      <table class="deck-table">
+        <thead><tr><th scope="col">Task in the prototype</th><th scope="col">Approximate time</th></tr></thead>
+      <tbody>
+        <tr><td class="deck-key">Configure all defaults</td><td>10 minutes</td></tr>
+        <tr><td class="deck-key">Book without defaults</td><td>30 seconds</td></tr>
+        <tr><td class="deck-key">Book with matching defaults</td><td>10 seconds</td></tr>
+        <tr><td class="deck-key">Book when a default must change</td><td>Over 2 minutes</td></tr>
+      </tbody>
+      </table>
+      <div class="deck-stack">
+        <p><b>I found it took about 30 matching shipments to break even.</b> Changing a default pushed that out further.</p>
+        <p>I saw that customers could miss an outdated sending or receiving clinic.</p>
+        <p>I kept guided booking, in four or five clicks, with instructions saved for each clinic.</p>
+      </div>
+    </div>
+    <Fragment slot="notes">
+      <p>Automating labels saved staff time. Then came a push for one-click booking, which is different: booking is the customer arranging the shipment.</p>
+      <p>To book in one click, a customer would first save defaults: container, sending clinic, receiving clinic and courier instructions.</p>
+      <p>I built a prototype and timed it with customers. Setup took about ten minutes, and a matching shipment then saved about twenty seconds, so around thirty shipments to break even. Worse, someone could forget to change a default and send specimens to the wrong facility.</p>
+      <p>Don liked the idea of one click. I showed him these timings, I decided on a guided flow of four or five clicks, and he agreed.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="Screen recording with sample data. Nothing is submitted.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Guided booking</p>
+      <h2>Show what’s chosen and what’s missing</h2>
+    </div>
+    <div class="deck-split">
+      <div class="deck-stack deck-points">
+        <p>I show each choice in a summary as it’s made.</p>
+        <p>I show the price as soon as there’s enough to quote.</p>
+        <p>I keep the button off until the booking is ready, and I say why.</p>
+      </div>
+      <video class="deck-shot deck-media" width="992" height="620" poster="/videos/presentations/ivfcryo/booking.jpg" src="/videos/presentations/ivfcryo/booking.mp4" muted loop playsinline controls preload="metadata" aria-label="Screen recording of booking a shipment: choosing both clinics, a container and a service while the summary and quote update, then agreeing to the terms."></video>
+    </div>
+    <Fragment slot="notes">
+      <p>This is the flow I kept. As I pick the two clinics, the summary on the right follows. Then I pick a container and a service, and the quote appears.</p>
+      <p>The button stays off until the terms are agreed, and a sentence under it says exactly what’s still needed. I wanted to prevent an incomplete booking without making the flow rigid.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="ink" footer="Shipped code, trimmed.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Code: the booking summary</p>
+      <h2>The markup says what each row shows</h2>
+    </div>
+    <div class="deck-codes">
+      <figure class="deck-code">
+        <figcaption>app/views/shipments/_form.html.erb</figcaption>
+        <Code code={bookingRow} lang="erb" theme="github-dark" wrap />
+      </figure>
+      <figure class="deck-code">
+        <figcaption>app/javascript/src/shipment_form.js</figcaption>
+        <Code code={summary.real[1].code} lang="js" theme="github-dark" wrap />
+      </figure>
+    </div>
+    <Fragment slot="notes">
+      <p>Here’s how I built that summary. ERB is the Rails HTML template. Alpine is a small library that adds behavior as attributes in that HTML.</p>
+      <p>On the left, I have each row declare when it’s done and what text to show, and Alpine keeps it current. On the right, one function builds the sentence about what’s missing from the same state.</p>
+      <p>I put that sentence in a polite live region, so screen readers hear it change.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="Public tracking page, sample data.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Working with backend engineers</p>
+      <h2>I gave conditions one source of truth</h2>
+    </div>
+    <div class="deck-split">
+      <div class="deck-stack deck-points">
+        <p>I let IVFCRYO admins set the temperature rules.</p>
+        <p>I let clinics manage their own shipments.</p>
+        <p>I let patients check location and condition.</p>
+        <p>I decided the server would judge each reading, and the screen would show the answer.</p>
+      </div>
+      <Image class="deck-shot deck-media" src={shot('app-public-tracking')} width={992} height={620} alt="The public tracking page showing an in-transit status, custody timeline, clinic cities and latest sensor readings, with no personal details." />
+    </div>
+    <Fragment slot="notes">
+      <p>I designed around three roles: IVFCRYO admins, clinic staff and patients. Don gave me the acceptable temperature range for each type of container.</p>
+      <p>I decided that the server, built in Ruby on Rails, would judge each reading and tell the screen whether it was in range, and the backend engineers built it that way. I show that answer instead of repeating the rule in the interface.</p>
+      <p>I gave missing data its own state. The app says it’s still collecting readings, so silence never looks like good news. I also kept names and addresses off this public page.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">A leadership lesson</p>
+      <h2>I made a mistake, and I fixed it</h2>
+    </div>
+    <div class="deck-panels">
+      <div class="deck-panel deck-in" style="--d:0"><p class="deck-tag">My mistake</p><h3>I relied on one person</h3><p class="deck-panel-body">I let the whole Java backend depend on one senior engineer. When I lost that expertise, I couldn’t support the rest of the team.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">What I kept</p><h3>What I had learned</h3><p class="deck-panel-body">I used my Vue screens and the API documentation to rebuild the data models and workflows.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">My fix</p><h3>I switched to Rails</h3><p class="deck-panel-body">I chose Rails because my new developers knew it, and my Tailwind markup moved across easily.</p></div>
+    </div>
+    <div class="deck-spacer"></div>
+    <p class="deck-lede deck-in">I took responsibility, asked Don for more time, brought in new backend developers and launched the product.</p>
+    <Fragment slot="notes">
+      <p>Here’s a mistake I made. The first version had a Java backend and a Vue front end, and I let the whole backend depend on one senior engineer.</p>
+      <p>When that engineer became unavailable, I couldn’t give the rest of the team enough backend support. I had underestimated that risk. I took responsibility, told Don, and asked him for more time.</p>
+      <p>Then I fixed it. I brought in a former colleague who knew Rails. I kept what I had learned: my screens, and the Swagger files that describe what the server sends and receives.</p>
+      <p>I didn’t hold on to my preferred tools. I chose Rails, with Alpine for interaction and HTMX to update part of a page without reloading it. I wrote server code and components myself, got much of the lost time back, and launched.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="Development-only style guide.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Design system</p>
+      <h2>I decide once and reuse it everywhere</h2>
+    </div>
+    <div class="deck-split">
+      <div class="deck-stack deck-points">
+        <p>I built 10 shared partials, used across 65 views.</p>
+        <p>I defined tokens for color, type and spacing.</p>
+        <p>I made a style guide that shows every state.</p>
+      </div>
+      <img class="deck-shot deck-media" src="/images/projects/ivfcryo/styleguide.webp" width="992" height="620" alt="The style guide showing color tokens, type scale, buttons, form fields, badges, alerts and tables." />
+    </div>
+    <Fragment slot="notes">
+      <p>Four other developers worked on the app, and I wanted them to change screens without waiting for me to review each visual decision.</p>
+      <p>A partial is a reusable piece of a Rails page, like a button or a card. I built mine on design tokens, which are named values for color, type and spacing. My style guide shows every component in every state before anyone uses it.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="ink" footer="Shipped code, trimmed.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Code: one rule, seven pages</p>
+      <h2>I never show a planned time as real</h2>
+    </div>
+    <div class="deck-codes deck-codes-large">
+      <figure class="deck-code">
+        <figcaption>app/helpers/shipment_helper.rb</figcaption>
+        <Code code={stageRules} lang="ruby" theme="github-dark" wrap />
+      </figure>
+      <figure class="deck-code">
+        <figcaption>spec/helpers/shipment_helper_spec.rb</figcaption>
+        <Code code={stageSpec} lang="ruby" theme="github-dark" wrap />
+      </figure>
+    </div>
+    <Fragment slot="notes">
+      <p>The custody timeline appears on seven pages. A helper is a small Ruby function, and I use this one to decide whether each step is done, current or upcoming. The page only draws the result.</p>
+      <p>Look at the line near the bottom on the left: if a stage isn't done, its time is removed. A scheduled pickup can't appear as if it happened.</p>
+      <p>On the right is the test that holds my rule, so a future change can’t quietly break it.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="Recorded with the keyboard only. Focus ring enlarged for the recording.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Inclusive design</p>
+      <h2>A customer found problems I had missed</h2>
+    </div>
+    <div class="deck-split">
+      <div class="deck-stack deck-points">
+        <p>I raised button contrast from 2.6:1 to 11:1.</p>
+        <p>I connected each error to its field.</p>
+        <p>I made Escape close menus and return focus.</p>
+        <p>I had a legally blind customer test the forms.</p>
+      </div>
+      <video class="deck-shot deck-media" width="992" height="620" poster="/videos/presentations/ivfcryo/keyboard.jpg" src="/videos/presentations/ivfcryo/keyboard.mp4" muted loop playsinline controls preload="metadata" aria-label="Screen recording of keyboard use: tabbing to the account menu, opening it, then pressing Escape so focus returns to the menu button."></video>
+    </div>
+    <Fragment slot="notes">
+      <p>One of IVFCRYO’s customers is legally blind and uses a screen reader, software that reads the page aloud. They tested my forms before and after launch and found problems I had missed: errors not connected to their fields, keyboard problems, and updates that were never read out.</p>
+      <p>Those were my mistakes, and I fixed them in the shared components, so each fix applied across the app. I also fixed contrast: white on orange measured 2.6 to 1, below the 4.5 minimum, and navy measures 11 to 1.</p>
+      <p>The recording shows one small example. I tab to the account menu, open it, press Escape, and focus returns to where I was.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="ink" footer="Shipped code, trimmed.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Code: that menu</p>
+      <h2>I keep the behavior where you can see it</h2>
+    </div>
+    <div class="deck-codes deck-codes-large">
+      <figure class="deck-code">
+        <figcaption>app/views/layouts/static.html.erb</figcaption>
+        <Code code={menu.real[0].code} lang="erb" theme="github-dark" wrap />
+      </figure>
+    </div>
+    <Fragment slot="notes">
+      <p>This is the whole behavior for that menu. Escape closes it and puts focus back on the button. A click outside closes it. aria-expanded tells a screen reader whether it's open.</p>
+      <p>It's all on the element it belongs to, so a backend developer editing this file can see how it behaves. That's why I chose Alpine here.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="Screen recording at phone width, sample data.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Responsive design</p>
+      <h2>I made it work away from a desk</h2>
+    </div>
+    <div class="deck-split">
+      <div class="deck-stack deck-points">
+        <p>I reflowed the staff list to two by two.</p>
+        <p>I made public tracking work without an account.</p>
+        <p>I turned the timeline vertical.</p>
+      </div>
+      <video class="deck-shot deck-media" width="296" height="640" poster="/videos/presentations/ivfcryo/phone.jpg" src="/videos/presentations/ivfcryo/phone.mp4" muted loop playsinline controls preload="metadata" aria-label="Screen recording at phone width: the shipment list, then the public tracking page with a vertical custody timeline and sensor readings."></video>
+    </div>
+    <Fragment slot="notes">
+      <p>People check on shipments away from their desks, so I checked every main screen at 390 pixels wide.</p>
+      <p>First the signed-in list, then the public tracking page a recipient gets by link. The timeline turns vertical and the readings stack.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="Time saved is an estimate. Call and error figures are client-reported.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Business and customer outcomes</p>
+      <h2>My work cut manual effort, calls and errors</h2>
+    </div>
+    <div class="deck-stats">
+      <div class="deck-in"><div class="deck-stat-value">~10h</div><p class="deck-stat-label">saved each week</p><p class="deck-stat-note">Estimate, per person creating labels</p></div>
+      <div class="deck-in" style="--d:1"><div class="deck-stat-value">75%</div><p class="deck-stat-label">fewer support calls</p><p class="deck-stat-note">Reported by IVFCRYO at 90 days</p></div>
+      <div class="deck-in" style="--d:2"><div class="deck-stat-value">55%</div><p class="deck-stat-label">fewer shipping errors</p><p class="deck-stat-note">Reported by IVFCRYO at 90 days</p></div>
+    </div>
+    <Fragment slot="notes">
+      <p>So what changed? Once shipment details are complete, labels are one button and a confirmation. I estimate that saved about ten hours a week for each staff member who made labels.</p>
+      <p>IVFCRYO reported 75 percent fewer support calls and 55 percent fewer shipping errors 90 days after launch. I didn't measure those baselines myself, so I wouldn't credit any one feature.</p>
+      <p>Customers I heard from reported a better experience, and to my knowledge the product is still in use.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Reflection</p>
+      <h2>What I would do differently</h2>
+    </div>
+    <div class="deck-stack deck-points">
+      <p>I’d share knowledge sooner, so nothing depends on one person.</p>
+      <p>I’d ship in phases, starting with labels and basic tracking.</p>
+      <p>I’d quiet the screen reader announcements and test on real devices.</p>
+    </div>
+    <Fragment slot="notes">
+      <p>Looking back, I'd deal with the dependency on one engineer much earlier, by sharing knowledge and naming a backup.</p>
+      <p>If Don couldn't have given more time, I'd have shipped labels and basic tracking first, then text messages and charts.</p>
+      <p>And live tracking announces updates too often for screen reader users. I'd change that default, name each carrier clearly and test on real devices.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Application to Turquoise</p>
+      <h2>What I’d bring</h2>
+    </div>
+    <div class="deck-panels">
+      <div class="deck-panel deck-in"><p class="deck-tag">Trust</p><h3>Complex data people can act on</h3><p class="deck-panel-body">I show where data comes from, how old it is and its limits.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">Judgment</p><h3>Test before building</h3><p class="deck-panel-body">I prototype, I time it, then I decide.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">Leverage</p><h3>Make other developers faster</h3><p class="deck-panel-body">I build shared, documented, accessible components.</p></div>
+    </div>
+    <Fragment slot="notes">
+      <p>Here's how I'd bring this to Turquoise. With pricing data, I'd first want to understand what customers think a number means, where it comes from and how current it is. It's the same question as a temperature reading: can someone trust it?</p>
+      <p>I'd test the risky decisions before building them, as with one-click booking.</p>
+      <p>And I'd look for repeated decisions worth turning into shared components, which is also what I do now at Travelers.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="band" footer="joshuabriley.com/projects/ivfcryo">
+    <p class="deck-eyebrow">From IVFCRYO</p>
+    <div class="deck-spacer"></div>
+    <blockquote class="deck-stack" style="margin:0">
+      <p class="deck-quote deck-in">“He designed the product and owned the front end, and worked shoulder-to-shoulder with our engineers on the data model and the integrations underneath. Our team runs on it, and our patients feel the difference.”</p>
+      <p class="deck-cite deck-in" style="--d:1"><b>Don Fish</b>, Owner, IVFCRYO</p>
+    </blockquote>
+    <div class="deck-spacer"></div>
+    <h2 class="deck-in" style="--d:2">Questions?</h2>
+    <Fragment slot="notes">
+      <p>I'll end with what Don, IVFCRYO's owner, said about the project.</p>
+      <p>I'm happy to take questions about the product, the code or what I'd do differently.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Appendix</p>
+      <h2>Supporting evidence and technical detail</h2>
+    </div>
+    <table class="deck-table">
+      <thead><tr><th scope="col">Topic</th><th scope="col">Example</th><th scope="col">Slide</th></tr></thead>
+      <tbody>
+        <tr><td class="deck-key">Front-end audit</td><td>What the existing views looked like</td><td class="deck-ref">22</td></tr>
+        <tr><td class="deck-key">Interaction states</td><td>Locked records, broken links</td><td class="deck-ref">23</td></tr>
+        <tr><td class="deck-key">Design rules</td><td>Why the interface looks this way</td><td class="deck-ref">24</td></tr>
+        <tr><td class="deck-key">Usability review</td><td>Before and after scores</td><td class="deck-ref">25</td></tr>
+        <tr><td class="deck-key">Architecture</td><td>Rails, Alpine, HTMX and services</td><td class="deck-ref">26</td></tr>
+        <tr><td class="deck-key">Code comparison</td><td>The same menu in Stimulus</td><td class="deck-ref">27</td></tr>
+        <tr><td class="deck-key">Related experience</td><td>Berxi, Travelers, VMSpark</td><td class="deck-ref">28</td></tr>
+      </tbody>
+    </table>
+    <Fragment slot="notes">
+      <p>I have some extra slides on the code audit, error handling, accessibility, my technical choices and related work. I can jump to whichever is useful.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Front-end audit</p>
+      <h2>Recurring inconsistencies across 226 views</h2>
+    </div>
+    <div class="deck-panels" data-columns="4">
+      <div class="deck-panel deck-in"><p class="deck-tag">Buttons</p><h3>30 class combinations</h3><p class="deck-panel-body deck-muted">White text on orange had a contrast ratio of 2.6:1.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">Fields</p><h3>4 common input styles</h3><p class="deck-panel-body deck-muted">Another 14 one-off input class strings.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">One-offs</p><h3>115 inline styles</h3><p class="deck-panel-body deck-muted">7 style blocks in views and 19 hand-drawn icons.</p></div>
+      <div class="deck-panel deck-in" style="--d:3"><p class="deck-tag">Status</p><h3>Red meant pending</h3><p class="deck-panel-body deck-muted">A normal stage looked like an error.</p></div>
+    </div>
+    <div class="deck-spacer"></div>
+    <p class="deck-lede deck-in" style="--d:4">I preserved the brand, routes and form field names while standardizing the presentation layer.</p>
+    <Fragment slot="notes">
+      <p>Before redesigning, I audited the front end. The app had 226 views, which are the page templates, and no shared rules for buttons, form fields or status colors.</p>
+      <p>These counts show the result: thirty different button styles, one-off input styles, and red used to mean pending, so a normal stage looked like an error.</p>
+      <p>Because the problems repeated, I could fix them with shared components. I did that without changing page addresses or form field names, which the backend depended on.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="Screens from the app, sample data.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Interaction details</p>
+      <h2>I design for when things go wrong</h2>
+    </div>
+    <div class="deck-pair">
+      <Image class="deck-shot" src={shot('app-edit-complete')} width={800} height={500} alt="A delivered shipment shown as locked, with an explanation that the record can no longer be edited." />
+      <Image class="deck-shot" src={shot('app-public-tracking-missing')} width={800} height={500} alt="The page shown for a tracking link that matches no shipment, with a way to recover." />
+    </div>
+    <p class="deck-lede">I explain the restriction and offer a way forward.</p>
+    <Fragment slot="notes">
+      <p>The happy path is when everything works. These are two times it doesn’t. I lock a delivered shipment and explain why. I give a bad tracking link a recovery page instead of an error.</p>
+      <p>I applied the same thinking to a failed booking: what you typed stays.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Visual and interaction design</p>
+      <h2>I had a practical reason for each design rule</h2>
+    </div>
+    <div class="deck-panels">
+      <div class="deck-panel deck-in"><p class="deck-tag">Color</p><h3>Navy for actions</h3><p class="deck-panel-body deck-muted">I put white on navy for 11:1 contrast.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">Status</p><h3>A label and a glyph</h3><p class="deck-panel-body deck-muted">I made pending amber instead of error red.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">Hierarchy</p><h3>One primary action</h3><p class="deck-panel-body deck-muted">I replaced scattered Back buttons with breadcrumbs.</p></div>
+      <div class="deck-panel deck-in" style="--d:3"><p class="deck-tag">Numbers</p><h3>Readable measurements</h3><p class="deck-panel-body deck-muted">I used tabular figures so numbers are easy to compare.</p></div>
+      <div class="deck-panel deck-in" style="--d:4"><p class="deck-tag">Time</p><h3>Distinguish plans from events</h3><p class="deck-panel-body deck-muted">I label scheduled and requested times.</p></div>
+      <div class="deck-panel deck-in" style="--d:5"><p class="deck-tag">Telemetry</p><h3>Preserve the warmest reading</h3><p class="deck-panel-body deck-muted">I keep each interval’s warmest point, so no spike gets averaged away.</p></div>
+    </div>
+    <Fragment slot="notes">
+      <p>I made each visual rule to answer a problem from the audit or a customer need.</p>
+      <p>Navy means you can act on something. I gave status both words and an icon. I label planned times that way, because a requested delivery time isn’t a delivery.</p>
+      <p>My temperature chart groups readings into time intervals. I keep the warmest reading in each one, because averaging could hide a brief warm spike, which is exactly what matters here.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="Josh’s own scoring against Nielsen’s ten heuristics, with a file and line cited for each finding.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Usability evaluation</p>
+      <h2>Heuristic review before and after</h2>
+    </div>
+    <div class="deck-cols">
+      <table class="deck-table">
+        <thead><tr><th scope="col">Flow</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+        <tbody>
+          <tr><td class="deck-key">New shipment</td><td>4.9</td><td>8.9</td></tr>
+          <tr><td class="deck-key">Home, detail, public pages</td><td>4.8</td><td>8.9</td></tr>
+          <tr><td class="deck-key">Admin shipment edit</td><td>4.4</td><td>8.7</td></tr>
+          <tr><td class="deck-key">Address book, users, templates</td><td>4.8</td><td>8.9</td></tr>
+          <tr><td class="deck-key">Shipments list</td><td>6.0</td><td>8.8</td></tr>
+        </tbody>
+      </table>
+      <div class="deck-stack">
+        <p><b>Error prevention went from 2 to 9.</b> I added delete confirmations and blocked duplicate submissions.</p>
+        <p><b>Error recovery went from 2 to 9.</b> I kept what people typed and put errors next to their fields.</p>
+        <p>I fixed shared components first, so several workflows improved at once.</p>
+      </div>
+    </div>
+    <Fragment slot="notes">
+      <p>Nielsen's ten heuristics are a widely used checklist for usability, covering things like preventing errors and helping people recover from them.</p>
+      <p>I scored each flow from zero to ten against that list, before and after. This is my own expert review, not a user study or a customer survey.</p>
+      <p>The biggest gains were error prevention and error recovery, and many fixes came from the shared components.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Implementation decisions</p>
+      <h2>I put pages and business rules in Rails</h2>
+    </div>
+    <div class="deck-cols">
+      <div class="deck-stack">
+        <p>I used ERB and Tailwind so backend developers could work directly in the markup.</p>
+        <p>I used Alpine and HTMX for interaction. The app had about 1,400 lines of its own JavaScript in 9 files.</p>
+      </div>
+      <div class="deck-stack">
+        <p>The app connects to SenseAware, ShipEngine, SendGrid and Twilio, and signs people in with two-factor authentication.</p>
+        <p>I set four alert levels, each with someone assigned to respond.</p>
+      </div>
+    </div>
+    <Fragment slot="notes">
+      <p>To recap the stack: Rails builds the pages on the server, ERB is its HTML template format, and Tailwind handles styling. I chose these so backend engineers could work directly in the markup.</p>
+      <p>I added Alpine and HTMX for interaction, without a separate front-end application.</p>
+      <p>Each outside service has one job. SenseAware sends sensor data, ShipEngine handles shipping rates and labels, SendGrid sends email, Twilio sends texts, and Devise handles sign-in. I set four alert levels, each with someone assigned to respond.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="ink" footer="The Stimulus version is illustrative. IVFCRYO never shipped it.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Code comparison</p>
+      <h2>The same menu as a Stimulus controller</h2>
+    </div>
+    <div class="deck-codes deck-codes-small">
+      <figure class="deck-code">
+        <figcaption>Markup (illustrative)</figcaption>
+        <Code code={menu.stimulus[0].code} lang="erb" theme="github-dark" wrap />
+      </figure>
+      <figure class="deck-code">
+        <figcaption>Controller (illustrative)</figcaption>
+        <Code code={menu.stimulus[1].code} lang="js" theme="github-dark" wrap />
+      </figure>
+    </div>
+    <Fragment slot="notes">
+      <p>Stimulus is Rails' default JavaScript library. I wrote this version to compare, and I never shipped it.</p>
+      <p>The behavior moves to a separate file and the markup has to name its targets and actions to match. For small widgets on a mixed team, I preferred keeping it in one place.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Supporting experience</p>
+      <h2>What I learned building for other teams</h2>
+    </div>
+    <div class="deck-panels">
+      <div class="deck-panel deck-in"><p class="deck-tag">Berxi / Vue and Nuxt</p><h3>Accessible form components</h3><p class="deck-panel-body">I built validation that handles rules, errors, accessibility and timing.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">Travelers / Web Components</p><h3>Shared UI across frameworks</h3><p class="deck-panel-body">I build Stencil components that React and Angular teams share.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">VMSpark / Rails and HTMX</p><h3>Server-rendered custom elements</h3><p class="deck-panel-body">I built custom elements that work in Rails views and with HTMX.</p></div>
+    </div>
+    <p class="deck-lede">My goal is the same each time: make reliable, accessible interfaces easier for teams to build.</p>
+    <Fragment slot="notes">
+      <p>At IVFCRYO I shared interface pieces inside one Rails app. I’ve also done this for larger teams.</p>
+      <p>At Berxi, an insurance platform, I built a library of Vue form components that handled validation and accessibility, which reduced the corrections I made in code reviews.</p>
+      <p>Web Components are browser-standard elements that work across frameworks. At Travelers I build them for a design system used with React and other setups. At VMSpark I used them in a Rails app that updates pages with HTMX.</p>
+    </Fragment>
+  </Slide>
+
+</PresentationLayout>
+
+<script>
+  // Demo videos play only while their slide is showing.
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const video of document.querySelectorAll<HTMLVideoElement>('[data-stage="current"] video')) {
+    const slide = video.closest<HTMLElement>('.deck-slide')!;
+    const sync = () => {
+      if (slide.hidden) return video.pause();
+      video.currentTime = 0;
+      if (!still.matches) void video.play().catch(() => {});
+    };
+    new MutationObserver(sync).observe(slide, { attributeFilter: ['hidden'] });
+    video.addEventListener('click', (event) => event.stopPropagation());
+    sync();
+  }
+</script>
+
+<style>
+  /* The cover borrows the About page's opening: name, then the drawings and
+     photo bridging the pastel and a white floor. */
+  :global(.deck-slide.cover) { padding: 72px 128px 0; gap: 40px; }
+  :global(.deck-slide.cover[data-tone='band']) { background: linear-gradient(var(--hero-band) 900px, var(--paper) 900px); }
+  .cover-bar { display: flex; justify-content: space-between; align-items: center; }
+  .cover-bar :global(.cover-mark) { font-size: 56px; }
+  .intro-logos { display: flex; align-items: center; gap: 48px; }
+  .cover-copy { text-align: center; }
+  .cover-copy h2:first-child { max-width: none; font-size: 128px !important; line-height: 1.05 !important; letter-spacing: -0.04em; }
+  .cover-copy p:last-child { margin-top: 20px !important; font-size: 44px !important; color: var(--deck-muted); }
+  /* The fan is set by viewport on the site; a slide is always 1920 wide. */
+  .cover-art .hero-fan { display: grid; grid-template-columns: 1fr 1.1fr 1fr; align-items: center; max-width: 1600px; margin-inline: auto; }
+  .cover-art .hero-fan > :global(*) { display: block; }
+  .cover-art .hero-fan > :global(:nth-child(1)) { rotate: -5deg; translate: 2% 0; }
+  .cover-art .hero-fan > :global(:nth-child(2)) { position: relative; z-index: 1; }
+  .cover-art .hero-fan > :global(:nth-child(3)) { rotate: 5deg; translate: -2% 0; }
+  :global(.deck-slide[data-tone='band'] .deck-cite b) { color: var(--ink); }
+  .deck-split { display: flex; gap: 64px; align-items: flex-start; }
+  .deck-split > .deck-points { flex: 1; min-width: 0; }
+  .deck-points { gap: 36px; }
+  .deck-media { flex-shrink: 0; }
+  .deck-split > img.deck-media { width: 992px; height: 620px; object-fit: cover; object-position: top; }
+  .deck-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .deck-codes { display: flex; gap: 40px; align-items: flex-start; }
+  .deck-code { flex: 1; min-width: 0; margin: 0; }
+  .deck-code figcaption { margin-bottom: 12px; font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 22px; }
+  .deck-code :global(pre) {
+    margin: 0;
+    padding: 24px;
+    border-radius: var(--radius-md);
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 20px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+  }
+  .deck-codes-large .deck-code :global(pre) { font-size: 22px; }
+  .deck-codes-small .deck-code :global(pre) { font-size: 16px; }
+</style>

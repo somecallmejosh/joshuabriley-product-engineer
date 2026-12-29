@@ -78,16 +78,16 @@ export const projectPages = {
     address: 'rudimentui.com',
     name: 'Rudiment UI', kind: 'Open-source project, design systems',
     headline: 'Accessible components', emphasis: 'any team can brand.',
-    intro: 'Rudiment UI is an accessible React component library built on React Aria and design tokens. I designed its components, tokens, and brand in a Figma library that mirrors the code, and wrote its docs and tests. To test it on designs I didn’t make, I have a coding agent build Frontend Mentor challenges with it, working from the library’s docs and each challenge’s Figma file. The agent notes every place a build has to work around the library.',
+    intro: 'Rudiment UI is an accessible React component library built on React Aria and design tokens. I designed its components, tokens, and brand in a Figma library that mirrors the code, and wrote its docs and tests. To test it on designs I didn’t make, I have a coding agent build Frontend Mentor challenges with it, working from the library’s docs and each challenge’s Figma file. The agent notes every place a build has to work around the library. A team of 13 AI agents also helps me build and check the library, and I approve what ships.',
     facts: [
       { label: 'My role', value: 'Design and front-end engineering' },
       { label: 'Owned', value: 'Component APIs, tokens and themes, brand, docs, tests, the demo apps' },
-      { label: 'Team', value: 'Solo project' },
+      { label: 'Team', value: 'Solo project, with 13 AI agents' },
       { label: 'Built with', value: 'React 19, TypeScript, React Aria, Style Dictionary, Storybook, Vitest' },
     ],
     figures: [
       { value: '24', label: 'kinds of Rudiment component in the kanban app', note: 'Built by a coding agent from the docs' },
-      { value: '741', label: 'unit tests, including axe accessibility checks', note: 'Across 63 test files' },
+      { value: '3,629', label: 'automated tests, including axe accessibility checks', note: 'Across 222 test files' },
     ],
     actions: [
       { href: 'https://rudimentui.com/', label: 'Read the docs' },

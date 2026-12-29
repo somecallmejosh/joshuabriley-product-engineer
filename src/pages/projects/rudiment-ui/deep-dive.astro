@@ -10,7 +10,7 @@ import Container from '~/components/layout/Container.astro';
 import Metric from '~/components/patterns/Metric.astro';
 import Plate from '~/components/patterns/Plate.astro';
 import CodeBlock from '~/components/patterns/CodeBlock.astro';
-import { themes as themeCode, behavior, agentDocs, tableCell, type Snippet } from '~/lib/rudiment-code';
+import { themes as themeCode, behavior, agentDocs, agentTeam, tableCell, type Snippet } from '~/lib/rudiment-code';
 import CaseSection from '~/components/patterns/case/CaseSection.astro';
 import CaseProse from '~/components/patterns/case/CaseProse.astro';
 import CaseCards from '~/components/patterns/case/CaseCards.astro';
@@ -34,7 +34,8 @@ const description =
 
 // Sources: DEPARTURES.md, CHANGELOG.md, .storybook/brand/BRAND.md,
 // src/docs/Vitrea.mdx and mcp/README.md in the rudiment-ui repo; CLAUDE.md and
-// tasks/todo.md in the Vitrea repo; notes/rudiment-ui.md.
+// tasks/todo.md in the Vitrea repo; notes/rudiment-ui.md; and the agent team's
+// mission, playbook, decision log and reports in rudiment-team.
 
 // Vitrea screens: the public demo (vitrea-rudiment.netlify.app), signed in as a
 // seeded demo account, desktop 1440×900 @2x, with each theme set through the
@@ -92,6 +93,14 @@ const agentFiles = [
   { icon: 'ph:seal-check', title: 'Documented by test', body: 'JSDoc on every export. A unit test fails on an undocumented export or a <code>@default</code> that doesn’t match the code.' },
 ];
 
+// The agent team. Source: rudiment-team/team/MISSION.md and PLAYBOOK.md.
+const team = [
+  { icon: 'ph:compass', title: 'Coordinate', body: 'A lead takes my goal, briefs the others, and checks their reports.' },
+  { icon: 'ph:lightbulb', title: 'Decide', body: 'Research, business, architecture, design, and animation agents say what to build and how it should work.' },
+  { icon: 'ph:hammer', title: 'Make', body: 'Developer, backend, writer, and advocate agents write the code, the docs, and the posts.' },
+  { icon: 'ph:magnifying-glass', title: 'Check', body: 'Accessibility, QA, and AI agents test the work, and how coding tools use it.' },
+];
+
 // The library's definition of done, from the Vitrea repo's tasks/todo.md.
 const done = [
   { icon: 'ph:folder', title: 'One folder per component', body: 'The component, its BEM stylesheet on component tokens, its stories, and its tests.' },
@@ -123,9 +132,9 @@ const edges = [
     body: 'Axe runs in the library’s tests, and Vitrea passed axe on 13 pages in light and dark. No one who relies on a screen reader has used it, and Vitrea’s own tests don’t run axe yet.',
   },
   {
-    icon: 'ph:package',
-    title: 'One large bundle',
-    body: 'Vitrea’s build was a single 1.16 MB chunk, 336 KB gzipped. Per-component entry points would let an app load only the parts it uses.',
+    icon: 'ph:timer',
+    title: 'The agent team isn’t measured',
+    body: 'I can show what the agents caught, but not how much time they save or what they cost. I’d track both.',
   },
 ];
 
@@ -299,6 +308,12 @@ claude mcp add rudiment-ui -- npx --no rudiment-ui-mcp`;
         <a href="https://rudi-kanban.netlify.app/login" class="hero-link">try the kanban app</a>
         with a free account.
       </p>
+      <p>
+        My AI agent also ran three restyling tasks through a coding agent. With one run each, all
+        three had a problem, such as inventing a style name that didn’t exist. After I added each
+        component’s real tokens to the reference, three runs of each task passed, nine of nine.
+        It’s a small sample with one model.
+      </p>
     </CaseProse>
 
     <CaseCards label="What ships in the package" items={agentFiles} />
@@ -387,6 +402,34 @@ claude mcp add rudiment-ui -- npx --no rudiment-ui-mcp`;
     </Fragment>
   </CaseSection>
 
+  <CaseSection id="decision-team" title="The agent that writes the code doesn’t pass it">
+    <CaseProse>
+      <p>
+        I’m the only person on this project, and I work on it part time. As the library grew, I set
+        up a team of 13 AI agents in Claude Code to help me build and check it, each with its own
+        written instructions and one job. The developer agent writes code, and different agents
+        decide whether it passes.
+      </p>
+      <p>
+        A change gets a spec if it needs one, then it’s built, reviewed for accessibility and
+        design, and tested by installing the package the way a customer would. A step that fails
+        goes back, and <strong class="text-ink font-semibold">two failures at the same step stop
+        the work and come to me</strong>. Agents release, deploy, and publish only with my
+        approval. Publishing to npm is mine, because they can’t.
+      </p>
+      <p>
+        One catch shows why. My tests passed on a change to the drawer, a panel that slides in from
+        the side. The QA agent installed the package fresh and found that closing it lost a keyboard
+        user’s place, because my tests ran an older version of React Aria than a new install gets.
+        The accessibility agent failed the repairs that followed. I chose to go back to the earlier
+        drawer behavior and made a release depend on testing the newest React Aria. The bug never
+        reached a release. <a href="#process-team" class="hero-link">See how the agents are instructed</a>.
+      </p>
+    </CaseProse>
+
+    <CaseCards label="The team" items={team} />
+  </CaseSection>
+
   <CaseSection id="process" title="Engineering">
     <CaseProse>
       <p>
@@ -466,6 +509,21 @@ claude mcp add rudiment-ui -- npx --no rudiment-ui-mcp`;
       <Container width="wide" class="mt-8">
         <div class="code-stack">
           {tableCell.map((s: Snippet, i: number) => <CodeBlock filename={s.file} lang={s.lang} code={s.code} />)}
+        </div>
+      </Container>
+
+      <CaseProse continued>
+        <Heading level={3} visual="h2" id="process-team" class="scroll-mt-32">The agent team runs on text files</Heading>
+        <p>
+          A playbook sets the order of work and the condition for passing each step. Each agent has its own instructions.
+        </p>
+        <p>
+          <strong class="text-ink font-semibold">Why plain files.</strong> I can version them and tighten a rule when something goes wrong. QA tests the package that ships and doesn’t fix what it finds, so the check stays independent.
+        </p>
+      </CaseProse>
+      <Container width="wide" class="mt-8">
+        <div class="code-stack">
+          {agentTeam.map((s: Snippet) => <CodeBlock filename={s.file} lang={s.lang} code={s.code} />)}
         </div>
       </Container>
 

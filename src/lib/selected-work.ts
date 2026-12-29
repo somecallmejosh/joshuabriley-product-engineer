@@ -22,7 +22,7 @@ export const selectedWork = [
     summary: 'Accessible React components that a team can restyle to its own brand without rewriting them. To test the library on real screens, I built a demo app using only its components. That turned up about 30 bugs the tests had missed, and I fixed each one in the library so every team using it gets the fix.',
     bestFor: 'Component engineering',
     ownership: 'Design and front-end engineering',
-    illustration: 'rudiment-ui' as const, caption: 'One set of components, eight themes', result: '741', resultNote: 'automatic checks on every change, including accessibility', action: 'Read the case study',
+    illustration: 'rudiment-ui' as const, caption: 'One set of components, eight themes', result: '3,629', resultNote: 'automated tests, including accessibility checks', action: 'Read the case study',
   },
   {
     name: 'Logatot', href: '/projects/logatot/', kind: 'Product work, home child care',

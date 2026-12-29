@@ -1,15 +1,13 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const DECKS = ['/presentations/berxi/', '/presentations/vmspark/', '/presentations/rudiment-ui/', '/presentations/ivfcryo/', '/presentations/logatot/'];
+const DECKS = ['berxi', 'vmspark', 'rudiment-ui', 'ivfcryo', 'logatot'].map((slug) => `/projects/${slug}/slides/`);
 const DECK = DECKS[0];
 const visible = '.deck-slide:not([hidden])';
 
-test('a deck is never indexed and /presentations/ has no listing', async ({ page }) => {
+test('a deck is never indexed', async ({ page }) => {
   await page.goto(DECK);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,nofollow');
-  const listing = await page.goto('/presentations/');
-  expect(listing?.status()).toBe(404);
 });
 
 test('keys move through the slides and keep the place in the hash', async ({ page }) => {

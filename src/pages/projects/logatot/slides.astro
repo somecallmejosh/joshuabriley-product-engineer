@@ -11,8 +11,8 @@ import Logo from '~/components/primitives/Logo.astro';
 // Facts come from src/pages/projects/logatot.astro, logatot/deep-dive.astro,
 // logatot/feedback.astro and project-pages.ts. Don't add numbers or quotes
 // that aren't there. Logatot has closed: no domain, no ongoing-work copy.
-const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/projects/logatot/redesign/*.png', { eager: true });
-const shot = (slug: string) => shots[`../../assets/projects/logatot/redesign/${slug}.png`].default;
+const shots = import.meta.glob<{ default: ImageMetadata }>('../../../assets/projects/logatot/redesign/*.png', { eager: true });
+const shot = (slug: string) => shots[`../../../assets/projects/logatot/redesign/${slug}.png`].default;
 const footer = 'Logatot case study';
 
 const phones = [

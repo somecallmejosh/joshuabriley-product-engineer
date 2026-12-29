@@ -36,10 +36,8 @@ const repo = {
   moodi: `${gh}/rudiment-ui-moodi`,
 };
 
-// Hero: figma-cover is the Cover frame of the Rudiment UI Figma library, exported
-// 2026-12-05 at 2x (3840×1920).
-// hero-desktop: that cover on a 16:10 canvas. hero-phone: the cover's logo, copy,
-// themes and light card restacked for a 390×844 @2x phone, 2026-12-08.
+// Hero: the home page at rudimentui.com, captured 2026-12-29, light theme.
+// hero-desktop 1440×900 @2x, hero-phone 390×844 @2x.
 // Kanban screens: captured 2026-12-05 from a local run of rudi-kanban (the live
 // app is rudi-kanban.netlify.app) with the sample boards every new account gets.
 // Desktop 1440×900 @2x, phone 390×844 @2x. money- and moodi-phone: the live apps,
@@ -57,9 +55,9 @@ const shot = (slug: string) => shots[`../../assets/projects/rudiment-ui/case/${s
     project="rudiment-ui"
     screen={{
       src: shot('hero-desktop'),
-      alt: 'The cover of the Rudiment UI Figma library: the rudiment/ui logo, “Design system · v0.14.0”, the title rudiment-ui, the line “React Aria components styled by --rudi-* tokens. Three token tiers, eight themes, one Figma library that mirrors the code.”, chips for the eight themes, and the component groups. Beside it, a light card with a weekly downloads stat, a Project name field, a Follow system theme switch, and Save changes and Cancel buttons, overlapped by a dark card with a Tokens rebuilt alert, a Storybook build progress bar, and Stable, v0.14.0, and Beta badges.',
+      alt: 'The Rudiment UI home page at rudimentui.com: the headline Build from the rudiments, a short description of the library, buttons to connect a coding agent or inspect it in Storybook, the install command, and the Rudiment mark.',
     }}
-    phone={{ src: shot('hero-phone'), alt: 'The same cover on a phone: the logo, the title rudiment-ui, the description, chips for the eight themes, and the light card with the weekly downloads stat, Project name field, Follow system theme switch, and buttons.' }}
+    phone={{ src: shot('hero-phone'), alt: 'The same home page on a phone, with the headline, description, and buttons stacked.' }}
   />
 
   <CaseOverview project="rudiment-ui" />
@@ -67,7 +65,7 @@ const shot = (slug: string) => shots[`../../assets/projects/rudiment-ui/case/${s
   <CaseStats
     project="rudiment-ui"
     items={[
-      { value: '741', label: 'automatic checks on every change', note: 'Including accessibility, so problems are caught before release' },
+      { value: '3,629', label: 'automated tests passing', note: 'Including accessibility, so problems are caught before release' },
       { value: '0', label: 'one-off style fixes in a later 14-screen app', note: 'The 26 early demo pages needed 476 inline styles, which showed where components needed more props' },
       { value: '53', label: 'gaps found in the library across the five apps', note: 'Each written down with the reason. Several came up again and again, like a bottom tab bar and an icon slot for inputs' },
     ]}
@@ -142,6 +140,7 @@ const shot = (slug: string) => shots[`../../assets/projects/rudiment-ui/case/${s
     features={[
       { title: 'Docs a coding agent can follow', body: 'The full API ships as llms.txt files and an MCP server. Each Frontend Mentor build started from those, the install guide, and the challenge’s Figma file.' },
       { title: 'A design applied through tokens', body: 'The kanban app takes on its Figma design by overriding token values. It doesn’t restyle the components.' },
+      { title: 'An agent team that checks the work', body: '13 AI agents help me build and test the library, and the one that writes the code doesn’t pass it. Releases, deploys, and publishing need my approval.' },
       { title: 'Every gap written down', body: 'When a design needs something the library doesn’t have, the build falls back to Tailwind or plain HTML and records what it built and why. The kanban app has seven of these.' },
     ]}
     deepDive={{

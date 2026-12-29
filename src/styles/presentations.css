@@ -1,4 +1,4 @@
-/* Presentations (/presentations/*): slide decks presented from the site.
+/* Presentations (/projects/<slug>/slides/): slide decks presented from the site.
    Each slide is a fixed 1920×1080 canvas, scaled to fit its stage by
    --deck-scale (set by PresentationLayout's script). Colours come only from
    tokens and the deck's page hue (BaseLayout `project` / `band`). */

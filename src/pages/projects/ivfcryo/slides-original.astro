@@ -7,8 +7,8 @@ import Logo from '~/components/primitives/Logo.astro';
 
 // Interview deck: product discovery, design decisions, delivery and outcomes.
 // Sources: case study, deep dive, and owner-supplied interview preparation.
-const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/projects/ivfcryo/app/*.png', { eager: true });
-const shot = (slug: string) => shots[`../../assets/projects/ivfcryo/app/${slug}.png`].default;
+const shots = import.meta.glob<{ default: ImageMetadata }>('../../../assets/projects/ivfcryo/app/*.png', { eager: true });
+const shot = (slug: string) => shots[`../../../assets/projects/ivfcryo/app/${slug}.png`].default;
 const footer = 'IVFCRYO case study';
 
 const phones = [

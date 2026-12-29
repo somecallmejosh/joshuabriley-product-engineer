@@ -8,8 +8,8 @@ import Logo from '~/components/primitives/Logo.astro';
 // Interview deck: the Berxi case study, mapped to a Senior Design Engineer
 // posting (Vue design system with Web Components and server-rendered pages).
 // Facts come from Josh's own account of Berxi; see src/pages/projects/berxi.astro.
-const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/projects/berxi/*.png', { eager: true });
-const shot = (slug: string) => shots[`../../assets/projects/berxi/${slug}.png`].default;
+const shots = import.meta.glob<{ default: ImageMetadata }>('../../../assets/projects/berxi/*.png', { eager: true });
+const shot = (slug: string) => shots[`../../../assets/projects/berxi/${slug}.png`].default;
 const footer = 'Berxi case study';
 ---
 

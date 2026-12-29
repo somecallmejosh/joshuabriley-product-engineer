@@ -11,8 +11,8 @@ import exampleSource from '~/assets/projects/rudiment-ui/example-source.png';
 // as Web Components into Django and HTMX pages). Facts come from the case study
 // and deep dive: src/pages/projects/rudiment-ui.astro and rudiment-ui/deep-dive.astro.
 // Never name the client Vitrea began as a rebuild of (see memory: rudiment-vitrea-no-client-link).
-const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/projects/rudiment-ui/{app,case}/*.png', { eager: true });
-const shot = (path: string) => shots[`../../assets/projects/rudiment-ui/${path}.png`].default;
+const shots = import.meta.glob<{ default: ImageMetadata }>('../../../assets/projects/rudiment-ui/{app,case}/*.png', { eager: true });
+const shot = (path: string) => shots[`../../../assets/projects/rudiment-ui/${path}.png`].default;
 const footer = 'Rudiment UI case study';
 
 const themes = [

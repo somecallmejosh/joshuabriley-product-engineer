@@ -4,12 +4,11 @@ import type { HeroBand } from '~/lib/hero-bands';
 import '~/styles/presentations.css';
 
 /**
- * A slide deck at /presentations/<slug>/, presented from the site.
+ * A slide deck at /projects/<slug>/slides/, presented from the site.
  *
  * Never indexed: BaseLayout's noindex meta, an X-Robots-Tag header for
- * /presentations/* (public/_headers), and the sitemap filter in
- * astro.config.mjs. Nothing on the site links to a deck, and /presentations/
- * has no index page. robots.txt deliberately doesn't Disallow the path: a
+ * those paths (public/_headers), and the sitemap filter in
+ * astro.config.mjs. Nothing on the site links to a deck. robots.txt deliberately doesn't Disallow the path: a
  * crawler that can't fetch the page can't read its noindex.
  *
  * Keys: → / Space / PageDown next, ← / PageUp back, Home / End, F fullscreen,
@@ -25,7 +24,8 @@ interface Props {
 }
 
 const { title, description, project, band } = Astro.props;
-const slug = Astro.url.pathname.split('/').filter(Boolean).at(-1) ?? 'deck';
+// The project and the file, so each deck gets its own presenter window and channel.
+const slug = Astro.url.pathname.split('/').filter(Boolean).slice(-2).join('-') || 'deck';
 ---
 
 <BaseLayout title={title} description={description} project={project} band={band} bare noindex>

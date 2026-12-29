@@ -1,0 +1,653 @@
+---
+import { Image } from 'astro:assets';
+import { Code } from 'astro:components';
+import type { ImageMetadata } from 'astro';
+import PresentationLayout from '~/layouts/PresentationLayout.astro';
+import Slide from '~/layouts/PresentationSlide.astro';
+import { agentTeam, tableCell, themes } from '~/lib/rudiment-code';
+import Portrait from '~/components/patterns/Portrait.astro';
+import RoleIllustration from '~/components/patterns/RoleIllustration.astro';
+import Logo from '~/components/primitives/Logo.astro';
+import exampleSource from '~/assets/projects/rudiment-ui/example-source.png';
+
+// Interview deck: the Rudiment UI component library and the agent team that
+// helps build and test it.
+// Sources: the case study and deep dive, and the library and team repos
+// (rudiment-components, rudiment-team) as of December 2026.
+// Never name the client Vitrea began as a rebuild of (see memory: rudiment-vitrea-no-client-link).
+const shots = import.meta.glob<{ default: ImageMetadata }>('../../../assets/projects/rudiment-ui/{app,case}/*.png', { eager: true });
+const shot = (path: string) => shots[`../../../assets/projects/rudiment-ui/${path}.png`].default;
+const footer = 'Rudiment UI case study';
+---
+…
+1. Test the artifact that ships. … A test that imports
+   from src/ proves nothing about the published package.
+…
+- You don't fix library source. You report, and you may
+  add a failing test that reproduces the bug. This keeps
+  the check independent of the fix.`;
+---
+
+<PresentationLayout
+  title="Rudiment UI: a component library and its AI team | Joshua Briley"
+  description="A product design engineering case study about an accessible component library and the AI agents that help build and test it."
+  project="rudiment-ui"
+>
+
+  <Slide tone="band" class="cover">
+    <div class="cover-bar">
+      <Logo class="cover-mark" />
+      <div class="intro-logos">
+        <img src="/images/logos/turquoise-health.svg" alt="Turquoise Health" width="172" height="42" />
+      </div>
+    </div>
+    <div class="cover-copy">
+      <h2>Hi, I’m Josh Briley</h2>
+      <p>Product design engineer</p>
+    </div>
+    <div class="page-hero-art hero-in cover-art" aria-hidden="true">
+      <div class="hero-fan hero-fan--portrait">
+        <RoleIllustration role="ux-designer" />
+        <Portrait eager class="hero-fan-photo" />
+        <RoleIllustration role="front-end-developer" />
+      </div>
+    </div>
+    <Fragment slot="notes">
+      <p>Hi, I'm Josh. I'm a product design engineer, which means I work out what a workflow needs, design it, and build it in front-end code. I've done that for more than twenty years.</p>
+      <p>Today I'm a UX engineer at Travelers, building components for a design system used by about 3,500 designers and engineers. Before that I led design engineering at Berxi, an insurance platform, and worked at America's Test Kitchen, Logatot and with my own clients.</p>
+      <p>Outside work I play bass and drums. That's where the name of this project comes from: a rudiment is a basic pattern that drummers practice until it's automatic. It takes about fifteen minutes.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="band" wordmark={false} footer="Joshua Briley · Designer and engineer" footerEnd="joshuabriley.com/projects/rudiment-ui">
+    <Logo class="deck-wordmark deck-in" />
+    <div class="deck-spacer"></div>
+    <div class="deck-head">
+      <p class="deck-eyebrow deck-in" style="--d:1">Design system and AI-assisted delivery</p>
+      <h1 class="deck-in" style="--d:2">Rudiment UI: a component library, and the team that tests it</h1>
+    </div>
+    <p class="deck-lede deck-muted deck-in" style="--d:3">I designed and built an accessible React library, then set up 13 AI agents to help me build it, check it and catch what I miss.</p>
+    <Fragment slot="notes">
+      <p>Rudiment UI is a component library. That means a set of ready-made interface pieces, like buttons, forms and tables, that a developer can build a product out of.</p>
+      <p>I'll cover two things. First the library itself and how I tested it on real screens. Then the team of AI agents I set up to help me build and check it, including what they've caught and what I still decide myself.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="rudimentui.com">
+    <div class="deck-head">
+      <p class="deck-eyebrow">The library</p>
+      <h2>Here’s what I made</h2>
+    </div>
+    <div class="deck-split">
+      <div class="deck-stack deck-points">
+        <p>A free React component library, published on npm.</p>
+        <p>Documentation at rudimentui.com.</p>
+        <p>Live examples of each component in Storybook.</p>
+      </div>
+      <Image class="deck-shot deck-media" src={shot('case/deck-home')} width={992} height={620} alt="The Rudiment UI home page: the headline Build from the rudiments, a short description, buttons to connect a coding agent or inspect in Storybook, and the install command." />
+    </div>
+    <Fragment slot="notes">
+      <p>Before I get into how I built it, here's what it looks like from the outside. Rudiment UI is a free library for React, and a developer can install it with one command.</p>
+      <p>The documentation lives at rudimentui.com, and there's a second site, Storybook, where you can try each component on its own.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="An early demo page and its source.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">The problem</p>
+      <h2>A component can pass every test and still fail on a real screen</h2>
+    </div>
+    <div class="deck-split">
+      <div class="deck-stack deck-points">
+        <p>I had no client, so I wrote the brief.</p>
+        <p>My demo pages showed how each component looks.</p>
+        <p>They didn’t show how it behaves when someone types, scrolls or uses a screen reader.</p>
+      </div>
+      <Image class="deck-shot deck-media" src={exampleSource} width={992} height={620} alt="A demo page for a CRM product above its source code, which wraps the page in a shell and page header written by hand for that one product." />
+    </div>
+    <Fragment slot="notes">
+      <p>Rudiment had no client, so I wrote the brief myself: make it simple for developers to build a wide range of real products.</p>
+      <p>The library passed its tests. But look at the code under this early demo page. It wraps the page in a frame and a header that I'd written by hand, just for this one product. That's a missing piece in the library, hiding in plain sight.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Research</p>
+      <h2>I logged every place the code had to leave the library</h2>
+    </div>
+    <div class="deck-stats">
+      <div class="deck-in"><div class="deck-stat-value">476</div><p class="deck-stat-label">one-off style fixes</p><p class="deck-stat-note">Across 26 demo pages</p></div>
+      <div class="deck-in" style="--d:1"><div class="deck-stat-value">4 of 4</div><p class="deck-stat-label">products built their own page frame</p><p class="deck-stat-note">Header and sidebar, each by hand</p></div>
+      <div class="deck-in" style="--d:2"><div class="deck-stat-value">0 of 4</div><p class="deck-stat-label">had a table from the library</p><p class="deck-stat-note">So each one built its own</p></div>
+    </div>
+    <div class="deck-spacer"></div>
+    <p class="deck-lede deck-in" style="--d:3">Each workaround became a line in a gap list, and the list became the plan.</p>
+    <Fragment slot="notes">
+      <p>To find the gaps, I built 26 demo pages for four made-up products: a biotech website, a CRM, a storefront and a project tracker. Then I went through every page and marked each place where the code had to step outside the library.</p>
+      <p>There were 476 one-off style fixes. All four products built their own page frame, and none of them had a table to use. So those went to the top of the list.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="Screen recording of Vitrea, a demo app with made-up data.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Design tokens</p>
+      <h2>I change a whole brand without touching a component</h2>
+    </div>
+    <div class="deck-split">
+      <div class="deck-stack deck-points">
+        <p>I name every color, size and font once. Those names are tokens.</p>
+        <p>A theme is a new set of values.</p>
+        <p>The library ships eight themes, including dark and compact.</p>
+      </div>
+      <video class="deck-shot deck-media" width="992" height="620" poster="/videos/presentations/rudiment-ui/themes.jpg" src="/videos/presentations/rudiment-ui/themes.mp4" muted loop playsinline controls preload="metadata" aria-label="Screen recording of one shipment page switching between the dark, soft, compact and light themes from a Theme menu."></video>
+    </div>
+    <Fragment slot="notes">
+      <p>A design token is a named value, like the color of a control's border. Components only ever ask for the name.</p>
+      <p>Here's one shipment page in my demo app as I switch themes: dark, soft, compact and back to light. The page's code doesn't change. Only the values behind the names do.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="ink" footer="Shipped code, trimmed.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Code: one border, three steps</p>
+      <h2>I trace every value back to one place</h2>
+    </div>
+    <div class="deck-codes">
+      <figure class="deck-code">
+        <figcaption>tokens/semantic.json</figcaption>
+        <Code code={themes.after[0].code} lang="json" theme="github-dark" wrap />
+      </figure>
+      <figure class="deck-code">
+        <figcaption>tokens/components.json</figcaption>
+        <Code code={themes.after[1].code} lang="json" theme="github-dark" wrap />
+      </figure>
+    </div>
+    <div class="deck-codes">
+      <figure class="deck-code">
+        <figcaption>src/components/Checkbox/checkbox.css</figcaption>
+        <Code code={themes.after[2].code} lang="css" theme="github-dark" wrap />
+      </figure>
+    </div>
+    <Fragment slot="notes">
+      <p>Here's how that works for a checkbox. On the left, I say what a gray is for: it's the border of a control. On the right, the checkbox says it uses the control border.</p>
+      <p>The stylesheet at the bottom only reads the checkbox's own token. So a designer can change one checkbox, every control, or the whole palette, depending on which level they edit.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="Screen recording of Vitrea. All clinics, people and shipments are made up.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Proof on a real app</p>
+      <h2>I built a shipping app using only the library</h2>
+    </div>
+    <div class="deck-split">
+      <div class="deck-stack deck-points">
+        <p>Vitrea books frozen-specimen transport between clinics.</p>
+        <p>It has 14 screens.</p>
+        <p>If the library couldn’t do something, I fixed the library, not the app.</p>
+      </div>
+      <video class="deck-shot deck-media" width="992" height="620" poster="/videos/presentations/rudiment-ui/booking.jpg" src="/videos/presentations/rudiment-ui/booking.mp4" muted loop playsinline controls preload="metadata" aria-label="Screen recording of booking a shipment: choosing two clinics, a container and a service while the summary and price update."></video>
+    </div>
+    <Fragment slot="notes">
+      <p>Demo pages would only ever show components looking right, so I built a working app. Vitrea is a made-up shipping service for fertility clinics. I picked it because it's full of data and the stakes are easy to understand.</p>
+      <p>Here I'm booking a shipment. I choose two clinics, a container and a service, and the summary and price fill in as I go.</p>
+      <p>My rule was that if the library couldn't do something, the fix went into the library. Vitrea installs the published package, the same way any team would, so each fix had to be released before the app could use it.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="Caption added for the recording.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Inclusive design</p>
+      <h2>You can run the whole board from a keyboard</h2>
+    </div>
+    <div class="deck-split">
+      <div class="deck-stack deck-points">
+        <p>I pick up a card with Enter.</p>
+        <p>I move it with the arrow keys and drop it with Enter.</p>
+        <p>A screen reader is told where it is at every step.</p>
+      </div>
+      <video class="deck-shot deck-media" width="992" height="620" poster="/videos/presentations/rudiment-ui/keyboard.jpg" src="/videos/presentations/rudiment-ui/keyboard.mp4" muted loop playsinline controls preload="metadata" aria-label="Screen recording of moving a shipment card from Pending to Active with the keyboard only, with a caption showing each screen reader announcement."></video>
+    </div>
+    <Fragment slot="notes">
+      <p>Dragging cards is usually a mouse-only job. Here I'm using only the keyboard. I press Enter to pick up a shipment, press the right arrow, and press Enter to drop it.</p>
+      <p>The caption at the bottom shows what a screen reader, software that reads the page aloud, would be told. I added the caption for this recording so you can see it.</p>
+      <p>I build on React Aria, a free toolkit from Adobe that handles much of this behavior. My job is to not break it, and to test what I add on top.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Last-mile details</p>
+      <h2>The working app found bugs my tests had passed</h2>
+    </div>
+    <div class="deck-panels" data-columns="4">
+      <div class="deck-panel deck-in"><p class="deck-tag">Keyboard</p><h3>Arrow keys in tables</h3><p class="deck-panel-body">Text fields in table cells had lost their arrow keys.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">Contrast</p><h3>1.3:1 to about 4.7:1</h3><p class="deck-panel-body">Field borders were nearly invisible.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">Screen readers</p><h3>Announced once</h3><p class="deck-panel-body">A card move was read out twice, once by an internal ID.</p></div>
+      <div class="deck-panel deck-in" style="--d:3"><p class="deck-tag">Phones</p><h3>Fits at 375px</h3><p class="deck-panel-body">Tabs and board columns pushed the page sideways.</p></div>
+    </div>
+    <div class="deck-spacer"></div>
+    <p class="deck-lede deck-in" style="--d:4">I fixed each one in the library and added a test for it.</p>
+    <Fragment slot="notes">
+      <p>These are bugs that every automated test had passed. You couldn't use the arrow keys inside a text field in a table. Field borders were so faint you could barely see them. Moving a card was announced twice. And some screens scrolled sideways on a phone.</p>
+      <p>Each one got fixed in the library, with a test that would catch it next time.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="ink" footer="Shipped code, trimmed.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Code: that table bug</p>
+      <h2>Arrow keys stay with the person typing</h2>
+    </div>
+    <div class="deck-codes deck-codes-large">
+      <figure class="deck-code">
+        <figcaption>src/components/Table/TableCell.tsx</figcaption>
+        <Code code={tableCell[0].code} lang="tsx" theme="github-dark" wrap />
+      </figure>
+    </div>
+    <Fragment slot="notes">
+      <p>This is the table fix. A table lets you move from cell to cell with the arrow keys. But while you're typing in a field, you need those keys to move through your text.</p>
+      <p>So when a text field has focus, I switch the table's arrow key handling off, and switch it back on when you leave. Tab still moves you along.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">My AI team</p>
+      <h2>I gave 13 agents one job each</h2>
+    </div>
+    <div class="deck-panels" data-columns="4">
+      <div class="deck-panel deck-in"><p class="deck-tag">Coordinate</p><h3>Lead</h3><p class="deck-panel-body deck-muted">Takes my goal, briefs the others, checks their reports.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">Decide</p><h3>Research, business, architect, design, animation</h3><p class="deck-panel-body deck-muted">Say what to build and how it should work.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">Make</p><h3>Developer, backend, writer, advocate</h3><p class="deck-panel-body deck-muted">Write the code, the docs and the posts.</p></div>
+      <div class="deck-panel deck-in" style="--d:3"><p class="deck-tag">Check</p><h3>Accessibility, QA, AI</h3><p class="deck-panel-body deck-muted">Test the work, and test how AI tools use it.</p></div>
+    </div>
+    <div class="deck-spacer"></div>
+    <p class="deck-lede deck-in" style="--d:4">The one who writes the code isn’t the one who passes it.</p>
+    <Fragment slot="notes">
+      <p>I'm the only person on this project, and I work on it part time. So I set up a team of AI agents in Claude Code. An agent is an AI assistant with its own written instructions and its own job.</p>
+      <p>There are thirteen. One leads. Some help decide what to build, some make it, and some check it.</p>
+      <p>The important part is the separation. The developer agent writes code. Different agents decide whether it passes.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">How the work moves</p>
+      <h2>Every change passes through gates</h2>
+    </div>
+    <div class="deck-flow">
+      <div class="deck-panel deck-in"><p class="deck-tag">01</p><h3>Spec</h3><p class="deck-panel-body deck-muted">Design and architecture, when a change needs them.</p></div>
+      <span class="deck-arrow" aria-hidden="true">→</span>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">02</p><h3>Build</h3><p class="deck-panel-body deck-muted">Code with tests. The test output has to be shown.</p></div>
+      <span class="deck-arrow" aria-hidden="true">→</span>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">03</p><h3>Review</h3><p class="deck-panel-body deck-muted">Accessibility and design, side by side.</p></div>
+      <span class="deck-arrow" aria-hidden="true">→</span>
+      <div class="deck-panel deck-in" style="--d:3"><p class="deck-tag">04</p><h3>QA</h3><p class="deck-panel-body deck-muted">Install the package the way a customer would.</p></div>
+      <span class="deck-arrow" aria-hidden="true">→</span>
+      <div class="deck-panel deck-in" style="--d:4"><p class="deck-tag">05</p><h3>Me</h3><p class="deck-panel-body deck-muted">I decide whether it ships.</p></div>
+    </div>
+    <div class="deck-spacer"></div>
+    <p class="deck-lede">A step that fails goes back. Two failures at the same step stop the work and come to me.</p>
+    <Fragment slot="notes">
+      <p>I wrote down how work moves, so the agents don't make it up each time. A change gets a spec if it needs one, then it's built, reviewed for accessibility and design, and then tested by installing it the way a customer would.</p>
+      <p>Each step has a condition for passing. If something fails, it goes back. If it fails twice, everything stops and it comes to me, so the agents can't keep patching in circles.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="ink" footer="Private team files, trimmed.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Code: the instructions</p>
+      <h2>The team runs on files I can read and change</h2>
+    </div>
+    <div class="deck-codes">
+      <figure class="deck-code">
+        <figcaption>team/PLAYBOOK.md</figcaption>
+        <Code code={agentTeam[0].code} lang="md" theme="github-dark" wrap />
+      </figure>
+      <figure class="deck-code">
+        <figcaption>agents/rudi-qa.md</figcaption>
+        <Code code={agentTeam[1].code} lang="md" theme="github-dark" wrap />
+      </figure>
+    </div>
+    <Fragment slot="notes">
+      <p>There's no custom platform here. It's plain text files. On the left is part of the playbook for changing the library. On the right is part of the instructions for the QA agent.</p>
+      <p>Two lines matter most. Test the thing that actually ships. And don't fix what you're testing, just report it. That keeps the check honest.</p>
+      <p>Because it's text, I can version it and tighten a rule when something goes wrong.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="From the QA report and decision log, December 2026.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">A catch that mattered</p>
+      <h2>My tests passed, and a new install was broken</h2>
+    </div>
+    <div class="deck-panels">
+      <div class="deck-panel deck-in"><p class="deck-tag">QA blocked it</p><h3>Focus got lost</h3><p class="deck-panel-body deck-muted">On a fresh install, closing a side panel left keyboard users at the top of the page. My tests used an older version of React Aria.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">The team stopped</p><h3>The fixes kept failing</h3><p class="deck-panel-body deck-muted">The accessibility agent found new problems with each repair, so the work came to me.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">I decided</p><h3>Ship the simpler design</h3><p class="deck-panel-body deck-muted">I went back to the earlier panel behavior, and now a release must pass on the newest React Aria too.</p></div>
+    </div>
+    <div class="deck-spacer"></div>
+    <p class="deck-lede deck-in" style="--d:3">The bug never reached a release.</p>
+    <Fragment slot="notes">
+      <p>This is the best example of why I set it up this way. We were changing the drawer, a panel that slides in from the side. My tests all passed.</p>
+      <p>The QA agent installed the package fresh and found that closing the drawer dropped your place on the page. For a keyboard user, that means starting over from the top. My tests had missed it because they were running an older version of React Aria than a new user would get.</p>
+      <p>The developer agent fixed it, and the accessibility agent failed the fix. Another attempt failed too. Then it was my call. I chose the simpler, proven behavior over the cleverer one, and I made testing against the newest version a requirement for every release.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">What stays mine</p>
+      <h2>The agents do the work. I approve it.</h2>
+    </div>
+    <div class="deck-cols">
+      <div class="deck-stack">
+        <p><b>With my approval,</b> agents release, deploy and publish.</p>
+        <p><b>I publish to npm myself.</b> The agents can’t.</p>
+      </div>
+      <div class="deck-stack">
+        <p><b>Every claim needs proof:</b> a file, a test result or a source.</p>
+        <p><b>“I don’t know”</b> is an acceptable answer. Made-up users, quotes and numbers aren’t.</p>
+      </div>
+    </div>
+    <div class="deck-spacer"></div>
+    <p class="deck-lede">When agents disagree, accessibility wins first, then whether it works.</p>
+    <Fragment slot="notes">
+      <p>I want to be clear about the line. The agents can release, deploy and publish, but only when I approve it. Publishing the package to npm, the registry developers install it from, is something they can't do, so I handle that myself.</p>
+      <p>I also ask them to show their evidence, and to say when they don't know. And I ranked what wins when two of them disagree: accessibility, then correctness, then the goal of the project, then polish, then speed.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="Run on December 17, 2026. A small sample with one model.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Testing the AI side</p>
+      <h2>I test whether coding agents use the library correctly</h2>
+    </div>
+    <div class="deck-cols">
+      <table class="deck-table">
+        <thead><tr><th scope="col">Three restyling tasks</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><td class="deck-key">Before the fix, one run each</td><td>All 3 had a problem</td></tr>
+          <tr><td class="deck-key">After the fix, three runs each</td><td>9 of 9 passed</td></tr>
+        </tbody>
+      </table>
+      <div class="deck-stack">
+        <p><b>The problem.</b> The agent guessed at style names that didn’t exist, or forced its own styles on top.</p>
+        <p><b>The fix.</b> I ship a reference, built from the source code, that lists each component’s real tokens.</p>
+      </div>
+    </div>
+    <Fragment slot="notes">
+      <p>More and more, a developer asks an AI tool for the first draft of a screen. If that tool can't look up the library, it guesses.</p>
+      <p>So my AI agent ran the same tasks through a coding agent and read the results. At first, all three had a problem, like inventing a setting that didn't exist. I added a reference generated from the source code, so it can't drift out of date, and reran each task three times. All nine passed.</p>
+      <p>It's a small test with one model, so I treat it as a good sign, not proof.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="Designs by Frontend Mentor.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Designs I didn’t make</p>
+      <h2>I had an agent build five apps from other people’s designs</h2>
+    </div>
+    <div class="deck-split">
+      <div class="deck-stack deck-points">
+        <p>It worked from my docs and each design file.</p>
+        <p>It wrote down every place the library fell short.</p>
+        <p>That gave me 53 gaps, and the repeats tell me what to build next.</p>
+      </div>
+      <Image class="deck-shot deck-media" src={shot('case/kanban-desktop-board-dark')} width={992} height={620} alt="A kanban board app in a dark theme, with Todo, Doing and Done columns of task cards and a sidebar list of boards." />
+    </div>
+    <Fragment slot="notes">
+      <p>Vitrea was my own design, so next I tried designs I hadn't made. Frontend Mentor shares real design files for practice projects. A coding agent built five of them using my documentation.</p>
+      <p>Wherever it couldn't use a library piece, it wrote that down. Across five apps that came to 53 gaps. The ones that keep coming back, like a navigation bar at the bottom of a phone screen, are the next things to build.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="Measured on my own builds, not by outside teams.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Where it stands</p>
+      <h2>What the work has produced</h2>
+    </div>
+    <div class="deck-stats">
+      <div class="deck-in"><div class="deck-stat-value">0</div><p class="deck-stat-label">one-off style fixes in Vitrea</p><p class="deck-stat-note">The early demo pages needed 476</p></div>
+      <div class="deck-in" style="--d:1"><div class="deck-stat-value">3,629</div><p class="deck-stat-label">automated tests passing</p><p class="deck-stat-note">My working copy, December 2026</p></div>
+      <div class="deck-in" style="--d:2"><div class="deck-stat-value">8</div><p class="deck-stat-label">themes from one set of components</p><p class="deck-stat-note">Including dark and compact</p></div>
+    </div>
+    <div class="deck-cols">
+      <div class="deck-stack"><h3>For developers</h3><p class="deck-muted">Tables, forms, date pickers and page layout ready to use.</p></div>
+      <div class="deck-stack"><h3>For people using the apps</h3><p class="deck-muted">Keyboard support, announcements and borders you can see.</p></div>
+    </div>
+    <Fragment slot="notes">
+      <p>Where does that leave it? The working app needed no one-off style fixes, where the early demos needed hundreds. There are over three and a half thousand automated tests passing on my current copy. And one set of components covers eight themes.</p>
+      <p>These are measures of the work, not of customers. I don't have adoption numbers to show you, and I won't pretend the tests are the same thing.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">The edges</p>
+      <h2>What I can’t claim yet</h2>
+    </div>
+    <div class="deck-stack deck-points">
+      <p>No team but mine has built with it. It’s still marked beta.</p>
+      <p>No one who relies on a screen reader has tested it.</p>
+      <p>I haven’t measured how much time the agent team saves, or what it costs.</p>
+    </div>
+    <Fragment slot="notes">
+      <p>There are limits. Nobody outside has built a product with it, so the gaps I know about are the ones I hit.</p>
+      <p>I've spot-checked parts with a screen reader, and the agents run automated checks, but neither replaces someone who uses one every day. An agent can't run a real screen reader, and mine is told to say so.</p>
+      <p>And I can't tell you the agents make me a certain amount faster, because I haven't measured it. What I can show is what they caught.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Reflection</p>
+      <h2>What I would do differently</h2>
+    </div>
+    <div class="deck-stack deck-points">
+      <p>I’d test against the newest dependencies from the start.</p>
+      <p>I’d get a screen reader user involved early.</p>
+      <p>I’d measure the agent team’s time and cost from day one.</p>
+    </div>
+    <Fragment slot="notes">
+      <p>Looking back, the drawer bug taught me that testing only the versions I had pinned wasn't enough. I'd set that up on the first day.</p>
+      <p>I'd bring in a screen reader user much sooner. And I'd track what the agents cost and save, so I could tell you with a number instead of a story.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Application to Turquoise</p>
+      <h2>What I’d bring</h2>
+    </div>
+    <div class="deck-panels">
+      <div class="deck-panel deck-in"><p class="deck-tag">Trust</p><h3>Complex data people can act on</h3><p class="deck-panel-body deck-muted">I build tables, charts and forms that hold up with a keyboard and a screen reader.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">Judgment</p><h3>AI with checks</h3><p class="deck-panel-body deck-muted">I give agents narrow jobs, require evidence and keep the decisions with people.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">Leverage</p><h3>Make other developers faster</h3><p class="deck-panel-body deck-muted">I build shared, documented components that people and coding tools can use correctly.</p></div>
+    </div>
+    <Fragment slot="notes">
+      <p>Here's how I'd bring this to Turquoise. Pricing data is dense, and people need to trust it. I'd build the tables and forms that show it as shared pieces that work for everyone.</p>
+      <p>On AI, I'd use it the way I've shown: clear jobs, independent checks, and a person making the decision. I wouldn't assume my setup fits your team. I'd start from how your team already works.</p>
+      <p>And I'd look for the repeated work worth turning into components, which is also what I do now at Travelers.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide tone="band" footer="joshuabriley.com/projects/rudiment-ui">
+    <p class="deck-eyebrow">Rudiment UI</p>
+    <div class="deck-spacer"></div>
+    <p class="deck-lede deck-in">Build real screens, write down where they fall short, and fix the source.</p>
+    <div class="deck-spacer"></div>
+    <h2 class="deck-in" style="--d:2">Questions?</h2>
+    <Fragment slot="notes">
+      <p>That's the whole approach: build real things, write down where they fall short, fix it at the source, and have someone other than the author check it.</p>
+      <p>I'm happy to take questions about the library, the agents, the code or what I'd do differently.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Appendix</p>
+      <h2>Supporting detail</h2>
+    </div>
+    <table class="deck-table">
+      <thead><tr><th scope="col">Topic</th><th scope="col">Example</th><th scope="col">Slide</th></tr></thead>
+      <tbody>
+        <tr><td class="deck-key">Every agent</td><td>What each one owns and doesn’t</td><td class="deck-ref">25</td></tr>
+        <tr><td class="deck-key">Briefs and reports</td><td>How agents hand work to each other</td><td class="deck-ref">26</td></tr>
+        <tr><td class="deck-key">Docs, design and releases</td><td>Storybook, Figma and version numbers</td><td class="deck-ref">27</td></tr>
+        <tr><td class="deck-key">Related experience</td><td>Berxi, Travelers, VMSpark</td><td class="deck-ref">28</td></tr>
+      </tbody>
+    </table>
+    <Fragment slot="notes">
+      <p>I have a few extra slides on the individual agents, how they report, the documentation and my related work. I can jump to whichever is useful.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide class="roster" footer="From the team’s mission file.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">The agents</p>
+      <h2>Each one has a job and a boundary</h2>
+    </div>
+    <table class="deck-table">
+      <thead><tr><th scope="col">Agent</th><th scope="col">Owns</th><th scope="col">Doesn’t own</th></tr></thead>
+      <tbody>
+        <tr><td class="deck-key">Lead</td><td>Routing, briefs, gates</td><td>Specialist work</td></tr>
+        <tr><td class="deck-key">Researcher</td><td>Evidence about users and other libraries</td><td>Decisions</td></tr>
+        <tr><td class="deck-key">Business</td><td>Positioning, what to stop doing</td><td>Code</td></tr>
+        <tr><td class="deck-key">Architect</td><td>Technical structure of the library</td><td>Writing components</td></tr>
+        <tr><td class="deck-key">Designer</td><td>Tokens, themes, visual design, Figma</td><td>Accessibility sign-off</td></tr>
+        <tr><td class="deck-key">Animation</td><td>Whether and how things move</td><td>Component logic</td></tr>
+        <tr><td class="deck-key">Developer</td><td>Components, tests, releases</td><td>What to build next</td></tr>
+        <tr><td class="deck-key">Backend</td><td>Server code in the demo apps</td><td>The library</td></tr>
+        <tr><td class="deck-key">Accessibility</td><td>Audits and sign-off</td><td>Fixing the code</td></tr>
+        <tr><td class="deck-key">QA</td><td>Testing the package, go or no-go</td><td>Fixing the code</td></tr>
+        <tr><td class="deck-key">AI</td><td>How coding tools use the library</td><td>Component code</td></tr>
+        <tr><td class="deck-key">Writer</td><td>Docs and every public sentence</td><td>What to publish</td></tr>
+        <tr><td class="deck-key">Advocate</td><td>Post and demo drafts</td><td>Posting</td></tr>
+      </tbody>
+    </table>
+    <Fragment slot="notes">
+      <p>Here's the full list. The right-hand column matters as much as the middle one. It's how I stop one agent from doing everything and grading its own work.</p>
+      <p>Most run on a mid-sized Claude model. The architect and the accessibility agent run on a larger one, because mistakes there are expensive.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Briefs and reports</p>
+      <h2>Agents hand work over the same way every time</h2>
+    </div>
+    <div class="deck-cols">
+      <div class="deck-stack">
+        <h3>Every brief has</h3>
+        <p>A goal, the scope, what “done” means and links to earlier notes.</p>
+      </div>
+      <div class="deck-stack">
+        <h3>Every report has</h3>
+        <p>A status: done, blocked or needs my decision. Then the evidence, and who should take what next.</p>
+      </div>
+    </div>
+    <p class="deck-lede">Notes and memory carry lessons from one session to the next.</p>
+    <Fragment slot="notes">
+      <p>A good handoff is the same with agents as with people. The brief says the goal, what's in and out, and how we'll know it's done. The report starts with the status.</p>
+      <p>Each agent also keeps notes between sessions, so a correction I make once doesn't have to be made again.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer="Storybook and the Figma library show the same button.">
+    <div class="deck-head">
+      <p class="deck-eyebrow">Docs, design and releases</p>
+      <h2>Designers and developers see the same component</h2>
+    </div>
+    <div style="display:flex;gap:40px;align-items:flex-start">
+      <Image class="deck-shot" src={shot('case/deck-storybook-button')} width={736} height={460} alt="The Storybook documentation page for Button, with a description, a live example and the start of the settings table." />
+      <Image class="deck-shot" src={shot('case/figma-button')} width={600} height={460} alt="The Button page in the Figma library, with usage guidance, the code and a grid of variants, sizes and states." />
+    </div>
+    <p class="deck-lede">Version numbers and a changelog tell a team what changed and what might break.</p>
+    <Fragment slot="notes">
+      <p>On the left is the documentation in Storybook, with a live example and every setting. On the right is the same button in Figma, using the same names.</p>
+      <p>Each release gets a version number and a written list of changes, so a team can tell a fix from something that might break their screens.</p>
+    </Fragment>
+  </Slide>
+
+  <Slide footer={footer}>
+    <div class="deck-head">
+      <p class="deck-eyebrow">Supporting experience</p>
+      <h2>I’ve done this for larger teams too</h2>
+    </div>
+    <div class="deck-panels">
+      <div class="deck-panel deck-in"><p class="deck-tag">Berxi / Vue and Nuxt</p><h3>Accessible form components</h3><p class="deck-panel-body">I built validation that handles rules, errors, accessibility and timing.</p></div>
+      <div class="deck-panel deck-in" style="--d:1"><p class="deck-tag">Travelers / Web Components</p><h3>Shared UI across frameworks</h3><p class="deck-panel-body">I build Stencil components that React and Angular teams share.</p></div>
+      <div class="deck-panel deck-in" style="--d:2"><p class="deck-tag">VMSpark / Rails and HTMX</p><h3>Server-rendered custom elements</h3><p class="deck-panel-body">I built custom elements that work in Rails views and with HTMX.</p></div>
+    </div>
+    <p class="deck-lede">My goal is the same each time: make reliable, accessible interfaces easier for teams to build.</p>
+    <Fragment slot="notes">
+      <p>Rudiment is a one-person project, so here’s where I’ve done this with teams.</p>
+      <p>At Berxi, an insurance platform, I built a library of Vue form components that handled validation and accessibility, which reduced the corrections I made in code reviews.</p>
+      <p>Web Components are browser-standard elements that work across frameworks. At Travelers I build them for a design system used with React and other setups. At VMSpark I used them in a Rails app that updates pages with HTMX.</p>
+    </Fragment>
+  </Slide>
+
+</PresentationLayout>
+
+<script>
+  // Demo videos play only while their slide is showing.
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const video of document.querySelectorAll<HTMLVideoElement>('[data-stage="current"] video')) {
+    const slide = video.closest<HTMLElement>('.deck-slide')!;
+    const sync = () => {
+      if (slide.hidden) return video.pause();
+      video.currentTime = 0;
+      if (!still.matches) void video.play().catch(() => {});
+    };
+    new MutationObserver(sync).observe(slide, { attributeFilter: ['hidden'] });
+    video.addEventListener('click', (event) => event.stopPropagation());
+    sync();
+  }
+</script>
+
+<style>
+  /* The cover borrows the About page's opening: name, then the drawings and
+     photo bridging the pastel and a white floor. */
+  :global(.deck-slide.cover) { padding: 72px 128px 0; gap: 40px; }
+  :global(.deck-slide.cover[data-tone='band']) { background: linear-gradient(var(--hero-band) 900px, var(--paper) 900px); }
+  .cover-bar { display: flex; justify-content: space-between; align-items: center; }
+  .cover-bar :global(.cover-mark) { font-size: 56px; }
+  .intro-logos { display: flex; align-items: center; gap: 48px; }
+  .cover-copy { text-align: center; }
+  .cover-copy h2:first-child { max-width: none; font-size: 128px !important; line-height: 1.05 !important; letter-spacing: -0.04em; }
+  .cover-copy p:last-child { margin-top: 20px !important; font-size: 44px !important; color: var(--deck-muted); }
+  /* The fan is set by viewport on the site; a slide is always 1920 wide. */
+  .cover-art .hero-fan { display: grid; grid-template-columns: 1fr 1.1fr 1fr; align-items: center; max-width: 1600px; margin-inline: auto; }
+  .cover-art .hero-fan > :global(*) { display: block; }
+  .cover-art .hero-fan > :global(:nth-child(1)) { rotate: -5deg; translate: 2% 0; }
+  .cover-art .hero-fan > :global(:nth-child(2)) { position: relative; z-index: 1; }
+  .cover-art .hero-fan > :global(:nth-child(3)) { rotate: 5deg; translate: -2% 0; }
+  :global(.deck-slide[data-tone='band'] .deck-cite b) { color: var(--ink); }
+  .deck-split { display: flex; gap: 64px; align-items: flex-start; }
+  .deck-split > .deck-points { flex: 1; min-width: 0; }
+  .deck-points { gap: 36px; }
+  .deck-media { flex-shrink: 0; }
+  .deck-split > img.deck-media { width: 992px; height: 620px; object-fit: cover; object-position: top; }
+  .deck-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .deck-codes { display: flex; gap: 40px; align-items: flex-start; }
+  .deck-code { flex: 1; min-width: 0; margin: 0; }
+  .deck-code figcaption { margin-bottom: 12px; font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 22px; }
+  .deck-code :global(pre) {
+    margin: 0;
+    padding: 24px;
+    border-radius: var(--radius-md);
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 20px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+  }
+  .deck-codes-large .deck-code :global(pre) { font-size: 22px; }
+  .deck-codes-small .deck-code :global(pre) { font-size: 16px; }
+  .deck-split > video.deck-media { width: 992px; height: 620px; }
+  .deck-codes + .deck-codes { margin-top: -16px; }
+  /* Thirteen rows need a tighter table than the deck's default. */
+  :global(.deck-slide.roster) { gap: 32px; padding-top: 80px; }
+  :global(.deck-slide.roster .deck-table td) { font-size: 24px; padding-block: 7px; }
+</style>

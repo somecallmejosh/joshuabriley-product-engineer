@@ -30,5 +30,5 @@ export const logatotSummary = {
 export const rudimentSummary = {
   problem: `Building 26 demo pages with Rudiment UI took about 476 inline styles. A working app then found keyboard, contrast, and narrow-screen bugs that had passed every unit, axe, and story test.`,
   decision: `I chose <strong class="text-ink font-semibold">to build behavior on React Aria and every visual value on design tokens</strong>, so a team gets accessible components and brings its own brand. To test that on a real screen, I built a demo app from library components only and fixed each gap in the library instead of in the app.`,
-  evidence: `The library ships 741 unit tests with axe checks and eight themes that change only token values. The demo app, Vitrea, uses 905 library components and no inline styles. Building it added a data table, forms, date pickers, toasts, and app chrome to the library, and fixed about 30 bugs the tests had missed.`,
+  evidence: `The library has 3,629 automated tests, including axe checks, and eight themes that change only token values. The demo app, Vitrea, uses 905 library components and no inline styles. Building it added a data table, forms, date pickers, toasts, and app chrome to the library, and fixed about 30 bugs the tests had missed.`,
 };

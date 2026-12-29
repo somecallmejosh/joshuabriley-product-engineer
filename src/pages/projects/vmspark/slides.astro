@@ -9,8 +9,8 @@ import Logo from '~/components/primitives/Logo.astro';
 // Engineer posting as the Berxi deck (Vue design system distributed as Web
 // Components into Django and HTMX pages). Facts come from the case study and
 // deep dive: src/pages/projects/vmspark.astro and vmspark/deep-dive.astro.
-const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/projects/vmspark/app/*.png', { eager: true });
-const shot = (slug: string) => shots[`../../assets/projects/vmspark/app/${slug}.png`].default;
+const shots = import.meta.glob<{ default: ImageMetadata }>('../../../assets/projects/vmspark/app/*.png', { eager: true });
+const shot = (slug: string) => shots[`../../../assets/projects/vmspark/app/${slug}.png`].default;
 const footer = 'VMSpark case study';
 ---
 

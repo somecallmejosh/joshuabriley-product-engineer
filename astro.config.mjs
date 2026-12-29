@@ -29,6 +29,12 @@ export default defineConfig({
     // Rudiment UI was promoted from a personal project to a case study.
     '/personal-projects/rudiment-ui': '/projects/rudiment-ui',
     '/projects/berxi-insurance': '/projects/berxi',
+    // Slide decks moved into their project folders.
+    '/presentations/berxi': '/projects/berxi/slides',
+    '/presentations/ivfcryo': '/projects/ivfcryo/slides',
+    '/presentations/logatot': '/projects/logatot/slides',
+    '/presentations/rudiment-ui': '/projects/rudiment-ui/slides',
+    '/presentations/vmspark': '/projects/vmspark/slides',
     // Personal projects were taken off the site on 2026-11-22 (archived in notes/personal-projects/).
     '/personal-projects': '/projects',
     '/personal-projects/beckit': '/projects',
@@ -124,7 +130,7 @@ export default defineConfig({
         !page.includes('/resume-print') &&
         !page.includes('/tools/scorecard/results') &&
         // Slide decks are shared by link only, never indexed (see PresentationLayout).
-        !page.includes('/presentations'),
+        !/\/slides(-original)?\/?$/.test(page),
     }),
   ],
   build: {
