@@ -32,7 +32,7 @@ export const projectPages = {
       { label: 'Built with', value: 'Rails 7, Stimulus, HTMX, plain CSS on three-tier tokens, PostgreSQL' },
     ],
     figures: [
-      { value: '3.5 → 7.5', label: 'heuristic score, same rubric, re-scored from the code' },
+      { value: '7.5', label: 'heuristic score out of 10, same rubric, up from 3.5' },
       { value: '178', label: 'color pairings passing WCAG AA, light and dark' },
     ],
     next: { name: 'IVFCRYO', href: '/projects/ivfcryo/', description: 'A shared workflow for patients and staff shipping fertility specimens between clinics.' },
@@ -110,7 +110,7 @@ export const projectPages = {
     ],
     figures: [
       { value: '4', label: 'insurance lines on one front end' },
-      { value: 'Days → hours', label: 'to change a layout', note: 'Days or weeks on the old platform' },
+      { value: 'Hours', label: 'to change a layout', note: 'Days or weeks on the old platform' },
     ],
     next: { name: 'Rudiment UI', href: '/projects/rudiment-ui/', description: 'A React component library, tested by building a working app with it.' },
   },

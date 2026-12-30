@@ -278,7 +278,6 @@ const phones = [
   <section class="project-opening">
     <Container width="wide">
       <Breadcrumbs class="hero-in hero-in-1" items={[{ href: '/projects/', label: 'Case studies' }, { href: '/projects/ivfcryo/', label: 'IVFCRYO' }]} current="Deep dive" />
-      <div class="project-identity hero-in hero-in-1"><p>IVFCRYO</p><span>Deep dive · Research, decisions, and engineering</span></div>
       <h1 class="project-title hero-in hero-in-2">The IVFCRYO project in detail</h1>
       <div class="project-introduction hero-in hero-in-3">
         <p>
@@ -375,7 +374,7 @@ const phones = [
     <div>
 
           <div class="mt-12 grid gap-x-8 gap-y-8 py-8 sm:grid-cols-2 md:gap-x-24">
-            <Metric value="2 → 9" label="lowest error-recovery score" caption="the weakest heuristic on three flows" />
+            <Metric value="9" label="lowest error-recovery score, out of 10" caption="Up from 2, where it was the weakest heuristic on three flows" />
           </div>
 
           <HeuristicScores level={4} items={heuristics} caption="Lowest score on any flow, before → after, and the change that moved it most." />

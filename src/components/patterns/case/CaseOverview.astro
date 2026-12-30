@@ -12,7 +12,7 @@ const data: ProjectPage = projectPages[project];
 ---
 <section class="case-overview" aria-labelledby="case-overview-title">
   <Container width="wide">
-    <h2 id="case-overview-title" class="case-eyebrow">The project</h2>
+    <h2 id="case-overview-title" class="sr-only">The project</h2>
     <p class="case-overview-lead">{data.intro}</p>
     <dl class="case-overview-facts">
       {data.facts.map((fact) => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}

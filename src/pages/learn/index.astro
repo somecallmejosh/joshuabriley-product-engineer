@@ -71,6 +71,12 @@ const tools = (await getCollection('tools', ({ data }) => !data.draft)).sort(
   .learn-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
   .learn-cards--tools { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
   .learn-card { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; padding: 1.25rem; border-radius: var(--radius-lg); background: var(--portfolio-tint); }
+  /* The whole card opens its game or tool; the link stays the visible cue. */
+  .learn-card { position: relative; transition: background-color var(--dur-ui) var(--ease-out); }
+  .learn-card a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  @media (hover: hover) {
+    .learn-card:hover { background: color-mix(in srgb, var(--accent) 6%, var(--portfolio-tint)); }
+  }
   .learn-card h3 { font-size: var(--type-subhead); font-weight: 800; line-height: 1.15; letter-spacing: -.04em; }
   .learn-card p { flex: 1; font-size: var(--type-small); line-height: 1.55; color: var(--ink-muted); }
 </style>

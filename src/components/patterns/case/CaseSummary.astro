@@ -20,7 +20,6 @@ const { title, problem, decision, evidence, asideLabel, aside } = Astro.props;
   <Container width="wide">
     <div class="case-summary-grid">
       <div>
-        <p class="case-eyebrow">The decision</p>
         <h2 id="case-summary-title">{title}</h2>
         <div class="case-summary-story">
           <p set:html={problem} />

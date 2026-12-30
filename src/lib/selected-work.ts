@@ -14,7 +14,7 @@ export const selectedWork = [
     summary: 'Berxi sold insurance online through a no-code platform that was slow to change and slow to use. I built Vue prototypes that convinced the business to replace it, then led the new front end for four lines of insurance. Quotes that need an underwriter’s review now arrive with useful data, which saves underwriters time.',
     bestFor: 'Leading a platform migration at a large insurer',
     ownership: 'Front-end architecture, user flows, and design system',
-    illustration: 'berxi' as const, caption: 'Quotes for four kinds of insurance', result: 'Days → hours', resultNote: 'to change a layout', action: 'Read the case study',
+    illustration: 'berxi' as const, caption: 'Quotes for four kinds of insurance', result: 'Hours', resultNote: 'to change a layout, down from days or weeks', action: 'Read the case study',
   },
   {
     name: 'Rudiment UI', href: '/projects/rudiment-ui/', kind: 'Open-source project, design systems',
@@ -38,6 +38,6 @@ export const selectedWork = [
     summary: 'Staffing operators spend their day in VMSpark fixing hospital job feeds that won’t import. I audited the admin app, then rebuilt its interface on a new design system. Problems are now explained in words, every delete asks for confirmation, and unmatched values wait in one inbox.',
     bestFor: 'A design system built from scratch for an enterprise admin app',
     ownership: 'Product design and front-end engineering',
-    illustration: 'vmspark' as const, caption: 'Rules reorder by drag or arrows', result: '3.5 → 7.5', resultNote: 'average heuristic score out of 10, before and after', action: 'Read the case study',
+    illustration: 'vmspark' as const, caption: 'Rules reorder by drag or arrows', result: '1 list', resultNote: 'shows every stuck job, biggest backlog first, instead of 14 separate pages', action: 'Read the case study',
   },
 ];

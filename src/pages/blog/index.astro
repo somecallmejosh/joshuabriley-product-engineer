@@ -1,6 +1,5 @@
 ---
 import { getCollection } from 'astro:content';
-import { writing } from '~/lib/writing';
 import { bandForCategory, writingTopics } from '~/lib/writing-topics';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import PageHero from '~/components/patterns/PageHero.astro';
@@ -40,7 +39,6 @@ const lineup = topics
       <Container width="wide">
         <div class="latest-layout" data-band={bandForCategory(lead.data.category)}>
           <div class="latest-copy">
-            <p class="latest-context">Latest {writing[lead.id]?.format?.toLowerCase() ?? 'article'}</p>
             <h2 id="latest-title"><a href={`/blog/${lead.id}/`}>{lead.data.title}</a></h2>
             <p class="latest-description">{lead.data.description}</p>
             <a class="action-link latest-action" href={`/blog/${lead.id}/`}>Read the article</a>
@@ -55,7 +53,7 @@ const lineup = topics
 
   <nav class="editorial-section series-lineup" aria-labelledby="series-lineup-title">
     <Container width="wide">
-      <h2 id="series-lineup-title" class="mono-label series-lineup-title">Series</h2>
+      <h2 id="series-lineup-title" class="sr-only">Series</h2>
       <ul role="list">
         {lineup.map((series) => (
           <li data-band={series.band}>
@@ -99,7 +97,6 @@ const lineup = topics
   /* The series lineup: a hairline index of the series, kept plain so it doesn't read as another set of post cards. */
   /* The first series section supplies the space below the lineup. */
   .series-lineup { padding-bottom: 0; }
-  .series-lineup-title { margin-bottom: 1.25rem; }
   .series-lineup ul { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
   .series-lineup li { border-bottom: 1px solid var(--line); }
   .series-lineup a { display: grid; gap: .5rem; align-content: start; height: 100%; padding: 1.5rem 0; }
@@ -127,7 +124,6 @@ const lineup = topics
   /* The series lineup supplies the space below. */
   .latest-writing { padding-top: 4.5rem; }
   .latest-layout { display: grid; gap: 3rem; }
-  .latest-context { color: var(--ink-muted); font-size: var(--type-caption); margin-bottom: 1.4rem; }
   .latest-copy h2 { max-width: 17ch; font-size: var(--type-section); font-weight: 800; letter-spacing: -.055em; line-height: 1.03; }
   .latest-copy h2 a:hover, .latest-copy h2 a:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
   .latest-description { margin-top: 1.6rem; max-width: 49ch; font-size: var(--type-body); line-height: 1.65; color: var(--ink-muted); }
@@ -151,11 +147,10 @@ const lineup = topics
     .latest-layout { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 6rem; align-items: center; }
     .writing-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
-  /* Stacked layout: eyebrow, then the drawing, then the copy, like the post cards and other page teasers. */
+  /* Stacked layout: the drawing, then the copy, like the post cards and other page teasers. */
   @media (max-width: 1023px) {
     .latest-layout { gap: 0; }
     .latest-copy { display: contents; }
-    .latest-context { order: -2; }
     .latest-illustration { order: -1; margin-bottom: 2.5rem; }
     .latest-action { justify-self: start; }
   }
